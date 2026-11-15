@@ -6,6 +6,12 @@ Snow 2 室内环境监测设备的 UI 设计、交互 Demo 与 LVGL 开发交付
 
 ## 设计网站
 
+**在线访问：[Snow 2 UI 设计网站](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/)**
+
+- [主界面 · 在线 Demo](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/home.html)
+- [设置界面 · 在线 Demo](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/settings.html)
+- [屏幕保护 · 在线 Demo](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/savers.html)
+
 设计网站分为三个页面，设计与 Demo 在上，开发交付在下：
 
 - [主界面](ui-guide/home.html)：室内与室外环境、读数解读、历史及预报数据。
