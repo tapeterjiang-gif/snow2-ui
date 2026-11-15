@@ -1,0 +1,45 @@
+[
+  {
+    "name": "snow_digits",
+    "source": "RobotoCondensed-Medium.ttf",
+    "sizes": [
+      27,
+      53,
+      60,
+      66,
+      85,
+      88,
+      152,
+      188
+    ],
+    "symbolCount": 13,
+    "bpp": 4,
+    "compression": false
+  },
+  {
+    "name": "snow_ui",
+    "source": "NotoSansSC-Regular.woff",
+    "sizes": [
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      37
+    ],
+    "symbolCount": 367,
+    "bpp": 4,
+    "compression": false
+  }
+]

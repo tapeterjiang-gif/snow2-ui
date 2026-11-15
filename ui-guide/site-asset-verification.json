@@ -1,0 +1,26 @@
+{
+  "checkedLocalResources": 979,
+  "pages": {
+    "home.html": {
+      "images": 119
+    },
+    "settings.html": {
+      "images": 155
+    },
+    "savers.html": {
+      "images": 31
+    },
+    "lvgl-home/index.html": {
+      "images": 103
+    },
+    "lvgl-settings/index.html": {
+      "images": 136
+    },
+    "insightStates": 17
+  },
+  "browserErrors": [],
+  "badResources": [],
+  "brandLogoFilled": true,
+  "prototypeSnapshotsCurrent": true,
+  "targetBoardVerified": false
+}

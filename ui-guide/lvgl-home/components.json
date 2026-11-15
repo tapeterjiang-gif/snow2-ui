@@ -1,0 +1,37 @@
+[
+  {
+    "id": "status",
+    "file": "components/status.png",
+    "title": "状态栏"
+  },
+  {
+    "id": "indoor-primary",
+    "file": "components/indoor-primary.png",
+    "title": "室内主读数区"
+  },
+  {
+    "id": "indoor-card",
+    "file": "components/indoor-card.png",
+    "title": "室内卡片"
+  },
+  {
+    "id": "indoor-trend",
+    "file": "components/indoor-trend.png",
+    "title": "室内趋势"
+  },
+  {
+    "id": "outdoor-primary",
+    "file": "components/outdoor-primary.png",
+    "title": "室外主读数区"
+  },
+  {
+    "id": "outdoor-card",
+    "file": "components/outdoor-card.png",
+    "title": "室外卡片"
+  },
+  {
+    "id": "outdoor-trend",
+    "file": "components/outdoor-trend.png",
+    "title": "室外趋势"
+  }
+]

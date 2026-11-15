@@ -1,0 +1,285 @@
+(()=>{
+const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
+['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=127';document.head.appendChild(style);
+const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
+const oldSetPage=setPage;setPage=function(page){oldSetPage(page==='settings'?'indoor':page);const isSettings=page==='settings';root.hidden=!isSettings;navButton.classList.toggle('current',isSettings);navButton.setAttribute('aria-pressed',String(isSettings));if(isSettings){currentPage='settings';hero.hidden=true;grid.hidden=true;outdoor.hidden=true;pageButtons.forEach(b=>{b.classList.remove('current');b.setAttribute('aria-pressed','false')});document.querySelector('.screen').setAttribute('aria-label','Snow 2 设置');document.querySelector('.foot').innerHTML='设置交互原型 · 可上下滑动查看全部分组。<span>修改仅作用于本地演示，不会操作真实设备</span>';renderSettings()}};navButton.onclick=()=>{path=[];setPage('settings')};
+const paths={rating:'M12 5v16 M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z',wifi:'M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M9 16a4.5 4.5 0 0 1 6 0M12 20h.01',apps:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M10 5h4M11 19h2M9 11h6m-3-3v6',display:'M4 4h16v12H4zM8 21h8m-4-5v5',sound:'M9 5v14M9 5l10-2v14M9 9l10-2M9 16c-8-3-8 8 0 3m10-5c-8-3-8 8 0 3',sensor:'M4 12h3l3-8 4 16 3-8h3',alert:'M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9m4 12h4',region:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18',system:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v6m0 4h.01',back:'m15 5-7 7 7 7',chevron:'m9 5 7 7-7 7',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
+paths.matter='M12 3v18M12 3 4 8l8 5 8-5-8-5M4 8v8l8 5 8-5V8M4 16l8-5 8 5';
+paths['apps/link']='M8 8h8v8H8zM3 3h3v3H3zM18 3h3v3h-3zM3 18h3v3H3zM18 18h3v3h-3zM6 6l2 2m8 0 2-2M6 18l2-2m8 0 2 2';
+paths['language-units']='M3 5h12M9 3v2M5 8c2 4 5 7 9 9M13 5c-1 6-5 10-10 13M14 21l4-11 4 11m-6-4h4';
+Object.assign(paths, {
+ gear:'M9.5 3h5l.6 2.5 1.4.8 2.5-.7 2.5 4.3-1.9 1.8v1.6l1.9 1.8-2.5 4.3-2.5-.7-1.4.8-.6 2.5h-5l-.6-2.5-1.4-.8-2.5.7L2.5 15l1.9-1.8v-1.6L2.5 9.8 5 5.5l2.5.7 1.4-.8L9.5 3ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z',
+ developer:'M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18',
+ upload:'M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6',
+ trash:'M3 6h18M9 6V4h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
+ calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 11h18',
+ thermometer:'M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0M12 9v9',
+ droplet:'M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12',
+ particles:'M5 6h.01M12 4h.01M19 7h.01M8 12h.01M16 13h.01M4 18h.01M12 20h.01M20 19h.01',
+ flask:'M9 3h6M10 3v7L4 19a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2l-6-9V3M7 15h10',
+ volume:'M11 5 6 9H3v6h3l5 4V5M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
+ brightness:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5M17.5 6.5 19 5',
+ moon:'M20 14a8.5 8.5 0 0 1-10-10 9 9 0 1 0 10 10',
+ battery:'M3 6h15v12H3zM21 10v4M6 9h7v6H6z',
+ location:'M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+ update:'M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5',
+ reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+ alarm:'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14M12 8v4l3 2M5 2 2 5m17-3 3 3M7 18l-2 3m12-3 2 3',
+ power:'M12 3v9M7 5a9 9 0 1 0 10 0',
+ home:'M3 10 12 3l9 7v11h-6v-7H9v7H3V10',
+ sliders:'M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-6 3v4'
+});
+function settingIcon(title, target='') {
+ const exact = {
+  'rating/thermal':'thermometer','rating/humidity':'droplet','rating/pm':'particles',
+  'rating/co2':'sensor','rating/hcho':'flask','rating/noise':'volume',
+  'system/update':'update','system/reset':'reset','system/about':'system',
+  'region/time':'calendar','region/city':'location','apps/mijia':'home',
+  'display/saver':'display','display/off':'power','sensor/compensation':'sliders',
+  'sensor/pm':'particles','sensor/co2':'sensor','sensor/manual':'sensor',
+  'sound/alarms':'alarm'
+ };
+ if (target.startsWith('alarm:')) return 'alarm';
+ if (exact[target]) return exact[target];
+ if (paths[target]) return target;
+ if (/日期/.test(title)) return 'calendar';
+ if (/时间|时段|定时|开始|结束|时制/.test(title)) return 'clock';
+ if (/亮度/.test(title)) return 'brightness';
+ if (/电量/.test(title)) return 'battery';
+ if (/息屏/.test(title)) return 'moon';
+ if (/温度/.test(title)) return 'thermometer';
+ if (/湿度/.test(title)) return 'droplet';
+ if (/PM|颗粒/.test(title)) return 'particles';
+ if (/甲醛/.test(title)) return 'flask';
+ if (/噪音|音量/.test(title)) return 'volume';
+ if (/校准|CO₂/.test(title)) return 'sensor';
+ if (/所在地|定位/.test(title)) return 'location';
+ if (target.startsWith('wifi/') || target.startsWith('network:')) return 'wifi';
+ return 'sliders';
+}
+const icon=n=>n==='apps'?'<img class="qingping-brand-icon" src="assets/branding/qingping-logo.svg" alt="" aria-hidden="true">':n==='matter'?'<img class="matter-brand-icon" src="assets/icons/matter.png" alt="" aria-hidden="true">':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]||paths.system}"/></svg>`;
+let qingpingPairCode='';
+function newQingpingCode(){const value=new Uint32Array(1);crypto.getRandomValues(value);qingpingPairCode=String(value[0]%10000).padStart(4,'0')}
+function qingpingPairing(){if(!qingpingPairCode)newQingpingCode();return note('在青萍 App 中添加设备，输入以下配对码。')+`<div class="qingping-pairing"><div class="qingping-code" aria-label="配对码 ${qingpingPairCode.split('').join(' ')}">${qingpingPairCode.split('').map(d=>`<span>${d}</span>`).join('')}</div></div>`}
+const groups=[['rating','环境评级标准','逐项选择评级依据'],['wifi','Wi-Fi','网络连接与管理'],['apps','青萍','配对码连接'],['matter','Matter','连接智能家居平台'],['apps/link','智能联动','米家及其他受支持的平台'],['sensor','传感器与读数','校准与读数补偿'],['display','显示与屏幕','亮度、屏保与自动息屏'],['sound','声音与闹钟','音量与闹钟管理'],['alert','提醒与警报','超限规则与免打扰'],['language-units','语言与单位','语言、温度与甲醛单位'],['region','时间与地区','日期时间与所在地'],['developer','开发者配置','私有 MQTT 与数据上报'],['system','系统与设备','更新、设备信息与重置']];
+const defaults={wifi:true,network:'',autoBrightness:true,brightness:70,batteryPercent:false,clock24:true,autoTime:true,co2Auto:true,pmOff:false,night:false,dnd:false,alarmVolume:60,alertVolume:40,tempUnit:'°C',hchoUnit:'mg/m³',language:'简体中文',city:'北京市 · 朝阳区',timezone:'中国标准时间（北京）',date:'2026-11-13',time:'10:30',screenSaver:'环境星系',screenSaverStart:'5 分钟',powerOff:'30 分钟',batteryOff:'5 分钟',nightFrom:'23:00',nightTo:'07:00',dndFrom:'23:00',dndTo:'07:00',pmFrom:'00:00',pmTo:'06:00',humidityStandard:0,pmStandard:0,hchoStandard:0,alarms:[],rules:[],compensations:{}};
+let state;try{state={...defaults,...JSON.parse(localStorage.getItem('snow2-settings-demo')||'{}')}}catch{state={...defaults}}let path=[];let selectedNetwork='';let toast='';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem('snow2-settings-demo',JSON.stringify(state))}
+if(state.language==='中文（简体）'){state.language='简体中文';save()}
+if(state.language==='中文（繁體）'){state.language='繁體中文';save()}
+if(state.hchoUnit==='ppm'){state.hchoUnit='mg/m³';save()}
+if(state.screenSaver==='翻页时钟 · 带读数'){state.screenSaver='翻页时钟';save()}
+if(!['环境星系','环境地平线','翻页时钟'].includes(state.screenSaver)){state.screenSaver='环境星系';save()}
+function row(title,value='',target='',subtitle='',ico=''){ico=ico||settingIcon(title,target);return `<button type="button" class="settings-row" ${target?`data-go="${target}"`:''}>${ico?`<span class="settings-icon">${icon(ico)}</span>`:''}<span class="settings-row-copy"><span class="settings-row-title">${title}</span>${subtitle?`<span class="settings-subtitle">${subtitle}</span>`:''}</span>${value?`<span class="settings-value">${esc(value)}</span>`:''}${icon('chevron').replace('<svg ','<svg class="settings-chevron" ')}</button>`}
+function toggle(title,key,subtitle=''){return `<button type="button" class="settings-row" role="switch" aria-checked="${!!state[key]}" data-toggle="${key}"><span class="settings-icon">${icon(settingIcon(title))}</span><span class="settings-row-copy"><span class="settings-row-title">${title}</span>${subtitle?`<span class="settings-subtitle">${subtitle}</span>`:''}</span><span class="settings-switch" aria-hidden="true"></span></button>`}
+function choices(key,options){return `<div role="radiogroup" aria-label="选择设置">${options.map((o,i)=>{let obj=typeof o==='string'?{title:o}:o;const val=typeof state[key]==='number'?i:obj.title;return `<button class="settings-choice rating-choice" type="button" role="radio" aria-checked="${key==='fixedRating'||state[key]===val}" data-choice="${key}" data-value="${esc(val)}"><span class="settings-radio" aria-hidden="true"></span><span class="settings-row-copy"><span class="settings-row-title">${obj.title}</span>${obj.sub?`<span class="settings-subtitle">${obj.sub}</span>`:''}</span></button>`}).join('')}</div>`}
+function checkedOptions(title,key,options){return `<section class="settings-check-section" role="radiogroup" aria-label="${title}">${section(title)}<div class="settings-check-options">${options.map(value=>`<button type="button" class="settings-check-option" role="radio" aria-checked="${state[key]===value}" data-choice="${key}" data-value="${esc(value)}"><span>${value}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>`).join('')}</div></section>`}
+const note=t=>`<p class="settings-note">${t}</p>`;const action=(text,id,secondary=false)=>`<button type="button" class="settings-action ${secondary?'secondary':''}" data-action="${id}">${text}</button>`;
+const input=(label,key,type='text',val=state[key]??'')=>type==='date'?snowTimePicker.renderDate(label,key,val):type==='time'?snowTimePicker.render(label,key,val):`<label>${label}<input class="settings-input" type="${type}" name="${key}" value="${esc(val)}" required></label>`;
+const section=t=>`<div class="settings-section-label">${t}</div>`;
+function range(title,key){return `<div class="settings-range-label"><span>${title}</span><span data-range-value="${key}">${state[key]}%</span></div><input class="settings-range" style="--range-progress:${state[key]}%" aria-label="${title}" type="range" min="0" max="100" step="10" value="${state[key]}" data-range="${key}">`}
+const pmOptions=[{title:'欧洲空气质量指数',sub:'欧洲环境署 EEA · 默认'},{title:'中国环境空气质量指数',sub:'HJ 633—2026'},{title:'美国空气质量指数',sub:'美国 EPA AQI'}];
+const humidityOptions=[{title:'住宅通风与湿度指南',sub:'德国 UBA · 适宜范围 40%–60%RH'},{title:'家庭霉菌与湿度简明指南',sub:'美国 EPA · 控湿建议'}];
+const hchoOptions=[{title:'WHO 室内空气质量指南',sub:'特定污染物 · WHO 2010'},{title:'室内空气质量标准',sub:'GB/T 18883—2022'},{title:'甲醛急性参考暴露水平',sub:'加州 OEHHA 2008'}];
+function legend(names,limits,colors){return `<div class="settings-detail-card">${names.map((n,i)=>`<div class="settings-legend-row"><span><i style="background:${colors[i]}"></i>${n}</span><span>${limits[i]}</span></div>`).join('')}</div>`}
+function syncRatings(){const i=state.pmStandard;const edges=i===0?[[5,15,50,90,140],[15,45,120,195,270]]:i===1?[[35,60,115,150,250],[50,150,250,350,420]]:[[9,35.4,55.4,125.4,225.4],[54,154,254,354,424]];['pm25','pm10'].forEach((id,j)=>{grading[id].index=v=>band(v,edges[j]);grading[id].standard=['欧洲 EEA','中国 HJ 633—2026','美国 EPA AQI'][i]});const h=state.hchoStandard;const L=[.1,.08,.055][h];grading.hcho.index=v=>band(v,[.25*L,.5*L,L,2*L,5*L]);grading.hcho.standard=['WHO 2010','GB/T 18883—2022','加州 OEHHA 2008'][h];grading.humidity.index=v=>state.humidityStandard===0?(v<40?0:v<=60?1:2):(v<30?0:v<=50?1:2);grading.humidity.standard=state.humidityStandard===0?'德国 UBA 湿度指南':'美国 EPA 湿度指南';metrics.forEach(m=>{const g=grading[m.id],idx=g.index(Number(m.value));m.rating=g.names[idx];m.color=g.colors[idx]});render()}
+const alarmRingtones=['活泼钢琴','故事钢琴','异域吉他','滴滴声','布谷鸟','数码铃声','数码铃声2','电话铃声'];
+let editingAlarm=null;
+let alarmDraft={time:'07:00',repeat:'不重复',ring:'活泼钢琴',snooze:true};
+function alarmChoices(key,options){
+ return `<div role="radiogroup" aria-label="${key==='repeat'?'闹钟重复':'闹钟铃声'}">${options.map(value=>`<button type="button" class="settings-choice rating-choice" role="radio" aria-checked="${alarmDraft[key]===value}" data-alarm-choice="${key}" data-value="${value}"><span class="settings-row-copy"><span class="settings-row-title">${value}</span></span></button>`).join('')}</div>`;
+}
+const thresholdRanges={
+ temperature:{min:-10,max:50,step:0.5},humidity:{min:0,max:100,step:1},
+ co2:{min:400,max:5000,step:50},pm25:{min:0,max:500,step:1},
+ pm10:{min:0,max:500,step:1},noise:{min:20,max:120,step:1}
+};
+let editingRule=null;
+function readRule(rule){
+ if(typeof rule==='object')return {...rule};
+ const match=String(rule).match(/^(.*?)\s+([<>])\s+(-?[\d.]+)/);
+ const metric=metrics.find(m=>m.name===(match?match[1]:''))||metrics[0];
+ return {metric:metric.id,direction:match&&match[2]==='<'?'低于':'高于',threshold:match?match[3]:String(metric.value)};
+}
+function ruleSummary(rule){
+ if(typeof rule==='string')return rule;
+ const metric=metrics.find(m=>m.id===rule.metric);
+ return metric.name+' '+(rule.direction==='高于'?'>':'<')+' '+rule.threshold+' '+metric.unit;
+}
+let ruleDraft={metric:metrics[0].id,direction:'高于',threshold:''};
+let compensationMetric=metrics[0].id;
+let compensationDrafts={};
+const compensationRanges={
+ temperature:{max:10,step:0.1},humidity:{max:30,step:1},co2:{max:1000,step:10},
+ pm25:{max:100,step:1},pm10:{max:100,step:1},hcho:{max:0.1,step:0.001},noise:{max:30,step:1}
+};
+function compensationEditor(metric){
+ compensationMetric=metric.id;
+ const saved=state.compensations[metric.id]||'';
+ const match=saved.match(/^([+−-])([\d.]+)\s+(.+)$/);
+ const draft=compensationDrafts[metric.id];
+ const direction=draft?draft.direction:(match&&match[1]!=='+'?'减':'加');
+ const amount=draft?Number(draft.amount):(match?Number(match[2]):0);
+ const unit=draft?draft.unit:(match?match[3]:metric.unit);
+ const limits=compensationRanges[metric.id];
+ const maximum=Math.max(limits.max,amount);
+ // Preserve the precision of compensation values saved by earlier versions.
+ const decimals=match?(match[2].split('.')[1]||'').length:0;
+ const step=decimals?Math.min(limits.step,10**-decimals):limits.step;
+ return `<form id="settings-comp-form" class="settings-form rule-form" data-form="comp" data-key="${metric.id}">
+ <div class="alarm-options">${row('指标',metric.name,'sensor/compensation-metric','','sensor')}</div>
+ <fieldset class="rule-direction"><legend>补偿方式</legend><div class="rule-segments">${['加','减'].map(sign=>`<label><input type="radio" name="sign" value="${sign}" ${direction===sign?'checked':''}><span>${sign}</span></label>`).join('')}</div></fieldset>
+ <div class="rule-threshold"><div class="settings-range-label"><span>补偿量</span><span><output data-comp-value for="comp-amount">${amount}</output> <span>${unit}</span></span></div>
+ <input id="comp-amount" class="settings-range" type="range" name="amount" aria-label="补偿量" aria-valuetext="${amount} ${unit}" min="0" max="${maximum}" step="${step}" value="${amount}" data-comp-slider style="--range-progress:${amount/maximum*100}%">
+ <div class="rule-threshold-limits"><span>0 ${unit}</span><span>${maximum} ${unit}</span></div></div>
+ <input type="hidden" name="unit" value="${unit}">
+ ${saved?'<button type="button" class="settings-row alarm-delete" data-action="clear-comp"><span class="settings-icon">'+icon('trash')+'</span><span class="settings-row-copy"><span class="settings-row-title">清除补偿</span></span></button>':''}
+ </form>`;
+}
+let developerMqtt={host:'',port:'1883',clientId:'',username:'',password:'',tls:false};
+let calibrationStatus='idle';
+let calibrationDeadline=0;
+let calibrationTimer;
+function calibrationRemaining(){return Math.max(0,Math.ceil((calibrationDeadline-Date.now())/1000))}
+function updateCalibration(){
+ const remaining=calibrationRemaining();
+ if(calibrationStatus==='running'&&remaining===0){calibrationStatus='done';clearInterval(calibrationTimer);if(['sensor/manual','sensor/co2'].includes(path.at(-1)))renderSettings();return}
+ root.querySelectorAll('[data-calibration-time]').forEach(node=>node.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'));
+ 
+}
+function startCalibration(){
+ calibrationStatus='running';calibrationDeadline=Date.now()+300000;
+ clearInterval(calibrationTimer);calibrationTimer=setInterval(updateCalibration,1000);renderSettings();
+}
+function calibrationPage(){
+ const precautions='<div class="calibration-precautions"><h3>注意事项</h3><ul><li>将设备置于打开的窗户旁边，或户外。</li><li>请避免面向设备呼吸。</li></ul></div>';
+ if(calibrationStatus==='done')return '<div class="calibration-result"><span class="calibration-success" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span><h3>校准完成</h3></div>';
+ if(calibrationStatus==='running')return '<div class="calibration-running"><div class="calibration-eyebrow">正在校准 CO₂ 传感器</div><div class="calibration-countdown" data-calibration-time aria-label="预计剩余时间">05:00</div><p>预计剩余时间</p></div>'+precautions+note('校准期间可返回其他页面，校准会继续进行。');
+ return '<div class="calibration-intro">如果 CO₂ 读数异常，可以进行手动校准。<br>校准预计需要 <strong>5 分钟</strong>。</div>'+precautions+'<button type="button" class="settings-row" data-action="calibrate"><span class="settings-icon">'+icon('sensor')+'</span><span class="settings-row-copy"><span class="settings-row-title">校准 CO₂ 传感器</span></span>'+icon('chevron').replace('<svg ','<svg class="settings-chevron" ')+'</button>';
+}
+function getContent(key){let title='',body='';switch(key){
+case 'overview':title='设置';body=`<div class="simple-settings-layout"><div class="simple-connection-menu">${[['apps','青萍'],['wifi','Wi-Fi'],['matter','Matter']].map(([target,name])=>`<button type="button" class="simple-connection-entry" data-go="${target}"><span class="simple-connection-circle">${icon(target)}</span><span>${name}</span></button>`).join('')}</div><div class="simple-settings-list">${row('环境评级标准','','rating','','rating')}${row('其他设置','','home','','gear')}</div></div>`;break;
+case 'home':title='其他设置';body=groups.filter(([id])=>!['rating','wifi','apps','matter'].includes(id)).map(([id,name,sub])=>row(name,'',id,sub).replace(/<svg class="settings-chevron"[\s\S]*?<\/svg>/,'')).join('');break;
+case 'rating':title='环境评级标准';body=note('分别设置各项指标的评级依据。评级独立显示，不合成为一个总分。')+row('冷热感','PMV 七点标尺','rating/thermal')+row('相对湿度',state.humidityStandard===0?'德国 UBA':'美国 EPA','rating/humidity')+row('颗粒物',['欧洲 EEA','中国 HJ','美国 EPA'][state.pmStandard],'rating/pm','PM2.5 与 PM10 共用')+row('CO₂','德国 UBA 2008','rating/co2')+row('甲醛',['WHO 2010','GB/T 18883','加州 OEHHA'][state.hchoStandard],'rating/hcho')+row('噪音','WHO 社区噪声指南','rating/noise');break;
+case 'rating/pm':title='颗粒物评级';body=note('适用于室内 PM2.5、PM10，两个指标使用同一评级方案。室外污染物仍使用其空气质量分级。')+choices('pmStandard',pmOptions)+note('所选方案将同步更新室内读数的评级和来源名称。');if(state.pmStandard===0)body+=section('PM2.5 · μg/m³')+legend(aqNames,['0–5','>5–15','>15–50','>50–90','>90–140','>140'],aqColors)+section('PM10 · μg/m³')+legend(aqNames,['0–15','>15–45','>45–120','>120–195','>195–270','>270'],aqColors);break;
+case 'rating/humidity':title='相对湿度评级';body=choices('humidityStandard',humidityOptions)+note('本设置为湿度提示的参考范围，不代表完整的建筑防霉判定。');break;
+case 'rating/hcho':title='甲醛评级';body=choices('hchoStandard',hchoOptions)+note('围绕所选参考浓度映射六档；这六档为产品提示，并非各标准原有的统一六档名称。');break;
+case 'rating/thermal':title='冷热感评级';body=choices('fixedRating',[{title:'PMV 七点标尺',sub:'ISO 7730:2025 / ASHRAE 55'}])+'<div class="settings-detail-card"><h3>PMV 七点冷热感</h3>冷、凉、稍凉、中性、稍暖、暖、热。<br><br>计算需结合空气温度、辐射温度、相对湿度、风速、活动量和衣着。不能仅根据温度读数判断冷热感。</div>'+note('此项为固定说明。当前主页冷热感为演示状态。');break;
+case 'rating/co2':title='CO₂ 评级';body=choices('fixedRating',['德国 UBA 2008 CO₂ 指导值'])+legend(['好','中等','差'],['<1000 ppm','1000–2000 ppm','>2000 ppm'],['#16A34A','#65A30D','#EA580C'])+note('分别提示通风正常、建议通风和加强通风。此项为固定标准。');break;
+case 'rating/noise':title='噪音评级';body=choices('fixedRating',[{title:'WHO 社区噪声指南',sub:'住宅场景'}])+legend(['安静','偏吵','嘈杂','很吵'],['≤35 dB(A)','>35–45 dB(A)','>45–55 dB(A)','>55 dB(A)'],['#16A34A','#CA8A04','#EA580C','#DC2626'])+note('分级使用相应测量时段的声级，不以瞬间读数判定正式达标。');break;
+case 'wifi':title='Wi-Fi';body=toggle('Wi-Fi','wifi');if(state.wifi){body+=section(state.network?'已连接':'可用网络')+(state.network?row(esc(state.network),'已连接','wifi/current','演示网络','wifi'):'')+['Snow Studio','Qingping Guest','Home Network'].filter(n=>n!==state.network).map(n=>row(n,'',`network:${n}`,n==='Qingping Guest'?'开放网络':'需要密码','wifi')).join('')+row('加入其他网络','','wifi/other')+'<div class="settings-mac"><span>Wi-Fi MAC 地址</span><span aria-label="尚未获取本机 Wi-Fi MAC 地址">—</span></div>'+note('网络列表为交互演示，不会连接真实网络。')}break;
+case 'wifi/current':title=state.network||'网络详情';body='<div class="settings-detail-card">连接状态：已连接<br>网络名称：'+esc(state.network)+'<br>此连接为本地演示状态。</div>'+action('删除网络','forget',true);break;
+case 'wifi/join':title='加入网络';body=note(esc(selectedNetwork))+`<form class="settings-form" data-form="wifi">${input('密码','password','password','')}<div class="settings-actions"><button class="settings-action" type="submit">加入</button></div></form>`;break;
+case 'wifi/other':title='加入其他网络';body=`<form class="settings-form" data-form="other-wifi">${input('网络名称','ssid','text','')}<label>加密方式<select name="security" class="settings-select">${['WPA2/WPA3','WPA2','WPA3','WEP','None'].map(x=>`<option>${x}</option>`).join('')}</select></label>${input('密码（开放网络可留空）','password','password','').replace(' required','')}<div class="settings-actions"><button type="submit" class="settings-action">加入</button></div></form>`;break;
+case 'matter':case 'matter/pairing':title='Matter';body='<div class="matter-pairing-code"><div class="matter-pairing-layout"><img class="matter-pairing-qr" src="assets/pairing/matter-demo.svg" alt="Matter 配对二维码（演示）"><div class="matter-pairing-guide"><h3>扫码连接 Matter</h3><p>打开支持 Matter 的 App，选择添加设备，扫描左侧二维码完成配对。</p></div></div><div class="matter-manual-details"><div class="matter-manual-code" aria-label="Matter 配对码 3497-011-2332">3497-011-2332</div></div></div>'+section('平台管理')+row('已连接的平台','0 个','matter/services')+note('演示二维码与配对码 · 连接真实设备后显示专属配对信息。');break;
+case 'matter/services':title='已连接的平台';body='<div class="settings-empty">尚未连接 Matter 平台</div>'+action('添加平台','matter-pair')+note('连接后可在此管理单个平台、添加其他平台或断开全部连接。');break;
+case 'apps':case 'apps/home':case 'apps/iot':title='青萍';body=qingpingPairing();break;
+case 'apps/link':title='智能联动';body=row('米家','未连接','apps/mijia')+note('其他平台将在服务提供可用连接信息后列出。');break;
+case 'apps/mijia':title='米家';body=note('在米家 App 中扫描设备绑定二维码。')+'<div class="settings-empty">尚未获取配对信息</div>'+action('获取绑定信息','app-code');break;
+case 'apps/code':title='连接设备';body=note('配对码需要设备与服务端共同生成。')+'<div class="settings-empty">请在真实设备连接网络后获取验证码。</div>'+note('当前为页面原型，不生成可用于真实绑定的验证码。');break;
+case 'display':title='显示与屏幕';body=toggle('自动调节屏幕亮度','autoBrightness')+`<div class="${state.autoBrightness?'settings-disabled':''}">${range('亮度','brightness').replace('type="range"',`type="range" ${state.autoBrightness?'disabled':''}`)}</div>`+toggle('电量百分比','batteryPercent')+row('屏幕保护',state.screenSaver,'display/saver')+row('自动息屏','','display/off');break;
+case 'display/brightness':title='屏幕亮度';body=toggle('自动调节亮度','autoBrightness')+`<div class="${state.autoBrightness?'settings-disabled':''}">${range('手动亮度','brightness')}</div>`;break;
+case 'display/saver':title='屏幕保护';body=row('启动时间',state.screenSaverStart,'choose:screenSaverStart')+section('屏保样式')+choices('screenSaver',['环境星系','环境地平线','翻页时钟']);break;
+case 'display/off':title='自动息屏';body=row('连接电源时',state.powerOff,'choose:powerOff')+row('使用电池时',state.batteryOff,'choose:batteryOff')+toggle('夜间息屏','night')+(state.night?row('开始时间',state.nightFrom,'edit:nightFrom')+row('结束时间',state.nightTo,'edit:nightTo'):'');break;
+case 'sound':case 'sound/alarms':title='声音与闹钟';body=range('闹钟音量','alarmVolume')+section('闹钟')+(state.alarms.length?state.alarms.map((a,i)=>row(esc(a.time),a.repeat,'alarm:'+i)).join(''):'<div class="settings-empty">还没有闹钟</div>');break;
+case 'sound/edit-alarm':title=editingAlarm===null?'添加闹钟':'编辑闹钟';body=`<form id="settings-alarm-form" class="settings-form alarm-form" data-form="alarm">
+ ${input('时间','alarmTime','time',alarmDraft.time)}
+ <input type="hidden" name="repeat" value="${alarmDraft.repeat}">
+ <input type="hidden" name="ring" value="${alarmDraft.ring}">
+ ${alarmDraft.snooze?'<input type="hidden" name="snooze" value="on">':''}
+ <div class="alarm-options">
+ ${row('重复',alarmDraft.repeat,'sound/alarm-repeat','','calendar')}
+ ${row('铃声',alarmDraft.ring,'sound/alarm-ring','','sound')}
+ <button type="button" class="settings-row" role="switch" aria-checked="${alarmDraft.snooze}" data-alarm-toggle><span class="settings-icon">${icon('alarm')}</span><span class="settings-row-copy"><span class="settings-row-title">稍后提醒</span></span><span class="settings-switch" aria-hidden="true"></span></button>
+ ${editingAlarm===null?'':'<button type="button" class="settings-row alarm-delete" data-action="delete-alarm"><span class="settings-icon">'+icon('trash')+'</span><span class="settings-row-copy"><span class="settings-row-title">删除闹钟</span></span></button>'}
+ </div></form>`;break;
+case 'sound/alarm-repeat':title='重复';body=alarmChoices('repeat',['不重复','每天','工作日']);break;
+case 'sound/alarm-ring':title='铃声';body=alarmChoices('ring',alarmRingtones);break;
+case 'language-units':title='语言与单位';body=section('语言')+choices('language',['简体中文','繁體中文','English','日本語','Deutsch','Русский'])+section('温度单位')+choices('tempUnit',['°C','°F'])+section('甲醛单位')+choices('hchoUnit',['mg/m³','ppb']);break;
+case 'sensor':title='传感器与读数';body=row('CO₂ 传感器校准',state.co2Auto?'自动校准已开启':'自动校准已关闭','sensor/co2')+row('PM 传感器定时关闭',state.pmOff?'已开启':'已关闭','sensor/pm')+row('读数补偿',Object.keys(state.compensations).length+' 项','sensor/compensation');break;
+case 'sensor/co2':title='CO₂ 传感器校准';body=toggle('自动校准','co2Auto')+row('手动校准',calibrationStatus==='running'?'校准中':calibrationStatus==='done'?'已完成':'','sensor/manual','约 5 分钟');break;
+case 'sensor/manual':title='手动校准';body=calibrationPage();break;
+case 'sensor/compensation-metric':title='选择指标';body=`<div role="radiogroup" aria-label="补偿指标">${metrics.map(m=>`<button type="button" class="settings-choice rating-choice" role="radio" aria-checked="${compensationMetric===m.id}" data-comp-metric="${m.id}"><span class="settings-icon">${icon(settingIcon(m.name))}</span><span class="settings-row-copy"><span class="settings-row-title">${m.name}</span></span></button>`).join('')}</div>`;break;
+case 'sensor/compensation':title='读数补偿';body=metrics.filter(m=>state.compensations[m.id]!==undefined).map(m=>row(m.name,state.compensations[m.id],'comp:'+m.id)).join('')||'<div class="settings-empty">暂无读数补偿</div>';break;
+case 'sensor/compensation-edit':title='添加读数补偿';body=compensationEditor(metrics.find(m=>m.id===compensationMetric));break;
+case 'sensor/pm':title='PM 传感器定时关闭';body=toggle('定时关闭','pmOff')+(state.pmOff?row('开始时间',state.pmFrom,'edit:pmFrom')+row('结束时间',state.pmTo,'edit:pmTo'):'')+note('关闭时段内暂停颗粒物测量。');break;
+case 'alert':title='提醒与警报';body=toggle('免打扰时段','dnd')+(state.dnd?row('开始时间',state.dndFrom,'edit:dndFrom')+row('结束时间',state.dndTo,'edit:dndTo'):'')+range('超限警报音量','alertVolume')+section('超限规则')+(state.rules.length?state.rules.map((r,i)=>row(esc(ruleSummary(r)),'','rule:'+i)).join(''):'<div class="settings-empty">暂无超限规则</div>');break;
+case 'alert/new-rule':{
+ const metric=metrics.find(m=>m.id===ruleDraft.metric);
+ const limits=thresholdRanges[metric.id];
+ const initial=ruleDraft.threshold===''?Number(metric.value):Number(ruleDraft.threshold);
+ const threshold=Number(Math.max(limits.min,Math.min(limits.max,limits.min+Math.round((initial-limits.min)/limits.step)*limits.step)).toFixed(1));
+ ruleDraft.threshold=String(threshold);
+ const progress=(threshold-limits.min)/(limits.max-limits.min)*100;
+ title=editingRule===null?'添加超限规则':'编辑超限规则';body=`<form id="settings-rule-form" class="settings-form rule-form" data-form="rule">
+ <div class="alarm-options">${row('指标',metric.name,'alert/rule-metric','','sensor')}</div>
+ <input type="hidden" name="metric" value="${metric.name}">
+ <fieldset class="rule-direction"><legend>触发条件</legend><div class="rule-segments">${['高于','低于'].map(direction=>`<label><input type="radio" name="direction" value="${direction}" ${ruleDraft.direction===direction?'checked':''}><span>${direction}</span></label>`).join('')}</div></fieldset>
+ <div class="rule-threshold"><div class="settings-range-label"><span>阈值</span><span><output data-threshold-value for="rule-threshold-slider">${threshold}</output> <span data-rule-unit>${metric.unit}</span></span></div>
+ <input id="rule-threshold-slider" class="settings-range" type="range" name="threshold" aria-label="提醒阈值" aria-valuetext="${threshold} ${metric.unit}" min="${limits.min}" max="${limits.max}" step="${limits.step}" value="${threshold}" data-threshold-slider style="--range-progress:${progress}%">
+ <div class="rule-threshold-limits"><span>${limits.min} ${metric.unit}</span><span>${limits.max} ${metric.unit}</span></div></div>
+ <input type="hidden" name="unit" value="${metric.unit}">
+ ${editingRule===null?'':'<button type="button" class="settings-row alarm-delete" data-action="delete-rule"><span class="settings-icon">'+icon('trash')+'</span><span class="settings-row-copy"><span class="settings-row-title">删除规则</span></span></button>'}
+ </form>`;break;
+}
+case 'alert/rule-metric':title='选择指标';body=`<div role="radiogroup" aria-label="提醒指标">${metrics.filter(m=>m.id!=='hcho').map(m=>`<button type="button" class="settings-choice rating-choice" role="radio" aria-checked="${ruleDraft.metric===m.id}" data-rule-metric="${m.id}"><span class="settings-icon">${icon(settingIcon(m.name))}</span><span class="settings-row-copy"><span class="settings-row-title">${m.name}</span></span></button>`).join('')}</div>`;break;
+case 'region':title='时间与地区';body=row('日期与时间','','region/time')+row('所在地',state.city,'region/city');break;
+case 'region/time':title='日期与时间';body=toggle('24 小时制','clock24')+toggle('自动获取时间','autoTime')+(state.autoTime?note('自动获取时间时使用网络提供的时区。'):row('时区',state.timezone,'choose:timezone')+row('日期',state.date,'edit:date')+row('时间',state.time,'edit:time'));break;
+case 'region/city':title='所在地';body=note('所在地用于室外天气和环境信息。')+row('基于网络定位',state.city,'region/auto-city')+row('手动指定所在地','','region/manual-city');break;
+case 'region/auto-city':title='网络定位';body='<div class="settings-detail-card"><h3>北京市 · 朝阳区</h3>当前为页面演示位置，未调用网络定位。</div>'+action('使用此位置','use-city');break;
+case 'region/manual-city':title='手动指定所在地';body=`<form class="settings-form" data-form="city">${input('搜索城市或区县','cityQuery','text','北京')}<button type="submit" class="settings-action">搜索</button></form>`;break;
+case 'developer':title='开发者配置';body='<div class="developer-status"><span class="settings-icon">'+icon('wifi')+'</span><span>连接状态</span><span class="developer-status-value">不可用</span></div>'+row('刷新状态','','developer/refresh','','update')+'<button type="button" class="settings-row" data-action="developer-upload"><span class="settings-icon">'+icon('upload')+'</span><span class="settings-row-copy"><span class="settings-row-title">上报数据</span></span>'+icon('chevron').replace('<svg ','<svg class="settings-chevron" ')+'</button>'+row('私有 MQTT 配置',developerMqtt.host?'已配置':'未配置','developer/mqtt','','developer');break;
+case 'developer/mqtt':title='私有 MQTT 配置';body=`<form id="developer-mqtt-form" class="settings-form" data-form="developer-mqtt">${input('服务器地址','mqttHost','text',developerMqtt.host)}${input('端口','mqttPort','number',developerMqtt.port)}${input('客户端 ID','mqttClientId','text',developerMqtt.clientId).replace(' required','')}${input('用户名','mqttUsername','text',developerMqtt.username).replace(' required','')}${input('密码','mqttPassword','password',developerMqtt.password).replace(' required','')}<label class="developer-tls"><span>TLS 加密</span><input type="checkbox" name="mqttTls" ${developerMqtt.tls?'checked':''}></label></form>`;break;
+case 'system':title='系统与设备';body=row('系统更新','固件版本 — · 未检查更新','system/update')+row('关于设备','','system/about')+row('恢复出厂设置','','system/reset','清除设置、绑定信息与设备数据');break;
+case 'system/update':title='系统更新';body='<div class="settings-detail-card"><h3>Snow 2</h3>当前固件：演示版本<br>未连接真实设备更新服务。</div>'+action('检查更新','check-update');break;
+case 'system/about':title='关于设备';body=`<dl class="device-about">${[
+ ['品名','Snow 2'],['型号','—'],['序列号','—'],['系统版本','—'],
+ ['PM 传感器','—'],['Wi-Fi MAC','—'],
+ ['制造商','青萍科技（北京）有限公司'],['电子邮件','support@qingping.co'],['网址','qingping.co']
+ ].map(([label,value])=>`<div class="device-about-row"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;break;
+default:if(key.startsWith('choose:')){const k=key.slice(7),opts={tempUnit:['°C','°F'],hchoUnit:['mg/m³','ppb'],language:['简体中文','繁體中文','English','日本語','Deutsch','Русский'],timezone:['中国标准时间（北京）','香港时间','日本时间（东京）','格林尼治标准时间（伦敦）','美国太平洋时间（洛杉矶）'],screenSaverStart:['从不','1 分钟','5 分钟','10 分钟','15 分钟','30 分钟'],powerOff:['5 分钟','15 分钟','30 分钟','从不'],batteryOff:['5 分钟','15 分钟','30 分钟','从不']};title={tempUnit:'温度单位',hchoUnit:'甲醛单位',language:'系统语言',timezone:'时区',screenSaverStart:'屏保启动时间',powerOff:'连接电源时',batteryOff:'使用电池时'}[k];body=choices(k,opts[k])+(k==='language'?note('真实设备切换语言后会重启，原型只保存选择。'):k==='timezone'?note('此页展示部分时区选项，完整时区目录将在后续细化。'):'')}else if(key.startsWith('edit:')){const k=key.slice(5);title={date:'设置日期',time:'设置时间',nightFrom:'夜间息屏开始',nightTo:'夜间息屏结束',dndFrom:'免打扰开始',dndTo:'免打扰结束',pmFrom:'PM 关闭开始',pmTo:'PM 关闭结束'}[k]||'编辑';body=`<form id="settings-edit-form" class="settings-form" data-form="edit" data-key="${k}">${input(title,k,k==='date'?'date':'time')}</form>`}else if(key.startsWith('comp:')){const m=metrics.find(m=>m.id===key.slice(5));title=m.name+'补偿';body=compensationEditor(m)}else{title='设置';body=note('该功能将在后续设计中继续细化。')}
+}return {title,body}}
+function renderSettings(){const key=path.at(-1)||'overview',{title,body}=getContent(key);root.innerHTML=`${key==='overview'?'':`<div class="settings-heading"><button type="button" class="settings-back" aria-label="返回上一级" data-back>${icon('back')}</button><h2>${title}</h2>${key==='developer/mqtt'?'<button type="submit" form="developer-mqtt-form" class="settings-header-preview">保存</button>':''}${['apps','apps/home','apps/iot'].includes(key)?'<button type="button" class="settings-header-add" data-action="qingping-refresh" aria-label="刷新配对码">'+icon('update')+'</button>':''}${key==='sensor/compensation'?'<button type="button" class="settings-header-add" data-action="new-compensation" aria-label="添加读数补偿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${(key.startsWith('comp:')||key==='sensor/compensation-edit')?'<button type="submit" form="settings-comp-form" class="settings-header-preview">保存</button>':''}${key==='alert/new-rule'?'<button type="submit" form="settings-rule-form" class="settings-header-preview">保存</button>':''}${key==='sound/edit-alarm'?'<button type="submit" form="settings-alarm-form" class="settings-header-preview">保存</button>':''}${key.startsWith('edit:')?'<button type="submit" form="settings-edit-form" class="settings-header-preview">保存</button>':''}${key==='display/saver'?'<button type="button" class="settings-header-preview" data-action="preview-saver">预览</button>':''}${key==='sound' || key==='sound/alarms'?'<button type="button" class="settings-header-add" data-action="new-alarm" aria-label="添加闹钟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${key==='alert'?'<button type="button" class="settings-header-add" data-action="new-rule" aria-label="添加超限规则"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>`}<div class="settings-content ${key==='home'?'settings-home-content':key==='overview'?'settings-simple-content':''}">${body}<div class="settings-status-message" role="status">${toast}</div></div>`;toast='';snowTimePicker.mount(root);snowTimePicker.mountDates(root);if(calibrationStatus==='running')updateCalibration()}
+function confirmDestructive({title,message,button,symbol='trash',tone='danger',onConfirm}){
+ if(root.querySelector('.settings-reset-dialog[open]'))return;
+ const previous=document.activeElement;
+ const dialog=document.createElement('dialog');
+ dialog.className='settings-reset-dialog';dialog.dataset.tone=tone;
+ dialog.setAttribute('aria-labelledby','reset-dialog-title');
+ dialog.setAttribute('aria-describedby','reset-dialog-description');
+ dialog.innerHTML=`<div class="reset-dialog-title"><div class="reset-dialog-symbol" aria-hidden="true">${icon(symbol)}</div><h3 id="reset-dialog-title">${esc(title)}</h3></div><p id="reset-dialog-description">${esc(message)}</p><div class="reset-dialog-actions"><button type="button" data-cancel>取消</button><button type="button" data-confirm>${esc(button)}</button></div>`;
+ root.append(dialog);
+ dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
+ dialog.querySelector('[data-confirm]').onclick=()=>{dialog.close();onConfirm()};
+ dialog.addEventListener('close',()=>{dialog.remove();if(previous.isConnected)previous.focus()},{once:true});
+ dialog.showModal();dialog.querySelector('[data-cancel]').focus();
+}
+function confirmFactoryReset(){
+ confirmDestructive({title:'恢复出厂设置？',message:'将清除所有设置与绑定信息。此操作无法撤销。',button:'恢复出厂设置',symbol:'reset',onConfirm:()=>{
+  state={...defaults,alarms:[],rules:[],compensations:{}};
+  save();syncRatings();path=[];renderSettings();
+ }});
+}
+function go(key){if(key==='developer/refresh'){toast='未连接私有 MQTT 服务，连接状态不可用。';renderSettings();return}if(path.at(-1)?.startsWith('comp:')||path.at(-1)==='sensor/compensation-edit'){const form=root.querySelector('#settings-comp-form');compensationDrafts[form.dataset.key]={direction:form.elements.sign.value,amount:form.elements.amount.value,unit:form.elements.unit.value}}else if(key.startsWith('comp:')||key==='sensor/compensation-edit'){compensationDrafts={}}if(path.at(-1)==='alert/new-rule'){const form=root.querySelector('#settings-rule-form');ruleDraft.threshold=form.elements.threshold.value;ruleDraft.direction=form.elements.direction.value}if(path.at(-1)==='sound/edit-alarm'){alarmDraft.time=root.querySelector('[name=alarmTime]').value}if(key==='system/reset'){confirmFactoryReset();return}path.push(key);renderSettings()}
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.compMetric){compensationMetric=b.dataset.compMetric;path.pop();if(path.at(-1)!=='sensor/compensation-edit')path[path.length-1]='comp:'+compensationMetric;renderSettings();return}if(b.dataset.ruleMetric){if(ruleDraft.metric!==b.dataset.ruleMetric)ruleDraft.threshold='';ruleDraft.metric=b.dataset.ruleMetric;renderSettings();return}if(b.dataset.alarmChoice){alarmDraft[b.dataset.alarmChoice]=b.dataset.value;renderSettings();return}if(b.hasAttribute('data-alarm-toggle')){alarmDraft.time=root.querySelector('[name=alarmTime]').value;alarmDraft.snooze=!alarmDraft.snooze;renderSettings();return}if(b.hasAttribute('data-back')){path.pop();renderSettings();return}if(b.dataset.go){let key=b.dataset.go;if(key.startsWith('network:')){selectedNetwork=key.slice(8);if(selectedNetwork==='Qingping Guest'){state.network=selectedNetwork;save();toast='已连接演示网络';renderSettings()}else go('wifi/join')}else if(key.startsWith('alarm:')){const i=Number(key.slice(6));if(state.alarms[i]){editingAlarm=i;alarmDraft={...state.alarms[i]};go('sound/edit-alarm')}}else if(key.startsWith('rule:')){const i=Number(key.slice(5));if(state.rules[i]){editingRule=i;ruleDraft=readRule(state.rules[i]);go('alert/new-rule')}}else go(key);return}if(b.dataset.toggle){state[b.dataset.toggle]=!state[b.dataset.toggle];save();renderSettings();return}if(b.dataset.choice){const k=b.dataset.choice;state[k]=typeof defaults[k]==='number'?Number(b.dataset.value):b.dataset.value;save();if(['pmStandard','hchoStandard','humidityStandard'].includes(k))syncRatings();renderSettings();return}const a=b.dataset.action;if(a==='developer-upload'){toast='未连接私有 MQTT 服务，暂时无法上报数据。';renderSettings()}else if(a==='new-compensation'){compensationMetric=(metrics.find(m=>state.compensations[m.id]===undefined)||metrics[0]).id;compensationDrafts={};go('sensor/compensation-edit')}else if(a==='delete-rule'&&editingRule!==null){confirmDestructive({title:'删除超限规则？',message:'删除后，该规则将停止生效。',button:'删除规则',onConfirm:()=>{state.rules.splice(editingRule,1);editingRule=null;save();path.pop();renderSettings()}})}else if(a==='delete-alarm'&&editingAlarm!==null){confirmDestructive({title:'删除闹钟？',message:'删除后，该闹钟将停止提醒。',button:'删除闹钟',onConfirm:()=>{state.alarms.splice(editingAlarm,1);editingAlarm=null;save();path.pop();renderSettings()}})}else if(a==='toggle-temp-unit'){state.tempUnit=state.tempUnit==='°C'?'°F':'°C';save();renderSettings()}else if(a==='qingping-refresh'){newQingpingCode();renderSettings()}else if(a==='matter-pair')go('matter/pairing');else if(a==='matter-refresh'){toast='配对信息需由真实设备生成，当前尚未获取。';renderSettings()}else if(a==='forget'){if(confirm('删除已保存的演示网络？')){state.network='';save();path.pop();renderSettings()}}else if(a==='app-code')go('apps/code');else if(a==='app-download'){toast='下载二维码将在连接真实服务后提供。';renderSettings()}else if(a==='new-alarm'){editingAlarm=null;alarmDraft={time:'07:00',repeat:'不重复',ring:'活泼钢琴',snooze:true};go('sound/edit-alarm')}else if(a==='new-rule'){editingRule=null;ruleDraft={metric:metrics[0].id,direction:'高于',threshold:''};go('alert/new-rule')}else if(a==='use-city'){state.city='北京市 · 朝阳区';save();path.pop();renderSettings()}else if(a==='check-update'){toast='原型未连接更新服务，无法检查真实固件。';renderSettings()}else if(a==='calibrate'){confirmDestructive({title:'校准 CO₂ 传感器？',message:'请确认设备已放在通风的窗边或户外，并避免面向设备呼吸。校准预计需要 5 分钟。',button:'开始校准',symbol:'sensor',tone:'standard',onConfirm:startCalibration})}else if(a==='clear-comp'){confirmDestructive({title:'清除读数补偿？',message:'清除后，该指标将恢复为未补偿的读数。',button:'清除补偿',onConfirm:()=>{delete state.compensations[compensationMetric];compensationDrafts={};save();path.pop();renderSettings()}})}else if(a==='reset-demo'){if(confirm('重置本地演示设置？')){state={...defaults,alarms:[],rules:[],compensations:{}};save();syncRatings();path=[];renderSettings()}}else if(a==='preview-saver'){if(state.screenSaver.startsWith('翻页时钟'))window.showFlipSaver();else if(state.screenSaver==='环境地平线')window.showHorizonSaver();else if(state.screenSaver==='环境星系')window.showEnvironmentSaver();else{toast='请选择“环境星系”预览新屏保，其他样式待设计。';renderSettings()}}});
+root.addEventListener('input',e=>{if(e.target.hasAttribute('data-comp-slider')){
+ const slider=e.target;
+ root.querySelector('[data-comp-value]').textContent=slider.value;
+ slider.style.setProperty('--range-progress',(Number(slider.value)/Number(slider.max)*100)+'%');
+ slider.setAttribute('aria-valuetext',slider.value+' '+slider.form.elements.unit.value);
+ return;
+}if(e.target.hasAttribute('data-threshold-slider')){
+ const slider=e.target;
+ ruleDraft.threshold=slider.value;
+ root.querySelector('[data-threshold-value]').textContent=slider.value;
+ slider.style.setProperty('--range-progress',((Number(slider.value)-Number(slider.min))/(Number(slider.max)-Number(slider.min))*100)+'%');
+ slider.setAttribute('aria-valuetext',slider.value+' '+root.querySelector('[data-rule-unit]').textContent);
+ return;
+}const k=e.target.dataset.range;if(k){state[k]=Number(e.target.value);e.target.style.setProperty('--range-progress',state[k]+'%');save();root.querySelector(`[data-range-value="${k}"]`).textContent=state[k]+'%'}});
+root.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);switch(f.dataset.form){case 'developer-mqtt':developerMqtt={host:fd.get('mqttHost'),port:fd.get('mqttPort'),clientId:fd.get('mqttClientId'),username:fd.get('mqttUsername'),password:fd.get('mqttPassword'),tls:fd.has('mqttTls')};path.pop();toast='配置已保存在当前预览中，尚未连接 MQTT 服务。';break;case 'wifi':state.network=selectedNetwork;path.pop();toast='已连接演示网络';break;case 'other-wifi':if(fd.get('security')!=='None'&&!fd.get('password')){toast='请输入网络密码';renderSettings();return}state.network=fd.get('ssid');path.pop();toast='已保存演示网络';break;case 'alarm':{const alarm={time:fd.get('alarmTime'),repeat:fd.get('repeat'),ring:fd.get('ring'),snooze:fd.has('snooze')};if(editingAlarm===null)state.alarms.push(alarm);else state.alarms[editingAlarm]=alarm;editingAlarm=null;path.pop();break;}case 'rule':{const rule={metric:ruleDraft.metric,direction:fd.get('direction'),threshold:fd.get('threshold')};if(editingRule===null)state.rules.push(rule);else state.rules[editingRule]=rule;editingRule=null;path.pop();break;}case 'edit':state[f.dataset.key]=fd.get(f.dataset.key);path.pop();break;case 'comp':state.compensations[f.dataset.key]=(fd.get('sign')==='加'?'+':'−')+fd.get('amount')+' '+fd.get('unit');path.pop();break;case 'city':toast='示例搜索结果：北京市 · 朝阳区';state.city='北京市 · 朝阳区';path.pop();break}save();renderSettings()});
+const initialSection=new URLSearchParams(location.search).get('settings-section');
+syncRatings();if(groups.some(([id])=>id===initialSection)||initialSection==='sensor/manual'){path=initialSection==='sensor/manual'?['sensor','sensor/co2','sensor/manual']:[initialSection];setPage('settings')}else if(window.snowInitialHash==='#settings-full'){path=['home'];setPage('settings')}else if(window.snowInitialHash==='#settings'){setPage('settings')}else if(window.snowInitialHash==='#rating'){path=['rating'];setPage('settings')}else if(window.snowInitialHash==='#language-units'){path=['language-units'];setPage('settings')}
+})();

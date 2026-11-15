@@ -1,0 +1,28 @@
+[
+  {
+    "family": "Roboto Condensed",
+    "file": "RobotoCondensed-Medium.ttf",
+    "sizes": [
+      257,
+      39,
+      34,
+      22
+    ],
+    "prefix": "snow_flip_digits",
+    "bpp": 4,
+    "symbolCount": 13
+  },
+  {
+    "family": "Noto Sans SC",
+    "file": "NotoSansSC-Regular.woff",
+    "sizes": [
+      20,
+      13,
+      12,
+      11
+    ],
+    "prefix": "snow_flip_ui",
+    "bpp": 4,
+    "symbolCount": 75
+  }
+]

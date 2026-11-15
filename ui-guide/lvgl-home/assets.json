@@ -1,0 +1,319 @@
+[
+  {
+    "id": "icon_wifi",
+    "file": "assets/png/icon_wifi.png",
+    "width": 28,
+    "height": 24,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_wifi",
+    "storageBytes": 2688,
+    "svg": "assets/svg/wifi.svg"
+  },
+  {
+    "id": "icon_wifi_2x",
+    "file": "assets/png/icon_wifi_2x.png",
+    "width": 56,
+    "height": 48,
+    "alpha": true,
+    "source": "prototype SVG",
+    "svg": "assets/svg/wifi.svg"
+  },
+  {
+    "id": "icon_back",
+    "file": "assets/png/icon_back.png",
+    "width": 28,
+    "height": 28,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_back",
+    "storageBytes": 3136,
+    "svg": "assets/svg/back.svg"
+  },
+  {
+    "id": "icon_back_2x",
+    "file": "assets/png/icon_back_2x.png",
+    "width": 56,
+    "height": 56,
+    "alpha": true,
+    "source": "prototype SVG",
+    "svg": "assets/svg/back.svg"
+  },
+  {
+    "id": "icon_rating",
+    "file": "assets/png/icon_rating.png",
+    "width": 44,
+    "height": 44,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_rating",
+    "storageBytes": 7744,
+    "svg": "assets/svg/rating.svg"
+  },
+  {
+    "id": "icon_rating_2x",
+    "file": "assets/png/icon_rating_2x.png",
+    "width": 88,
+    "height": 88,
+    "alpha": true,
+    "source": "prototype SVG",
+    "svg": "assets/svg/rating.svg"
+  },
+  {
+    "id": "icon_gear",
+    "file": "assets/png/icon_gear.png",
+    "width": 44,
+    "height": 44,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_gear",
+    "storageBytes": 7744,
+    "svg": "assets/svg/gear.svg"
+  },
+  {
+    "id": "icon_gear_2x",
+    "file": "assets/png/icon_gear_2x.png",
+    "width": 88,
+    "height": 88,
+    "alpha": true,
+    "source": "prototype SVG",
+    "svg": "assets/svg/gear.svg"
+  },
+  {
+    "id": "icon_wifi_connection",
+    "file": "assets/png/icon_wifi_connection.png",
+    "width": 58,
+    "height": 58,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_wifi_connection",
+    "storageBytes": 13456,
+    "svg": "assets/svg/wifi_connection.svg"
+  },
+  {
+    "id": "icon_wifi_connection_2x",
+    "file": "assets/png/icon_wifi_connection_2x.png",
+    "width": 116,
+    "height": 116,
+    "alpha": true,
+    "source": "prototype SVG",
+    "svg": "assets/svg/wifi_connection.svg"
+  },
+  {
+    "id": "icon_apps",
+    "file": "assets/png/icon_apps.png",
+    "width": 137,
+    "height": 137,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_apps",
+    "storageBytes": 75076,
+    "svg": "assets/svg/apps.svg"
+  },
+  {
+    "id": "icon_apps_2x",
+    "file": "assets/png/icon_apps_2x.png",
+    "width": 274,
+    "height": 274,
+    "alpha": true,
+    "source": "prototype SVG",
+    "svg": "assets/svg/apps.svg"
+  },
+  {
+    "id": "icon_location",
+    "file": "assets/png/icon_location.png",
+    "width": 20,
+    "height": 20,
+    "alpha": true,
+    "source": "prototype SVG",
+    "cSymbol": "snow_icon_location",
+    "storageBytes": 1600,
+    "svg": "assets/svg/location.svg"
+  },
+  {
+    "id": "weather_clear_day_26",
+    "file": "assets/png/weather_clear_day_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_clear_day_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-clear-day.svg"
+  },
+  {
+    "id": "weather_clear_day_40",
+    "file": "assets/png/weather_clear_day_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_clear_day_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-clear-day.svg"
+  },
+  {
+    "id": "weather_clear_night_26",
+    "file": "assets/png/weather_clear_night_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_clear_night_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-clear-night.svg"
+  },
+  {
+    "id": "weather_clear_night_40",
+    "file": "assets/png/weather_clear_night_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_clear_night_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-clear-night.svg"
+  },
+  {
+    "id": "weather_partly_cloudy_day_26",
+    "file": "assets/png/weather_partly_cloudy_day_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_partly_cloudy_day_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-partly-cloudy-day.svg"
+  },
+  {
+    "id": "weather_partly_cloudy_day_40",
+    "file": "assets/png/weather_partly_cloudy_day_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_partly_cloudy_day_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-partly-cloudy-day.svg"
+  },
+  {
+    "id": "weather_partly_cloudy_night_26",
+    "file": "assets/png/weather_partly_cloudy_night_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_partly_cloudy_night_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-partly-cloudy-night.svg"
+  },
+  {
+    "id": "weather_partly_cloudy_night_40",
+    "file": "assets/png/weather_partly_cloudy_night_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_partly_cloudy_night_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-partly-cloudy-night.svg"
+  },
+  {
+    "id": "weather_rain_26",
+    "file": "assets/png/weather_rain_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_rain_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-rain.svg"
+  },
+  {
+    "id": "weather_rain_40",
+    "file": "assets/png/weather_rain_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_rain_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-rain.svg"
+  },
+  {
+    "id": "weather_snow_26",
+    "file": "assets/png/weather_snow_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_snow_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-snow.svg"
+  },
+  {
+    "id": "weather_snow_40",
+    "file": "assets/png/weather_snow_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_snow_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-snow.svg"
+  },
+  {
+    "id": "weather_thunderstorms_rain_26",
+    "file": "assets/png/weather_thunderstorms_rain_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_thunderstorms_rain_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-thunderstorms-rain.svg"
+  },
+  {
+    "id": "weather_thunderstorms_rain_40",
+    "file": "assets/png/weather_thunderstorms_rain_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_thunderstorms_rain_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-thunderstorms-rain.svg"
+  },
+  {
+    "id": "weather_fog_26",
+    "file": "assets/png/weather_fog_26.png",
+    "width": 26,
+    "height": 26,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_fog_26",
+    "storageBytes": 2704,
+    "svg": "assets/svg/weather-fog.svg"
+  },
+  {
+    "id": "weather_fog_40",
+    "file": "assets/png/weather_fog_40.png",
+    "width": 40,
+    "height": 40,
+    "alpha": true,
+    "source": "Meteocons Fill",
+    "cSymbol": "snow_weather_fog_40",
+    "storageBytes": 6400,
+    "svg": "assets/svg/weather-fog.svg"
+  },
+  {
+    "id": "icon_matter",
+    "file": "assets/png/icon_matter.png",
+    "width": 58,
+    "height": 58,
+    "alpha": true,
+    "source": "Home Assistant brands / Matter",
+    "cSymbol": "snow_icon_matter",
+    "storageBytes": 13456
+  }
+]

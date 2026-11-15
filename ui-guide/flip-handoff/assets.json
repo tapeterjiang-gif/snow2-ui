@@ -1,0 +1,314 @@
+[
+  {
+    "file": "assets/png/background.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 3074,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/clock-frame.png",
+    "width": 648,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 18223,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/clock-reference-1234.png",
+    "width": 648,
+    "height": 332,
+    "hasTransparency": false,
+    "bytes": 31894,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/colon.png",
+    "width": 22,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 846,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/digit-0-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 3381,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-0-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 4789,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-0.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 8426,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-1-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 1869,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-1-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 4220,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-1.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 6423,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-2-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 2534,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-2-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 5031,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-2.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 7867,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-3-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 3412,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-3-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 5038,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-3.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 8665,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-4-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 2317,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-4-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 4256,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-4.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 6888,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-5-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 3329,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-5-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 4621,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-5.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 8166,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-6-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 3490,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-6-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 4853,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-6.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 8554,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-7-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 2528,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-7-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 4362,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-7.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 7185,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-8-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 3679,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-8-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 5259,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-8.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 9150,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-9-bottom.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 3271,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-9-top.png",
+    "width": 149,
+    "height": 166,
+    "hasTransparency": true,
+    "bytes": 5061,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-9.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 8594,
+    "role": "optional-prebaked"
+  },
+  {
+    "file": "assets/png/digit-panel.png",
+    "width": 149,
+    "height": 332,
+    "hasTransparency": true,
+    "bytes": 5858,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/flip-reference-day.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 108297,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/flip-reference-night.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 108067,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/weather-clear-day.png",
+    "width": 64,
+    "height": 74,
+    "hasTransparency": true,
+    "bytes": 1233,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-clear-night.png",
+    "width": 64,
+    "height": 74,
+    "hasTransparency": true,
+    "bytes": 1018,
+    "role": "runtime-asset"
+  }
+]

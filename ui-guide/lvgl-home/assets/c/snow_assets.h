@@ -1,0 +1,26 @@
+#pragma once
+#include "lvgl.h"
+LV_IMAGE_DECLARE(snow_icon_wifi);
+LV_IMAGE_DECLARE(snow_icon_back);
+LV_IMAGE_DECLARE(snow_icon_rating);
+LV_IMAGE_DECLARE(snow_icon_gear);
+LV_IMAGE_DECLARE(snow_icon_wifi_connection);
+LV_IMAGE_DECLARE(snow_icon_apps);
+LV_IMAGE_DECLARE(snow_icon_location);
+LV_IMAGE_DECLARE(snow_weather_clear_day_26);
+LV_IMAGE_DECLARE(snow_weather_clear_day_40);
+LV_IMAGE_DECLARE(snow_weather_clear_night_26);
+LV_IMAGE_DECLARE(snow_weather_clear_night_40);
+LV_IMAGE_DECLARE(snow_weather_partly_cloudy_day_26);
+LV_IMAGE_DECLARE(snow_weather_partly_cloudy_day_40);
+LV_IMAGE_DECLARE(snow_weather_partly_cloudy_night_26);
+LV_IMAGE_DECLARE(snow_weather_partly_cloudy_night_40);
+LV_IMAGE_DECLARE(snow_weather_rain_26);
+LV_IMAGE_DECLARE(snow_weather_rain_40);
+LV_IMAGE_DECLARE(snow_weather_snow_26);
+LV_IMAGE_DECLARE(snow_weather_snow_40);
+LV_IMAGE_DECLARE(snow_weather_thunderstorms_rain_26);
+LV_IMAGE_DECLARE(snow_weather_thunderstorms_rain_40);
+LV_IMAGE_DECLARE(snow_weather_fog_26);
+LV_IMAGE_DECLARE(snow_weather_fog_40);
+LV_IMAGE_DECLARE(snow_icon_matter);

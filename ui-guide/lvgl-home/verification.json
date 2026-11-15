@@ -1,0 +1,21 @@
+{
+  "captureTime": "2026-11-14T10:30:00+08:00",
+  "screens": 73,
+  "viewport": "720x720",
+  "browserErrors": [],
+  "historyBackTest": true,
+  "screenDimensionsVerified": 73,
+  "layoutsVerified": 73,
+  "transparentAssetsVerified": 30,
+  "cImageByteOrderVerified": 24,
+  "cImagePixelBytes": 197732,
+  "cFontVariants": 25,
+  "lvglProjectCompileVerified": false,
+  "targetBoardVerified": false,
+  "notes": [
+    "LVGL 9.4 API baseline; no project version/hardware supplied.",
+    "C image data compared byte-by-byte against source PNGs.",
+    "Noto Sans SC body font substitutes macOS PingFang/Arial.",
+    "Prototype synthetic values require actual firmware data."
+  ]
+}

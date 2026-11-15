@@ -1,0 +1,192 @@
+{
+  "canvas": [
+    720,
+    720
+  ],
+  "clockFontPx": 257.04,
+  "base": {
+    "background": "#090B0D",
+    "ambient": "#738A73",
+    "ambientAlpha": 0.06274509803921569,
+    "clockDigits": "#EEECE3",
+    "colon": "#808B81",
+    "seam": "#07090B",
+    "separator": "#FFFFFF",
+    "separatorAlpha": 0.050980392156862744,
+    "indoorValue": "#E2E7E3",
+    "indoorTitle": "#A0AAA2",
+    "indoorUnit": "#9AA49C",
+    "indoorSlash": "#68766B",
+    "outdoorValue": "#B9C3BA",
+    "outdoorTitle": "#869188",
+    "outdoorUnit": "#8C978E",
+    "outdoorSlash": "#626E65"
+  },
+  "panel": {
+    "topGradient": {
+      "degrees": 145,
+      "stops": [
+        [
+          "#2B2E31",
+          0
+        ],
+        [
+          "#24272A",
+          0.8
+        ]
+      ]
+    },
+    "bottomGradient": {
+      "degrees": 180,
+      "stops": [
+        [
+          "#202326",
+          0
+        ],
+        [
+          "#272A2D",
+          1
+        ]
+      ]
+    },
+    "hinge": [
+      "#111315",
+      "#505456",
+      "#191C1E"
+    ]
+  },
+  "status": {
+    "co2": {
+      "names": [
+        "好",
+        "中等",
+        "差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#EA580C"
+      ]
+    },
+    "temperature": {
+      "names": [
+        "冷",
+        "凉",
+        "稍凉",
+        "中性",
+        "稍暖",
+        "暖",
+        "热"
+      ],
+      "colors": [
+        "#1D4ED8",
+        "#0284C7",
+        "#0891B2",
+        "#16A34A",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626"
+      ]
+    },
+    "humidity": {
+      "names": [
+        "偏干",
+        "适宜",
+        "偏湿"
+      ],
+      "colors": [
+        "#D97706",
+        "#16A34A",
+        "#1D4ED8"
+      ]
+    },
+    "pm25": {
+      "names": [
+        "好",
+        "尚可",
+        "中等",
+        "差",
+        "很差",
+        "极差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626",
+        "#7E22CE"
+      ]
+    },
+    "pm10": {
+      "names": [
+        "好",
+        "尚可",
+        "中等",
+        "差",
+        "很差",
+        "极差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626",
+        "#7E22CE"
+      ]
+    },
+    "hcho": {
+      "names": [
+        "好",
+        "尚可",
+        "中等",
+        "差",
+        "很差",
+        "极差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626",
+        "#7E22CE"
+      ]
+    },
+    "noise": {
+      "names": [
+        "安静",
+        "偏吵",
+        "嘈杂",
+        "很吵"
+      ],
+      "colors": [
+        "#16A34A",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626"
+      ]
+    }
+  },
+  "pill": {
+    "background": {
+      "tone": 0.16,
+      "base": "#0C100E",
+      "baseWeight": 0.84
+    },
+    "foreground": {
+      "tone": 0.65,
+      "base": "#D0D7D1",
+      "baseWeight": 0.35
+    },
+    "border": {
+      "tone": 0.12,
+      "alpha": 0.12
+    }
+  },
+  "bars": {
+    "indoorOpacity": 0.88,
+    "outdoorOpacity": 0.85
+  }
+}

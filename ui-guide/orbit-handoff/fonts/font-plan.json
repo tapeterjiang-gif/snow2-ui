@@ -1,0 +1,26 @@
+[
+  {
+    "family": "Rajdhani",
+    "file": "Rajdhani-Medium.ttf",
+    "sizes": [
+      35
+    ],
+    "prefix": "snow_orbit_digits",
+    "bpp": 4,
+    "symbolCount": 12
+  },
+  {
+    "family": "Noto Sans SC",
+    "file": "NotoSansSC-Regular.woff",
+    "sizes": [
+      14,
+      13,
+      11,
+      10,
+      9
+    ],
+    "prefix": "snow_orbit_ui",
+    "bpp": 4,
+    "symbolCount": 114
+  }
+]

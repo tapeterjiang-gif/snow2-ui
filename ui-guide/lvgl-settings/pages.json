@@ -1,0 +1,794 @@
+[
+  {
+    "id": "overview",
+    "route": "overview",
+    "variant": "default",
+    "title": "简化设置",
+    "screenshot": "screens/overview.png",
+    "layout": "layouts/overview.json"
+  },
+  {
+    "id": "home",
+    "route": "home",
+    "variant": "default",
+    "title": "其他设置",
+    "screenshot": "screens/home.png",
+    "layout": "layouts/home.json"
+  },
+  {
+    "id": "home-bottom",
+    "route": "home",
+    "variant": "scrolled-bottom",
+    "title": "其他设置",
+    "screenshot": "screens/home-bottom.png",
+    "layout": "layouts/home-bottom.json"
+  },
+  {
+    "id": "rating",
+    "route": "rating",
+    "variant": "default",
+    "title": "环境评级标准",
+    "screenshot": "screens/rating.png",
+    "layout": "layouts/rating.json"
+  },
+  {
+    "id": "rating-bottom",
+    "route": "rating",
+    "variant": "scrolled-bottom",
+    "title": "环境评级标准",
+    "screenshot": "screens/rating-bottom.png",
+    "layout": "layouts/rating-bottom.json"
+  },
+  {
+    "id": "rating-thermal",
+    "route": "rating/thermal",
+    "variant": "default",
+    "title": "冷热感评级",
+    "screenshot": "screens/rating-thermal.png",
+    "layout": "layouts/rating-thermal.json"
+  },
+  {
+    "id": "rating-humidity",
+    "route": "rating/humidity",
+    "variant": "default",
+    "title": "相对湿度评级",
+    "screenshot": "screens/rating-humidity.png",
+    "layout": "layouts/rating-humidity.json"
+  },
+  {
+    "id": "rating-pm",
+    "route": "rating/pm",
+    "variant": "default",
+    "title": "颗粒物评级",
+    "screenshot": "screens/rating-pm.png",
+    "layout": "layouts/rating-pm.json"
+  },
+  {
+    "id": "rating-pm-bottom",
+    "route": "rating/pm",
+    "variant": "scrolled-bottom",
+    "title": "颗粒物评级",
+    "screenshot": "screens/rating-pm-bottom.png",
+    "layout": "layouts/rating-pm-bottom.json"
+  },
+  {
+    "id": "rating-co2",
+    "route": "rating/co2",
+    "variant": "default",
+    "title": "CO₂ 评级",
+    "screenshot": "screens/rating-co2.png",
+    "layout": "layouts/rating-co2.json"
+  },
+  {
+    "id": "rating-hcho",
+    "route": "rating/hcho",
+    "variant": "default",
+    "title": "甲醛评级",
+    "screenshot": "screens/rating-hcho.png",
+    "layout": "layouts/rating-hcho.json"
+  },
+  {
+    "id": "rating-noise",
+    "route": "rating/noise",
+    "variant": "default",
+    "title": "噪音评级",
+    "screenshot": "screens/rating-noise.png",
+    "layout": "layouts/rating-noise.json"
+  },
+  {
+    "id": "wifi",
+    "route": "wifi",
+    "variant": "default",
+    "title": "Wi-Fi",
+    "screenshot": "screens/wifi.png",
+    "layout": "layouts/wifi.json"
+  },
+  {
+    "id": "wifi-bottom",
+    "route": "wifi",
+    "variant": "scrolled-bottom",
+    "title": "Wi-Fi",
+    "screenshot": "screens/wifi-bottom.png",
+    "layout": "layouts/wifi-bottom.json"
+  },
+  {
+    "id": "wifi-current",
+    "route": "wifi/current",
+    "variant": "default",
+    "title": "Snow Studio",
+    "screenshot": "screens/wifi-current.png",
+    "layout": "layouts/wifi-current.json"
+  },
+  {
+    "id": "wifi-join",
+    "route": "wifi/join",
+    "variant": "default",
+    "title": "加入网络",
+    "screenshot": "screens/wifi-join.png",
+    "layout": "layouts/wifi-join.json"
+  },
+  {
+    "id": "wifi-other",
+    "route": "wifi/other",
+    "variant": "default",
+    "title": "加入其他网络",
+    "screenshot": "screens/wifi-other.png",
+    "layout": "layouts/wifi-other.json"
+  },
+  {
+    "id": "apps",
+    "route": "apps",
+    "variant": "default",
+    "title": "青萍",
+    "screenshot": "screens/apps.png",
+    "layout": "layouts/apps.json"
+  },
+  {
+    "id": "matter",
+    "route": "matter",
+    "variant": "default",
+    "title": "Matter",
+    "screenshot": "screens/matter.png",
+    "layout": "layouts/matter.json"
+  },
+  {
+    "id": "matter-bottom",
+    "route": "matter",
+    "variant": "scrolled-bottom",
+    "title": "Matter",
+    "screenshot": "screens/matter-bottom.png",
+    "layout": "layouts/matter-bottom.json"
+  },
+  {
+    "id": "matter-services",
+    "route": "matter/services",
+    "variant": "default",
+    "title": "已连接的平台",
+    "screenshot": "screens/matter-services.png",
+    "layout": "layouts/matter-services.json"
+  },
+  {
+    "id": "apps-link",
+    "route": "apps/link",
+    "variant": "default",
+    "title": "智能联动",
+    "screenshot": "screens/apps-link.png",
+    "layout": "layouts/apps-link.json"
+  },
+  {
+    "id": "apps-mijia",
+    "route": "apps/mijia",
+    "variant": "default",
+    "title": "米家",
+    "screenshot": "screens/apps-mijia.png",
+    "layout": "layouts/apps-mijia.json"
+  },
+  {
+    "id": "apps-code",
+    "route": "apps/code",
+    "variant": "default",
+    "title": "连接设备",
+    "screenshot": "screens/apps-code.png",
+    "layout": "layouts/apps-code.json"
+  },
+  {
+    "id": "sensor",
+    "route": "sensor",
+    "variant": "default",
+    "title": "传感器与读数",
+    "screenshot": "screens/sensor.png",
+    "layout": "layouts/sensor.json"
+  },
+  {
+    "id": "sensor-co2",
+    "route": "sensor/co2",
+    "variant": "default",
+    "title": "CO₂ 传感器校准",
+    "screenshot": "screens/sensor-co2.png",
+    "layout": "layouts/sensor-co2.json"
+  },
+  {
+    "id": "sensor-manual",
+    "route": "sensor/manual",
+    "variant": "default",
+    "title": "手动校准",
+    "screenshot": "screens/sensor-manual.png",
+    "layout": "layouts/sensor-manual.json"
+  },
+  {
+    "id": "sensor-compensation",
+    "route": "sensor/compensation",
+    "variant": "default",
+    "title": "读数补偿",
+    "screenshot": "screens/sensor-compensation.png",
+    "layout": "layouts/sensor-compensation.json"
+  },
+  {
+    "id": "sensor-compensation-edit",
+    "route": "sensor/compensation-edit",
+    "variant": "default",
+    "title": "添加读数补偿",
+    "screenshot": "screens/sensor-compensation-edit.png",
+    "layout": "layouts/sensor-compensation-edit.json"
+  },
+  {
+    "id": "sensor-compensation-metric",
+    "route": "sensor/compensation-metric",
+    "variant": "default",
+    "title": "选择指标",
+    "screenshot": "screens/sensor-compensation-metric.png",
+    "layout": "layouts/sensor-compensation-metric.json"
+  },
+  {
+    "id": "sensor-compensation-metric-bottom",
+    "route": "sensor/compensation-metric",
+    "variant": "scrolled-bottom",
+    "title": "选择指标",
+    "screenshot": "screens/sensor-compensation-metric-bottom.png",
+    "layout": "layouts/sensor-compensation-metric-bottom.json"
+  },
+  {
+    "id": "sensor-pm",
+    "route": "sensor/pm",
+    "variant": "default",
+    "title": "PM 传感器定时关闭",
+    "screenshot": "screens/sensor-pm.png",
+    "layout": "layouts/sensor-pm.json"
+  },
+  {
+    "id": "display",
+    "route": "display",
+    "variant": "default",
+    "title": "显示与屏幕",
+    "screenshot": "screens/display.png",
+    "layout": "layouts/display.json"
+  },
+  {
+    "id": "display-saver",
+    "route": "display/saver",
+    "variant": "default",
+    "title": "屏幕保护",
+    "screenshot": "screens/display-saver.png",
+    "layout": "layouts/display-saver.json"
+  },
+  {
+    "id": "display-off",
+    "route": "display/off",
+    "variant": "default",
+    "title": "自动息屏",
+    "screenshot": "screens/display-off.png",
+    "layout": "layouts/display-off.json"
+  },
+  {
+    "id": "sound",
+    "route": "sound",
+    "variant": "default",
+    "title": "声音与闹钟",
+    "screenshot": "screens/sound.png",
+    "layout": "layouts/sound.json"
+  },
+  {
+    "id": "sound-edit-alarm",
+    "route": "sound/edit-alarm",
+    "variant": "default",
+    "title": "添加闹钟",
+    "screenshot": "screens/sound-edit-alarm.png",
+    "layout": "layouts/sound-edit-alarm.json"
+  },
+  {
+    "id": "sound-edit-alarm-bottom",
+    "route": "sound/edit-alarm",
+    "variant": "scrolled-bottom",
+    "title": "添加闹钟",
+    "screenshot": "screens/sound-edit-alarm-bottom.png",
+    "layout": "layouts/sound-edit-alarm-bottom.json"
+  },
+  {
+    "id": "sound-alarm-repeat",
+    "route": "sound/alarm-repeat",
+    "variant": "default",
+    "title": "重复",
+    "screenshot": "screens/sound-alarm-repeat.png",
+    "layout": "layouts/sound-alarm-repeat.json"
+  },
+  {
+    "id": "sound-alarm-ring",
+    "route": "sound/alarm-ring",
+    "variant": "default",
+    "title": "铃声",
+    "screenshot": "screens/sound-alarm-ring.png",
+    "layout": "layouts/sound-alarm-ring.json"
+  },
+  {
+    "id": "sound-alarm-ring-bottom",
+    "route": "sound/alarm-ring",
+    "variant": "scrolled-bottom",
+    "title": "铃声",
+    "screenshot": "screens/sound-alarm-ring-bottom.png",
+    "layout": "layouts/sound-alarm-ring-bottom.json"
+  },
+  {
+    "id": "alert",
+    "route": "alert",
+    "variant": "default",
+    "title": "提醒与警报",
+    "screenshot": "screens/alert.png",
+    "layout": "layouts/alert.json"
+  },
+  {
+    "id": "alert-new-rule",
+    "route": "alert/new-rule",
+    "variant": "default",
+    "title": "添加超限规则",
+    "screenshot": "screens/alert-new-rule.png",
+    "layout": "layouts/alert-new-rule.json"
+  },
+  {
+    "id": "alert-rule-metric",
+    "route": "alert/rule-metric",
+    "variant": "default",
+    "title": "选择指标",
+    "screenshot": "screens/alert-rule-metric.png",
+    "layout": "layouts/alert-rule-metric.json"
+  },
+  {
+    "id": "alert-rule-metric-bottom",
+    "route": "alert/rule-metric",
+    "variant": "scrolled-bottom",
+    "title": "选择指标",
+    "screenshot": "screens/alert-rule-metric-bottom.png",
+    "layout": "layouts/alert-rule-metric-bottom.json"
+  },
+  {
+    "id": "language-units",
+    "route": "language-units",
+    "variant": "default",
+    "title": "语言与单位",
+    "screenshot": "screens/language-units.png",
+    "layout": "layouts/language-units.json"
+  },
+  {
+    "id": "language-units-bottom",
+    "route": "language-units",
+    "variant": "scrolled-bottom",
+    "title": "语言与单位",
+    "screenshot": "screens/language-units-bottom.png",
+    "layout": "layouts/language-units-bottom.json"
+  },
+  {
+    "id": "region",
+    "route": "region",
+    "variant": "default",
+    "title": "时间与地区",
+    "screenshot": "screens/region.png",
+    "layout": "layouts/region.json"
+  },
+  {
+    "id": "region-time",
+    "route": "region/time",
+    "variant": "default",
+    "title": "日期与时间",
+    "screenshot": "screens/region-time.png",
+    "layout": "layouts/region-time.json"
+  },
+  {
+    "id": "region-city",
+    "route": "region/city",
+    "variant": "default",
+    "title": "所在地",
+    "screenshot": "screens/region-city.png",
+    "layout": "layouts/region-city.json"
+  },
+  {
+    "id": "region-auto-city",
+    "route": "region/auto-city",
+    "variant": "default",
+    "title": "网络定位",
+    "screenshot": "screens/region-auto-city.png",
+    "layout": "layouts/region-auto-city.json"
+  },
+  {
+    "id": "region-manual-city",
+    "route": "region/manual-city",
+    "variant": "default",
+    "title": "手动指定所在地",
+    "screenshot": "screens/region-manual-city.png",
+    "layout": "layouts/region-manual-city.json"
+  },
+  {
+    "id": "developer",
+    "route": "developer",
+    "variant": "default",
+    "title": "开发者配置",
+    "screenshot": "screens/developer.png",
+    "layout": "layouts/developer.json"
+  },
+  {
+    "id": "developer-mqtt",
+    "route": "developer/mqtt",
+    "variant": "default",
+    "title": "私有 MQTT 配置",
+    "screenshot": "screens/developer-mqtt.png",
+    "layout": "layouts/developer-mqtt.json"
+  },
+  {
+    "id": "system",
+    "route": "system",
+    "variant": "default",
+    "title": "系统与设备",
+    "screenshot": "screens/system.png",
+    "layout": "layouts/system.json"
+  },
+  {
+    "id": "system-update",
+    "route": "system/update",
+    "variant": "default",
+    "title": "系统更新",
+    "screenshot": "screens/system-update.png",
+    "layout": "layouts/system-update.json"
+  },
+  {
+    "id": "system-about",
+    "route": "system/about",
+    "variant": "default",
+    "title": "关于设备",
+    "screenshot": "screens/system-about.png",
+    "layout": "layouts/system-about.json"
+  },
+  {
+    "id": "choose-screenSaverStart",
+    "route": "choose:screenSaverStart",
+    "variant": "default",
+    "title": "屏保启动时间",
+    "screenshot": "screens/choose-screenSaverStart.png",
+    "layout": "layouts/choose-screenSaverStart.json"
+  },
+  {
+    "id": "choose-screenSaverStart-bottom",
+    "route": "choose:screenSaverStart",
+    "variant": "scrolled-bottom",
+    "title": "屏保启动时间",
+    "screenshot": "screens/choose-screenSaverStart-bottom.png",
+    "layout": "layouts/choose-screenSaverStart-bottom.json"
+  },
+  {
+    "id": "choose-powerOff",
+    "route": "choose:powerOff",
+    "variant": "default",
+    "title": "连接电源时",
+    "screenshot": "screens/choose-powerOff.png",
+    "layout": "layouts/choose-powerOff.json"
+  },
+  {
+    "id": "choose-batteryOff",
+    "route": "choose:batteryOff",
+    "variant": "default",
+    "title": "使用电池时",
+    "screenshot": "screens/choose-batteryOff.png",
+    "layout": "layouts/choose-batteryOff.json"
+  },
+  {
+    "id": "choose-timezone",
+    "route": "choose:timezone",
+    "variant": "default",
+    "title": "时区",
+    "screenshot": "screens/choose-timezone.png",
+    "layout": "layouts/choose-timezone.json"
+  },
+  {
+    "id": "edit-date",
+    "route": "edit:date",
+    "variant": "default",
+    "title": "设置日期",
+    "screenshot": "screens/edit-date.png",
+    "layout": "layouts/edit-date.json"
+  },
+  {
+    "id": "edit-time",
+    "route": "edit:time",
+    "variant": "default",
+    "title": "设置时间",
+    "screenshot": "screens/edit-time.png",
+    "layout": "layouts/edit-time.json"
+  },
+  {
+    "id": "edit-nightFrom",
+    "route": "edit:nightFrom",
+    "variant": "default",
+    "title": "夜间息屏开始",
+    "screenshot": "screens/edit-nightFrom.png",
+    "layout": "layouts/edit-nightFrom.json"
+  },
+  {
+    "id": "edit-nightTo",
+    "route": "edit:nightTo",
+    "variant": "default",
+    "title": "夜间息屏结束",
+    "screenshot": "screens/edit-nightTo.png",
+    "layout": "layouts/edit-nightTo.json"
+  },
+  {
+    "id": "edit-dndFrom",
+    "route": "edit:dndFrom",
+    "variant": "default",
+    "title": "免打扰开始",
+    "screenshot": "screens/edit-dndFrom.png",
+    "layout": "layouts/edit-dndFrom.json"
+  },
+  {
+    "id": "edit-dndTo",
+    "route": "edit:dndTo",
+    "variant": "default",
+    "title": "免打扰结束",
+    "screenshot": "screens/edit-dndTo.png",
+    "layout": "layouts/edit-dndTo.json"
+  },
+  {
+    "id": "edit-pmFrom",
+    "route": "edit:pmFrom",
+    "variant": "default",
+    "title": "PM 关闭开始",
+    "screenshot": "screens/edit-pmFrom.png",
+    "layout": "layouts/edit-pmFrom.json"
+  },
+  {
+    "id": "edit-pmTo",
+    "route": "edit:pmTo",
+    "variant": "default",
+    "title": "PM 关闭结束",
+    "screenshot": "screens/edit-pmTo.png",
+    "layout": "layouts/edit-pmTo.json"
+  },
+  {
+    "id": "comp-temperature",
+    "route": "comp:temperature",
+    "variant": "default",
+    "title": "温度补偿",
+    "screenshot": "screens/comp-temperature.png",
+    "layout": "layouts/comp-temperature.json"
+  },
+  {
+    "id": "comp-humidity",
+    "route": "comp:humidity",
+    "variant": "default",
+    "title": "相对湿度补偿",
+    "screenshot": "screens/comp-humidity.png",
+    "layout": "layouts/comp-humidity.json"
+  },
+  {
+    "id": "comp-co2",
+    "route": "comp:co2",
+    "variant": "default",
+    "title": "CO₂补偿",
+    "screenshot": "screens/comp-co2.png",
+    "layout": "layouts/comp-co2.json"
+  },
+  {
+    "id": "comp-pm25",
+    "route": "comp:pm25",
+    "variant": "default",
+    "title": "PM2.5补偿",
+    "screenshot": "screens/comp-pm25.png",
+    "layout": "layouts/comp-pm25.json"
+  },
+  {
+    "id": "comp-pm10",
+    "route": "comp:pm10",
+    "variant": "default",
+    "title": "PM10补偿",
+    "screenshot": "screens/comp-pm10.png",
+    "layout": "layouts/comp-pm10.json"
+  },
+  {
+    "id": "comp-hcho",
+    "route": "comp:hcho",
+    "variant": "default",
+    "title": "甲醛补偿",
+    "screenshot": "screens/comp-hcho.png",
+    "layout": "layouts/comp-hcho.json"
+  },
+  {
+    "id": "comp-noise",
+    "route": "comp:noise",
+    "variant": "default",
+    "title": "噪音补偿",
+    "screenshot": "screens/comp-noise.png",
+    "layout": "layouts/comp-noise.json"
+  },
+  {
+    "id": "wifi-disabled",
+    "route": "wifi",
+    "variant": "state",
+    "title": "Wi-Fi",
+    "screenshot": "screens/wifi-disabled.png",
+    "layout": "layouts/wifi-disabled.json"
+  },
+  {
+    "id": "wifi-disconnected",
+    "route": "wifi",
+    "variant": "state",
+    "title": "Wi-Fi",
+    "screenshot": "screens/wifi-disconnected.png",
+    "layout": "layouts/wifi-disconnected.json"
+  },
+  {
+    "id": "display-manual",
+    "route": "display",
+    "variant": "state",
+    "title": "显示与屏幕",
+    "screenshot": "screens/display-manual.png",
+    "layout": "layouts/display-manual.json"
+  },
+  {
+    "id": "display-night",
+    "route": "display/off",
+    "variant": "state",
+    "title": "自动息屏",
+    "screenshot": "screens/display-night.png",
+    "layout": "layouts/display-night.json"
+  },
+  {
+    "id": "sensor-pm-scheduled",
+    "route": "sensor/pm",
+    "variant": "state",
+    "title": "PM 传感器定时关闭",
+    "screenshot": "screens/sensor-pm-scheduled.png",
+    "layout": "layouts/sensor-pm-scheduled.json"
+  },
+  {
+    "id": "alert-dnd",
+    "route": "alert",
+    "variant": "state",
+    "title": "提醒与警报",
+    "screenshot": "screens/alert-dnd.png",
+    "layout": "layouts/alert-dnd.json"
+  },
+  {
+    "id": "region-time-auto",
+    "route": "region/time",
+    "variant": "state",
+    "title": "日期与时间",
+    "screenshot": "screens/region-time-auto.png",
+    "layout": "layouts/region-time-auto.json"
+  },
+  {
+    "id": "rating-pm-china",
+    "route": "rating/pm",
+    "variant": "state",
+    "title": "颗粒物评级",
+    "screenshot": "screens/rating-pm-china.png",
+    "layout": "layouts/rating-pm-china.json"
+  },
+  {
+    "id": "rating-pm-usa",
+    "route": "rating/pm",
+    "variant": "state",
+    "title": "颗粒物评级",
+    "screenshot": "screens/rating-pm-usa.png",
+    "layout": "layouts/rating-pm-usa.json"
+  },
+  {
+    "id": "sound-populated",
+    "route": "sound",
+    "variant": "state",
+    "title": "声音与闹钟",
+    "screenshot": "screens/sound-populated.png",
+    "layout": "layouts/sound-populated.json"
+  },
+  {
+    "id": "alert-populated",
+    "route": "alert",
+    "variant": "state",
+    "title": "提醒与警报",
+    "screenshot": "screens/alert-populated.png",
+    "layout": "layouts/alert-populated.json"
+  },
+  {
+    "id": "compensation-populated",
+    "route": "sensor/compensation",
+    "variant": "state",
+    "title": "读数补偿",
+    "screenshot": "screens/compensation-populated.png",
+    "layout": "layouts/compensation-populated.json"
+  },
+  {
+    "id": "alarm-edit",
+    "route": "sound",
+    "variant": "edit-existing",
+    "title": "编辑闹钟",
+    "screenshot": "screens/alarm-edit.png",
+    "layout": "layouts/alarm-edit.json"
+  },
+  {
+    "id": "alarm-edit-confirm",
+    "route": "sound",
+    "variant": "confirmation",
+    "title": "编辑闹钟",
+    "screenshot": "screens/alarm-edit-confirm.png",
+    "layout": "layouts/alarm-edit-confirm.json"
+  },
+  {
+    "id": "rule-edit",
+    "route": "alert",
+    "variant": "edit-existing",
+    "title": "编辑超限规则",
+    "screenshot": "screens/rule-edit.png",
+    "layout": "layouts/rule-edit.json"
+  },
+  {
+    "id": "rule-edit-confirm",
+    "route": "alert",
+    "variant": "confirmation",
+    "title": "编辑超限规则",
+    "screenshot": "screens/rule-edit-confirm.png",
+    "layout": "layouts/rule-edit-confirm.json"
+  },
+  {
+    "id": "compensation-edit",
+    "route": "sensor/compensation",
+    "variant": "edit-existing",
+    "title": "温度补偿",
+    "screenshot": "screens/compensation-edit.png",
+    "layout": "layouts/compensation-edit.json"
+  },
+  {
+    "id": "compensation-edit-confirm",
+    "route": "sensor/compensation",
+    "variant": "confirmation",
+    "title": "温度补偿",
+    "screenshot": "screens/compensation-edit-confirm.png",
+    "layout": "layouts/compensation-edit-confirm.json"
+  },
+  {
+    "id": "factory-reset-confirm",
+    "route": "system/reset",
+    "variant": "confirmation",
+    "title": "系统与设备",
+    "screenshot": "screens/factory-reset-confirm.png",
+    "layout": "layouts/factory-reset-confirm.json"
+  },
+  {
+    "id": "co2-confirm",
+    "route": "sensor/manual",
+    "variant": "confirmation",
+    "title": "手动校准",
+    "screenshot": "screens/co2-confirm.png",
+    "layout": "layouts/co2-confirm.json"
+  },
+  {
+    "id": "co2-running",
+    "route": "sensor/manual",
+    "variant": "running",
+    "title": "手动校准",
+    "screenshot": "screens/co2-running.png",
+    "layout": "layouts/co2-running.json"
+  },
+  {
+    "id": "co2-complete",
+    "route": "sensor/manual",
+    "variant": "complete",
+    "title": "手动校准",
+    "screenshot": "screens/co2-complete.png",
+    "layout": "layouts/co2-complete.json"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "deviceModes": 6,
+  "insideOutsideSync": true,
+  "detailModes": 3,
+  "historyDays": 30,
+  "forecastDays": 7,
+  "downloadsChecked": 224,
+  "libraryHistoryStates": 16,
+  "mobileWidth": 390,
+  "errors": [],
+  "badResources": []
+}

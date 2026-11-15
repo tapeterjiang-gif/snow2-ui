@@ -1,0 +1,525 @@
+{
+  "canvas": [
+    720,
+    720
+  ],
+  "clock": {
+    "x": 36,
+    "y": 154.796875,
+    "width": 648,
+    "height": 331.1875
+  },
+  "digit": {
+    "x": 36,
+    "y": 154.796875,
+    "width": 148.6875,
+    "height": 331.1875
+  },
+  "topHalf": {
+    "x": 36,
+    "y": 154.796875,
+    "width": 148.6875,
+    "height": 165.59375
+  },
+  "bottomHalf": {
+    "x": 36,
+    "y": 320.390625,
+    "width": 148.6875,
+    "height": 165.59375
+  },
+  "colon": {
+    "x": 349.203125,
+    "y": 154.796875,
+    "width": 21.59375,
+    "height": 331.1875
+  },
+  "indoor": {
+    "x": 36,
+    "y": 532.796875,
+    "width": 648,
+    "height": 154.328125
+  },
+  "outdoor": {
+    "x": 36,
+    "y": 39.59375,
+    "width": 648,
+    "height": 87
+  },
+  "digits": [
+    {
+      "x": 36,
+      "y": 154.796875,
+      "width": 148.6875,
+      "height": 331.1875
+    },
+    {
+      "x": 192.59375,
+      "y": 154.796875,
+      "width": 148.703125,
+      "height": 331.1875
+    },
+    {
+      "x": 378.703125,
+      "y": 154.796875,
+      "width": 148.6875,
+      "height": 331.1875
+    },
+    {
+      "x": 535.296875,
+      "y": 154.796875,
+      "width": 148.703125,
+      "height": 331.1875
+    }
+  ],
+  "styles": {
+    "clock": {
+      "family": "\"Roboto Condensed\", Arial, sans-serif",
+      "size": 257.04,
+      "weight": "500",
+      "lineHeight": "331.2px",
+      "letterSpacing": "-5.04px",
+      "color": "rgb(238, 236, 227)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px 5.04px 0px 0px"
+    },
+    "indoorValue": {
+      "family": "\"Roboto Condensed\", Arial, sans-serif",
+      "size": 38.88,
+      "weight": "500",
+      "lineHeight": "42.768px",
+      "letterSpacing": "-1.08px",
+      "color": "rgb(226, 231, 227)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "indoorTitle": {
+      "family": "Arial, \"PingFang SC\", sans-serif",
+      "size": 12.96,
+      "weight": "400",
+      "lineHeight": "19.44px",
+      "letterSpacing": "normal",
+      "color": "rgb(160, 170, 162)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "indoorUnit": {
+      "family": "Arial, \"PingFang SC\", sans-serif",
+      "size": 12.96,
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(154, 164, 156)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "indoorGrade": {
+      "family": "Arial, \"PingFang SC\", sans-serif",
+      "size": 10.8,
+      "weight": "400",
+      "lineHeight": "15.66px",
+      "letterSpacing": "normal",
+      "color": "color(srgb 0.341569 0.710588 0.47549)",
+      "background": "color(srgb 0.0533333 0.15498 0.092549) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "14.4px",
+      "padding": "2.52px 6.12px"
+    },
+    "indoorSlash": {
+      "family": "\"Roboto Condensed\", Arial, sans-serif",
+      "size": 21.6,
+      "weight": "500",
+      "lineHeight": "23.76px",
+      "letterSpacing": "-1.08px",
+      "color": "rgb(104, 118, 107)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "outdoorValue": {
+      "family": "\"Roboto Condensed\", Arial, sans-serif",
+      "size": 33.84,
+      "weight": "500",
+      "lineHeight": "38.916px",
+      "letterSpacing": "normal",
+      "color": "rgb(185, 195, 186)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "outdoorTitle": {
+      "family": "Arial, \"PingFang SC\", sans-serif",
+      "size": 13.32,
+      "weight": "400",
+      "lineHeight": "18.648px",
+      "letterSpacing": "normal",
+      "color": "rgb(134, 145, 136)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "outdoorUnit": {
+      "family": "Arial, \"PingFang SC\", sans-serif",
+      "size": 11.88,
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(140, 151, 142)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    },
+    "outdoorSlash": {
+      "family": "Arial, \"PingFang SC\", sans-serif",
+      "size": 20.16,
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(98, 110, 101)",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "borderRadius": "0px",
+      "padding": "0px"
+    }
+  },
+  "indoorMetrics": [
+    {
+      "title": "温度",
+      "bounds": {
+        "x": 36,
+        "y": 532.796875,
+        "width": 198.25,
+        "height": 68.890625
+      },
+      "tone": "#16A34A",
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.8,
+        "weight": "400",
+        "lineHeight": "15.66px",
+        "letterSpacing": "normal",
+        "color": "color(srgb 0.341569 0.710588 0.47549)",
+        "background": "color(srgb 0.0533333 0.15498 0.092549) none repeat scroll 0% 0% / auto padding-box border-box",
+        "borderRadius": "14.4px",
+        "padding": "2.52px 6.12px"
+      },
+      "bar": {
+        "x": 36,
+        "y": 565.359375,
+        "width": 3.953125,
+        "height": 28.390625
+      }
+    },
+    {
+      "title": "相对湿度",
+      "bounds": {
+        "x": 260.875,
+        "y": 532.796875,
+        "width": 198.25,
+        "height": 68.890625
+      },
+      "tone": "#16A34A",
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.8,
+        "weight": "400",
+        "lineHeight": "15.66px",
+        "letterSpacing": "normal",
+        "color": "color(srgb 0.341569 0.710588 0.47549)",
+        "background": "color(srgb 0.0533333 0.15498 0.092549) none repeat scroll 0% 0% / auto padding-box border-box",
+        "borderRadius": "14.4px",
+        "padding": "2.52px 6.12px"
+      },
+      "bar": {
+        "x": 260.875,
+        "y": 565.546875,
+        "width": 3.953125,
+        "height": 28.203125
+      }
+    },
+    {
+      "title": "CO₂",
+      "bounds": {
+        "x": 485.75,
+        "y": 532.796875,
+        "width": 198.25,
+        "height": 68.890625
+      },
+      "tone": "#16A34A",
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.8,
+        "weight": "400",
+        "lineHeight": "15.66px",
+        "letterSpacing": "normal",
+        "color": "color(srgb 0.341569 0.710588 0.47549)",
+        "background": "color(srgb 0.0533333 0.15498 0.092549) none repeat scroll 0% 0% / auto padding-box border-box",
+        "borderRadius": "14.4px",
+        "padding": "2.52px 6.12px"
+      },
+      "bar": {
+        "x": 485.75,
+        "y": 565.359375,
+        "width": 3.953125,
+        "height": 28.390625
+      }
+    },
+    {
+      "title": "PM2.5 / PM10",
+      "bounds": {
+        "x": 36,
+        "y": 618.234375,
+        "width": 198.25,
+        "height": 68.890625
+      },
+      "tone": "#65A30D",
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.8,
+        "weight": "400",
+        "lineHeight": "15.66px",
+        "letterSpacing": "normal",
+        "color": "color(srgb 0.542941 0.710588 0.32)",
+        "background": "color(srgb 0.102902 0.15498 0.0542745) none repeat scroll 0% 0% / auto padding-box border-box",
+        "borderRadius": "14.4px",
+        "padding": "2.52px 6.12px"
+      },
+      "bar": {
+        "x": 36,
+        "y": 650.796875,
+        "width": 3.953125,
+        "height": 30.390625
+      }
+    },
+    {
+      "title": "甲醛",
+      "bounds": {
+        "x": 260.875,
+        "y": 618.234375,
+        "width": 198.25,
+        "height": 68.890625
+      },
+      "tone": "#65A30D",
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.8,
+        "weight": "400",
+        "lineHeight": "15.66px",
+        "letterSpacing": "normal",
+        "color": "color(srgb 0.542941 0.710588 0.32)",
+        "background": "color(srgb 0.102902 0.15498 0.0542745) none repeat scroll 0% 0% / auto padding-box border-box",
+        "borderRadius": "14.4px",
+        "padding": "2.52px 6.12px"
+      },
+      "bar": {
+        "x": 260.875,
+        "y": 650.796875,
+        "width": 3.953125,
+        "height": 28.390625
+      }
+    },
+    {
+      "title": "噪音",
+      "bounds": {
+        "x": 485.75,
+        "y": 618.234375,
+        "width": 198.25,
+        "height": 68.890625
+      },
+      "tone": "#EA580C",
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.8,
+        "weight": "400",
+        "lineHeight": "15.66px",
+        "letterSpacing": "normal",
+        "color": "color(srgb 0.881961 0.519412 0.317451)",
+        "background": "color(srgb 0.186353 0.107922 0.0536471) none repeat scroll 0% 0% / auto padding-box border-box",
+        "borderRadius": "14.4px",
+        "padding": "2.52px 6.12px"
+      },
+      "bar": {
+        "x": 485.75,
+        "y": 650.796875,
+        "width": 3.953125,
+        "height": 28.390625
+      }
+    }
+  ],
+  "outdoorItems": [
+    {
+      "title": "室外温湿度",
+      "bounds": {
+        "x": 36,
+        "y": 39.59375,
+        "width": 244.078125,
+        "height": 64.6875
+      },
+      "tone": "",
+      "bar": null
+    },
+    {
+      "title": "紫外线",
+      "bounds": {
+        "x": 293.03125,
+        "y": 39.59375,
+        "width": 92.625,
+        "height": 64.6875
+      },
+      "tone": "#CA8A04",
+      "bar": {
+        "x": 293.03125,
+        "y": 71.96875,
+        "width": 2.875,
+        "height": 24.71875
+      }
+    },
+    {
+      "title": "PM2.5 / PM10",
+      "bounds": {
+        "x": 398.609375,
+        "y": 39.59375,
+        "width": 163.453125,
+        "height": 64.6875
+      },
+      "tone": "#16A34A",
+      "bar": {
+        "x": 398.609375,
+        "y": 71.96875,
+        "width": 2.875,
+        "height": 26.453125
+      }
+    },
+    {
+      "title": "花粉",
+      "bounds": {
+        "x": 575.015625,
+        "y": 39.59375,
+        "width": 108.96875,
+        "height": 64.6875
+      },
+      "tone": "#16A34A",
+      "bar": {
+        "x": 575.015625,
+        "y": 71.96875,
+        "width": 2.875,
+        "height": 24.71875
+      }
+    }
+  ],
+  "status": {
+    "co2": {
+      "names": [
+        "好",
+        "中等",
+        "差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#EA580C"
+      ]
+    },
+    "temperature": {
+      "names": [
+        "冷",
+        "凉",
+        "稍凉",
+        "中性",
+        "稍暖",
+        "暖",
+        "热"
+      ],
+      "colors": [
+        "#1D4ED8",
+        "#0284C7",
+        "#0891B2",
+        "#16A34A",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626"
+      ]
+    },
+    "humidity": {
+      "names": [
+        "偏干",
+        "适宜",
+        "偏湿"
+      ],
+      "colors": [
+        "#D97706",
+        "#16A34A",
+        "#1D4ED8"
+      ]
+    },
+    "pm25": {
+      "names": [
+        "好",
+        "尚可",
+        "中等",
+        "差",
+        "很差",
+        "极差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626",
+        "#7E22CE"
+      ]
+    },
+    "pm10": {
+      "names": [
+        "好",
+        "尚可",
+        "中等",
+        "差",
+        "很差",
+        "极差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626",
+        "#7E22CE"
+      ]
+    },
+    "hcho": {
+      "names": [
+        "好",
+        "尚可",
+        "中等",
+        "差",
+        "很差",
+        "极差"
+      ],
+      "colors": [
+        "#16A34A",
+        "#65A30D",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626",
+        "#7E22CE"
+      ]
+    },
+    "noise": {
+      "names": [
+        "安静",
+        "偏吵",
+        "嘈杂",
+        "很吵"
+      ],
+      "colors": [
+        "#16A34A",
+        "#CA8A04",
+        "#EA580C",
+        "#DC2626"
+      ]
+    }
+  }
+}

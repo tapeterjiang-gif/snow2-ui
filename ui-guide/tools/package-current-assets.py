@@ -1,0 +1,27 @@
+from pathlib import Path
+import json,zipfile,hashlib
+ROOT=Path(__file__).resolve().parents[2];GUIDE=ROOT/'ui-guide'
+def manifest(directory):
+ files=[]
+ for p in sorted(directory.rglob('*')):
+  if p.is_file() and p.name!='manifest.json':
+   data=p.read_bytes();files.append({'file':p.relative_to(directory).as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+ (directory/'manifest.json').write_text(json.dumps({'formatVersion':1,'sourceRevision':'current-2026-11-14','files':files},ensure_ascii=False,indent=2))
+def archive(name,files,prefix=None,base=GUIDE):
+ files=sorted(set(files));target=GUIDE/name
+ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+  for p in files:
+   if p.is_file():z.write(p,(Path(prefix)/p.relative_to(base) if prefix else p.relative_to(base)).as_posix())
+ with zipfile.ZipFile(target) as z:
+  assert z.testzip() is None
+ return {'file':name,'files':len(files),'bytes':target.stat().st_size}
+reports=[]
+for folder in ['lvgl-home','lvgl-settings','orbit-handoff','flip-handoff']:
+ directory=GUIDE/folder;manifest(directory);reports.append(archive('snow2-'+folder+'.zip',[p for p in directory.rglob('*') if p.is_file()],prefix='snow2-'+folder,base=directory))
+home=[* (GUIDE/'lvgl-home/screens').glob('*.png'),*(GUIDE/'lvgl-home/components').glob('*.png'),*(GUIDE/'lvgl-home/assets/png').glob('*.png'),*(GUIDE/'lvgl-home/assets/svg').glob('*.svg'),*(GUIDE/'lvgl-home/docs').glob('*-redlines.svg')]
+settings=[*(GUIDE/'lvgl-settings/components').glob('*.png'),*(GUIDE/'lvgl-settings/screens').glob('*.png'),*(GUIDE/'lvgl-settings/assets/png').glob('*.png'),*(GUIDE/'lvgl-settings/assets/svg').glob('*.svg'),GUIDE/'images/setting.png']
+savers=[*(GUIDE/'orbit-handoff/assets/png').glob('*.png'),*(GUIDE/'orbit-handoff/assets/svg').glob('*.svg'),*(GUIDE/'flip-handoff/assets/png').glob('*.png'),*(GUIDE/'flip-handoff/assets/svg').glob('*.svg'),GUIDE/'images/horizon.png',GUIDE/'images/clock.png']
+calibration=[GUIDE/'images'/name for name in ['co2-prepare.png','co2-confirm.png','co2-running.png','co2-complete.png']]
+for name,files in [('home.zip',home),('settings.zip',settings),('savers.zip',savers),('co2-calibration.zip',calibration),('snow2-ui.zip',home+settings+savers+calibration+list((GUIDE/'images/product').glob('*.png')))]:reports.append(archive(name,files))
+(GUIDE/'package-verification.json').write_text(json.dumps({'sourceRevision':'current-2026-11-14','archives':reports,'allArchivesIntegrityChecked':True,'targetBoardVerified':False},ensure_ascii=False,indent=2))
+print(json.dumps(reports,ensure_ascii=False))

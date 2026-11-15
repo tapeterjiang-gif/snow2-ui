@@ -1,0 +1,20 @@
+{
+  "styles": 2,
+  "previewScenes": 3,
+  "flipAnimation": true,
+  "wakeAndReplay": true,
+  "assetGroups": 6,
+  "assets": 19,
+  "digits": 10,
+  "checkedLocalResources": 79,
+  "mobileViewport": 390,
+  "mobilePreview": {
+    "x": 20,
+    "y": 326.171875,
+    "width": 350,
+    "height": 350
+  },
+  "browserErrors": [],
+  "badResources": [],
+  "targetBoardVerified": false
+}

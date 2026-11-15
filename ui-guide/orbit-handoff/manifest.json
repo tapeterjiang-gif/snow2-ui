@@ -1,0 +1,241 @@
+{
+  "formatVersion": 1,
+  "sourceRevision": "current-2026-11-14",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 630,
+      "sha256": "92c547e005c3a2152e7060ece754d678ab8d9fe6461a1583a74889f7a2638498"
+    },
+    {
+      "file": "assets/png/background-dawn.png",
+      "bytes": 203653,
+      "sha256": "3bd2793c2a18bcdff41a5526e193560ff1d238064c7bd101bb1531e2a9b679b3"
+    },
+    {
+      "file": "assets/png/background-dusk.png",
+      "bytes": 198995,
+      "sha256": "7bbdce365ec90b64ddd1a542472a92193331ce18a80289f9ae3fca34a34f64e3"
+    },
+    {
+      "file": "assets/png/background-night.png",
+      "bytes": 149606,
+      "sha256": "9cea8b024517f99c8e729c542d73eb5b0a2541d8d809afb48171eab101c68ce0"
+    },
+    {
+      "file": "assets/png/background-noon.png",
+      "bytes": 201397,
+      "sha256": "334a8edad7fb4f5bca4ae1b4220d3dd5acd9048c5c79dbe84b7bdd8fa17edee6"
+    },
+    {
+      "file": "assets/png/glow-ambient.png",
+      "bytes": 61247,
+      "sha256": "30aeb2e62dbbe9a448d573e920052e145d5734ce869918645ae8cb752f19a106"
+    },
+    {
+      "file": "assets/png/glow-aura.png",
+      "bytes": 40263,
+      "sha256": "66f0fa1bd4fe5da38a6b4e1cd41c70903c8bf5fea86678c0908d6e88eca0a322"
+    },
+    {
+      "file": "assets/png/glow-corona.png",
+      "bytes": 23546,
+      "sha256": "5cf2e879a6b17a90ad97df5fe1ec74df1a3b1cd0ef701db2b6fcf567082d81e3"
+    },
+    {
+      "file": "assets/png/indoor-orbit-template.png",
+      "bytes": 16515,
+      "sha256": "86a529f8d6cd9b7b5693896623cb6f78d4a49690fa2585a6f3094fc098e3a75e"
+    },
+    {
+      "file": "assets/png/indoor-planet-glow.png",
+      "bytes": 684,
+      "sha256": "15ff63b526a49fdf1789410112b01ee7dcc5186658cf27b8a0b1fff48033d15b"
+    },
+    {
+      "file": "assets/png/orbit-reference-night.png",
+      "bytes": 362049,
+      "sha256": "86ae673737855e8457ba91c7bf665e0db14ef4add5df59d012f85ab82568328a"
+    },
+    {
+      "file": "assets/png/orbit-reference-noon.png",
+      "bytes": 402225,
+      "sha256": "c245caf24eb21fd03f8067c6d54951f76cd2d1c5a3aec2e848ae4885df5f92f0"
+    },
+    {
+      "file": "assets/png/orbit-static-rings.png",
+      "bytes": 210655,
+      "sha256": "0788ce3bc48838026877d219707e4a55a0d0edce020b01eba31edb9147a16a68"
+    },
+    {
+      "file": "assets/png/outdoor-planet-glow.png",
+      "bytes": 479,
+      "sha256": "4e4631b625f64e34a7f4f003412f79c70b91790f0a73e7468a10999c3bddd167"
+    },
+    {
+      "file": "assets/png/outer-ticks-template.png",
+      "bytes": 5902,
+      "sha256": "48199621c6394b661885655649157e017ac8140b24a34b5c7ecd2c15c6e75fca"
+    },
+    {
+      "file": "assets/png/rating-arcs-template.png",
+      "bytes": 5476,
+      "sha256": "fb7e97f5a63da805c16e4a038ec6297a9926970a9914fd06555d6ed5c37cf703"
+    },
+    {
+      "file": "assets/svg/indoor-orbit-template.svg",
+      "bytes": 13198,
+      "sha256": "71b186c84372449c40a30a206254c5668db7030f5cfafdc7ddad6ada85de4ba6"
+    },
+    {
+      "file": "assets/svg/indoor-planet-glow.svg",
+      "bytes": 334,
+      "sha256": "e582d1c69fd49b938e74c30f933735a24cd38285db371a56100ed819086560be"
+    },
+    {
+      "file": "assets/svg/orbit-static-rings.svg",
+      "bytes": 4722,
+      "sha256": "6f500aafd17b0254758aaaddf276656460a1049a16a525dc943a8fefc2814249"
+    },
+    {
+      "file": "assets/svg/outdoor-planet-glow.svg",
+      "bytes": 335,
+      "sha256": "fac0d779465196d2ce9e6c8347ead01e78bd12759d49dbf9218a6f621eb51141"
+    },
+    {
+      "file": "assets/svg/outer-ticks-template.svg",
+      "bytes": 9243,
+      "sha256": "932e59516e4ce6e993786e23692a9bd52bd0ce7a0b6ad812a19d2bfa47e88afd"
+    },
+    {
+      "file": "assets/svg/rating-arcs-template.svg",
+      "bytes": 4160,
+      "sha256": "2c880bdaa3910579468a7bfce11d0c137b645b72f4e94713813a203d6ab71c0c"
+    },
+    {
+      "file": "assets.json",
+      "bytes": 2567,
+      "sha256": "a831fde7314680530d9ba3e4e1c439146eefdbb43a53a2e91636e57f49387bc9"
+    },
+    {
+      "file": "colors.json",
+      "bytes": 2822,
+      "sha256": "ed45cb7463255134527553bc6f8fa84c58f3fd59c65dce98839a7f4249e0cb00"
+    },
+    {
+      "file": "fonts/c/snow_orbit_digits_35.c",
+      "bytes": 14564,
+      "sha256": "9ad23e79ce24ea6488df0c69222731e29852192536256da164658cd3522251c0"
+    },
+    {
+      "file": "fonts/c/snow_orbit_fonts.h",
+      "bytes": 244,
+      "sha256": "6a4656b75b1c8719029e995826f7c7ff58a1659e4938a79f326070df43feb7ee"
+    },
+    {
+      "file": "fonts/c/snow_orbit_ui_10.c",
+      "bytes": 45468,
+      "sha256": "91301af2ca8fd0d16fcf8ed6eec3db1dcbf88e2ceff18f3e2eab82c4aff5deaa"
+    },
+    {
+      "file": "fonts/c/snow_orbit_ui_11.c",
+      "bytes": 48931,
+      "sha256": "05d5e4196b90e3ef74c1ede0af3e64ce7fcabda0bb5c98d64398493f4018227c"
+    },
+    {
+      "file": "fonts/c/snow_orbit_ui_13.c",
+      "bytes": 58717,
+      "sha256": "21d6b6d5ec7b230d666ecf093a60315e9705fbcce07872cc2dc11aa25ac3c6f8"
+    },
+    {
+      "file": "fonts/c/snow_orbit_ui_14.c",
+      "bytes": 65599,
+      "sha256": "f9f7e03f4e52d318100a90d96f955762e47ad4c85251dcd01a5cb9c561ce03ae"
+    },
+    {
+      "file": "fonts/c/snow_orbit_ui_9.c",
+      "bytes": 41491,
+      "sha256": "9084bbf446480ee85964064c1ede48b46b74d7bf3b0a4d257f6b6e1ad695c426"
+    },
+    {
+      "file": "fonts/characters-ui.txt",
+      "bytes": 229,
+      "sha256": "2cc5ac3f495dc41b655730107e8b606182dfd0511644de895722b4b4f087bf46"
+    },
+    {
+      "file": "fonts/font-plan.json",
+      "bytes": 390,
+      "sha256": "0a72a4e10d473cd06520c3e8ca3a8f4011e9da7c6b3048b853fc5991a3cc08db"
+    },
+    {
+      "file": "fonts/source/NotoSansSC-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "file": "fonts/source/NotoSansSC-Regular.woff",
+      "bytes": 1564084,
+      "sha256": "dc20a86875ff056a6332c353bc9a82d199bb2e5aae1d444f912c1fbff783bfa5"
+    },
+    {
+      "file": "fonts/source/Rajdhani-Medium.ttf",
+      "bytes": 384348,
+      "sha256": "12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2"
+    },
+    {
+      "file": "fonts/source/Rajdhani-OFL.txt",
+      "bytes": 4373,
+      "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
+    },
+    {
+      "file": "fonts/source/RobotoCondensed-OFL.txt",
+      "bytes": 4393,
+      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
+    },
+    {
+      "file": "fonts/source/RobotoCondensed.ttf",
+      "bytes": 112600,
+      "sha256": "ef9d48725ff2bd72cd569ca50555fb781f99cf8f3a88a3bb3c8a4c85fd574458"
+    },
+    {
+      "file": "layout.json",
+      "bytes": 26633,
+      "sha256": "648be01996bafb66e013a02534e04b79d49229fa1c8cbeb05ddc5d9639ca6f99"
+    },
+    {
+      "file": "motion.json",
+      "bytes": 955,
+      "sha256": "61c34673ba40a7213d5624e375fd0d545162d16d8b2517b2023360699047fa11"
+    },
+    {
+      "file": "prototype-code/screensaver.css",
+      "bytes": 8887,
+      "sha256": "3d1590902add6c5cfb15ef0583b99156a8d2669797285bc82f24f4df6242cbf7"
+    },
+    {
+      "file": "prototype-code/screensaver.js",
+      "bytes": 16399,
+      "sha256": "6926422605879cf437c3b6da3209383585b8628ff46c2c8d6f14a8219f073bbc"
+    },
+    {
+      "file": "tools/export-fonts.cjs",
+      "bytes": 2025,
+      "sha256": "60fbba3b1e724a887a3db6c45e70ebc88cafb1a66ceda15b1d5e549b1440f05d"
+    },
+    {
+      "file": "tools/export.cjs",
+      "bytes": 8068,
+      "sha256": "c7f03024ef1f7dbb2851988923b4290596972f9937bc7577057f9b03607b6f4c"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 154,
+      "sha256": "48184c94588cd32bc8c1bdd5ab6073465da5592e6cbadf492e68942039657e9a"
+    },
+    {
+      "file": "开发指南.md",
+      "bytes": 9422,
+      "sha256": "017036ebaae498069547a07acd39224d54ec613a0c86428e05534cad3f6402eb"
+    }
+  ]
+}

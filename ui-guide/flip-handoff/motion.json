@@ -1,0 +1,49 @@
+{
+  "minuteOnly": true,
+  "pollMilliseconds": 1000,
+  "oldHalf": {
+    "durationMilliseconds": 360,
+    "rotationDegrees": [
+      0,
+      -90
+    ],
+    "pivot": "bottom edge of top half",
+    "easing": [
+      0.45,
+      0,
+      0.8,
+      0.45
+    ],
+    "brightness": [
+      1,
+      0.8,
+      0.4
+    ]
+  },
+  "newHalf": {
+    "delayMilliseconds": 360,
+    "durationMilliseconds": 460,
+    "rotationDegrees": [
+      90,
+      -4,
+      1.5,
+      0
+    ],
+    "pivot": "top edge of bottom half",
+    "easing": [
+      0.15,
+      0.55,
+      0.3,
+      1
+    ],
+    "brightness": [
+      0.45,
+      0.98,
+      1
+    ]
+  },
+  "cleanupMilliseconds": 850,
+  "clockPerspectivePx": 1008,
+  "digitPerspectivePx": 648,
+  "reducedMotion": "replace changed digits without animation"
+}

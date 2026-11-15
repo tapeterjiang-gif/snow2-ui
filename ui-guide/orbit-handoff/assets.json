@@ -1,0 +1,122 @@
+[
+  {
+    "file": "assets/png/background-dawn.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 203653,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/background-dusk.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 198995,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/background-night.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 149606,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/background-noon.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 201397,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/glow-ambient.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 61247,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/glow-aura.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 40263,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/glow-corona.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 23546,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/indoor-orbit-template.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 16515,
+    "role": "template-only"
+  },
+  {
+    "file": "assets/png/indoor-planet-glow.png",
+    "width": 40,
+    "height": 40,
+    "hasTransparency": true,
+    "bytes": 684,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/orbit-reference-night.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 362049,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/orbit-reference-noon.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 402225,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/orbit-static-rings.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 210655,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/outdoor-planet-glow.png",
+    "width": 32,
+    "height": 32,
+    "hasTransparency": true,
+    "bytes": 479,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/outer-ticks-template.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 5902,
+    "role": "template-only"
+  },
+  {
+    "file": "assets/png/rating-arcs-template.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": true,
+    "bytes": 5476,
+    "role": "template-only"
+  }
+]

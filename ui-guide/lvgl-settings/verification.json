@@ -1,0 +1,15 @@
+{
+  "screens": 99,
+  "browserErrors": [],
+  "captureSize": [
+    720,
+    720
+  ],
+  "captureDate": "2026-11-14",
+  "lvglCompileVerified": false,
+  "targetBoardVerified": false,
+  "assetCount": 37,
+  "cImageByteOrderVerified": 37,
+  "cFontCount": 18,
+  "sourceRevision": "current-2026-11-14"
+}

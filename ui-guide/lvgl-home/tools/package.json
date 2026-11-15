@@ -1,0 +1,10 @@
+{
+  "name": "snow2-lvgl-handoff-tools",
+  "private": true,
+  "description": "Re-export the Snow 2 reference screens, assets and fonts",
+  "dependencies": {
+    "playwright": "1.65.0",
+    "pngjs": "7.0.0",
+    "lv_font_conv": "1.5.3"
+  }
+}

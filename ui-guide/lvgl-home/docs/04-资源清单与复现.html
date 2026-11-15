@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../handoff.css"><title>资源清单与复现</title><nav><a href="../../home.html">主界面</a><a href="../../settings.html">设置界面</a><a href="../../savers.html">屏幕保护</a></nav><main><h1>资源清单与复现</h1>
+<h2>目录</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>screens/</td>
+<td>56 张 720 × 720 PNG</td>
+<td>视觉参考与状态对照</td>
+</tr>
+<tr>
+<td>layouts/</td>
+<td>与屏幕同名的 JSON</td>
+<td>位置、尺寸、字体、颜色、字形度量</td>
+</tr>
+<tr>
+<td>components/</td>
+<td>7 张组件区域截图</td>
+<td>查看状态栏、主读数、参数卡片和趋势组成</td>
+</tr>
+<tr>
+<td>assets/png/</td>
+<td>30 张透明 PNG</td>
+<td>可转换的状态图标、天气与入口图标</td>
+</tr>
+<tr>
+<td>assets/svg/</td>
+<td>源 SVG</td>
+<td>可重新栅格化的图标与天气矢量素材</td>
+</tr>
+<tr>
+<td>assets/c/</td>
+<td>24 份图像 C 数据及头文件</td>
+<td>LVGL 9.x ARGB8888 图像描述符</td>
+</tr>
+<tr>
+<td>fonts/source/</td>
+<td>数字 TTF、正文 WOFF、许可证</td>
+<td>字体重新转换</td>
+</tr>
+<tr>
+<td>fonts/c/</td>
+<td>22 档字体 C 数据及声明</td>
+<td>按需加入固件</td>
+</tr>
+<tr>
+<td>fonts/characters-ui.txt</td>
+<td>本包字符子集</td>
+<td>补充字符后重新生成</td>
+</tr>
+<tr>
+<td>lvgl/</td>
+<td>视觉常量、数据结构、组件示例</td>
+<td>工程移植参考</td>
+</tr>
+<tr>
+<td>prototype/</td>
+<td>当前可运行 Web 原型快照</td>
+<td>复核原始交互与布局</td>
+</tr>
+<tr>
+<td>design-tokens.json</td>
+<td>设计基础值与主要区域数据</td>
+<td>构建布局样式表</td>
+</tr>
+<tr>
+<td>reference-data.json</td>
+<td>当前参数、样例值、评级名称与色板</td>
+<td>对照示例画面</td>
+</tr>
+<tr>
+<td>pages.json</td>
+<td>56 页索引</td>
+<td>批量查找参数／周期／选中状态</td>
+</tr>
+<tr>
+<td>assets.json</td>
+<td>透明资源尺寸、符号、存储量</td>
+<td>工程资源清单</td>
+</tr>
+<tr>
+<td>verification.json</td>
+<td>导出与资源检查结果</td>
+<td>核查交付范围和验证边界</td>
+</tr>
+</tbody></table>
+<h2>屏幕覆盖</h2>
+<ul>
+<li>室内主参数 7 种状态。</li>
+<li>室外主参数 10 种状态。</li>
+<li>室内每项 24 小时、30 天，共 14 张默认历史页。</li>
+<li>室外每项未来 24 小时、7 天，共 20 张默认预报页。</li>
+<li>CO₂ 历史及室外温度预报各两个周期的选中示例，共 4 张。</li>
+<li>简化设置入口 1 张。</li>
+</ul>
+<p>主参数切换后的卡片顺序按真实交互导出。导出时间固定为 2026-11-14 10:30（Asia/Shanghai），全屏资源像素比为 1。均为样例环境数据。</p>
+<h2>图像使用</h2>
+<p>assets/png 带 alpha，尺寸为实际控件尺寸。wifi/back 等另给 2x PNG 方便工具链重新处理。C 资源只包含 1x 资源，避免重复 Flash 占用。天气图标导出 26 px 和 40 px 两档，分别用于详情图表与主读数旁的天气状态，最终以布局 JSON 的元素尺寸为准。</p>
+<p>components 中的图片带有示例文字和数值，用于开发对照。背景、卡片、数字、单位、评级条、胶囊和图表由 LVGL 控件／绘制层组合。若使用 RGB565 无透明图，需先明确背景色，避免黑色边缘或透明区域被误填。</p>
+<p>生成的 ARGB8888 资源像素数据在 C 中是小端 B,G,R,A 排列，未预乘 alpha。转换成其他格式时重新使用源 PNG，不要直接重解释字节数组。</p>
+<h2>字体复现</h2>
+<pre><code class="language-sh">npm install playwright pngjs lv_font_conv
+node tools/export-fonts.cjs
+</code></pre>
+<p>字体转换脚本默认从项目根目录定位 ui-guide/lvgl-home，可通过 README 中的 workspace 路径运行。离线交付包内的 C 字体已经生成，普通接入不需要 Node 环境。源数字字体为 Roboto Condensed，正文替代字体为 Noto Sans SC 的简体中文子集，WOFF 是转换器的输入格式。</p>
+<p>如需扩充，修改 tools/export-fonts.cjs 的 output 路径、字号表与 fonts/characters-ui.txt，再生成相同 C 符号。输出字号表在 fonts/font-plan.json。不要重复编译生成符号与工程中已有的同名字体。</p>
+<h2>重新导出画面与透明素材</h2>
+<pre><code class="language-sh"># 在原 Snow 2 UI 项目根目录运行
+python3 -m http.server 4173 --bind 127.0.0.1
+# 另一个终端
+npm install playwright pngjs lv_font_conv
+CHROME_PATH=/path/to/chrome node ui-guide/lvgl-home/tools/export-reference.cjs
+CHROME_PATH=/path/to/chrome node ui-guide/lvgl-home/tools/export-assets.cjs
+node ui-guide/lvgl-home/tools/build-spec.cjs
+</code></pre>
+<p>脚本基于当前 DOM 和 Chrome 字体度量导出。操作系统字体改变会影响版式，正式复现以本包屏幕图、布局数据和开源字体差异说明为准。浏览器截图与 LVGL 的栅格化抗锯齿会略有差异。</p>
+<p>可运行的 prototype/ 通过 HTTP 服务打开。主界面入口是 prototype/index.html，室外使用 #outdoor，简化设置使用 #settings。该快照包含完整原型所依赖的模块，仅用于复核；本包的 LVGL 实现范围为主界面和数据详情页。</p>
+<h2>素材出处与许可证</h2>
+<ul>
+<li>Roboto Condensed 源字体与 OFL 许可证来自现有项目 assets/fonts，随包附带。</li>
+<li>Noto Sans SC 正文源来自 @fontsource/noto-sans-sc 5.3.1 的 chinese-simplified-400-normal.woff，随包附带 OFL 许可证。上游字体项目为 <a href="https://github.com/notofonts/noto-cjk">Google Noto CJK</a>。</li>
+<li>天气图标使用现有项目的 <a href="https://github.com/basmilius/weather-icons">Meteocons / basmilius weather-icons</a> Fill 系列，MIT 授权。图标完整许可证随 assets/LICENSE-Meteocons.txt 提供。</li>
+<li>Matter 标识源文件来自 <a href="https://github.com/home-assistant/brands/tree/master/core_integrations/matter">Home Assistant brands</a>。Matter 名称与标识属于 Connectivity Standards Alliance，品牌资料见 <a href="https://csa-iot.org/all-solutions/matter/digital-media-kit/">Matter media kit</a>。</li>
+<li>Wi-Fi、返回、位置、评级清单和设置图标导自本项目的 SVG。按路径保留可编辑源。</li>
+</ul>
+<a href="04-资源清单与复现.md" download>下载 Markdown</a></main></html>

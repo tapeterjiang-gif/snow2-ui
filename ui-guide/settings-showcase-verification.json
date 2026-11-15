@@ -1,0 +1,18 @@
+{
+  "quickModes": 6,
+  "groups": 13,
+  "calibrationStages": 4,
+  "editorFlows": 3,
+  "galleryStates": 99,
+  "downloadsAndImagesChecked": 430,
+  "mobileViewport": 390,
+  "mobilePreview": {
+    "x": 20,
+    "y": 305.1875,
+    "width": 350,
+    "height": 350
+  },
+  "browserErrors": [],
+  "badResources": [],
+  "targetBoardVerified": false
+}

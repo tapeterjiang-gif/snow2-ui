@@ -1,0 +1,3076 @@
+{
+  "totalImages": 628,
+  "referencedImages": 457,
+  "unusedImages": [
+    {
+      "file": "snow2-history-range.png",
+      "bytes": 45955
+    },
+    {
+      "file": "snow2-outdoor-v14.png",
+      "bytes": 60667
+    },
+    {
+      "file": "snow2-outdoor-v28.png",
+      "bytes": 45030
+    },
+    {
+      "file": "snow2-outdoor-v29.png",
+      "bytes": 45526
+    },
+    {
+      "file": "snow2-outdoor-v15.png",
+      "bytes": 61360
+    },
+    {
+      "file": "snow2-horizon.png",
+      "bytes": 181179
+    },
+    {
+      "file": "snow2-horizon-inland-final.png",
+      "bytes": 155920
+    },
+    {
+      "file": "snow2-outdoor-v9.png",
+      "bytes": 74684
+    },
+    {
+      "file": "snow2-outdoor-v17.png",
+      "bytes": 57204
+    },
+    {
+      "file": "snow2-indoor-v46.png",
+      "bytes": 61017
+    },
+    {
+      "file": "snow2-indoor-v47.png",
+      "bytes": 62189
+    },
+    {
+      "file": "snow2-horizon-night.png",
+      "bytes": 161807
+    },
+    {
+      "file": "snow2-outdoor-v16.png",
+      "bytes": 57549
+    },
+    {
+      "file": "snow2-outdoor-v8.png",
+      "bytes": 65957
+    },
+    {
+      "file": "snow2-screensaver-v12.png",
+      "bytes": 353133
+    },
+    {
+      "file": "snow2-history-curve.png",
+      "bytes": 47646
+    },
+    {
+      "file": "snow2-outdoor-v12.png",
+      "bytes": 61035
+    },
+    {
+      "file": "snow2-indoor-v56.png",
+      "bytes": 65228
+    },
+    {
+      "file": "snow2-outdoor-v13.png",
+      "bytes": 59618
+    },
+    {
+      "file": "snow2-axis-indoor.png",
+      "bytes": 66623
+    },
+    {
+      "file": "snow2-history-envelope.png",
+      "bytes": 46788
+    },
+    {
+      "file": "snow2-screensaver-en.png",
+      "bytes": 423062
+    },
+    {
+      "file": "snow2-outdoor-v39.png",
+      "bytes": 49614
+    },
+    {
+      "file": "snow2-outdoor-v11.png",
+      "bytes": 71924
+    },
+    {
+      "file": "snow2-indoor-v55.png",
+      "bytes": 64745
+    },
+    {
+      "file": "snow2-settings-rating-v1.png",
+      "bytes": 52972
+    },
+    {
+      "file": "snow2-outdoor-v10.png",
+      "bytes": 71161
+    },
+    {
+      "file": "snow2-outdoor-v38.png",
+      "bytes": 47185
+    },
+    {
+      "file": "snow2-screensaver-v10.png",
+      "bytes": 351995
+    },
+    {
+      "file": "snow2-home-v2.png",
+      "bytes": 50612
+    },
+    {
+      "file": "snow2-home-v17.png",
+      "bytes": 67690
+    },
+    {
+      "file": "snow2-settings-wifi-v1.png",
+      "bytes": 40750
+    },
+    {
+      "file": "snow2-home-v16.png",
+      "bytes": 66422
+    },
+    {
+      "file": "snow2-wind.png",
+      "bytes": 235847
+    },
+    {
+      "file": "snow2-home-v3.png",
+      "bytes": 50006
+    },
+    {
+      "file": "snow2-history-weather.png",
+      "bytes": 45137
+    },
+    {
+      "file": "snow2-home-v14.png",
+      "bytes": 68842
+    },
+    {
+      "file": "snow2-home-v28.png",
+      "bytes": 60103
+    },
+    {
+      "file": "snow2-axis-outdoor.png",
+      "bytes": 58033
+    },
+    {
+      "file": "snow2-home.png",
+      "bytes": 47003
+    },
+    {
+      "file": "snow2-spectrum.png",
+      "bytes": 274682
+    },
+    {
+      "file": "snow2-home-v29.png",
+      "bytes": 61270
+    },
+    {
+      "file": "snow2-home-v15.png",
+      "bytes": 69625
+    },
+    {
+      "file": "snow2-history-summary-top.png",
+      "bytes": 42238
+    },
+    {
+      "file": "snow2-home-v4.png",
+      "bytes": 48059
+    },
+    {
+      "file": "snow2-history-two-lines.png",
+      "bytes": 41167
+    },
+    {
+      "file": "snow2-matter-v1.png",
+      "bytes": 52093
+    },
+    {
+      "file": "snow2-screensaver-v9.png",
+      "bytes": 363381
+    },
+    {
+      "file": "snow2-home-v11.png",
+      "bytes": 66644
+    },
+    {
+      "file": "snow2-outdoor-v59.png",
+      "bytes": 58191
+    },
+    {
+      "file": "snow2-home-v10.png",
+      "bytes": 65066
+    },
+    {
+      "file": "snow2-screensaver-v8.png",
+      "bytes": 389499
+    },
+    {
+      "file": "snow2-home-v5.png",
+      "bytes": 46052
+    },
+    {
+      "file": "snow2-horizon-outdoor-row.png",
+      "bytes": 157910
+    },
+    {
+      "file": "snow2-home-v7.png",
+      "bytes": 48848
+    },
+    {
+      "file": "snow2-home-v12.png",
+      "bytes": 66222
+    },
+    {
+      "file": "snow2-home-v13.png",
+      "bytes": 66203
+    },
+    {
+      "file": "snow2-home-v6.png",
+      "bytes": 48625
+    },
+    {
+      "file": "snow2-home-v22.png",
+      "bytes": 61099
+    },
+    {
+      "file": "snow2-outdoor-v57.png",
+      "bytes": 59404
+    },
+    {
+      "file": "snow2-home-v23.png",
+      "bytes": 62204
+    },
+    {
+      "file": "snow2-screensaver-v7.png",
+      "bytes": 361274
+    },
+    {
+      "file": "snow2-home-v8.png",
+      "bytes": 49784
+    },
+    {
+      "file": "snow2-screensaver-v5.png",
+      "bytes": 384144
+    },
+    {
+      "file": "snow2-history-rated-range.png",
+      "bytes": 43625
+    },
+    {
+      "file": "snow2-home-v21.png",
+      "bytes": 61052
+    },
+    {
+      "file": "snow2-settings-v5.png",
+      "bytes": 57700
+    },
+    {
+      "file": "snow2-outdoor-v41.png",
+      "bytes": 56572
+    },
+    {
+      "file": "snow2-horizon-day.png",
+      "bytes": 198002
+    },
+    {
+      "file": "snow2-settings-pm-v1.png",
+      "bytes": 64688
+    },
+    {
+      "file": "snow2-outdoor-v54.png",
+      "bytes": 58198
+    },
+    {
+      "file": "snow2-outdoor-v40.png",
+      "bytes": 55729
+    },
+    {
+      "file": "snow2-settings-v4.png",
+      "bytes": 66772
+    },
+    {
+      "file": "snow2-home-v20.png",
+      "bytes": 60145
+    },
+    {
+      "file": "history-before-layout.png",
+      "bytes": 38094
+    },
+    {
+      "file": "snow2-screensaver-v4.png",
+      "bytes": 191452
+    },
+    {
+      "file": "snow2-horizon-outdoor-larger.png",
+      "bytes": 154939
+    },
+    {
+      "file": "snow2-home-v9.png",
+      "bytes": 50867
+    },
+    {
+      "file": "snow2-history-24.png",
+      "bytes": 38821
+    },
+    {
+      "file": "snow2-history-30.png",
+      "bytes": 37746
+    },
+    {
+      "file": "snow2-horizon-all-outdoor.png",
+      "bytes": 186035
+    },
+    {
+      "file": "snow2-flip.png",
+      "bytes": 128031
+    },
+    {
+      "file": "snow2-horizon-verified.png",
+      "bytes": 194202
+    },
+    {
+      "file": "snow2-history-ios.png",
+      "bytes": 46864
+    },
+    {
+      "file": "snow2-home-v18.png",
+      "bytes": 64139
+    },
+    {
+      "file": "snow2-home-v24.png",
+      "bytes": 64276
+    },
+    {
+      "file": "snow2-outdoor-v50.png",
+      "bytes": 59186
+    },
+    {
+      "file": "snow2-outdoor-v51.png",
+      "bytes": 60297
+    },
+    {
+      "file": "snow2-outdoor-v45.png",
+      "bytes": 57525
+    },
+    {
+      "file": "snow2-settings-v1.png",
+      "bytes": 56314
+    },
+    {
+      "file": "snow2-home-v25.png",
+      "bytes": 64301
+    },
+    {
+      "file": "snow2-home-v19.png",
+      "bytes": 64434
+    },
+    {
+      "file": "snow2-history-apple-range.png",
+      "bytes": 42167
+    },
+    {
+      "file": "snow2-home-v27.png",
+      "bytes": 61380
+    },
+    {
+      "file": "snow2-settings-v3.png",
+      "bytes": 61009
+    },
+    {
+      "file": "snow2-outdoor-v53.png",
+      "bytes": 58199
+    },
+    {
+      "file": "snow2-outdoor-v47.png",
+      "bytes": 57670
+    },
+    {
+      "file": "snow2-outdoor-v52.png",
+      "bytes": 58243
+    },
+    {
+      "file": "snow2-settings-v2.png",
+      "bytes": 57503
+    },
+    {
+      "file": "snow2-home-v26.png",
+      "bytes": 63401
+    },
+    {
+      "file": "snow2-screensaver-v2.png",
+      "bytes": 202158
+    },
+    {
+      "file": "snow2-outdoor-v3.png",
+      "bytes": 53628
+    },
+    {
+      "file": "snow2-horizon-title-left.png",
+      "bytes": 148950
+    },
+    {
+      "file": "snow2-outdoor-v35.png",
+      "bytes": 45780
+    },
+    {
+      "file": "snow2-outdoor-v21.png",
+      "bytes": 57066
+    },
+    {
+      "file": "snow2-indoor-v58.png",
+      "bytes": 64762
+    },
+    {
+      "file": "snow2-indoor-v59.png",
+      "bytes": 64765
+    },
+    {
+      "file": "snow2-outdoor-v20.png",
+      "bytes": 59179
+    },
+    {
+      "file": "snow2-outdoor-v34.png",
+      "bytes": 48099
+    },
+    {
+      "file": "snow2-outdoor-v2.png",
+      "bytes": 53953
+    },
+    {
+      "file": "snow2-history-layout.png",
+      "bytes": 38969
+    },
+    {
+      "file": "snow2-outdoor-v22.png",
+      "bytes": 57156
+    },
+    {
+      "file": "snow2-outdoor-v36.png",
+      "bytes": 45959
+    },
+    {
+      "file": "snow2-screensaver.png",
+      "bytes": 117170
+    },
+    {
+      "file": "snow2-outdoor-v37.png",
+      "bytes": 46114
+    },
+    {
+      "file": "snow2-outdoor-v23.png",
+      "bytes": 56925
+    },
+    {
+      "file": "snow2-horizon-inland.png",
+      "bytes": 155897
+    },
+    {
+      "file": "snow2-outdoor-switch-humidity.png",
+      "bytes": 59550
+    },
+    {
+      "file": "snow2-outdoor-v1.png",
+      "bytes": 41867
+    },
+    {
+      "file": "snow2-outdoor-humidity-weather.png",
+      "bytes": 60330
+    },
+    {
+      "file": "snow2-outdoor-v5.png",
+      "bytes": 58457
+    },
+    {
+      "file": "snow2-horizon-zones.png",
+      "bytes": 162734
+    },
+    {
+      "file": "snow2-outdoor-v27.png",
+      "bytes": 47586
+    },
+    {
+      "file": "snow2-outdoor-v33.png",
+      "bytes": 48028
+    },
+    {
+      "file": "snow2-history-autoaxis.png",
+      "bytes": 43894
+    },
+    {
+      "file": "snow2-outdoor-v32.png",
+      "bytes": 48063
+    },
+    {
+      "file": "snow2-outdoor-v26.png",
+      "bytes": 47586
+    },
+    {
+      "file": "snow2-outdoor-v4.png",
+      "bytes": 60195
+    },
+    {
+      "file": "snow2-screensaver-v24.png",
+      "bytes": 435322
+    },
+    {
+      "file": "snow2-outdoor-switch-pm25.png",
+      "bytes": 55528
+    },
+    {
+      "file": "snow2-outdoor-v6.png",
+      "bytes": 57863
+    },
+    {
+      "file": "snow2-outdoor-v18.png",
+      "bytes": 57760
+    },
+    {
+      "file": "snow2-outdoor-v30.png",
+      "bytes": 47305
+    },
+    {
+      "file": "snow2-outdoor-v24.png",
+      "bytes": 57149
+    },
+    {
+      "file": "snow2-indoor-v49.png",
+      "bytes": 61324
+    },
+    {
+      "file": "snow2-indoor-v48.png",
+      "bytes": 61216
+    },
+    {
+      "file": "snow2-outdoor-v25.png",
+      "bytes": 51193
+    },
+    {
+      "file": "snow2-outdoor-v31.png",
+      "bytes": 47290
+    },
+    {
+      "file": "snow2-outdoor-v19.png",
+      "bytes": 59711
+    },
+    {
+      "file": "snow2-history-summary.png",
+      "bytes": 42681
+    },
+    {
+      "file": "snow2-outdoor-v7.png",
+      "bytes": 60318
+    },
+    {
+      "file": "weather-options/options.png",
+      "bytes": 135487
+    },
+    {
+      "file": "history-options/comparison.png",
+      "bytes": 166873
+    },
+    {
+      "file": "ui-guide/images/card.png",
+      "bytes": 6944
+    },
+    {
+      "file": "ui-guide/images/status.png",
+      "bytes": 2763
+    },
+    {
+      "file": "ui-guide/images/primary.png",
+      "bytes": 20005
+    },
+    {
+      "file": "ui-guide/images/outdoor.png",
+      "bytes": 57392
+    },
+    {
+      "file": "ui-guide/images/indoor.png",
+      "bytes": 61957
+    },
+    {
+      "file": "ui-guide/images/units.png",
+      "bytes": 25533
+    },
+    {
+      "file": "ui-guide/images/rating.png",
+      "bytes": 53012
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/sky/cloud-wisp.svg",
+      "bytes": 737
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/sky/cloud-bank.svg",
+      "bytes": 1111
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/sky/cloud-wisp.svg",
+      "bytes": 737
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/sky/cloud-bank.svg",
+      "bytes": 1111
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/matter-source.png",
+      "bytes": 4107
+    },
+    {
+      "file": "icon-options/chart-line.svg",
+      "bytes": 281
+    },
+    {
+      "file": "icon-options/upright-options.png",
+      "bytes": 70901
+    },
+    {
+      "file": "icon-options/chart-histogram.svg",
+      "bytes": 550
+    },
+    {
+      "file": "icon-options/chart-spline.svg",
+      "bytes": 312
+    },
+    {
+      "file": "icon-options/square-chart-gantt.svg",
+      "bytes": 330
+    },
+    {
+      "file": "icon-options/rotate-ccw-clock.svg",
+      "bytes": 324
+    },
+    {
+      "file": "icon-options/chart-bar.svg",
+      "bytes": 694
+    },
+    {
+      "file": "icon-options/chart-column.svg",
+      "bytes": 320
+    },
+    {
+      "file": "icon-options/options.png",
+      "bytes": 72966
+    },
+    {
+      "file": "icon-options/rating/sliders-horizontal.svg",
+      "bytes": 422
+    },
+    {
+      "file": "icon-options/rating/book-open.svg",
+      "bytes": 387
+    },
+    {
+      "file": "icon-options/rating/list-ordered.svg",
+      "bytes": 400
+    },
+    {
+      "file": "icon-options/rating/gauge.svg",
+      "bytes": 278
+    },
+    {
+      "file": "icon-options/rating/options.png",
+      "bytes": 135687
+    },
+    {
+      "file": "assets/weather/sky/cloud-wisp.svg",
+      "bytes": 737
+    },
+    {
+      "file": "assets/weather/sky/cloud-bank.svg",
+      "bytes": 1111
+    },
+    {
+      "file": "ui-guide/images/product/orbit.png",
+      "bytes": 354088
+    },
+    {
+      "file": "ui-guide/images/product/settings.png",
+      "bytes": 354088
+    },
+    {
+      "file": "ui-guide/images/product/horizon.png",
+      "bytes": 354088
+    },
+    {
+      "file": "ui-guide/images/product/flip.png",
+      "bytes": 354088
+    },
+    {
+      "file": "ui-guide/images/product/outdoor.png",
+      "bytes": 354088
+    },
+    {
+      "file": "ui-guide/images/product/indoor.png",
+      "bytes": 354088
+    },
+    {
+      "file": "ui-guide/images/settings-system.png",
+      "bytes": 33905
+    },
+    {
+      "file": "ui-guide/images/settings.png",
+      "bytes": 55505
+    },
+    {
+      "file": "ui-guide/images/settings-sensor.png",
+      "bytes": 34686
+    },
+    {
+      "file": "ui-guide/images/reading-insight.png",
+      "bytes": 59657
+    },
+    {
+      "file": "ui-guide/images/settings-region.png",
+      "bytes": 18713
+    },
+    {
+      "file": "ui-guide/images/settings-developer.png",
+      "bytes": 29501
+    },
+    {
+      "file": "ui-guide/images/settings-alert.png",
+      "bytes": 28098
+    },
+    {
+      "file": "ui-guide/images/settings-language-units.png",
+      "bytes": 25533
+    },
+    {
+      "file": "ui-guide/images/settings-rating.png",
+      "bytes": 56483
+    },
+    {
+      "file": "ui-guide/images/settings-sound.png",
+      "bytes": 18860
+    },
+    {
+      "file": "ui-guide/images/settings-matter.png",
+      "bytes": 45230
+    },
+    {
+      "file": "ui-guide/images/settings-apps-link.png",
+      "bytes": 23025
+    },
+    {
+      "file": "ui-guide/images/settings-wifi.png",
+      "bytes": 43391
+    },
+    {
+      "file": "ui-guide/images/settings-apps.png",
+      "bytes": 23527
+    },
+    {
+      "file": "ui-guide/images/settings-display.png",
+      "bytes": 33085
+    },
+    {
+      "file": "ui-guide/images/orbit.png",
+      "bytes": 402225
+    }
+  ],
+  "reclaimedBytes": 16009156,
+  "runtimeTemplateNamespaces": [
+    "assets/weather/fill/",
+    "assets/weather/sky/"
+  ],
+  "referenced": [
+    {
+      "file": "weather-options/C-cloudy-1-day.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/B-rain.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/C-clear-day.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/B-partly-cloudy-day.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/B-clear-day.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/A-clear-day.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/A-partly-cloudy-day.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/C-rainy-2.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "weather-options/A-rain.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/svg/clear-night.svg",
+      "referenceCount": 6,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/svg/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-0-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-3-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-8-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/clock-frame.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-panel.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-5-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-2-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-0.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-2-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-9-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-1.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-3.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-0-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-2.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-6.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/flip-reference-night.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-1-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-7.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-5.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/weather-clear-day.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/colon.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-7-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-4.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-8-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/background.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-9.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-9-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-8.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-4-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-4-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/weather-clear-night.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-5-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-1-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-7-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/clock-reference-1234.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-6-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/flip-reference-day.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-3-bottom.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/flip-handoff/assets/png/digit-6-top.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/orbit.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-system.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-overview.png",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/co2-confirm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-sensor.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/horizon.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/reading-insight.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-region.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/co2-running.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-developer.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-alert.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-language-units.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/flip.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-rating.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/clock.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-sound.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/co2-complete.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/co2-prepare.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-matter.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-apps-link.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-wifi.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/setting.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-apps.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/settings-display.png",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/product/orbit.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/product/settings.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/product/horizon.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/product/flip.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/product/outdoor.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/product/indoor.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/data-pages/indoor-co2-30.png",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/data-pages/indoor-co2-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/data-pages/outdoor-temperature-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/data-pages/outdoor-temperature-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/images/device/snow2.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/pairing/matter-demo.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/branding/qingping-favicon.svg",
+      "referenceCount": 14,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/branding/qingping-icon-192.png",
+      "referenceCount": 11,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/branding/qingping-logo.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/icons/matter.png",
+      "referenceCount": 15,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/sky/cloud-field.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/sky/day-clouds.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/clear-night.svg",
+      "referenceCount": 6,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/thunderstorms-rain.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/snow.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/partly-cloudy-night.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/fog.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/rain.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/prototype/assets/weather/fill/partly-cloudy-day.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-home/docs/indoor-co2-redlines.svg",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/docs/indoor-co2-24-redlines.svg",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/docs/outdoor-temperature-redlines.svg",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/docs/indoor-co2-30-redlines.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pollen.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-co-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-noise-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-noise.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-humidity-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-noise-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-noise-30.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-uv.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-temperature-24-selected.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pollen-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-so2-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm10-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-hcho-30.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-hcho-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/settings-overview.png",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-co.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pollen-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm10-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm10-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-temperature-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm25-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm10.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-uv-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm10-30.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm10-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-so2-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-o3-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm25.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-temperature-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-humidity-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-co2-30.png",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-co2-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-humidity-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-so2-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-co2-30-selected.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm25.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-so2.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-no2-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-temperature-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-temperature-30.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-humidity.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-hcho-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-temperature.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-temperature-7-selected.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm10.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-humidity-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-humidity-30.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-hcho.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-co2-24-selected.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-no2-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-temperature-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-co-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm25-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-o3-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-no2.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm25-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm25-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-pm25-30.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-uv-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-o3-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-humidity-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-no2-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-uv-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pollen-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-temperature.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-humidity.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-co2.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm25-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/indoor-co2-insight.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-o3.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-temperature-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-pm10-24.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/screens/outdoor-co-7.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/outdoor-trend.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/indoor-trend.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/indoor-primary.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/indoor-card.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/status.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/outdoor-primary.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/components/outdoor-card.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-clear-day.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-fog.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-thunderstorms-rain.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-rain.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/apps.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/wifi_connection.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/wifi.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-partly-cloudy-night.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/gear.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/back.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/rating.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-snow.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/location.svg",
+      "referenceCount": 8,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-clear-night.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/svg/weather-partly-cloudy-day.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_apps_2x.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_snow_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_fog_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_back.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_partly_cloudy_day_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_thunderstorms_rain_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_thunderstorms_rain_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_fog_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_gear_2x.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_partly_cloudy_day_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_wifi_connection_2x.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_snow_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_partly_cloudy_night_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_back_2x.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_location.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_clear_night_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_rain_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_rating.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_clear_day_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_wifi.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_matter.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_gear.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_clear_day_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_clear_night_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_rain_26.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_rating_2x.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_apps.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_wifi_connection.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/icon_wifi_2x.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-home/assets/png/weather_partly_cloudy_night_40.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/pairing/matter-demo.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/branding/qingping-favicon.svg",
+      "referenceCount": 14,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/branding/qingping-icon-192.png",
+      "referenceCount": 11,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/branding/qingping-logo.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/icons/matter.png",
+      "referenceCount": 15,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/sky/cloud-field.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/sky/day-clouds.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/clear-night.svg",
+      "referenceCount": 6,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/thunderstorms-rain.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/snow.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/partly-cloudy-night.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/fog.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/rain.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/prototype/assets/weather/fill/partly-cloudy-day.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/matter-services.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/apps-code.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi.png",
+      "referenceCount": 8,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/compensation-edit.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-manual.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/region-city.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-noise.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/factory-reset-confirm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-co2.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/apps-mijia.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/choose-screenSaverStart.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-dndFrom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/region.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-compensation-metric.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-nightFrom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-pm-china.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-pmFrom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-pm-usa.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-pm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/apps.png",
+      "referenceCount": 8,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/apps-link.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/compensation-populated.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi-current.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/co2-confirm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alert-populated.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-co2.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rule-edit-confirm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/language-units-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/system-update.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/region-manual-city.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-pm10.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi-join.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-noise.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-pm-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-dndTo.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/developer-mqtt.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/choose-powerOff.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-compensation-metric-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alert-new-rule.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/overview.png",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alert-rule-metric.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alarm-edit.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alert.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound-alarm-ring.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-date.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/home.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/system-about.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/region-time.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/co2-running.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound-alarm-repeat.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-humidity.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-compensation-edit.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/display-saver.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-temperature.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/system.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-pmTo.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/choose-screenSaverStart-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/developer.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-nightTo.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alarm-edit-confirm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/matter.png",
+      "referenceCount": 15,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound-edit-alarm-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/region-auto-city.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-hcho.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-compensation.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/display.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/home-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-co2.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/region-time-auto.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-humidity.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/co2-complete.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/language-units.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/matter-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi-disconnected.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-pm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/compensation-edit-confirm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-hcho.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi-other.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sensor-pm-scheduled.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rule-edit.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/edit-time.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/display-off.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/wifi-disabled.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/display-night.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alert-dnd.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating.png",
+      "referenceCount": 9,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/choose-batteryOff.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound-populated.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/choose-timezone.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound-alarm-ring-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/sound-edit-alarm.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/alert-rule-metric-bottom.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/rating-thermal.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/display-manual.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/screens/comp-pm25.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/system.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/sound.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/chevron.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/sensor.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/reset.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/home.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/alert.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/sliders.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/qingping_entry.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/power.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/droplet.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/lock.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/apps.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/volume.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/particles.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/thermometer.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/update.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/region.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/battery.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/flask.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/wifi.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/gear.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/back.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/rating.svg",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/language_units.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/trash.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/clock.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/apps_link.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/location.svg",
+      "referenceCount": 8,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/calendar.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/display.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/upload.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/matter.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/brightness.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/alarm.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/developer.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/svg/moon.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/gear.png",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/wifi.png",
+      "referenceCount": 8,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/flask.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/particles.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/region.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/battery.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/update.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/thermometer.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/volume.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/apps.png",
+      "referenceCount": 8,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/droplet.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/lock.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/power.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/qingping_entry.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/alert.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/sliders.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/home.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/reset.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/sensor.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/chevron.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/sound.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/system.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/developer.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/moon.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/alarm.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/brightness.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/matter.png",
+      "referenceCount": 15,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/upload.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/display.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/calendar.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/apps_link.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/location.png",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/clock.png",
+      "referenceCount": 4,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/trash.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/rating.png",
+      "referenceCount": 9,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/language_units.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/lvgl-settings/assets/png/back.png",
+      "referenceCount": 7,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/svg/indoor-orbit-template.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/svg/rating-arcs-template.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/svg/outdoor-planet-glow.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/svg/indoor-planet-glow.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/svg/outer-ticks-template.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/svg/orbit-static-rings.svg",
+      "referenceCount": 1,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/glow-aura.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/glow-corona.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/background-dawn.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/indoor-planet-glow.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/background-dusk.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/background-night.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/orbit-reference-night.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/outdoor-planet-glow.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/rating-arcs-template.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/indoor-orbit-template.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/background-noon.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/orbit-static-rings.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/glow-ambient.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/outer-ticks-template.png",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "ui-guide/orbit-handoff/assets/png/orbit-reference-noon.png",
+      "referenceCount": 2,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/pairing/matter-demo.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/branding/qingping-favicon.svg",
+      "referenceCount": 14,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/branding/qingping-icon-192.png",
+      "referenceCount": 11,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/branding/qingping-logo.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/icons/matter.png",
+      "referenceCount": 15,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/weather/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/weather/sky/cloud-field.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/weather/sky/day-clouds.svg",
+      "referenceCount": 3,
+      "runtimeTemplate": false
+    },
+    {
+      "file": "assets/weather/fill/clear-night.svg",
+      "referenceCount": 6,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/thunderstorms-rain.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/snow.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/partly-cloudy-night.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/fog.svg",
+      "referenceCount": 4,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/clear-day.svg",
+      "referenceCount": 13,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/rain.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": true
+    },
+    {
+      "file": "assets/weather/fill/partly-cloudy-day.svg",
+      "referenceCount": 5,
+      "runtimeTemplate": true
+    }
+  ],
+  "deletedImages": 193,
+  "auditedOn": "2026-11-15",
+  "homeScreensUpdated": 73,
+  "settingsScreensUpdated": 99,
+  "remainingUnreferencedImages": 0,
+  "backupLocation": "/tmp/snow2-before-asset-audit.zip"
+}

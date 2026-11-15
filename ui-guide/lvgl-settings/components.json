@@ -1,0 +1,26 @@
+[
+  {
+    "id": "selection",
+    "file": "components/selection.png",
+    "usage": "visual-reference",
+    "source": "current-settings-prototype"
+  },
+  {
+    "id": "switch",
+    "file": "components/switch.png",
+    "usage": "visual-reference",
+    "source": "current-settings-prototype"
+  },
+  {
+    "id": "slider",
+    "file": "components/slider.png",
+    "usage": "visual-reference",
+    "source": "current-settings-prototype"
+  },
+  {
+    "id": "confirmation",
+    "file": "components/confirmation.png",
+    "usage": "visual-reference",
+    "source": "current-settings-prototype"
+  }
+]

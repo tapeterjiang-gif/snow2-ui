@@ -1,0 +1,47 @@
+{
+  "readings": {
+    "indoor": {
+      "radius": 139,
+      "periodSeconds": 120,
+      "direction": "clockwise",
+      "count": 7
+    },
+    "outdoor": {
+      "radius": 294,
+      "periodSeconds": 360,
+      "direction": "counterclockwise",
+      "count": 10
+    }
+  },
+  "planets": {
+    "indoor": {
+      "radius": 195,
+      "periodSeconds": 11,
+      "direction": "counterclockwise",
+      "headRadius": 3.8,
+      "whiteCoreRadius": 1.3
+    },
+    "outdoor": {
+      "radius": 233,
+      "periodSeconds": 32,
+      "direction": "clockwise",
+      "headRadius": 2.5
+    }
+  },
+  "ratingArcs": {
+    "radius": 208,
+    "count": 3,
+    "arcDegrees": 42,
+    "periodSeconds": 52,
+    "direction": "counterclockwise"
+  },
+  "tide": {
+    "periodSeconds": 18,
+    "minAmplitudePixels": 3,
+    "maxAmplitudePixels": 10,
+    "phase": "inner and outer opposite"
+  },
+  "encounterSeconds": 1.6,
+  "sameMetricMatchSeconds": 4,
+  "outdoorUpdateSeconds": 600
+}

@@ -1,0 +1,335 @@
+[
+  {
+    "name": "rating",
+    "file": "assets/png/rating.png",
+    "symbol": "snow_settings_rating",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/rating.svg"
+  },
+  {
+    "name": "wifi",
+    "file": "assets/png/wifi.png",
+    "symbol": "snow_settings_wifi",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/wifi.svg"
+  },
+  {
+    "name": "apps",
+    "file": "assets/png/apps.png",
+    "symbol": "snow_settings_apps",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/apps.svg"
+  },
+  {
+    "name": "display",
+    "file": "assets/png/display.png",
+    "symbol": "snow_settings_display",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/display.svg"
+  },
+  {
+    "name": "sound",
+    "file": "assets/png/sound.png",
+    "symbol": "snow_settings_sound",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/sound.svg"
+  },
+  {
+    "name": "sensor",
+    "file": "assets/png/sensor.png",
+    "symbol": "snow_settings_sensor",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/sensor.svg"
+  },
+  {
+    "name": "alert",
+    "file": "assets/png/alert.png",
+    "symbol": "snow_settings_alert",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/alert.svg"
+  },
+  {
+    "name": "region",
+    "file": "assets/png/region.png",
+    "symbol": "snow_settings_region",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/region.svg"
+  },
+  {
+    "name": "system",
+    "file": "assets/png/system.png",
+    "symbol": "snow_settings_system",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/system.svg"
+  },
+  {
+    "name": "back",
+    "file": "assets/png/back.png",
+    "symbol": "snow_settings_back",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/back.svg"
+  },
+  {
+    "name": "chevron",
+    "file": "assets/png/chevron.png",
+    "symbol": "snow_settings_chevron",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/chevron.svg"
+  },
+  {
+    "name": "lock",
+    "file": "assets/png/lock.png",
+    "symbol": "snow_settings_lock",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/lock.svg"
+  },
+  {
+    "name": "matter",
+    "file": "assets/png/matter.png",
+    "symbol": "snow_settings_matter",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/matter.svg"
+  },
+  {
+    "name": "apps_link",
+    "file": "assets/png/apps_link.png",
+    "symbol": "snow_settings_apps_link",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/apps_link.svg"
+  },
+  {
+    "name": "language_units",
+    "file": "assets/png/language_units.png",
+    "symbol": "snow_settings_language_units",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/language_units.svg"
+  },
+  {
+    "name": "gear",
+    "file": "assets/png/gear.png",
+    "symbol": "snow_settings_gear",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/gear.svg"
+  },
+  {
+    "name": "developer",
+    "file": "assets/png/developer.png",
+    "symbol": "snow_settings_developer",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/developer.svg"
+  },
+  {
+    "name": "upload",
+    "file": "assets/png/upload.png",
+    "symbol": "snow_settings_upload",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/upload.svg"
+  },
+  {
+    "name": "trash",
+    "file": "assets/png/trash.png",
+    "symbol": "snow_settings_trash",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/trash.svg"
+  },
+  {
+    "name": "clock",
+    "file": "assets/png/clock.png",
+    "symbol": "snow_settings_clock",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/clock.svg"
+  },
+  {
+    "name": "calendar",
+    "file": "assets/png/calendar.png",
+    "symbol": "snow_settings_calendar",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/calendar.svg"
+  },
+  {
+    "name": "thermometer",
+    "file": "assets/png/thermometer.png",
+    "symbol": "snow_settings_thermometer",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/thermometer.svg"
+  },
+  {
+    "name": "droplet",
+    "file": "assets/png/droplet.png",
+    "symbol": "snow_settings_droplet",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/droplet.svg"
+  },
+  {
+    "name": "particles",
+    "file": "assets/png/particles.png",
+    "symbol": "snow_settings_particles",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/particles.svg"
+  },
+  {
+    "name": "flask",
+    "file": "assets/png/flask.png",
+    "symbol": "snow_settings_flask",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/flask.svg"
+  },
+  {
+    "name": "volume",
+    "file": "assets/png/volume.png",
+    "symbol": "snow_settings_volume",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/volume.svg"
+  },
+  {
+    "name": "brightness",
+    "file": "assets/png/brightness.png",
+    "symbol": "snow_settings_brightness",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/brightness.svg"
+  },
+  {
+    "name": "moon",
+    "file": "assets/png/moon.png",
+    "symbol": "snow_settings_moon",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/moon.svg"
+  },
+  {
+    "name": "battery",
+    "file": "assets/png/battery.png",
+    "symbol": "snow_settings_battery",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/battery.svg"
+  },
+  {
+    "name": "location",
+    "file": "assets/png/location.png",
+    "symbol": "snow_settings_location",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/location.svg"
+  },
+  {
+    "name": "update",
+    "file": "assets/png/update.png",
+    "symbol": "snow_settings_update",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/update.svg"
+  },
+  {
+    "name": "reset",
+    "file": "assets/png/reset.png",
+    "symbol": "snow_settings_reset",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/reset.svg"
+  },
+  {
+    "name": "alarm",
+    "file": "assets/png/alarm.png",
+    "symbol": "snow_settings_alarm",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/alarm.svg"
+  },
+  {
+    "name": "power",
+    "file": "assets/png/power.png",
+    "symbol": "snow_settings_power",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/power.svg"
+  },
+  {
+    "name": "home",
+    "file": "assets/png/home.png",
+    "symbol": "snow_settings_home",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/home.svg"
+  },
+  {
+    "name": "sliders",
+    "file": "assets/png/sliders.png",
+    "symbol": "snow_settings_sliders",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704,
+    "svg": "assets/svg/sliders.svg"
+  },
+  {
+    "name": "qingping_entry",
+    "file": "assets/png/qingping_entry.png",
+    "symbol": "snow_settings_qingping_entry",
+    "width": 137,
+    "height": 137,
+    "bytes": 75076,
+    "svg": "assets/svg/qingping_entry.svg"
+  }
+]

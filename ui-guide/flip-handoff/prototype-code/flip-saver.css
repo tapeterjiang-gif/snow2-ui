@@ -1,0 +1,103 @@
+#flip-saver{position:absolute;inset:0;z-index:75;overflow:hidden;container-type:inline-size;background:#090a0c;color:#e9e8e3;outline:none;cursor:pointer;font-family:Arial,'PingFang SC',sans-serif}#flip-saver[hidden]{display:none}.flip-ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -30%,#9d8d6b18,transparent 65%)}#flip-saver .flip-heading{position:absolute;top:5.6cqw;left:5.6cqw;right:5.6cqw;display:flex;justify-content:space-between;align-items:center;margin:0;padding:0;width:auto;font-size:2cqw;color:#92928d;letter-spacing:.12cqw}.flip-brand{font-size:1.7cqw;letter-spacing:.35cqw;color:#626463}.flip-brand b{font-weight:400;color:#a5aaa5}.flip-clock{position:absolute;top:15cqw;left:5cqw;right:5cqw;display:grid;grid-template-columns:1fr 1fr 3.4cqw 1fr 1fr;gap:1cqw;height:28cqw;perspective:140cqw}.flip-digit{position:relative;min-width:0;height:100%;perspective:90cqw;filter:drop-shadow(0 1.3cqw 1.4cqw #0009);font-family:'Roboto Condensed',Arial,sans-serif;font-weight:500}.flip-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(#25272a,#202225);backface-visibility:hidden}.flip-half>span{position:absolute;left:0;width:100%;height:28cqw;display:flex;justify-content:center;align-items:center;font-size:26cqw;line-height:28cqw;letter-spacing:-.8cqw;padding-right:.8cqw;box-sizing:border-box}.flip-top{top:0;border-radius:1.5cqw 1.5cqw 0 0;border-top:1px solid #ffffff12}.flip-top>span{top:0}.flip-bottom{bottom:0;border-radius:0 0 1.5cqw 1.5cqw;background:linear-gradient(#191b1e,#242629)}.flip-bottom>span{bottom:0}.flip-digit>i{position:absolute;left:0;right:0;top:50%;height:2px;background:#08090b;z-index:5;box-shadow:0 1px #ffffff08}.flip-colon{display:flex;flex-direction:column;gap:5cqw;align-items:center;justify-content:center}.flip-colon i{height:1.1cqw;width:1.1cqw;border-radius:50%;background:#6d716f}.flip-leaf{z-index:4}.flip-leaf-old{top:0;transform-origin:bottom;animation:flip-away .4s ease-in forwards;border-radius:1.5cqw 1.5cqw 0 0}.flip-leaf-old>span{top:0}.flip-leaf-new{bottom:0;transform-origin:top;transform:rotateX(90deg);animation:flip-in .42s .4s ease-out forwards;background:linear-gradient(#191b1e,#242629);border-radius:0 0 1.5cqw 1.5cqw}.flip-leaf-new>span{bottom:0}@keyframes flip-away{to{transform:rotateX(-90deg);filter:brightness(.45)}}@keyframes flip-in{from{transform:rotateX(90deg);filter:brightness(.5)}to{transform:rotateX(0);filter:brightness(1)}}.flip-time-footer{position:absolute;top:46cqw;left:5.6cqw;right:5.6cqw;display:flex;align-items:center;gap:1.5cqw;color:#656964;font-size:1.7cqw;letter-spacing:.12cqw}.flip-seconds{height:2px;flex:1;margin-left:5cqw;background:#242725}.flip-seconds i{display:block;width:100%;height:100%;transform:scaleX(var(--progress));transform-origin:left;background:#7c8d80;transition:transform .6s linear}.flip-second-number{font-variant-numeric:tabular-nums;font-size:1.8cqw;width:2.5cqw}.flip-indoor{position:absolute;top:53.5cqw;left:5.6cqw;right:5.6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:3.6cqw 3.4cqw}.flip-metric{position:relative;min-width:0;padding-bottom:1.5cqw}.flip-metric-heading{display:flex;align-items:center;justify-content:space-between;gap:.5cqw;font-size:1.9cqw;color:#939791;white-space:nowrap}.flip-metric-heading small{font-size:1.35cqw;color:var(--tone)}.flip-metric-value{display:flex;align-items:baseline;gap:.7cqw;white-space:nowrap;margin-top:.6cqw}.flip-metric-value strong{font-family:'Roboto Condensed',Arial,sans-serif;font-size:6cqw;font-weight:500;letter-spacing:-.12cqw;line-height:1.12}.flip-metric-value>span{font-size:1.9cqw;color:#858b85}.flip-metric-value em{font-size:3.6cqw;color:#5a605b;font-style:normal;margin:0 .5cqw}.flip-status{position:absolute;bottom:0;left:0;width:2.4cqw;height:2px;border-radius:2px;background:var(--tone);opacity:.75}.flip-outdoor{position:absolute;left:5.6cqw;right:5.6cqw;bottom:4.3cqw;display:flex;align-items:center;border-top:1px solid #ffffff0d;padding-top:2.4cqw;gap:1.4cqw}.flip-outdoor img{width:7cqw;height:7cqw}.flip-location{font-size:1.8cqw;color:#9b9f99}.flip-location small{display:block;margin-top:.7cqw;font-size:1.4cqw;color:#5d655f}.flip-outdoor-value{margin-left:auto;font-family:'Roboto Condensed',Arial,sans-serif;font-size:4.5cqw;color:#bcc2bb}.flip-outdoor-value span{font:400 1.8cqw Arial,sans-serif;margin-left:.4cqw;color:#8c958c}.flip-outdoor-value i{font-size:2.8cqw;color:#4c574e;font-style:normal;margin:0 1.6cqw}@media(prefers-reduced-motion:reduce){.flip-seconds i{transition:none}.flip-leaf{animation:none}}
+
+
+/* Shared alignment and restrained material treatment. */
+#flip-saver{background:#090b0d;--edge:5cqw}
+.flip-ambient{background:radial-gradient(ellipse at 50% 28%,#738a7310,transparent 68%)}
+#flip-saver .flip-outdoor-single{position:absolute;top:5.4cqw;left:var(--edge);right:var(--edge);bottom:auto;display:grid;grid-template-columns:2fr .85fr 1.5fr 1fr;gap:2.2cqw;padding:0 0 3.3cqw;border-top:0;border-bottom:1px solid #ffffff0d;align-items:start}
+.flip-outdoor-single>div{min-width:0;position:relative}
+.flip-outdoor-single label{display:block;font-size:1.85cqw;line-height:1.4;color:#929b95;margin-bottom:1cqw;white-space:nowrap}
+.flip-outdoor-single>div>div{display:flex;align-items:baseline;gap:.5cqw;white-space:nowrap;height:5.4cqw}
+.flip-outdoor-single strong{font:500 4.7cqw/1.15 'Roboto Condensed',Arial,sans-serif;color:#cbd1ca}
+.flip-outdoor-single small{font-size:1.65cqw;color:#8c978e}
+.flip-outdoor-single em{font-style:normal;font-size:2.8cqw;color:#626e65;margin:0 .45cqw}
+.flip-outdoor-climate{padding-left:5.7cqw}
+#flip-saver .flip-climate-icon{position:absolute;left:-.6cqw;top:2.2cqw;width:6cqw;height:6cqw;object-fit:contain}
+.flip-outdoor-item>div{padding-left:1.5cqw}
+.flip-outdoor-item>i{position:absolute;left:0;width:.4cqw;height:3.6cqw;top:3.8cqw;background:var(--tone);border-radius:.3cqw;opacity:.85}
+#flip-saver .flip-clock{left:var(--edge);right:var(--edge);top:22cqw;height:30cqw;gap:1.1cqw;grid-template-columns:1fr 1fr 3cqw 1fr 1fr}
+.flip-digit{filter:drop-shadow(0 1cqw 1.5cqw #0006)}
+.flip-half{background:linear-gradient(155deg,#2b2e30,#222528)}
+.flip-bottom,.flip-leaf-new{background:linear-gradient(#1e2124,#26292c)}
+.flip-half>span{height:30cqw;line-height:30cqw;font-size:27cqw;letter-spacing:-.7cqw;padding-right:.7cqw;color:#eeeee8}
+.flip-top,.flip-leaf-old{border-radius:1.4cqw 1.4cqw 0 0}
+.flip-bottom,.flip-leaf-new{border-radius:0 0 1.4cqw 1.4cqw}
+.flip-digit>i{height:1px;background:#07090b;box-shadow:0 1px #ffffff08}
+.flip-colon{gap:5.2cqw}.flip-colon i{height:.8cqw;width:.8cqw;background:#808b81}
+#flip-saver .flip-time-footer{top:56.5cqw;left:var(--edge);right:var(--edge);font-size:1.7cqw;color:#77847a;letter-spacing:.15cqw;gap:1.8cqw}
+.flip-seconds{height:1px;margin-left:1cqw;background:#242d27}.flip-seconds i{background:#627b69}.flip-second-number{font-size:1.7cqw;color:#77847a}
+#flip-saver .flip-indoor{top:64cqw;left:var(--edge);right:var(--edge);grid-template-columns:repeat(3,minmax(0,1fr));gap:5cqw 3.7cqw}
+.flip-metric{position:relative;padding:0 0 0 2cqw;min-width:0}
+.flip-metric-heading{justify-content:space-between;align-items:center;gap:.7cqw;font-size:1.95cqw;line-height:1.5;color:#a0aaa2;white-space:nowrap}
+.flip-metric-heading small{font-size:1.45cqw;line-height:1.6;padding:.1cqw .65cqw;border-radius:.7cqw;background:color-mix(in srgb,var(--tone) 10%,transparent);color:color-mix(in srgb,var(--tone) 78%,#b5beb5)}
+.flip-metric-value{display:flex;align-items:baseline;gap:.8cqw;margin-top:1.2cqw;height:8cqw}
+.flip-metric-value strong{font:500 7cqw/1.1 'Roboto Condensed',Arial,sans-serif;letter-spacing:-.15cqw;color:#e3e8e1}
+.flip-metric-value>span{font-size:2cqw;color:#929e94}
+.flip-metric-value em{font-style:normal;font-size:4cqw;color:#68766b;margin:0 .5cqw}
+.flip-status{position:absolute;left:0;bottom:auto;top:4.2cqw;height:5.4cqw;width:.5cqw;border-radius:.35cqw;background:var(--tone);opacity:.9}
+
+/* Weather artwork spans the adjacent caption and value. */
+#flip-saver .flip-outdoor-single{grid-template-columns:2.12fr .85fr 1.5fr 1fr;gap:1.8cqw}
+.flip-outdoor-climate{padding-left:7.4cqw}
+#flip-saver .flip-climate-icon{left:-1cqw;top:-1cqw;width:8.8cqw;height:10.2cqw;object-fit:contain}
+#flip-saver .flip-outdoor-single{grid-template-columns:2.24fr .85fr 1.5fr 1fr}
+.flip-outdoor-climate{padding-left:8.5cqw}
+/* Final spacing pass: tighter clock-to-readout transition. */
+#flip-saver .flip-outdoor-single{top:5.5cqw;padding-bottom:3.1cqw;grid-template-columns:2.24fr .85fr 1.5fr 1fr}
+#flip-saver .flip-clock{top:21.5cqw;height:32cqw;gap:1.1cqw}
+.flip-half>span{height:32cqw;line-height:32cqw;font-size:28cqw}
+.flip-half{background:linear-gradient(145deg,#2b2e31 0%,#24272a 80%)}
+.flip-bottom,.flip-leaf-new{background:linear-gradient(#202326,#272a2d)}
+#flip-saver .flip-indoor{top:61.5cqw;row-gap:5.8cqw;column-gap:3.7cqw}
+.flip-metric-heading{font-size:2.05cqw}
+.flip-metric-heading small{min-width:2.6cqw;text-align:center;padding:.15cqw .7cqw;border-radius:.65cqw;font-size:1.5cqw}
+.flip-metric-value{margin-top:1.35cqw;height:8.8cqw;gap:.85cqw}
+.flip-metric-value strong{font-size:7.35cqw;letter-spacing:-.15cqw}
+.flip-metric-value>span{font-size:2.05cqw;color:#9aa49c}
+.flip-status{width:.55cqw}
+/* Quiet mechanical detailing and a warmer clock face. */
+.flip-digit::before,.flip-digit::after{content:'';position:absolute;top:calc(50% - .65cqw);width:.4cqw;height:1.3cqw;border-radius:.2cqw;background:linear-gradient(90deg,#111315,#505456,#191c1e);box-shadow:0 0 .3cqw #0008;z-index:6;pointer-events:none}
+.flip-digit::before{left:.35cqw}.flip-digit::after{right:.35cqw}
+.flip-top,.flip-leaf-old{box-shadow:inset 0 1px #ffffff0c,inset 1px 0 #ffffff04}
+.flip-bottom,.flip-leaf-new{box-shadow:inset 0 -1px #ffffff08,inset -1px 0 #ffffff03}
+.flip-half>span{color:#eeece3;text-shadow:0 1px 1px #0002}
+.flip-metric-value strong{color:#e2e7e3}
+.flip-outdoor-single strong{color:#b9c3ba}
+.flip-outdoor-single label{color:#869188}
+.flip-metric-heading small{background:color-mix(in srgb,var(--tone) 6%,transparent);color:color-mix(in srgb,var(--tone) 63%,#a8b0a9)}
+.flip-status{opacity:.88}
+.flip-leaf-old{animation:flip-away .36s cubic-bezier(.45,0,.8,.45) forwards}
+.flip-leaf-new{animation:flip-in .46s .36s cubic-bezier(.15,.55,.3,1) forwards}
+@keyframes flip-away{0%{transform:rotateX(0);filter:brightness(1)}65%{filter:brightness(.8)}100%{transform:rotateX(-90deg);filter:brightness(.4)}}
+@keyframes flip-in{0%{transform:rotateX(90deg);filter:brightness(.45)}65%{transform:rotateX(-4deg);filter:brightness(.98)}82%{transform:rotateX(1.5deg);filter:brightness(1)}100%{transform:rotateX(0);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.flip-leaf-old,.flip-leaf-new{animation:none}}
+/* Readable rating pills at the physical 4-inch display size. */
+.flip-metric-heading small{font-size:1.7cqw;line-height:1.45;min-width:3cqw;padding:.45cqw 1.1cqw;border-radius:2cqw;background:color-mix(in srgb,var(--tone) 16%,#0c100e);color:color-mix(in srgb,var(--tone) 65%,#d0d7d1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 12%,transparent)}
+
+/* Give the clock more vertical space, with a denser indoor grid below. */
+#flip-saver .flip-clock{height:40cqw}
+.flip-half>span{height:40cqw;line-height:40cqw;font-size:34.5cqw}
+.flip-colon{gap:6.2cqw}
+#flip-saver .flip-indoor{top:68cqw;row-gap:3.8cqw}
+.flip-metric-heading{font-size:1.95cqw}
+.flip-metric-value{height:7.2cqw;margin-top:1cqw;gap:.75cqw}
+.flip-metric-value strong{font-size:6.3cqw}
+.flip-metric-value em{font-size:3.5cqw}
+.flip-metric-value>span{font-size:1.95cqw}
+
+/* Frame the clock with matching separators and equal clearance. */
+#flip-saver .flip-outdoor-single{border-bottom:0}
+.flip-clock::before,.flip-clock::after{content:'';position:absolute;left:0;right:0;height:1px;background:#ffffff0d;pointer-events:none}
+.flip-clock::before{top:calc(-3.8cqw - 1px)}
+.flip-clock::after{bottom:calc(-3.8cqw - 1px)}
+
+/* Expand the clock by 15%, drawing space from the indoor grid. */
+#flip-saver .flip-clock{height:46cqw}
+.flip-half>span{height:46cqw;line-height:46cqw;font-size:35.7cqw}
+#flip-saver .flip-indoor{top:74cqw;row-gap:2.3cqw}
+.flip-metric-heading{font-size:1.8cqw}
+.flip-metric-heading small{font-size:1.5cqw;padding:.35cqw .85cqw}
+.flip-metric-value{height:6cqw;margin-top:.7cqw;gap:.65cqw}
+.flip-metric-value strong{font-size:5.4cqw}
+.flip-metric-value em{font-size:3cqw}
+.flip-metric-value>span{font-size:1.8cqw}

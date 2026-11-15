@@ -1,0 +1,734 @@
+[
+  {
+    "id": "indoor-co2",
+    "title": "室内 · CO₂",
+    "family": "indoor",
+    "type": "main",
+    "metric": "co2",
+    "screenshot": "screens/indoor-co2.png",
+    "layout": "layouts/indoor-co2.json"
+  },
+  {
+    "id": "indoor-co2-24",
+    "title": "历史 · CO₂ · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "co2",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-co2-24.png",
+    "layout": "layouts/indoor-co2-24.json"
+  },
+  {
+    "id": "indoor-co2-24-selected",
+    "title": "历史 · CO₂ · 选中状态",
+    "family": "indoor",
+    "type": "history",
+    "metric": "co2",
+    "period": 24,
+    "selected": true,
+    "screenshot": "screens/indoor-co2-24-selected.png",
+    "layout": "layouts/indoor-co2-24-selected.json"
+  },
+  {
+    "id": "indoor-co2-30",
+    "title": "历史 · CO₂ · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "co2",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-co2-30.png",
+    "layout": "layouts/indoor-co2-30.json"
+  },
+  {
+    "id": "indoor-co2-30-selected",
+    "title": "历史 · CO₂ · 选中状态",
+    "family": "indoor",
+    "type": "history",
+    "metric": "co2",
+    "period": 30,
+    "selected": true,
+    "screenshot": "screens/indoor-co2-30-selected.png",
+    "layout": "layouts/indoor-co2-30-selected.json"
+  },
+  {
+    "id": "indoor-co2-insight",
+    "title": "室内 · CO₂ · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "co2",
+    "screenshot": "screens/indoor-co2-insight.png",
+    "layout": "layouts/indoor-co2-insight.json"
+  },
+  {
+    "id": "indoor-temperature",
+    "title": "室内 · 温度",
+    "family": "indoor",
+    "type": "main",
+    "metric": "temperature",
+    "screenshot": "screens/indoor-temperature.png",
+    "layout": "layouts/indoor-temperature.json"
+  },
+  {
+    "id": "indoor-temperature-24",
+    "title": "历史 · 温度 · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "temperature",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-temperature-24.png",
+    "layout": "layouts/indoor-temperature-24.json"
+  },
+  {
+    "id": "indoor-temperature-30",
+    "title": "历史 · 温度 · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "temperature",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-temperature-30.png",
+    "layout": "layouts/indoor-temperature-30.json"
+  },
+  {
+    "id": "indoor-temperature-insight",
+    "title": "室内 · 温度 · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "temperature",
+    "screenshot": "screens/indoor-temperature-insight.png",
+    "layout": "layouts/indoor-temperature-insight.json"
+  },
+  {
+    "id": "indoor-humidity",
+    "title": "室内 · 相对湿度",
+    "family": "indoor",
+    "type": "main",
+    "metric": "humidity",
+    "screenshot": "screens/indoor-humidity.png",
+    "layout": "layouts/indoor-humidity.json"
+  },
+  {
+    "id": "indoor-humidity-24",
+    "title": "历史 · 相对湿度 · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "humidity",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-humidity-24.png",
+    "layout": "layouts/indoor-humidity-24.json"
+  },
+  {
+    "id": "indoor-humidity-30",
+    "title": "历史 · 相对湿度 · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "humidity",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-humidity-30.png",
+    "layout": "layouts/indoor-humidity-30.json"
+  },
+  {
+    "id": "indoor-humidity-insight",
+    "title": "室内 · 相对湿度 · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "humidity",
+    "screenshot": "screens/indoor-humidity-insight.png",
+    "layout": "layouts/indoor-humidity-insight.json"
+  },
+  {
+    "id": "indoor-pm25",
+    "title": "室内 · PM2.5",
+    "family": "indoor",
+    "type": "main",
+    "metric": "pm25",
+    "screenshot": "screens/indoor-pm25.png",
+    "layout": "layouts/indoor-pm25.json"
+  },
+  {
+    "id": "indoor-pm25-24",
+    "title": "历史 · PM2.5 · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "pm25",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-pm25-24.png",
+    "layout": "layouts/indoor-pm25-24.json"
+  },
+  {
+    "id": "indoor-pm25-30",
+    "title": "历史 · PM2.5 · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "pm25",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-pm25-30.png",
+    "layout": "layouts/indoor-pm25-30.json"
+  },
+  {
+    "id": "indoor-pm25-insight",
+    "title": "室内 · PM2.5 · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "pm25",
+    "screenshot": "screens/indoor-pm25-insight.png",
+    "layout": "layouts/indoor-pm25-insight.json"
+  },
+  {
+    "id": "indoor-pm10",
+    "title": "室内 · PM10",
+    "family": "indoor",
+    "type": "main",
+    "metric": "pm10",
+    "screenshot": "screens/indoor-pm10.png",
+    "layout": "layouts/indoor-pm10.json"
+  },
+  {
+    "id": "indoor-pm10-24",
+    "title": "历史 · PM10 · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "pm10",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-pm10-24.png",
+    "layout": "layouts/indoor-pm10-24.json"
+  },
+  {
+    "id": "indoor-pm10-30",
+    "title": "历史 · PM10 · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "pm10",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-pm10-30.png",
+    "layout": "layouts/indoor-pm10-30.json"
+  },
+  {
+    "id": "indoor-pm10-insight",
+    "title": "室内 · PM10 · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "pm10",
+    "screenshot": "screens/indoor-pm10-insight.png",
+    "layout": "layouts/indoor-pm10-insight.json"
+  },
+  {
+    "id": "indoor-hcho",
+    "title": "室内 · 甲醛",
+    "family": "indoor",
+    "type": "main",
+    "metric": "hcho",
+    "screenshot": "screens/indoor-hcho.png",
+    "layout": "layouts/indoor-hcho.json"
+  },
+  {
+    "id": "indoor-hcho-24",
+    "title": "历史 · 甲醛 · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "hcho",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-hcho-24.png",
+    "layout": "layouts/indoor-hcho-24.json"
+  },
+  {
+    "id": "indoor-hcho-30",
+    "title": "历史 · 甲醛 · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "hcho",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-hcho-30.png",
+    "layout": "layouts/indoor-hcho-30.json"
+  },
+  {
+    "id": "indoor-hcho-insight",
+    "title": "室内 · 甲醛 · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "hcho",
+    "screenshot": "screens/indoor-hcho-insight.png",
+    "layout": "layouts/indoor-hcho-insight.json"
+  },
+  {
+    "id": "indoor-noise",
+    "title": "室内 · 噪音",
+    "family": "indoor",
+    "type": "main",
+    "metric": "noise",
+    "screenshot": "screens/indoor-noise.png",
+    "layout": "layouts/indoor-noise.json"
+  },
+  {
+    "id": "indoor-noise-24",
+    "title": "历史 · 噪音 · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "noise",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-noise-24.png",
+    "layout": "layouts/indoor-noise-24.json"
+  },
+  {
+    "id": "indoor-noise-30",
+    "title": "历史 · 噪音 · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "noise",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-noise-30.png",
+    "layout": "layouts/indoor-noise-30.json"
+  },
+  {
+    "id": "indoor-noise-insight",
+    "title": "室内 · 噪音 · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "noise",
+    "screenshot": "screens/indoor-noise-insight.png",
+    "layout": "layouts/indoor-noise-insight.json"
+  },
+  {
+    "id": "outdoor-temperature",
+    "title": "室外 · 温度",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "temperature",
+    "screenshot": "screens/outdoor-temperature.png",
+    "layout": "layouts/outdoor-temperature.json"
+  },
+  {
+    "id": "outdoor-temperature-24",
+    "title": "预报 · 温度 · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "temperature",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-temperature-24.png",
+    "layout": "layouts/outdoor-temperature-24.json"
+  },
+  {
+    "id": "outdoor-temperature-24-selected",
+    "title": "预报 · 温度 · 选中状态",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "temperature",
+    "period": 24,
+    "selected": true,
+    "screenshot": "screens/outdoor-temperature-24-selected.png",
+    "layout": "layouts/outdoor-temperature-24-selected.json"
+  },
+  {
+    "id": "outdoor-temperature-7",
+    "title": "预报 · 温度 · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "temperature",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-temperature-7.png",
+    "layout": "layouts/outdoor-temperature-7.json"
+  },
+  {
+    "id": "outdoor-temperature-7-selected",
+    "title": "预报 · 温度 · 选中状态",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "temperature",
+    "period": 7,
+    "selected": true,
+    "screenshot": "screens/outdoor-temperature-7-selected.png",
+    "layout": "layouts/outdoor-temperature-7-selected.json"
+  },
+  {
+    "id": "outdoor-temperature-insight",
+    "title": "室外 · 温度 · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "temperature",
+    "screenshot": "screens/outdoor-temperature-insight.png",
+    "layout": "layouts/outdoor-temperature-insight.json"
+  },
+  {
+    "id": "outdoor-pm25",
+    "title": "室外 · PM2.5",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "pm25",
+    "screenshot": "screens/outdoor-pm25.png",
+    "layout": "layouts/outdoor-pm25.json"
+  },
+  {
+    "id": "outdoor-pm25-24",
+    "title": "预报 · PM2.5 · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "pm25",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-pm25-24.png",
+    "layout": "layouts/outdoor-pm25-24.json"
+  },
+  {
+    "id": "outdoor-pm25-7",
+    "title": "预报 · PM2.5 · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "pm25",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-pm25-7.png",
+    "layout": "layouts/outdoor-pm25-7.json"
+  },
+  {
+    "id": "outdoor-pm25-insight",
+    "title": "室外 · PM2.5 · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "pm25",
+    "screenshot": "screens/outdoor-pm25-insight.png",
+    "layout": "layouts/outdoor-pm25-insight.json"
+  },
+  {
+    "id": "outdoor-pm10",
+    "title": "室外 · PM10",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "pm10",
+    "screenshot": "screens/outdoor-pm10.png",
+    "layout": "layouts/outdoor-pm10.json"
+  },
+  {
+    "id": "outdoor-pm10-24",
+    "title": "预报 · PM10 · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "pm10",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-pm10-24.png",
+    "layout": "layouts/outdoor-pm10-24.json"
+  },
+  {
+    "id": "outdoor-pm10-7",
+    "title": "预报 · PM10 · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "pm10",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-pm10-7.png",
+    "layout": "layouts/outdoor-pm10-7.json"
+  },
+  {
+    "id": "outdoor-pm10-insight",
+    "title": "室外 · PM10 · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "pm10",
+    "screenshot": "screens/outdoor-pm10-insight.png",
+    "layout": "layouts/outdoor-pm10-insight.json"
+  },
+  {
+    "id": "outdoor-o3",
+    "title": "室外 · O₃",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "o3",
+    "screenshot": "screens/outdoor-o3.png",
+    "layout": "layouts/outdoor-o3.json"
+  },
+  {
+    "id": "outdoor-o3-24",
+    "title": "预报 · O₃ · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "o3",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-o3-24.png",
+    "layout": "layouts/outdoor-o3-24.json"
+  },
+  {
+    "id": "outdoor-o3-7",
+    "title": "预报 · O₃ · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "o3",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-o3-7.png",
+    "layout": "layouts/outdoor-o3-7.json"
+  },
+  {
+    "id": "outdoor-o3-insight",
+    "title": "室外 · O₃ · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "o3",
+    "screenshot": "screens/outdoor-o3-insight.png",
+    "layout": "layouts/outdoor-o3-insight.json"
+  },
+  {
+    "id": "outdoor-no2",
+    "title": "室外 · NO₂",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "no2",
+    "screenshot": "screens/outdoor-no2.png",
+    "layout": "layouts/outdoor-no2.json"
+  },
+  {
+    "id": "outdoor-no2-24",
+    "title": "预报 · NO₂ · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "no2",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-no2-24.png",
+    "layout": "layouts/outdoor-no2-24.json"
+  },
+  {
+    "id": "outdoor-no2-7",
+    "title": "预报 · NO₂ · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "no2",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-no2-7.png",
+    "layout": "layouts/outdoor-no2-7.json"
+  },
+  {
+    "id": "outdoor-no2-insight",
+    "title": "室外 · NO₂ · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "no2",
+    "screenshot": "screens/outdoor-no2-insight.png",
+    "layout": "layouts/outdoor-no2-insight.json"
+  },
+  {
+    "id": "outdoor-so2",
+    "title": "室外 · SO₂",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "so2",
+    "screenshot": "screens/outdoor-so2.png",
+    "layout": "layouts/outdoor-so2.json"
+  },
+  {
+    "id": "outdoor-so2-24",
+    "title": "预报 · SO₂ · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "so2",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-so2-24.png",
+    "layout": "layouts/outdoor-so2-24.json"
+  },
+  {
+    "id": "outdoor-so2-7",
+    "title": "预报 · SO₂ · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "so2",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-so2-7.png",
+    "layout": "layouts/outdoor-so2-7.json"
+  },
+  {
+    "id": "outdoor-so2-insight",
+    "title": "室外 · SO₂ · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "so2",
+    "screenshot": "screens/outdoor-so2-insight.png",
+    "layout": "layouts/outdoor-so2-insight.json"
+  },
+  {
+    "id": "outdoor-co",
+    "title": "室外 · CO",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "co",
+    "screenshot": "screens/outdoor-co.png",
+    "layout": "layouts/outdoor-co.json"
+  },
+  {
+    "id": "outdoor-co-24",
+    "title": "预报 · CO · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "co",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-co-24.png",
+    "layout": "layouts/outdoor-co-24.json"
+  },
+  {
+    "id": "outdoor-co-7",
+    "title": "预报 · CO · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "co",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-co-7.png",
+    "layout": "layouts/outdoor-co-7.json"
+  },
+  {
+    "id": "outdoor-co-insight",
+    "title": "室外 · CO · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "co",
+    "screenshot": "screens/outdoor-co-insight.png",
+    "layout": "layouts/outdoor-co-insight.json"
+  },
+  {
+    "id": "outdoor-humidity",
+    "title": "室外 · 相对湿度",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "humidity",
+    "screenshot": "screens/outdoor-humidity.png",
+    "layout": "layouts/outdoor-humidity.json"
+  },
+  {
+    "id": "outdoor-humidity-24",
+    "title": "预报 · 相对湿度 · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "humidity",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-humidity-24.png",
+    "layout": "layouts/outdoor-humidity-24.json"
+  },
+  {
+    "id": "outdoor-humidity-7",
+    "title": "预报 · 相对湿度 · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "humidity",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-humidity-7.png",
+    "layout": "layouts/outdoor-humidity-7.json"
+  },
+  {
+    "id": "outdoor-humidity-insight",
+    "title": "室外 · 相对湿度 · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "humidity",
+    "screenshot": "screens/outdoor-humidity-insight.png",
+    "layout": "layouts/outdoor-humidity-insight.json"
+  },
+  {
+    "id": "outdoor-uv",
+    "title": "室外 · 紫外线强度",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "uv",
+    "screenshot": "screens/outdoor-uv.png",
+    "layout": "layouts/outdoor-uv.json"
+  },
+  {
+    "id": "outdoor-uv-24",
+    "title": "预报 · 紫外线强度 · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "uv",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-uv-24.png",
+    "layout": "layouts/outdoor-uv-24.json"
+  },
+  {
+    "id": "outdoor-uv-7",
+    "title": "预报 · 紫外线强度 · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "uv",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-uv-7.png",
+    "layout": "layouts/outdoor-uv-7.json"
+  },
+  {
+    "id": "outdoor-uv-insight",
+    "title": "室外 · 紫外线强度 · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "uv",
+    "screenshot": "screens/outdoor-uv-insight.png",
+    "layout": "layouts/outdoor-uv-insight.json"
+  },
+  {
+    "id": "outdoor-pollen",
+    "title": "室外 · 花粉",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "pollen",
+    "screenshot": "screens/outdoor-pollen.png",
+    "layout": "layouts/outdoor-pollen.json"
+  },
+  {
+    "id": "outdoor-pollen-24",
+    "title": "预报 · 花粉 · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "pollen",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-pollen-24.png",
+    "layout": "layouts/outdoor-pollen-24.json"
+  },
+  {
+    "id": "outdoor-pollen-7",
+    "title": "预报 · 花粉 · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "pollen",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-pollen-7.png",
+    "layout": "layouts/outdoor-pollen-7.json"
+  },
+  {
+    "id": "outdoor-pollen-insight",
+    "title": "室外 · 花粉 · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "pollen",
+    "screenshot": "screens/outdoor-pollen-insight.png",
+    "layout": "layouts/outdoor-pollen-insight.json"
+  },
+  {
+    "id": "settings-overview",
+    "title": "简化设置入口",
+    "family": "settings",
+    "type": "navigation",
+    "screenshot": "screens/settings-overview.png",
+    "layout": "layouts/settings-overview.json"
+  }
+]

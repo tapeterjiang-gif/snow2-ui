@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../handoff.css"><title>LVGL开发说明</title><nav><a href="../../home.html">主界面</a><a href="../../settings.html">设置界面</a><a href="../../savers.html">屏幕保护</a></nav><main><h1>LVGL 开发说明</h1>
+<p>本包沿用主界面交付的 LVGL 9.4.x API 基线。项目实际 LVGL 版本、芯片和显示驱动尚未指定。生成资源没有经过实际项目编译或目标板测试。</p>
+<h2>控件映射</h2>
+<table>
+<thead>
+<tr>
+<th>设置组件</th>
+<th>LVGL 实现建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页面、卡片、列表行</td>
+<td>lv_obj／lv_button，显式 padding、颜色、圆角与事件</td>
+</tr>
+<tr>
+<td>标题、副标题、说明、单位</td>
+<td>lv_label，不使用整图文字</td>
+</tr>
+<tr>
+<td>单选列表</td>
+<td>lv_button + 行尾对勾 lv_image，当前选中项由模型决定</td>
+</tr>
+<tr>
+<td>开关</td>
+<td>lv_switch，保持滑块和底轨尺寸统一</td>
+</tr>
+<tr>
+<td>亮度／音量／阈值／补偿量</td>
+<td>lv_slider + 数值与单位 label</td>
+</tr>
+<tr>
+<td>高于／低于、加／减</td>
+<td>两个按钮构成分段控件</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>两个 lv_roller，24 小时和 60 分钟</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>年／月／日三个 lv_roller，月年变化后调整日列</td>
+</tr>
+<tr>
+<td>确认对话框</td>
+<td>顶层遮罩 + 面板，或配置样式的 lv_msgbox</td>
+</tr>
+<tr>
+<td>MQTT、网络名称与密码</td>
+<td>lv_textarea + 按需显示的 lv_keyboard，密码启用密码模式</td>
+</tr>
+<tr>
+<td>青萍码</td>
+<td>四个数字 label，与真实配对服务绑定</td>
+</tr>
+<tr>
+<td>Matter 二维码</td>
+<td>lv_qrcode（若工程启用）或由真实 payload 生成的 lv_image</td>
+</tr>
+<tr>
+<td>校准倒计时</td>
+<td>lv_timer 驱动显示，结果由传感器状态机决定</td>
+</tr>
+</tbody></table>
+<p>相关 API 参见 <a href="https://docs.lvgl.io/9.4/details/widgets/slider.html">Slider</a>、<a href="https://docs.lvgl.io/9.4/details/widgets/roller.html">Roller</a>、<a href="https://docs.lvgl.io/9.4/details/widgets/switch.html">Switch</a>、<a href="https://docs.lvgl.io/9.4/details/widgets/msgbox.html">Message box</a>。</p>
+<h2>滑条的整数映射</h2>
+<p>LVGL 滑条输入使用整数，物理量用缩放系数转换。阈值和补偿量不允许手动输入。滑动事件实时更新预览值与数值标签，保存事件才提交配置。</p>
+<p>例如甲醛补偿步长 0.001 mg/m³，滑条位置 25 对应 0.025 mg/m³。温度补偿步长 0.1°C，位置 25 对应 2.5°C。避免用浮点字符串多次转换产生误差。</p>
+<h3>当前阈值原型配置</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="right">最小</th>
+<th align="right">最大</th>
+<th align="right">步长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>温度</td>
+<td align="right">-10°C</td>
+<td align="right">50°C</td>
+<td align="right">0.5°C</td>
+</tr>
+<tr>
+<td>湿度</td>
+<td align="right">0%RH</td>
+<td align="right">100%RH</td>
+<td align="right">1%RH</td>
+</tr>
+<tr>
+<td>CO₂</td>
+<td align="right">400 ppm</td>
+<td align="right">5000 ppm</td>
+<td align="right">50 ppm</td>
+</tr>
+<tr>
+<td>PM2.5／PM10</td>
+<td align="right">0 μg/m³</td>
+<td align="right">500 μg/m³</td>
+<td align="right">1 μg/m³</td>
+</tr>
+<tr>
+<td>噪音</td>
+<td align="right">20 dB(A)</td>
+<td align="right">120 dB(A)</td>
+<td align="right">1 dB(A)</td>
+</tr>
+</tbody></table>
+<h3>当前补偿原型配置</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="right">补偿量上限</th>
+<th align="right">步长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>温度</td>
+<td align="right">10°C</td>
+<td align="right">0.1°C</td>
+</tr>
+<tr>
+<td>湿度</td>
+<td align="right">30%RH</td>
+<td align="right">1%RH</td>
+</tr>
+<tr>
+<td>CO₂</td>
+<td align="right">1000 ppm</td>
+<td align="right">10 ppm</td>
+</tr>
+<tr>
+<td>PM2.5／PM10</td>
+<td align="right">100 μg/m³</td>
+<td align="right">1 μg/m³</td>
+</tr>
+<tr>
+<td>甲醛</td>
+<td align="right">0.1 mg/m³</td>
+<td align="right">0.001 mg/m³</td>
+</tr>
+<tr>
+<td>噪音</td>
+<td align="right">30 dB(A)</td>
+<td align="right">1 dB(A)</td>
+</tr>
+</tbody></table>
+<p>这些范围是 UI 原型参数，正式范围应匹配传感器协议与产品量程。更换单位时同时换算显示值、滑条范围、步长和已保存阈值，避免仅替换单位文案。</p>
+<h2>状态与持久化</h2>
+<p>建立配置模型、编辑草稿、运行服务三层。闹钟、规则使用稳定 ID；读数补偿以 metric_id 为唯一键。页面栈只持有编辑对象 ID，不把列表下标作为长期标识。</p>
+<p>保存成功后更新列表，失败时保留草稿并反馈原因。确认弹框弹出时冻结后方操作，取消返回原焦点。危险操作仅在确认回调执行一次，防止重复触摸多次发送删除或重置。</p>
+<p>Wi-Fi、Matter、MQTT、更新服务及 CO₂ 校准均为异步服务。UI 通过任务消息接收状态，不在网络任务直接操作 LVGL 对象。离开页面时解除页面对象绑定，服务任务可以继续运行。</p>
+<p>滑条和滚轮必须优先消费手势。不要把它们的拖动事件传给主界面翻页识别器。这是原型已修复过的问题，固件需要保留该事件边界。</p>
+<h2>日期时间</h2>
+<p>滚轮使用中央选中条和上下透明渐隐。需要处理 1 月 31 日切换至 2 月的回落，以及闰年 2 月 29 日变更年份后的回落。年度选择当前原型为 1900–2100。闹钟时间为本地时分，系统时间使用 UTC + 时区；夏令时重复／跳过时段由系统时间服务处理。</p>
+<p>编辑结束和取消均明确导航目标。所有时间段编辑页采用右上角保存，不在滚轮下方重复放按钮。</p>
+<h2>字体与资源</h2>
+<p>assets/png 是透明图标，assets/c 为 26 × 26 ARGB8888 的 lv_image_dsc_t。小端目标按 B,G,R,A 排列，图标放在约 44 px 的圆角图标底中。返回、标题栏等较大的图标可使用 SVG 重新生成目标像素大小，避免低分辨率放大模糊。</p>
+<p>fonts/c 包含 18 档 4 bpp 字体。正文由 Noto Sans SC 提供，μ、₂、₃ 由 Roboto Condensed 补入同一字体，数字采用 Roboto Condensed Medium。配对码使用 130 px、倒计时 108 px、时间滚轮 39 px、日期滚轮 35 px。</p>
+<p>字体子集按本包实际文字生成，尚不覆盖六种语言全部字符以及所有城市名。正式多语言界面需要独立翻译表与完整目标字库。中文替代字体与截图的 PingFang 字宽不同，需要在目标板复核。来源与 OFL 许可证见 fonts/source。Matter 标识来自现有项目，保留对应品牌来源信息。</p>
+<h2>工程交付边界</h2>
+<p>此包提供布局、资源及开发契约，不包含可直接烧录的完整 LVGL 设置应用。prototype/ 保存当前 Web 原型快照，供检查交互；网络、配对、OTA、校准和 MQTT 的提示与结果均属于演示。</p>
+<a href="03-LVGL开发说明.md" download>下载 Markdown</a></main></html>
