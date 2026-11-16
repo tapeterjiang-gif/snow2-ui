@@ -20,7 +20,7 @@
     {
       "file": "assets/c/snow_settings_apps.c",
       "bytes": 16499,
-      "sha256": "06f11b1de5801d9341d1ffde78501196388a9ee159afde0db198cf9f107618c0"
+      "sha256": "a195071b33e0b21758f54245ad8a3ad509a2933ba8b9b8bb0b4ec519199f4467"
     },
     {
       "file": "assets/c/snow_settings_apps_link.c",
@@ -130,7 +130,7 @@
     {
       "file": "assets/c/snow_settings_qingping_entry.c",
       "bytes": 450743,
-      "sha256": "72674bc27bef8c026e2c5fc2bb75bbef958d4eb0d7455882bde1ff25614b6256"
+      "sha256": "09d0070eb76295f9072ea5cd962bf23f330e8364004c4047a5db804501c01988"
     },
     {
       "file": "assets/c/snow_settings_rating.c",
@@ -214,8 +214,8 @@
     },
     {
       "file": "assets/png/apps.png",
-      "bytes": 978,
-      "sha256": "e9ba125ce54b3f83a6e77d0a32c73e88eaf31bcecc8ca0572a4efa32ffce6fde"
+      "bytes": 281,
+      "sha256": "7527b12bd8d7f93369cc7d89a7a6907e23e3e5405db43954409c312a87ab808e"
     },
     {
       "file": "assets/png/apps_link.png",
@@ -319,8 +319,8 @@
     },
     {
       "file": "assets/png/qingping_entry.png",
-      "bytes": 9170,
-      "sha256": "8ca105dd41e9e6d1e7d37e1d151664eb7edebf3e1e96933a26ed8ed127152b2f"
+      "bytes": 1463,
+      "sha256": "f42d4cbe0292b4f32461341d9f31380a04d73b2df4228afefaefe939f479512a"
     },
     {
       "file": "assets/png/rating.png",
@@ -404,8 +404,8 @@
     },
     {
       "file": "assets/svg/apps.svg",
-      "bytes": 15871,
-      "sha256": "b7eb8ec5412e997d6789fcab254e1138ce882590f09c62258b6649023d919941"
+      "bytes": 15853,
+      "sha256": "8426bc7f74f9149d084a30c2e4f82de3dc61a0baa4c012466a5168edd96993a8"
     },
     {
       "file": "assets/svg/apps_link.svg",
@@ -509,8 +509,8 @@
     },
     {
       "file": "assets/svg/qingping_entry.svg",
-      "bytes": 15883,
-      "sha256": "a9c413cb2591a3ecf81257760fe96c2deed8ccefe95010a039ba25f71eadd7d2"
+      "bytes": 15890,
+      "sha256": "c40e194d899ba983a910bb7954e764649e702a5f02af8a9f55118cbb0041dac4"
     },
     {
       "file": "assets/svg/rating.svg",
@@ -585,7 +585,7 @@
     {
       "file": "assets.json",
       "bytes": 7491,
-      "sha256": "a7de76cde6f5ecef370971f665e45a3ff05d59500ef0f73fa90025b03d439eea"
+      "sha256": "74e1b4e9951dfbfcf3e215eb46bf7b54d630d31b4e664e0f3419875c3387a1ff"
     },
     {
       "file": "components/confirmation.png",
@@ -614,13 +614,13 @@
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 4513,
-      "sha256": "320745844216db01aa781a93a57804e339413a25aa8faf1e6bcfdfce9e0be5e6"
+      "bytes": 4893,
+      "sha256": "88d4097b8a8452a6e5b5fd7b55bd11eb9a50ac56161d9529ffcdbdfe72167700"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 3554,
-      "sha256": "0f389a15d6e779986950daa026211658a77a0dbee9e609813f649aa7563b65ce"
+      "bytes": 3902,
+      "sha256": "985f92330599164a7693c404d99f6e580f07117af8a3f983aaf7e32a122471b2"
     },
     {
       "file": "docs/02-页面与交互.html",
@@ -1064,8 +1064,8 @@
     },
     {
       "file": "layouts/overview.json",
-      "bytes": 15703,
-      "sha256": "6cb007a10b12209bbb3f68ec18f48aa4f2f7b7149a99a90897d9d3939d9e442b"
+      "bytes": 15724,
+      "sha256": "ccbae45cf4653133df17f9794b4c110cda63aac26fe6669294c084d6ed723533"
     },
     {
       "file": "layouts/rating-bottom.json",
@@ -1313,6 +1313,11 @@
       "sha256": "4fe29cb713af33b34c1e30c706ad49d45d86766f88adef529167ac1fb0536375"
     },
     {
+      "file": "prototype/assets/branding/qingping-wordmark-white.svg",
+      "bytes": 11742,
+      "sha256": "f32333dcc1dace4f4b6426fe556b2364f2d79d6701cf980d33e8860cd3196cdf"
+    },
+    {
       "file": "prototype/assets/fonts/Orbitron-OFL.txt",
       "bytes": 4426,
       "sha256": "ab609b0e110d622435ff337cdf233288556e011bbf9bd0550be98846c0630819"
@@ -1455,7 +1460,7 @@
     {
       "file": "prototype/index.html",
       "bytes": 73764,
-      "sha256": "132590fe9dee238215040fdfc7a2751a504ab98e1ed6c823d09cfacf98daaea7"
+      "sha256": "f7a9b3f12e1adaeae439c8d9a0309e29554fc3511f827750ad6398d16ee4b768"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1489,13 +1494,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 31503,
-      "sha256": "345909d7d1ad50b33d2647605c2a7151593922541803474e2a2919484a91a2d1"
+      "bytes": 31346,
+      "sha256": "33cc34a59e78538947c594dd63d9b0de2ce352c0f60aa6655c27bc67ca8cf3cd"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 51476,
-      "sha256": "6e6f608c65f6f1b1201e0298925ec17925cae080dfbc2c81edd9a749bc54bcdc"
+      "bytes": 51509,
+      "sha256": "f27d0dce37653c9060aaad2ffa79dab3987c5d03cc996ad88af0b1ec119ccdab"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1789,8 +1794,8 @@
     },
     {
       "file": "screens/overview.png",
-      "bytes": 36363,
-      "sha256": "2caff19274f8ee5df27ce2555772de5536cf5bae93f6d6b6c0efbe3ac9fa88d2"
+      "bytes": 28736,
+      "sha256": "44cb0651a8e0f3ed8bdc02a4ba4cd67178fd8dbad74a801aa8212a5d0ac7d3ee"
     },
     {
       "file": "screens/rating-bottom.png",
@@ -2029,8 +2034,13 @@
     },
     {
       "file": "tools/export-icons.cjs",
-      "bytes": 3371,
-      "sha256": "cdd3d64c7dd0e3e1e2186053c17ee2d3c6d3f48fec1155390e19a61c27a2fc6e"
+      "bytes": 3491,
+      "sha256": "fd03fa23bd86145d1f3ec12722b589adb35d4a3d54f9be3e05cde118fd079bba"
+    },
+    {
+      "file": "tools/export-overview.cjs",
+      "bytes": 3334,
+      "sha256": "d76f9c141aaebe433fcbfdb3109caa94fb1a5977203e857174ad75d4635d6c2b"
     },
     {
       "file": "tools/export-rating.cjs",

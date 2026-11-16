@@ -1,11 +1,11 @@
 {
-  "checkedLocalResources": 1134,
+  "checkedLocalResources": 1137,
   "pages": {
     "home.html": {
       "images": 119
     },
     "settings.html": {
-      "images": 155
+      "images": 156
     },
     "savers.html": {
       "images": 31
@@ -20,7 +20,7 @@
   },
   "browserErrors": [],
   "badResources": [],
-  "brandLogoFilled": true,
+  "brandWordmarkFits": true,
   "prototypeSnapshotsCurrent": true,
   "targetBoardVerified": false
 }

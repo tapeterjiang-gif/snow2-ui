@@ -4,7 +4,12 @@ for(const [originalName,d]of [...Object.entries(icons),['qingping_entry','']]){
  const name=originalName.replaceAll('/','_').replaceAll('-','_');
  const size=originalName==='qingping_entry'?137:26;
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c4c7cc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
- if(name==='apps'||name==='qingping_entry'){const data=fs.readFileSync('assets/branding/qingping-logo.svg').toString('base64');svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><clipPath id="round"><circle cx="${size/2}" cy="${size/2}" r="${size/2}"/></clipPath></defs><image href="data:image/svg+xml;base64,${data}" width="${size}" height="${size}" clip-path="url(#round)"/></svg>`}
+ if(name==='apps'||name==='qingping_entry'){
+  const wordmark=fs.readFileSync('assets/branding/qingping-wordmark-white.svg','utf8').replaceAll('#FFFFFF','#C7C7C7');
+  const data=Buffer.from(wordmark).toString('base64');
+  const width=name==='qingping_entry'?size*14.5/19:size,height=width*228.02156107/904.72185819;
+  svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><image href="data:image/svg+xml;base64,${data}" x="${(size-width)/2}" y="${(size-height)/2}" width="${width}" height="${height}"/></svg>`;
+ }
  if(name==='matter'){const data=fs.readFileSync('assets/icons/matter.png').toString('base64');svg=`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><image href="data:image/png;base64,${data}" width="26" height="26" style="filter:brightness(0) invert(.78)"/></svg>`}
  fs.writeFileSync(root+'/assets/svg/'+name+'.svg',svg);
  const content=name==='matter'?'<img src="http://localhost:4173/assets/icons/matter.png" style="filter:brightness(0) invert(.78)">':svg;

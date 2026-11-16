@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../handoff.css"><title>设计规范</title><nav><a href="../../home.html">主界面</a><a href="../../settings.html">设置界面</a><a href="../../savers.html">屏幕保护</a></nav><main><h1>设置界面设计规范</h1>
 <p>设计基准为 720 × 720、4 英寸方形触摸屏，左上角为坐标原点。所有页面的坐标、字体、圆角与颜色在 layouts/ 同名 JSON 中记录。屏幕切图为视觉对照，实际读数、文字、列表、滑条和滚轮由 LVGL 原生控件实现。</p>
 <h2>页面结构</h2>
-<p>简化设置与室内、室外页面平级。顶部三圆形入口依次为青萍、Wi-Fi、Matter；下方两个列表入口为环境评级标准、其他设置。青萍使用用户提供的彩色 Logo，圆形遮罩填满入口；环境评级标准使用书本图标，其他设置使用齿轮图标。点击其他设置进入完整菜单。</p>
+<p>简化设置与室内、室外页面平级。顶部三圆形入口依次为青萍、Wi-Fi、Matter；下方两个列表入口为环境评级标准、其他设置。青萍使用品牌库中的官方单色 Wordmark，按原始横向比例居中置于圆形底上；环境评级标准使用书本图标，其他设置使用齿轮图标。点击其他设置进入完整菜单。</p>
 <p>其他设置包含智能联动、传感器与读数、显示与屏幕、声音与闹钟、提醒与警报、语言与单位、时间与地区、开发者配置、系统与设备。环境评级标准、Wi-Fi、青萍、Matter 保留在外层入口。开发者配置位于系统与设备上方。</p>
 <p>状态栏高 64 px，仅显示 Wi-Fi、页面指示器、时间及电量。没有蓝牙图标，也没有当前页面小图标。内容左右外边距约 24 px，列表内侧再保留约 8 px。</p>
 <h2>通用组件</h2>
@@ -89,4 +89,6 @@
 <li>青萍页面保留页面标题和上方引导，配对码下方没有等待或解释文案。</li>
 <li>对话框图标与标题同排。取消按钮为灰色，所有二次确认按钮统一使用青萍绿 #1FB6AE，文字使用青萍蓝 #073B53。默认焦点在取消按钮。</li>
 </ul>
+<h3>青萍字标</h3>
+<p>使用 <code>assets/branding/qingping-wordmark-white.svg</code> 的官方字形。入口圆形底约 137 × 137px，背景 #19191C；字标约 104.4 × 26.3px，居中、单色 #C7C7C7。不对横向字标施加圆形裁切或拉伸。<code>qingping_entry.png</code> 为 137px 透明画布，圆形底由 LVGL 绘制。</p>
 <a href="01-设计规范.md" download>下载 Markdown</a></main></html>

@@ -161,11 +161,7 @@
 /* Qingping brand treatment for every secondary confirmation action. */
 .settings-reset-dialog .reset-dialog-actions [data-confirm],.settings-reset-dialog[data-tone=standard] .reset-dialog-actions [data-confirm]{background:#1FB6AE;color:#073B53}
 
-/* Keep the Qingping brand mark in its original full-color artwork. */
-.settings-icon .qingping-brand-icon{display:block;width:3.5cqw;height:3.5cqw;object-fit:contain;filter:none}
-.simple-connection-circle .qingping-brand-icon{display:block;width:9cqw;height:9cqw;object-fit:contain;filter:none}
-
-.qingping-brand-icon{border-radius:50%;clip-path:circle(50% at 50% 50%)}
-
-.simple-connection-circle:has(.qingping-brand-icon){overflow:hidden}
-.simple-connection-circle .qingping-brand-icon{width:100%;height:100%;object-fit:cover}
+/* Monochrome brand wordmark, preserving the official horizontal proportions. */
+.qingping-brand-icon{display:block;object-fit:contain;filter:brightness(0) invert(.78);border-radius:0;clip-path:none}
+.settings-icon .qingping-brand-icon{width:5.2cqw;height:auto}
+.simple-connection-circle .qingping-brand-icon{width:14.5cqw;height:auto;max-height:6cqw;object-fit:contain}

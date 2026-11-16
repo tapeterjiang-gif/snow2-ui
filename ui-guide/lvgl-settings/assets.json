@@ -20,11 +20,11 @@
   {
     "name": "apps",
     "file": "assets/png/apps.png",
+    "svg": "assets/svg/apps.svg",
     "symbol": "snow_settings_apps",
     "width": 26,
     "height": 26,
-    "bytes": 2704,
-    "svg": "assets/svg/apps.svg"
+    "bytes": 2704
   },
   {
     "name": "display",
@@ -326,11 +326,11 @@
   {
     "name": "qingping_entry",
     "file": "assets/png/qingping_entry.png",
+    "svg": "assets/svg/qingping_entry.svg",
     "symbol": "snow_settings_qingping_entry",
     "width": 137,
     "height": 137,
-    "bytes": 75076,
-    "svg": "assets/svg/qingping_entry.svg"
+    "bytes": 75076
   },
   {
     "name": "wind",
