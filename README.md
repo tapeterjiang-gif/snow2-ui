@@ -6,7 +6,7 @@ Snow 2 室内环境监测设备的 UI 设计、交互 Demo 与 LVGL 开发交付
 
 ## 设计网站
 
-**在线访问：[Snow 2 UI 设计网站](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/)**
+**在线访问：[Snow 2 UI 设计网站](https://tapeterjiang-gif.github.io/snow2-ui/)**
 
 - [主界面 · 在线 Demo](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/home.html)
 - [设置界面 · 在线 Demo](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/settings.html)
@@ -18,7 +18,7 @@ Snow 2 室内环境监测设备的 UI 设计、交互 Demo 与 LVGL 开发交付
 - [设置界面](ui-guide/settings.html)：快捷设置、下级页面、校准与编辑流程、通用控件。
 - [屏幕保护](ui-guide/savers.html)：环境星系与翻页时钟的动态预览、切图、字体、颜色及动效说明。
 
-设备交互原型位于 [index.html](index.html)。环境地平线的原型源码保留，展示页暂缓整理。
+设备交互原型位于 [device.html](device.html)。环境地平线的原型源码保留，展示页暂缓整理。
 
 ## 本地预览
 
@@ -28,7 +28,7 @@ Snow 2 室内环境监测设备的 UI 设计、交互 Demo 与 LVGL 开发交付
 python3 -m http.server 4173
 ```
 
-然后打开 <http://localhost:4173/ui-guide/>。
+然后打开 <http://localhost:4173/>。
 
 项目使用静态 HTML、CSS 与 JavaScript，无需构建。
 
