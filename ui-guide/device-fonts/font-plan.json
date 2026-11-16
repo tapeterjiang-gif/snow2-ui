@@ -1,0 +1,78 @@
+[
+  {
+    "family": "Roboto Condensed",
+    "weight": 500,
+    "source": "RobotoCondensed-Medium.ttf",
+    "prefix": "snow_device_digits",
+    "sizes": [
+      22,
+      27,
+      32,
+      34,
+      35,
+      39,
+      53,
+      60,
+      65,
+      66,
+      85,
+      88,
+      108,
+      130,
+      152,
+      188,
+      257
+    ],
+    "license": "Apache-2.0",
+    "symbolCount": 14,
+    "bpp": 4,
+    "compression": false
+  },
+  {
+    "family": "Rajdhani",
+    "weight": 500,
+    "source": "Rajdhani-Medium.ttf",
+    "prefix": "snow_device_orbit",
+    "sizes": [
+      35
+    ],
+    "license": "OFL-1.1",
+    "symbolCount": 12,
+    "bpp": 4,
+    "compression": false
+  },
+  {
+    "family": "Noto Sans SC",
+    "weight": 400,
+    "source": "NotoSansSC-Regular.woff",
+    "prefix": "snow_device_ui",
+    "sizes": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      32,
+      36,
+      37
+    ],
+    "license": "OFL-1.1",
+    "supplement": "RobotoCondensed.ttf / μ₂₃Рийксу≤ / Apache-2.0",
+    "symbolCount": 610,
+    "bpp": 4,
+    "compression": false
+  }
+]

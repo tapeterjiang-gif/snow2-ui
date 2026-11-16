@@ -32,6 +32,12 @@ python3 -m http.server 4173
 
 项目使用静态 HTML、CSS 与 JavaScript，无需构建。
 
+## 设备字库
+
+[设备字体使用指南](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/home.html#device-fonts) · [统一 LVGL 设备字库下载](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/snow2-device-fonts.zip)
+
+统一字库包括读数与翻页时钟的 Roboto Condensed、环境星系的 Rajdhani，以及界面中文 Noto Sans SC。用途、字号、接入方法、字符覆盖与对应许可均在主页面中说明。
+
 ## 开发资料
 
 | 路径 | 内容 |

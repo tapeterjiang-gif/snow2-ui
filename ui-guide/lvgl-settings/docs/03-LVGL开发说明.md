@@ -73,7 +73,7 @@ assets/png 是透明图标，assets/c 为 26 × 26 ARGB8888 的 lv_image_dsc_t�
 
 fonts/c 包含 18 档 4 bpp 字体。正文由 Noto Sans SC 提供，μ、₂、₃ 由 Roboto Condensed 补入同一字体，数字采用 Roboto Condensed Medium。配对码使用 130 px、倒计时 108 px、时间滚轮 39 px、日期滚轮 35 px。
 
-字体子集按本包实际文字生成，尚不覆盖六种语言全部字符以及所有城市名。正式多语言界面需要独立翻译表与完整目标字库。中文替代字体与截图的 PingFang 字宽不同，需要在目标板复核。来源与 OFL 许可证见 fonts/source。Matter 标识来自现有项目，保留对应品牌来源信息。
+字体子集按本包实际文字生成，尚不覆盖六种语言全部字符以及所有城市名。正式多语言界面需要独立翻译表与完整目标字库。中文替代字体与截图的 PingFang 字宽不同，需要在目标板复核。来源与对应许可证见 fonts/source。Matter 标识来自现有项目，保留对应品牌来源信息。
 
 ## 工程交付边界
 

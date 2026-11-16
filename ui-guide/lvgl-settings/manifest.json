@@ -619,13 +619,13 @@
     },
     {
       "file": "docs/03-LVGL开发说明.html",
-      "bytes": 7157,
-      "sha256": "673a811e9a8462b1734f084ea436859e92916b2c4c817394c7a83a9efcd48802"
+      "bytes": 7158,
+      "sha256": "ba3639be1bbb145149b168682646c85cf1b56d03c4f93067540a5046832ca65a"
     },
     {
       "file": "docs/03-LVGL开发说明.md",
-      "bytes": 5259,
-      "sha256": "4adf83ad4ba0e0b30480ad5cc7754caf18fb8fcbb2d250cf1d167b82baf3ebe7"
+      "bytes": 5260,
+      "sha256": "eb50fcd151a137466871eead730bfa41c1bf0d4b799e12a8336b00d7e638db40"
     },
     {
       "file": "docs/04-资源与验收.html",
@@ -744,8 +744,8 @@
     },
     {
       "file": "fonts/source/NotoSansSC-OFL.txt",
-      "bytes": 4314,
-      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+      "bytes": 4381,
+      "sha256": "aabe359f3ee1cbb90d117481ed34a5f39dcdfe2437407ea1ac7bd597dcdf1fba"
     },
     {
       "file": "fonts/source/NotoSansSC-Regular.woff",
@@ -753,14 +753,14 @@
       "sha256": "dc20a86875ff056a6332c353bc9a82d199bb2e5aae1d444f912c1fbff783bfa5"
     },
     {
+      "file": "fonts/source/RobotoCondensed-LICENSE.txt",
+      "bytes": 11406,
+      "sha256": "6e22432ba5eda75defb312cb88be7aebd4647c86d93d036ea2b75229e58afcd1"
+    },
+    {
       "file": "fonts/source/RobotoCondensed-Medium.ttf",
       "bytes": 112668,
       "sha256": "23ecdb9a0753073f59058c1a8be290cff9146bab9265b7da684d2e4075b4e5d3"
-    },
-    {
-      "file": "fonts/source/RobotoCondensed-OFL.txt",
-      "bytes": 4393,
-      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
     },
     {
       "file": "fonts/source/RobotoCondensed.ttf",
@@ -1318,14 +1318,14 @@
       "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
     },
     {
+      "file": "prototype/assets/fonts/RobotoCondensed-LICENSE.txt",
+      "bytes": 11406,
+      "sha256": "6e22432ba5eda75defb312cb88be7aebd4647c86d93d036ea2b75229e58afcd1"
+    },
+    {
       "file": "prototype/assets/fonts/RobotoCondensed-Medium.ttf",
       "bytes": 112668,
       "sha256": "23ecdb9a0753073f59058c1a8be290cff9146bab9265b7da684d2e4075b4e5d3"
-    },
-    {
-      "file": "prototype/assets/fonts/RobotoCondensed-OFL.txt",
-      "bytes": 4393,
-      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
     },
     {
       "file": "prototype/assets/fonts/RobotoCondensed.ttf",

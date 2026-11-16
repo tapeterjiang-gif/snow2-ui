@@ -39,7 +39,7 @@ LVGL 标准 Chart 提供系列、范围和点选择能力。每日范围柱需�
 - 浏览器中名义字号对应 CSS px，LVGL 转换器的 line_height 并不必然等于该数字。定位时使用实际字体基线与 glyph box，重点对齐数字下沿、单位基线、评级胶囊上沿和竖条。
 - 原型用 glyph actualBoundingBoxAscent/Descent 计算竖条。对应测量值已经保存在 layouts/*.json。固件可遍历当前字符串的 glyph 描述计算墨迹并集，不要直接用 label 控件高度替代墨迹高度。
 
-使用的开源字体源文件及 OFL 许可证在 fonts/source。可复现转换脚本为 tools/export-fonts.cjs。通过调整字符表和字号数组重新转换，转换器依赖安装见 README。参考 [LVGL 字体说明](https://docs.lvgl.io/9.4/details/main-modules/font.html)。
+使用的开源字体源文件及对应许可证在 fonts/source。可复现转换脚本为 tools/export-fonts.cjs。通过调整字符表和字号数组重新转换，转换器依赖安装见 README。参考 [LVGL 字体说明](https://docs.lvgl.io/9.4/details/main-modules/font.html)。
 
 ## 图表坐标与分段
 

@@ -434,23 +434,23 @@
     },
     {
       "file": "docs/03-LVGL实现说明.html",
-      "bytes": 7943,
-      "sha256": "3a50a128007461e08be5f80a4b66937014cb4add1849849da06230e8cdd29661"
+      "bytes": 7944,
+      "sha256": "d531e210174c643803a8cf6e7c76880b26a9112c85dee42d2a9d80bf3df768ff"
     },
     {
       "file": "docs/03-LVGL实现说明.md",
-      "bytes": 6858,
-      "sha256": "3ae80af945f3f8d9b4f571b6547142e1180c661c4f01d396acc1a1c145fb669a"
+      "bytes": 6859,
+      "sha256": "a7ffde413d3f70affa345ad3562d13fdf556df3d3ea6cd7dd7dc06f26f963e8e"
     },
     {
       "file": "docs/04-资源清单与复现.html",
-      "bytes": 6493,
-      "sha256": "3ccf9f99656bf175d48f3ddde443e72719210b498654038d056f42855e5bd1f1"
+      "bytes": 6500,
+      "sha256": "8e7c7e0e25884dd1e83d5c7ddd07d5f20822b98a370efda4203cb1833cce5d49"
     },
     {
       "file": "docs/04-资源清单与复现.md",
-      "bytes": 5225,
-      "sha256": "a0b466946078e801d162c54cb274cafa32e1a717dca2ce70a9570ab5f63db65d"
+      "bytes": 5232,
+      "sha256": "2b6c305c6ae2b02357a32796706ceae7d5a554eaac96c6ee8dd4964bdb74acf2"
     },
     {
       "file": "docs/05-验收清单.html",
@@ -624,8 +624,8 @@
     },
     {
       "file": "fonts/source/NotoSansSC-OFL.txt",
-      "bytes": 4314,
-      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+      "bytes": 4381,
+      "sha256": "aabe359f3ee1cbb90d117481ed34a5f39dcdfe2437407ea1ac7bd597dcdf1fba"
     },
     {
       "file": "fonts/source/NotoSansSC-Regular.woff",
@@ -633,14 +633,14 @@
       "sha256": "dc20a86875ff056a6332c353bc9a82d199bb2e5aae1d444f912c1fbff783bfa5"
     },
     {
+      "file": "fonts/source/RobotoCondensed-LICENSE.txt",
+      "bytes": 11406,
+      "sha256": "6e22432ba5eda75defb312cb88be7aebd4647c86d93d036ea2b75229e58afcd1"
+    },
+    {
       "file": "fonts/source/RobotoCondensed-Medium.ttf",
       "bytes": 112668,
       "sha256": "23ecdb9a0753073f59058c1a8be290cff9146bab9265b7da684d2e4075b4e5d3"
-    },
-    {
-      "file": "fonts/source/RobotoCondensed-OFL.txt",
-      "bytes": 4393,
-      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
     },
     {
       "file": "fonts/source/RobotoCondensed.ttf",
@@ -1078,14 +1078,14 @@
       "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
     },
     {
+      "file": "prototype/assets/fonts/RobotoCondensed-LICENSE.txt",
+      "bytes": 11406,
+      "sha256": "6e22432ba5eda75defb312cb88be7aebd4647c86d93d036ea2b75229e58afcd1"
+    },
+    {
       "file": "prototype/assets/fonts/RobotoCondensed-Medium.ttf",
       "bytes": 112668,
       "sha256": "23ecdb9a0753073f59058c1a8be290cff9146bab9265b7da684d2e4075b4e5d3"
-    },
-    {
-      "file": "prototype/assets/fonts/RobotoCondensed-OFL.txt",
-      "bytes": 4393,
-      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
     },
     {
       "file": "prototype/assets/fonts/RobotoCondensed.ttf",

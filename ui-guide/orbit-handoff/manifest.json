@@ -4,8 +4,8 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 630,
-      "sha256": "92c547e005c3a2152e7060ece754d678ab8d9fe6461a1583a74889f7a2638498"
+      "bytes": 631,
+      "sha256": "8590a8ae2296a6f9813b5e145f998651b4d4fcd410e7561fc8649d44d4d76feb"
     },
     {
       "file": "assets/png/background-dawn.png",
@@ -169,8 +169,8 @@
     },
     {
       "file": "fonts/source/NotoSansSC-OFL.txt",
-      "bytes": 4314,
-      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+      "bytes": 4381,
+      "sha256": "aabe359f3ee1cbb90d117481ed34a5f39dcdfe2437407ea1ac7bd597dcdf1fba"
     },
     {
       "file": "fonts/source/NotoSansSC-Regular.woff",
@@ -188,9 +188,9 @@
       "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
     },
     {
-      "file": "fonts/source/RobotoCondensed-OFL.txt",
-      "bytes": 4393,
-      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
+      "file": "fonts/source/RobotoCondensed-LICENSE.txt",
+      "bytes": 11406,
+      "sha256": "6e22432ba5eda75defb312cb88be7aebd4647c86d93d036ea2b75229e58afcd1"
     },
     {
       "file": "fonts/source/RobotoCondensed.ttf",
@@ -234,8 +234,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 9422,
-      "sha256": "017036ebaae498069547a07acd39224d54ec613a0c86428e05534cad3f6402eb"
+      "bytes": 9423,
+      "sha256": "7c44f503f74c982f353648af09c2fd27df0bce3ad3d18d02ad0a81fdaa5ef657"
     }
   ]
 }
