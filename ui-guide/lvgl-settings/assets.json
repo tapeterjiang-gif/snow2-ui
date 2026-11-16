@@ -331,5 +331,14 @@
     "height": 137,
     "bytes": 75076,
     "svg": "assets/svg/qingping_entry.svg"
+  },
+  {
+    "name": "wind",
+    "file": "assets/png/wind.png",
+    "svg": "assets/svg/wind.svg",
+    "symbol": "snow_settings_wind",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704
   }
 ]

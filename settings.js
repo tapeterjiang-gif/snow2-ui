@@ -16,6 +16,7 @@ Object.assign(paths, {
  clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
  calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 11h18',
  thermometer:'M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0M12 9v9',
+ wind:'M3 8h9.5a2.5 2.5 0 1 0-2.5-2.5M2 12h16a3 3 0 1 0-3-3M4 16h8.5a2.5 2.5 0 1 1-2.5 2.5',
  droplet:'M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12',
  particles:'M5 6h.01M12 4h.01M19 7h.01M8 12h.01M16 13h.01M4 18h.01M12 20h.01M20 19h.01',
  flask:'M9 3h6M10 3v7L4 19a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2l-6-9V3M7 15h10',
@@ -34,7 +35,7 @@ Object.assign(paths, {
 function settingIcon(title, target='') {
  const exact = {
   'rating/thermal':'thermometer','rating/humidity':'droplet','rating/pm':'particles',
-  'rating/co2':'sensor','rating/hcho':'flask','rating/noise':'volume',
+  'rating/co2':'wind','rating/hcho':'flask','rating/noise':'volume',
   'system/update':'update','system/reset':'reset','system/about':'system',
   'region/time':'calendar','region/city':'location','apps/mijia':'home',
   'display/saver':'display','display/off':'power','sensor/compensation':'sliders',

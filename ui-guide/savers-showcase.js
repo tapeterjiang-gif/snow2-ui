@@ -71,7 +71,7 @@
     caption.textContent = names[value] + ' · 正在加载';
     document.getElementById('saver-current-description').textContent = descriptions[value];
     document.querySelectorAll('[data-saver]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.saver === value)));
-    frame.src = '../device.html?embed=1&website=savers&seq=' + generation + (value === 'orbit' ? '#screensaver' : '#flip');
+    frame.src = '../device.html?ui=20261116-wind&embed=1&website=savers&seq=' + generation + (value === 'orbit' ? '#screensaver' : '#flip');
   }
   document.querySelectorAll('[data-saver]').forEach(button => button.addEventListener('click', () => selectSaver(button.dataset.saver)));
   document.querySelectorAll('[data-scene]').forEach(button => button.addEventListener('click', () => {

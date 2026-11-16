@@ -36,4 +36,5 @@ LV_IMAGE_DECLARE(snow_settings_alarm);
 LV_IMAGE_DECLARE(snow_settings_power);
 LV_IMAGE_DECLARE(snow_settings_home);
 LV_IMAGE_DECLARE(snow_settings_sliders);
+LV_IMAGE_DECLARE(snow_settings_wind);
 LV_IMAGE_DECLARE(snow_settings_qingping_entry);

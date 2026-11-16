@@ -29,8 +29,8 @@
     },
     {
       "file": "assets/c/snow_settings_assets.h",
-      "bytes": 1531,
-      "sha256": "2c0c11c7dc4d0d836bfaaee3aa4e9d3801e2de9b0be3236280d721a111060092"
+      "bytes": 1569,
+      "sha256": "4a8722d8eb19526f617da5a7984e47ee112a286fb805bd399b33cff87ecf5c76"
     },
     {
       "file": "assets/c/snow_settings_back.c",
@@ -196,6 +196,11 @@
       "file": "assets/c/snow_settings_wifi.c",
       "bytes": 16499,
       "sha256": "b3a6ed8b5fb6fd95960dffb6e4aa180412eff79ad755ba8d2e4e15ab19419776"
+    },
+    {
+      "file": "assets/c/snow_settings_wind.c",
+      "bytes": 16499,
+      "sha256": "41f137dcd21c9541d4d94c395c39568895e87b57d21db77167c8a4a6551ee477"
     },
     {
       "file": "assets/png/alarm.png",
@@ -383,6 +388,11 @@
       "sha256": "1e2f9d8ff5b3a4062d06bdb7f8c7646bdd6ce3d4708ce5c0fd7efafefdd5a22c"
     },
     {
+      "file": "assets/png/wind.png",
+      "bytes": 377,
+      "sha256": "248a2d6cf0eaa2ecf329ab743747e8200045343084331d1c024ee83e281c0579"
+    },
+    {
       "file": "assets/svg/alarm.svg",
       "bytes": 255,
       "sha256": "f4d71745f16ea0c0d16d46817872213e9b3653e2c671077dcad127b0ec4dabcf"
@@ -568,9 +578,14 @@
       "sha256": "c1d1d9435e7a7368d3f54728a360d0862a6eb9426addabe3ea00750f2a81422e"
     },
     {
+      "file": "assets/svg/wind.svg",
+      "bytes": 256,
+      "sha256": "7ca47e4f8fefb26ad7da8ef9017a6f6fbf9d2d367819d2a2a4cbfa79631d9e2d"
+    },
+    {
       "file": "assets.json",
-      "bytes": 7304,
-      "sha256": "971bc5b8b64e657b9b34a6bfd0f07e9fde47cd38019ad35ccf1d13811082bca2"
+      "bytes": 7491,
+      "sha256": "a7de76cde6f5ecef370971f665e45a3ff05d59500ef0f73fa90025b03d439eea"
     },
     {
       "file": "components/confirmation.png",
@@ -774,8 +789,8 @@
     },
     {
       "file": "icons.json",
-      "bytes": 2795,
-      "sha256": "4e6db6589d79a501282903e1da433cbda6a64678c4a8cbc0d7ef790d3f0e2882"
+      "bytes": 2892,
+      "sha256": "b34fb6caade6c1b6b10d6c4e16242e504f9fe26b580ff508a684ad871b2dd754"
     },
     {
       "file": "index.html",
@@ -1054,8 +1069,8 @@
     },
     {
       "file": "layouts/rating-bottom.json",
-      "bytes": 28915,
-      "sha256": "23049777f0fe788709360c9e11f8d7c64767adf80524c38462716f2678325ae1"
+      "bytes": 28905,
+      "sha256": "666dcb3f76968b69580ac201ebf7eaf4bdc4ec0134af585ffb4576a2fce8f0c1"
     },
     {
       "file": "layouts/rating-co2.json",
@@ -1104,8 +1119,8 @@
     },
     {
       "file": "layouts/rating.json",
-      "bytes": 28899,
-      "sha256": "691bcf1277d2dbb6a8a435dfb085984438287194aa13c47f84e2a5398b544dbb"
+      "bytes": 28889,
+      "sha256": "437b23338a9cce14be03e3fb0625d6ed3ddcb176c54621de3a31dfd9c278b5eb"
     },
     {
       "file": "layouts/region-auto-city.json",
@@ -1440,7 +1455,7 @@
     {
       "file": "prototype/index.html",
       "bytes": 73764,
-      "sha256": "1133872a8ca5a592d7989c485c9ad4a6048b4ecac279efb4907017b06e8e4418"
+      "sha256": "132590fe9dee238215040fdfc7a2751a504ab98e1ed6c823d09cfacf98daaea7"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1479,8 +1494,8 @@
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 51385,
-      "sha256": "11fed712bed516a755c2a60d0671c4fd01fa2050a9e466aef16c227e68d73d1a"
+      "bytes": 51476,
+      "sha256": "6e6f608c65f6f1b1201e0298925ec17925cae080dfbc2c81edd9a749bc54bcdc"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1779,8 +1794,8 @@
     },
     {
       "file": "screens/rating-bottom.png",
-      "bytes": 47209,
-      "sha256": "84923c962b5c19fabcff06387126af62b37bd746f3611737332c2cb7b5e3f9ff"
+      "bytes": 47286,
+      "sha256": "cab8f47acfa652303a521a80dc21201a5745b5d32980e99e7623f6699c4ea26d"
     },
     {
       "file": "screens/rating-co2.png",
@@ -1829,8 +1844,8 @@
     },
     {
       "file": "screens/rating.png",
-      "bytes": 56483,
-      "sha256": "65bd5c0ba050eb4713cb4a877ebad070b9958951e47b7fb59431de9a1b8e18af"
+      "bytes": 56564,
+      "sha256": "7c1bb4894cf1946567ef23c962982da01f3b33811dc79ea080b039be528696f3"
     },
     {
       "file": "screens/region-auto-city.png",
@@ -2016,6 +2031,11 @@
       "file": "tools/export-icons.cjs",
       "bytes": 3371,
       "sha256": "cdd3d64c7dd0e3e1e2186053c17ee2d3c6d3f48fec1155390e19a61c27a2fc6e"
+    },
+    {
+      "file": "tools/export-rating.cjs",
+      "bytes": 3169,
+      "sha256": "a0b28275752f32388475ddb4d926dedcd6fe8dcde4f8b0aa4be2079ddad0eca8"
     },
     {
       "file": "tools/export-settings.cjs",
