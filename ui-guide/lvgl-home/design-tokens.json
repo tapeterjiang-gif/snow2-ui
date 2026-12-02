@@ -118,8 +118,8 @@
       "text": null,
       "x": 23.969,
       "y": 310.391,
-      "width": 216,
-      "height": 120.531,
+      "width": 330.016,
+      "height": 87.391,
       "font": "Arial, \"PingFang SC\", sans-serif",
       "fontSize": "16px",
       "fontWeight": "400",
@@ -127,7 +127,7 @@
       "color": "rgb(255, 255, 255)",
       "background": "rgb(22, 22, 24)",
       "radius": "13.968px",
-      "padding": "15.984px",
+      "padding": "9px 15.984px",
       "gap": "7.992px",
       "transform": "none"
     },
@@ -255,7 +255,7 @@
     "indoorCardLong": 66,
     "outdoorCard": 66,
     "humidityOutdoorCard": 60,
-    "coOutdoorCard": 60,
+    "coOutdoorCard": 66,
     "historyAverage": 53,
     "historyExtreme": 27,
     "mainTitle": 30,
@@ -271,8 +271,9 @@
   "data": {
     "outdoorMetricCount": 9,
     "outdoorCardRows": [
-      3,
-      3,
+      2,
+      2,
+      2,
       2
     ],
     "miniTrendBuckets": 8,

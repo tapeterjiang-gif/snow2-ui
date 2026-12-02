@@ -1559,8 +1559,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 73835,
-      "sha256": "74802765cf4232247d8227e8941ced15f68e8121da4f411eb3e0c6fd073a60ea"
+      "bytes": 73735,
+      "sha256": "6c7a12ab727caea81b3579510439dd1664e238567a44b61cb91ab780967f9fc1"
     },
     {
       "file": "prototype/outdoor-updated.js",

@@ -283,8 +283,8 @@ button.pollutant{transition:background-color .14s ease-out}
 .outdoor-location-label{align-items:flex-end}.outdoor-location-label .outdoor-updated{align-self:flex-end}
 
 
-/* Eight outdoor cards: two rows of three, then two balanced wider cards. */
-.outdoor-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.outdoor-grid>.pollutant{grid-column:span 2}.outdoor-grid>.pollutant:nth-last-child(-n+2){grid-column:span 3}.outdoor-grid>[data-outdoor-metric="co"] .pollutant-reading strong{font-size:8.33cqw}
+/* Eight outdoor cards in four equal rows and two columns. */
+.outdoor-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.outdoor-grid>.pollutant{grid-column:auto;padding:1.25cqw 2.22cqw}
 </style>
 <script>
 window.snowInitialHash = location.hash;

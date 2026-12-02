@@ -8,6 +8,6 @@ const demos=[
 ];
 let selected=0;
 const tabs=document.querySelector('.site-demo-tabs');
-function loadDemo(index){selected=index;const demo=demos[index];document.querySelector('#site-demo').src='../device.html?ui=20261202-no-pollen&embed=1&demo='+index+'&load='+Date.now()+demo.hash;document.querySelector('#demo-name').textContent=demo.title;document.querySelector('#demo-description').textContent=demo.description;document.querySelector('#demo-design').href=demo.design;[...tabs.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
+function loadDemo(index){selected=index;const demo=demos[index];document.querySelector('#site-demo').src='../device.html?ui=20261202-outdoor-4x2&embed=1&demo='+index+'&load='+Date.now()+demo.hash;document.querySelector('#demo-name').textContent=demo.title;document.querySelector('#demo-description').textContent=demo.description;document.querySelector('#demo-design').href=demo.design;[...tabs.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
 demos.forEach((demo,index)=>{const button=document.createElement('button');button.type='button';button.textContent=demo.name;button.setAttribute('aria-pressed',String(index===0));button.onclick=()=>loadDemo(index);tabs.append(button)});
 document.querySelector('#demo-restart').onclick=()=>loadDemo(selected);
