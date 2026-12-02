@@ -78,3 +78,10 @@ fonts/c 包含 18 档 4 bpp 字体。正文由 Noto Sans SC 提供，μ、₂、
 ## 工程交付边界
 
 此包提供布局、资源及开发契约，不包含可直接烧录的完整 LVGL 设置应用。prototype/ 保存当前 Web 原型快照，供检查交互；网络、配对、OTA、校准和 MQTT 的提示与结果均属于演示。
+
+
+## 环境指标图标（2026-12-02 同步）
+
+设置中的温度、湿度、CO₂、PM2.5 / PM10、甲醛和噪音图标按 [环境评级设计规范](https://tapeterjiang-gif.github.io/environment_rating/design.html) 使用官方 SVG。温度、湿度和噪音为自定义 36×36 图形；CO₂、颗粒物和甲醛为 Material Symbols Rounded，viewBox 为 `0 -960 960 960`。不要将负坐标路径直接套进 24×24 画布，也不要添加描边。使用原始 viewBox 缩放，单色 `currentColor` 填充。
+
+`metric-icons.json` 是这些图标的完整 SVG 清单，优先于 `icons.json` 中的通用线条路径。`assets/environment-rating/` 包含原始 SVG、来源提交与 Material 图标 Apache 2.0 许可；`assets/svg`、`assets/png`、`assets/c` 为设备交付版本。通用功能图标、青萍字标与 Matter 标识保持各自用途。

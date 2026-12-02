@@ -10,7 +10,7 @@ await page.route('**/settings.js*',route=>route.fulfill({contentType:'applicatio
 await page.clock.install({time:new Date('2026-11-14T10:30:00+08:00')});await page.goto('http://localhost:4173/device.html?embed=1#settings');await page.evaluate(()=>document.fonts.ready);await page.evaluate(()=>window.__ratingExport.open());
 const wind=await page.locator('[data-go="rating/co2"] .settings-icon path').getAttribute('d');
 const sensor=await page.evaluate(()=>document.querySelector('[data-go="rating/co2"]').textContent);
-if(!wind.startsWith('M3 8h9.5')||!sensor.includes('CO₂'))throw Error('CO2 wind icon missing');
+if(!JSON.parse(fs.readFileSync(root+'/metric-icons.json')).wind.includes('d="'+wind+'"')||!sensor.includes('CO₂'))throw Error('CO2 wind icon missing');
 for(const id of ['rating','rating-bottom']){
  if(id.endsWith('bottom'))await page.locator('.settings-content').evaluate(e=>e.scrollTop=e.scrollHeight);
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));

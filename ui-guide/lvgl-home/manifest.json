@@ -1098,6 +1098,46 @@
       "sha256": "ef9d48725ff2bd72cd569ca50555fb781f99cf8f3a88a3bb3c8a4c85fd574458"
     },
     {
+      "file": "prototype/assets/icons/environment-rating/LICENSE-Material.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/co2.svg",
+      "bytes": 751,
+      "sha256": "9bdbb7911a5fa482b1c239cbb810ce7dda71a2c376594b2435515512c7390c11"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/hcho.svg",
+      "bytes": 345,
+      "sha256": "8798e7d12cc1eac54595c2b4a28a9eabbdfe23f6735cb4cdf9f74ce3943949c2"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/humidity.svg",
+      "bytes": 2060,
+      "sha256": "64262fef8680c1cb1d67d359b8f29a087fbb54f8cd76b3bdd2d0c486a6ea5271"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/noise.svg",
+      "bytes": 472,
+      "sha256": "012388d2fc0ee77cf1ea3b505e2e9623491bb448eb51076379a35491e7862be6"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/pm.svg",
+      "bytes": 2246,
+      "sha256": "6393c885e63c6054f0856608ec0d27f3b3cf70d39fa4abb117c0ba117bd86374"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/sources.json",
+      "bytes": 2682,
+      "sha256": "2c55592eae905641ea372f3bc5d106a6596584a0e3ae12cc78fd5b23d7122152"
+    },
+    {
+      "file": "prototype/assets/icons/environment-rating/temperature.svg",
+      "bytes": 2610,
+      "sha256": "fb05bf49581487882c62d2ec98ec17d5abc7e9a8e82693f008f6ad25b1c28ce7"
+    },
+    {
       "file": "prototype/assets/icons/matter.png",
       "bytes": 4107,
       "sha256": "5b81fd709351e52592024f5d9c10af32dac862c9943425198dfd04c2ed15bdcc"
@@ -1205,7 +1245,7 @@
     {
       "file": "prototype/index.html",
       "bytes": 73764,
-      "sha256": "f7a9b3f12e1adaeae439c8d9a0309e29554fc3511f827750ad6398d16ee4b768"
+      "sha256": "23c731cdcd62a9dfdc5310adb3ee53e930b0e2af819d3930a46e4b9da5fb7134"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1239,13 +1279,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 31346,
-      "sha256": "33cc34a59e78538947c594dd63d9b0de2ce352c0f60aa6655c27bc67ca8cf3cd"
+      "bytes": 31539,
+      "sha256": "3688e113139faedb17ce4654bf62f49c506bf6940cd1315cef1cbf82f650d844"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 51509,
-      "sha256": "f27d0dce37653c9060aaad2ffa79dab3987c5d03cc996ad88af0b1ec119ccdab"
+      "bytes": 60525,
+      "sha256": "635872b4fa6ee558667bd91fd7c3151379f45a11dc07952d353e81529a31ace7"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1639,8 +1679,8 @@
     },
     {
       "file": "screens/settings-overview.png",
-      "bytes": 28736,
-      "sha256": "44cb0651a8e0f3ed8bdc02a4ba4cd67178fd8dbad74a801aa8212a5d0ac7d3ee"
+      "bytes": 28741,
+      "sha256": "0fbc247a70eb06dda8964addcc1fd2f503f8c3d1c53515884555ba70453990f3"
     },
     {
       "file": "tools/build-spec.cjs",

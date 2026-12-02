@@ -165,3 +165,6 @@
 .qingping-brand-icon{display:block;object-fit:contain;filter:brightness(0) invert(.78);border-radius:0;clip-path:none}
 .settings-icon .qingping-brand-icon{width:5.2cqw;height:auto}
 .simple-connection-circle .qingping-brand-icon{width:14.5cqw;height:auto;max-height:6cqw;object-fit:contain}
+
+/* Preserve the official filled SVG geometry and each original viewBox. */
+.settings-content svg.settings-metric-icon,.settings-heading svg.settings-metric-icon{fill:currentColor;stroke:none}

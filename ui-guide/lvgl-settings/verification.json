@@ -5,11 +5,9 @@
     720,
     720
   ],
-  "captureDate": "2026-11-14",
+  "captureDate": "2026-12-02",
   "lvglCompileVerified": false,
   "targetBoardVerified": false,
-  "assetCount": 37,
-  "cImageByteOrderVerified": 37,
-  "cFontCount": 18,
-  "sourceRevision": "current-2026-11-14"
+  "metricIconSource": "environment_rating/design.html",
+  "metricIconSourceCommit": "ef328526c09fb75ed37c7ad69ae79b8d356be209"
 }

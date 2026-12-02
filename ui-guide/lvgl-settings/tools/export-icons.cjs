@@ -1,9 +1,10 @@
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const {PNG}=require('pngjs');
-(async()=>{const root=path.resolve('ui-guide/lvgl-settings');const icons=JSON.parse(fs.readFileSync(root+'/icons.json'));const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});const p=await b.newPage({viewport:{width:160,height:160}});const assets=[];const declarations=[];
+(async()=>{const root=path.resolve('ui-guide/lvgl-settings');const icons=JSON.parse(fs.readFileSync(root+'/icons.json'));const metricIcons=JSON.parse(fs.readFileSync(root+'/metric-icons.json'));Object.keys(metricIcons).forEach(key=>{icons[key]=''});const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});const p=await b.newPage({viewport:{width:160,height:160}});const assets=[];const declarations=[];
 for(const [originalName,d]of [...Object.entries(icons),['qingping_entry','']]){
  const name=originalName.replaceAll('/','_').replaceAll('-','_');
  const size=originalName==='qingping_entry'?137:26;
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c4c7cc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+ if(metricIcons[originalName])svg=metricIcons[originalName].replace('<svg ','<svg style="color:#c4c7cc;fill:#c4c7cc;stroke:none" ');
  if(name==='apps'||name==='qingping_entry'){
   const wordmark=fs.readFileSync('assets/branding/qingping-wordmark-white.svg','utf8').replaceAll('#FFFFFF','#C7C7C7');
   const data=Buffer.from(wordmark).toString('base64');

@@ -161,4 +161,7 @@
 <p>字体子集按本包实际文字生成，尚不覆盖六种语言全部字符以及所有城市名。正式多语言界面需要独立翻译表与完整目标字库。中文替代字体与截图的 PingFang 字宽不同，需要在目标板复核。来源与对应许可证见 fonts/source。Matter 标识来自现有项目，保留对应品牌来源信息。</p>
 <h2>工程交付边界</h2>
 <p>此包提供布局、资源及开发契约，不包含可直接烧录的完整 LVGL 设置应用。prototype/ 保存当前 Web 原型快照，供检查交互；网络、配对、OTA、校准和 MQTT 的提示与结果均属于演示。</p>
+<h2>环境指标图标（2026-12-02 同步）</h2>
+<p>设置中的温度、湿度、CO₂、PM2.5 / PM10、甲醛和噪音图标按 <a href="https://tapeterjiang-gif.github.io/environment_rating/design.html">环境评级设计规范</a> 使用官方 SVG。温度、湿度和噪音为自定义 36×36 图形；CO₂、颗粒物和甲醛为 Material Symbols Rounded，viewBox 为 <code>0 -960 960 960</code>。不要将负坐标路径直接套进 24×24 画布，也不要添加描边。使用原始 viewBox 缩放，单色 <code>currentColor</code> 填充。</p>
+<p><code>metric-icons.json</code> 是这些图标的完整 SVG 清单，优先于 <code>icons.json</code> 中的通用线条路径。<code>assets/environment-rating/</code> 包含原始 SVG、来源提交与 Material 图标 Apache 2.0 许可；<code>assets/svg</code>、<code>assets/png</code>、<code>assets/c</code> 为设备交付版本。通用功能图标、青萍字标与 Matter 标识保持各自用途。</p>
 <a href="03-LVGL开发说明.md" download>下载 Markdown</a></main></html>
