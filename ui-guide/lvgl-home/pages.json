@@ -684,46 +684,6 @@
     "layout": "layouts/outdoor-uv-insight.json"
   },
   {
-    "id": "outdoor-pollen",
-    "title": "室外 · 花粉",
-    "family": "outdoor",
-    "type": "main",
-    "metric": "pollen",
-    "screenshot": "screens/outdoor-pollen.png",
-    "layout": "layouts/outdoor-pollen.json"
-  },
-  {
-    "id": "outdoor-pollen-24",
-    "title": "预报 · 花粉 · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "pollen",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-pollen-24.png",
-    "layout": "layouts/outdoor-pollen-24.json"
-  },
-  {
-    "id": "outdoor-pollen-7",
-    "title": "预报 · 花粉 · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "pollen",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-pollen-7.png",
-    "layout": "layouts/outdoor-pollen-7.json"
-  },
-  {
-    "id": "outdoor-pollen-insight",
-    "title": "室外 · 花粉 · 读数解读",
-    "family": "outdoor",
-    "type": "insight",
-    "metric": "pollen",
-    "screenshot": "screens/outdoor-pollen-insight.png",
-    "layout": "layouts/outdoor-pollen-insight.json"
-  },
-  {
     "id": "settings-overview",
     "title": "简化设置入口",
     "family": "settings",

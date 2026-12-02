@@ -101,3 +101,6 @@
 .flip-metric-value strong{font-size:5.4cqw}
 .flip-metric-value em{font-size:3cqw}
 .flip-metric-value>span{font-size:1.8cqw}
+
+/* Outdoor weather, UV and particulate matter. */
+#flip-saver .flip-outdoor-single{grid-template-columns:2.24fr .85fr 1.5fr}

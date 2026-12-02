@@ -54,13 +54,13 @@
     },
     {
       "file": "assets/png/orbit-reference-night.png",
-      "bytes": 362049,
-      "sha256": "86ae673737855e8457ba91c7bf665e0db14ef4add5df59d012f85ab82568328a"
+      "bytes": 359288,
+      "sha256": "b673a7b691592af67e223356091f8e5598c5268d2b3ca6d4619061c0d8c6a01f"
     },
     {
       "file": "assets/png/orbit-reference-noon.png",
-      "bytes": 402225,
-      "sha256": "c245caf24eb21fd03f8067c6d54951f76cd2d1c5a3aec2e848ae4885df5f92f0"
+      "bytes": 397830,
+      "sha256": "99352b26fb08839ed9212fc3c6ccd6da8fe00164bfd541b799fdb3a2ae4642eb"
     },
     {
       "file": "assets/png/orbit-static-rings.png",
@@ -74,8 +74,8 @@
     },
     {
       "file": "assets/png/outer-ticks-template.png",
-      "bytes": 5902,
-      "sha256": "48199621c6394b661885655649157e017ac8140b24a34b5c7ecd2c15c6e75fca"
+      "bytes": 5782,
+      "sha256": "49c34a2a761d4155640429fd458cfb41fb22caa807fd1cc1dc751ccc40b7dd21"
     },
     {
       "file": "assets/png/rating-arcs-template.png",
@@ -104,8 +104,8 @@
     },
     {
       "file": "assets/svg/outer-ticks-template.svg",
-      "bytes": 9243,
-      "sha256": "932e59516e4ce6e993786e23692a9bd52bd0ce7a0b6ad812a19d2bfa47e88afd"
+      "bytes": 8614,
+      "sha256": "6235dd51b64f9a1d83cf49e3865c25bf24f3be952c889b1cc8ee46551917e9e6"
     },
     {
       "file": "assets/svg/rating-arcs-template.svg",
@@ -115,7 +115,7 @@
     {
       "file": "assets.json",
       "bytes": 2567,
-      "sha256": "a831fde7314680530d9ba3e4e1c439146eefdbb43a53a2e91636e57f49387bc9"
+      "sha256": "2ef853a8583de9299e71b13c8ba820c763c99da4384fefc7f47b1d51d8c4238c"
     },
     {
       "file": "colors.json",
@@ -199,13 +199,13 @@
     },
     {
       "file": "layout.json",
-      "bytes": 26633,
-      "sha256": "648be01996bafb66e013a02534e04b79d49229fa1c8cbeb05ddc5d9639ca6f99"
+      "bytes": 25239,
+      "sha256": "f3a7caeae5a4a1bf0ac1c97a6a41c7078a34d9c19408ca149e09f14e67ab3742"
     },
     {
       "file": "motion.json",
-      "bytes": 955,
-      "sha256": "61c34673ba40a7213d5624e375fd0d545162d16d8b2517b2023360699047fa11"
+      "bytes": 954,
+      "sha256": "360d6b64a13213fffc83579589c291eea11d967fa53dff453b16db87c126a0a9"
     },
     {
       "file": "prototype-code/screensaver.css",
@@ -214,8 +214,8 @@
     },
     {
       "file": "prototype-code/screensaver.js",
-      "bytes": 16399,
-      "sha256": "6926422605879cf437c3b6da3209383585b8628ff46c2c8d6f14a8219f073bbc"
+      "bytes": 16434,
+      "sha256": "a9354651443c21c520b62fe6038eaf217de42862549471c18e46f82fb1fa264f"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -230,12 +230,12 @@
     {
       "file": "verification.json",
       "bytes": 154,
-      "sha256": "48184c94588cd32bc8c1bdd5ab6073465da5592e6cbadf492e68942039657e9a"
+      "sha256": "c304b6a74b585ea4d9a6c3e5a918c4e7078f0cf7a8a12d09618739dd8c0b69e1"
     },
     {
       "file": "开发指南.md",
-      "bytes": 9423,
-      "sha256": "7c44f503f74c982f353648af09c2fd27df0bce3ad3d18d02ad0a81fdaa5ef657"
+      "bytes": 9412,
+      "sha256": "3e4b45eae82267cddf42cb61ee2a59ec5893c2b34c2ce699f02cd5cbbe4c82f9"
     }
   ]
 }

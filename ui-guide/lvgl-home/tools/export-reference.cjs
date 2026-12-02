@@ -76,7 +76,7 @@ const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-
  await page.goto(base+'&capture=simple-settings#settings');
  await capture('settings-overview','简化设置入口',{family:'settings',type:'navigation'});
  const allText=pages.map(p=>JSON.parse(fs.readFileSync(path.join(output,p.layout),'utf8')).elements.map(e=>e.text||'').join('')).join('')+(await page.evaluate(()=>document.body.innerText))+[...dataset.indoor,...dataset.outdoor].map(m=>m.name+m.unit+m.rating).join('');
- fs.writeFileSync(path.join(output,'fonts','characters-ui.txt'),[...new Set(pages.map(p=>p.title).join('')+allText+'平均最大最小预报数据历史室内室外环境相对湿度温度甲醛噪音紫外线强度花粉北京市朝阳区刚刚分钟前小时前好尚可中等差很差极差冷凉稍凉中性稍暖暖热偏干适宜偏湿安静偏吵嘈杂很吵优低未知暂无数据未连接更新设置青萍评级标准0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%°μ³₂₃µ−—.:/-() ')].sort().join(''));
+ fs.writeFileSync(path.join(output,'fonts','characters-ui.txt'),[...new Set(pages.map(p=>p.title).join('')+allText+'平均最大最小预报数据历史室内室外环境相对湿度温度甲醛噪音紫外线强度北京市朝阳区刚刚分钟前小时前好尚可中等差很差极差冷凉稍凉中性稍暖暖热偏干适宜偏湿安静偏吵嘈杂很吵优低未知暂无数据未连接更新设置青萍评级标准0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%°μ³₂₃µ−—.:/-() ')].sort().join(''));
  fs.writeFileSync(path.join(output,'pages.json'),JSON.stringify(pages,null,2));
  fs.writeFileSync(path.join(output,'verification.json'),JSON.stringify({captureTime:'2026-11-14T10:30:00+08:00',screens:pages.length,viewport:'720x720',browserErrors:errors,historyBackTest:true},null,2));
  if(errors.length)throw new Error(errors.join('\n'));

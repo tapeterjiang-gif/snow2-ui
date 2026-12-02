@@ -280,30 +280,6 @@
         1,
         0
       ]
-    },
-    {
-      "id": "pollen",
-      "name": "花粉",
-      "value": "18",
-      "unit": "粒/m³",
-      "rating": "低",
-      "color": "#16A34A",
-      "identity": "#16A34A",
-      "domain": [
-        0,
-        40
-      ],
-      "trend": [
-        18,
-        20,
-        24,
-        29,
-        31,
-        27,
-        24,
-        21,
-        16
-      ]
     }
   ],
   "indoorTrends": {

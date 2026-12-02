@@ -1,8 +1,8 @@
 {
-  "checkedLocalResources": 1142,
+  "checkedLocalResources": 1126,
   "pages": {
     "home.html": {
-      "images": 119
+      "images": 115
     },
     "settings.html": {
       "images": 157
@@ -11,12 +11,12 @@
       "images": 31
     },
     "lvgl-home/index.html": {
-      "images": 103
+      "images": 99
     },
     "lvgl-settings/index.html": {
       "images": 136
     },
-    "insightStates": 17
+    "insightStates": 16
   },
   "browserErrors": [],
   "badResources": [],

@@ -19,13 +19,13 @@
     },
     {
       "file": "assets/png/clock-frame.png",
-      "bytes": 18223,
-      "sha256": "249e8c2432ba6bf580bed1615037fb46388b24c504df517b13306a52ff15d335"
+      "bytes": 18260,
+      "sha256": "da532591bf4549f916c7c975441c31bda8c0c23e48676584dab29e71d89c132a"
     },
     {
       "file": "assets/png/clock-reference-1234.png",
-      "bytes": 31894,
-      "sha256": "72311f8fb37b5514df6c1ff4027d7bba2dd0d83b3638ff231f83db5d33b117e7"
+      "bytes": 31891,
+      "sha256": "85788006959bcb206ba6acd487aaef5b34a28394118b4f38865edb2c03d03f24"
     },
     {
       "file": "assets/png/colon.png",
@@ -34,8 +34,8 @@
     },
     {
       "file": "assets/png/digit-0-bottom.png",
-      "bytes": 3381,
-      "sha256": "9e445ead6c18ff56a0934a61e4f1f3bc70ecbd16f705b10fae8328a3ac1ea282"
+      "bytes": 3375,
+      "sha256": "dac464f194552adbd2cfc9b1c6eeae76881043e4cf1583835b2e0268f84e4d3f"
     },
     {
       "file": "assets/png/digit-0-top.png",
@@ -49,8 +49,8 @@
     },
     {
       "file": "assets/png/digit-1-bottom.png",
-      "bytes": 1869,
-      "sha256": "8e7af4b954a090d25e3786aac3e91077afed5f8135aed6038ae54ae8e4c18d3b"
+      "bytes": 1889,
+      "sha256": "283419a336fd47ea16a6702486963eb922c641b186ae35acf50153543f131701"
     },
     {
       "file": "assets/png/digit-1-top.png",
@@ -64,8 +64,8 @@
     },
     {
       "file": "assets/png/digit-2-bottom.png",
-      "bytes": 2534,
-      "sha256": "685922ca732828df8d01d12b4da8a5a0c7bc18a1cdf222739aaa9e4ab52135ba"
+      "bytes": 2548,
+      "sha256": "b617573d29aa169b7fa4f52488a64fd00e0d9682f5b0dd27df6a45ca0445babc"
     },
     {
       "file": "assets/png/digit-2-top.png",
@@ -79,8 +79,8 @@
     },
     {
       "file": "assets/png/digit-3-bottom.png",
-      "bytes": 3412,
-      "sha256": "253239b78ff2961321f1cd06dfcc3926588fb4f2cb5414119d9604123a8baf18"
+      "bytes": 3427,
+      "sha256": "95e22599b1c80a3be06ed00eddfb02166ffb287c3608f247d89a9348c901ddfa"
     },
     {
       "file": "assets/png/digit-3-top.png",
@@ -94,8 +94,8 @@
     },
     {
       "file": "assets/png/digit-4-bottom.png",
-      "bytes": 2317,
-      "sha256": "d6b607ca3c54be4fe8a9039bfcea749720083d8854ea826e984bea5590866b14"
+      "bytes": 2328,
+      "sha256": "e8ed97f827f3244e289c7b438cbfce30b3a25b61047355084488850f0ce0519e"
     },
     {
       "file": "assets/png/digit-4-top.png",
@@ -109,8 +109,8 @@
     },
     {
       "file": "assets/png/digit-5-bottom.png",
-      "bytes": 3329,
-      "sha256": "5154936736be13563c6e4ac0e3c1611da5dfa50d27c292fdfd222c5ed37eba31"
+      "bytes": 3346,
+      "sha256": "c0f01c4b314cbf70c6adacc75137b4dbb96ac8be69f50d24ed7c36b367c4ac2b"
     },
     {
       "file": "assets/png/digit-5-top.png",
@@ -124,8 +124,8 @@
     },
     {
       "file": "assets/png/digit-6-bottom.png",
-      "bytes": 3490,
-      "sha256": "52f0fc8f449e49f3ddeb8e2acea0297e9a6144c8074f47caad53816e2176ad87"
+      "bytes": 3496,
+      "sha256": "20943f104bd0c9d29c98ba88604e1abfd250e886e073995e795302148b62c4dd"
     },
     {
       "file": "assets/png/digit-6-top.png",
@@ -139,8 +139,8 @@
     },
     {
       "file": "assets/png/digit-7-bottom.png",
-      "bytes": 2528,
-      "sha256": "ad973d7221d8f8b671cf68fb7bef49a5e37c86c68157587a8ada5d41928afcd0"
+      "bytes": 2536,
+      "sha256": "4ab6bbe25910bcdf267757434fa25d0109cf6a335b8dbfd4eaf9d34cb0de315c"
     },
     {
       "file": "assets/png/digit-7-top.png",
@@ -154,8 +154,8 @@
     },
     {
       "file": "assets/png/digit-8-bottom.png",
-      "bytes": 3679,
-      "sha256": "b46ea02252ae3379a9f244cd8023ea84ceedb8bd86f9f6e7d45b88304ca53584"
+      "bytes": 3700,
+      "sha256": "f3027a22beacf6417adac8482336e9d34e9effb2920d34bf6e4b98c75d5d5ec8"
     },
     {
       "file": "assets/png/digit-8-top.png",
@@ -169,8 +169,8 @@
     },
     {
       "file": "assets/png/digit-9-bottom.png",
-      "bytes": 3271,
-      "sha256": "ed96bbbeca3a18bf543c51b27655e9793a456878d4a4eb5eda262a8e3689ac00"
+      "bytes": 3286,
+      "sha256": "4235d70b6210554bb791135fb6905c0a265389098934b506c1da12046d53e2eb"
     },
     {
       "file": "assets/png/digit-9-top.png",
@@ -189,18 +189,18 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 108297,
-      "sha256": "1b18efcf241cfc702617a83f4b2d6cca3e1083c8ec59e5a42fca6f5f0a1c2ac0"
+      "bytes": 106615,
+      "sha256": "83cddceac3b4f4c2a20625f21693f11f63bb709a9ef3d1daed4f0c89960f8265"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 108067,
-      "sha256": "08e7b92c2ebb50cf909fdc506508bcbdcc2552a9efa397d5aa8c61ac928502c6"
+      "bytes": 106259,
+      "sha256": "b4c7df9b5c077e7615e7f91371a60e1bb431cc834a7a82de5c727bd9af3df46f"
     },
     {
       "file": "assets/png/weather-clear-day.png",
-      "bytes": 1233,
-      "sha256": "72e49249c7c5a0db50bd018cbddb9a9d4dd6000bfd086326b712eda4a95a0185"
+      "bytes": 1235,
+      "sha256": "7992314a648f69ccc9fa6b5770816ee143ddf4cd7bd7b3ce65215262d27242be"
     },
     {
       "file": "assets/png/weather-clear-night.png",
@@ -220,7 +220,7 @@
     {
       "file": "assets.json",
       "bytes": 6547,
-      "sha256": "14a6bf01e6930d9be4c41d80715cee07ecaaa0587bac213dff7106d03d4ca137"
+      "sha256": "c1e8b359f3e57f5b7b760cc5588938a47fd2c39e537e5c305756e277151bb17d"
     },
     {
       "file": "colors.json",
@@ -309,8 +309,8 @@
     },
     {
       "file": "layout.json",
-      "bytes": 12564,
-      "sha256": "e42f45c713115a25b3581a2175fc77402c94bb56f6400ab92697a77f3e306922"
+      "bytes": 12248,
+      "sha256": "b5ff76c8f116554597eb63880f6aa040e9fb3555218dc67816bff6971a340aa8"
     },
     {
       "file": "motion.json",
@@ -319,13 +319,13 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 12512,
-      "sha256": "3fe7e372591826a5fffeb3f25e1948ce07abb705c15c773f1a040b5d8a807b33"
+      "bytes": 12638,
+      "sha256": "e30b9265e2e31af8d868720a8f11b59a06c3724368cc36159216390e23d85bfa"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 4869,
-      "sha256": "36a2b2b2ffbfbf70a2487ca6d389dc8fbf696235a6195d557b1d2b908a39fe7d"
+      "bytes": 4860,
+      "sha256": "63771726f8c287186a04d14515111beadf4d4aa34bbb0ef7220027e0b9dadec2"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -344,8 +344,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 10415,
-      "sha256": "84eb5d8860271a9ed59a7ddebbe84308a1e97853f9476e9d46f5a0e42b906c58"
+      "bytes": 10397,
+      "sha256": "71078f46c39b900f0b89632e689ada81e167a6400df929884761955176bf958e"
     }
   ]
 }

@@ -372,3 +372,5 @@
  scale:none;filter:none;animation-duration:var(--fall);animation-delay:var(--phase);
  background:linear-gradient(transparent,#cbdce64d 48%,#d8e6efb5 88%,transparent);
 }
+
+#horizon-saver .horizon-outdoor{grid-template-columns:1fr 1.35fr}

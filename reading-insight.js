@@ -14,7 +14,7 @@ function scheme(m,s){
  return {g,edges,end,recommended,source:m.id==='co2'?'德国 UBA 2008 CO₂ 指导值':g.standard,detail};
  }
  if(m.id==='uv')return {g:{names:['低','中等','高','很高','极高'],colors:['#16A34A','#CA8A04','#EA580C','#DC2626','#7E22CE'],index:v=>band(v,[2,5,7,10])},edges:[2,5,7,10],end:13,recommended:'0–2 · 低',source:'紫外线指数分级',detail:'紫外线较强时可采取遮阳等防护。此处为北京演示预报，应以实际天气服务数据为准。'};
- return {g:{names:[m.rating],colors:[m.color],index:()=>0},static:true,recommended:'以天气服务发布的分级为准',source:'室外天气服务 · 演示数据',detail:m.id==='temperature'?'室外温度帮助了解冷热变化，体感还受风、湿度和日照影响。此处为演示天气状态。':m.id==='pollen'?'花粉等级与花粉种类、地区及数据源有关。当前等级为演示数据，需由天气服务提供相应阈值。':'室外污染物的评级需结合数据源采用的标准和统计时段。当前展示天气服务的演示等级，不套用室内评级标准。'};
+ return {g:{names:[m.rating],colors:[m.color],index:()=>0},static:true,recommended:'以天气服务发布的分级为准',source:'室外天气服务 · 演示数据',detail:m.id==='temperature'?'室外温度帮助了解冷热变化，体感还受风、湿度和日照影响。此处为演示天气状态。':'室外污染物的评级需结合数据源采用的标准和统计时段。当前展示天气服务的演示等级，不套用室内评级标准。'};
 }
 function verdict(v){const idx=model.g.index(v);if(metric.id==='co2')return ['当前通风状况良好','建议增加通风','建议加强通风'][idx];if(metric.id==='humidity')return ['空气偏干，可适当加湿','当前湿度处于建议区间','空气偏湿，可适当除湿'][idx];if(metric.id==='hcho')return v<=model.edges[2]?'当前值未超过所选参考浓度':'当前值高于所选参考浓度';if(metric.id==='temperature')return scope==='indoor'?'冷热感需综合环境条件判断':'结合天气变化安排出行';if(metric.id==='noise')return ['当前环境较安静','当前环境有些嘈杂','可关注持续噪声的影响','建议减少持续噪声暴露'][idx];return `当前评级为「${model.g.names[idx]}」`}
 function position(v){const stops=[0,...model.edges,model.end];const i=Math.min(model.g.names.length-1,Math.max(0,stops.findIndex((end,i)=>i>0&&v<=end)-1));if(v>=model.end)return 100;return (i+(v-stops[i])/(stops[i+1]-stops[i]))/model.g.names.length*100}

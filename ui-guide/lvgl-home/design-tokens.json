@@ -255,6 +255,7 @@
     "indoorCardLong": 66,
     "outdoorCard": 66,
     "humidityOutdoorCard": 60,
+    "coOutdoorCard": 60,
     "historyAverage": 53,
     "historyExtreme": 27,
     "mainTitle": 30,
@@ -268,6 +269,12 @@
     "pageSwipeMaxVerticalRatio": 0.6667
   },
   "data": {
+    "outdoorMetricCount": 9,
+    "outdoorCardRows": [
+      3,
+      3,
+      2
+    ],
     "miniTrendBuckets": 8,
     "indoorPeriods": [
       24,

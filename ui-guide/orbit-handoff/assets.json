@@ -76,7 +76,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 362049,
+    "bytes": 359288,
     "role": "reference-only"
   },
   {
@@ -84,7 +84,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 402225,
+    "bytes": 397830,
     "role": "reference-only"
   },
   {
@@ -108,7 +108,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": true,
-    "bytes": 5902,
+    "bytes": 5782,
     "role": "template-only"
   },
   {

@@ -1519,13 +1519,13 @@
     },
     {
       "file": "prototype/flip-saver.css",
-      "bytes": 12512,
-      "sha256": "3fe7e372591826a5fffeb3f25e1948ce07abb705c15c773f1a040b5d8a807b33"
+      "bytes": 12638,
+      "sha256": "e30b9265e2e31af8d868720a8f11b59a06c3724368cc36159216390e23d85bfa"
     },
     {
       "file": "prototype/flip-saver.js",
-      "bytes": 4869,
-      "sha256": "36a2b2b2ffbfbf70a2487ca6d389dc8fbf696235a6195d557b1d2b908a39fe7d"
+      "bytes": 4860,
+      "sha256": "63771726f8c287186a04d14515111beadf4d4aa34bbb0ef7220027e0b9dadec2"
     },
     {
       "file": "prototype/history.css",
@@ -1549,18 +1549,18 @@
     },
     {
       "file": "prototype/horizon.css",
-      "bytes": 37796,
-      "sha256": "6f087db8cb3ca0fe9406e96521629db66dbda9861668e92b10c1f0d9d82736f0"
+      "bytes": 37863,
+      "sha256": "ae0b01986a29ca3cf6f26153f53331f6b436f7bb015c979c2b246031f29d1237"
     },
     {
       "file": "prototype/horizon.js",
-      "bytes": 4966,
-      "sha256": "52c7ff5fd23cefdeb0fae42b002d03c4dad0ffb0ca5569c1b795e79a56b182f6"
+      "bytes": 4957,
+      "sha256": "79eb4fd45b2ed418473a940fb219c321493d6f4c39e50f75c10de6fd53aa8afd"
     },
     {
       "file": "prototype/index.html",
-      "bytes": 73764,
-      "sha256": "23c731cdcd62a9dfdc5310adb3ee53e930b0e2af819d3930a46e4b9da5fb7134"
+      "bytes": 73835,
+      "sha256": "74802765cf4232247d8227e8941ced15f68e8121da4f411eb3e0c6fd073a60ea"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1574,8 +1574,8 @@
     },
     {
       "file": "prototype/reading-insight.js",
-      "bytes": 11553,
-      "sha256": "9941e40d246cd9aa2cb79bb28e4b87586736945784084e9e42946578a094a1e1"
+      "bytes": 11408,
+      "sha256": "fa7ca0555781d6a142c5ccef4494457426fa9c26e5a7fae175ad1ee2d7c98445"
     },
     {
       "file": "prototype/saver-navigation.js",
@@ -1589,8 +1589,8 @@
     },
     {
       "file": "prototype/screensaver.js",
-      "bytes": 16399,
-      "sha256": "6926422605879cf437c3b6da3209383585b8628ff46c2c8d6f14a8219f073bbc"
+      "bytes": 16434,
+      "sha256": "a9354651443c21c520b62fe6038eaf217de42862549471c18e46f82fb1fa264f"
     },
     {
       "file": "prototype/settings.css",
