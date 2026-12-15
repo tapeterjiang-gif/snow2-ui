@@ -217,7 +217,7 @@
       "class": "name",
       "text": "PM10",
       "x": 601.641,
-      "y": 115.962,
+      "y": 94.024,
       "width": 78.422,
       "height": 36.031,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -229,7 +229,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -21.9374)"
     },
     {
       "tag": "button",
@@ -397,9 +397,9 @@
       "class": "grade-bar",
       "text": "",
       "x": 39.938,
-      "y": 123.951,
+      "y": 102.014,
       "width": 15.359,
-      "height": 137.094,
+      "height": 159.031,
       "font": "Arial, \"PingFang SC\", sans-serif",
       "fontSize": "16px",
       "fontWeight": "400",
@@ -409,7 +409,7 @@
       "radius": "14.4px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "matrix(1, 0, 0, 1, 0, -2.71322)"
+      "transform": "matrix(1, 0, 0, 1, 0, -13.6819)"
     },
     {
       "tag": "div",
@@ -437,9 +437,9 @@
       "class": "",
       "text": "28",
       "x": 71.266,
-      "y": 101.368,
+      "y": 75.818,
       "width": 183.672,
-      "height": 187.703,
+      "height": 217.736,
       "font": "\"Roboto Condensed\", Arial, sans-serif",
       "fontSize": "187.704px",
       "fontWeight": "500",
@@ -449,7 +449,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none",
+      "transform": "matrix(1, 0, 0, 1.16, 0, 0)",
       "glyph": {
         "ascent": 135.27597045898438,
         "descent": 1.8330078125,
@@ -464,7 +464,7 @@
       "class": "rating",
       "text": "尚可",
       "x": 266.953,
-      "y": 123.946,
+      "y": 102.008,
       "width": 74.906,
       "height": 40.141,
       "font": "Arial, \"PingFang SC\", sans-serif",

@@ -374,8 +374,8 @@
     },
     {
       "file": "components/indoor-primary.png",
-      "bytes": 19983,
-      "sha256": "6b1f9e37ee71dd2bfe5089f156124178a6952c309d472c1c1bcc0de5dd2cfd99"
+      "bytes": 20933,
+      "sha256": "bc1bff926dd594e754b3ee30dae9c695642efbe05ea5aef5cf9399b8532cf4f7"
     },
     {
       "file": "components/indoor-trend.png",
@@ -409,18 +409,18 @@
     },
     {
       "file": "design-tokens.json",
-      "bytes": 7312,
-      "sha256": "95d76fb9d3ba7d31685264c45e9ad430c109556dd9363d591b94a3db5beed46b"
+      "bytes": 7340,
+      "sha256": "2bc774bdbbdba06fa2f686567abc847682b53c70eb7b2d987bf44e8bc139d040"
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 6921,
-      "sha256": "bbb2ca61cfbbc62bbe98b0ffce9e5d280606079fb2b720c01ae72d999d9f6d2a"
+      "bytes": 7136,
+      "sha256": "dfe4bd717bc627ae830702cd86d73d99f86970afa65e83bdfa59ab1b67006b0f"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 4303,
-      "sha256": "f0cd09464dff5adc14d54d04e8cbaa21890497df6b14bb14bb28dede8cb97e97"
+      "bytes": 4512,
+      "sha256": "73c964aee0e985b6aff1b50b15273122390b4acd877e1dcf802c4f47d398785d"
     },
     {
       "file": "docs/02-交互与数据.html",
@@ -474,8 +474,8 @@
     },
     {
       "file": "docs/indoor-co2-redlines.svg",
-      "bytes": 84094,
-      "sha256": "44b95232600286a59edc855d28a85d7457557bb1a66edc310b295ff389ec6ed4"
+      "bytes": 85386,
+      "sha256": "5fe32a0389bf5607162e87c2df73830ad8ef14a09430625cdf937ca72a21665d"
     },
     {
       "file": "docs/outdoor-temperature-redlines.svg",
@@ -659,153 +659,153 @@
     },
     {
       "file": "layouts/indoor-co2-24-selected.json",
-      "bytes": 55267,
-      "sha256": "75726b8996ee7cbbc06e98e85be36bb7fdbb27a3fd791248a881a2d1a3d2afdd"
+      "bytes": 55315,
+      "sha256": "21f56dd2880f944d8960a6a08cff7ef0b7d734225d51f4240a035023f5e75445"
     },
     {
       "file": "layouts/indoor-co2-24.json",
-      "bytes": 55267,
-      "sha256": "d968a986b2ec591556bd943d5908f53af59475fe9b15d0a782c8cbfd96745feb"
+      "bytes": 55315,
+      "sha256": "d2de0d57721116e010ceefd8d879a6b800c2ba117510ffb196d2b83a2bcd81cd"
     },
     {
       "file": "layouts/indoor-co2-30-selected.json",
-      "bytes": 55277,
-      "sha256": "28077f64bd32e482ed24e9e68461b73e81d17e35b61e57f6e130514d9369533a"
+      "bytes": 55325,
+      "sha256": "157e82bc85f4756864433feefb2c8ec3ec70332c8b847bee285a1f403a4084b3"
     },
     {
       "file": "layouts/indoor-co2-30.json",
-      "bytes": 55265,
-      "sha256": "2fd21357211bd92f2993cf71efbbef88aa22469b4f61439c382439472c0b2c49"
+      "bytes": 55313,
+      "sha256": "fcdfb25a79ac7727932c6e76aec9e8f3d9a3430d1e954eeb683c706d1e8e03f9"
     },
     {
       "file": "layouts/indoor-co2-insight.json",
-      "bytes": 56838,
-      "sha256": "e0ff3822ad1e122c4b57f03f319f5f36dd361dbbcb09ad2b2ce31eb78461f3a3"
+      "bytes": 56886,
+      "sha256": "48bf3449ef61a6dfcd289a27bec1b5f5fe7b929072680a516aaa90413ee37f73"
     },
     {
       "file": "layouts/indoor-co2.json",
-      "bytes": 38317,
-      "sha256": "4f387c6691d235ca0b986ef153fd23a31916d2f588b3981eed6832a15b6ec86c"
+      "bytes": 38365,
+      "sha256": "23d8e6e2a75edbd8ffd8d233250f25b5e1a72c3dad4d6e46023a64f3b6813444"
     },
     {
       "file": "layouts/indoor-hcho-24.json",
-      "bytes": 55287,
-      "sha256": "c3bd8229acfe3c600bc66932e5f0684a5333836e49142cc00e455c1d5584b5ee"
+      "bytes": 55336,
+      "sha256": "d71f5163a4a72bcc6107404b85fa6ac4577f6e797a3854862edd0c3389b33043"
     },
     {
       "file": "layouts/indoor-hcho-30.json",
-      "bytes": 55288,
-      "sha256": "bfcaee856681363aa70967a29ee24a3c84ba2ac62e043ca387a805ce88e77049"
+      "bytes": 55337,
+      "sha256": "e88a79afdcbbd1cadef2673db08ab504c776ea40a9b5d2e97aae02e8cfb1990c"
     },
     {
       "file": "layouts/indoor-hcho-insight.json",
-      "bytes": 59925,
-      "sha256": "97dc7aad297ecc1af77125e63a850755f4aab029a79ad263352634e411a89513"
+      "bytes": 59974,
+      "sha256": "1561f4ea531f694eb0565d4f1817e46a693bca48a1ceb4e8b0e5ffed6e5251ea"
     },
     {
       "file": "layouts/indoor-hcho.json",
-      "bytes": 38322,
-      "sha256": "802cb28434e2c72fd1fcc49ca109b3818a41fa8fac8fe4768d192b7aec1ea9e6"
+      "bytes": 38371,
+      "sha256": "2ff50f04e4a3d76305e5616ca91723eb16e7f1ed5e6de64ab5fed8e2c8502104"
     },
     {
       "file": "layouts/indoor-humidity-24.json",
-      "bytes": 55286,
-      "sha256": "5ae9705e93ca63f7699ecd47a5c310f96cb73f01cb5d12090052ff9c4e8bdeb0"
+      "bytes": 55334,
+      "sha256": "ee5afe310588aff9c7af9db8e18bb7c9a94e4ed30741945b786ad060a1c44601"
     },
     {
       "file": "layouts/indoor-humidity-30.json",
-      "bytes": 55248,
-      "sha256": "dc8eca8e25aab72a2cefb391cffa868272830189141733a30c5bf27d1fb52619"
+      "bytes": 55296,
+      "sha256": "f51d7acb5de809dba8df610aedf4565d5ad7f74f63a0330494e0808b2cccc9a3"
     },
     {
       "file": "layouts/indoor-humidity-insight.json",
-      "bytes": 56857,
-      "sha256": "3e68a02438932f71754705b38d63c8575e7612b5e049a7a4726700d538b7a761"
+      "bytes": 56905,
+      "sha256": "c491439ad154ba6ab644414709f93fe159a43d901b607590daeae5b3d3b785d1"
     },
     {
       "file": "layouts/indoor-humidity.json",
-      "bytes": 38342,
-      "sha256": "a5d7266163ead08d15da966a379fec904590279893e98ff87c33e8c56b2a497a"
+      "bytes": 38390,
+      "sha256": "d1c392403a5e73051fdd8cabb49a02d386b0d75815800730f64881b936ee5e04"
     },
     {
       "file": "layouts/indoor-noise-24.json",
-      "bytes": 55277,
-      "sha256": "9068f5ffde40ddb16ef38f62c9f20f2761cadff11ef367279473e8e591652c95"
+      "bytes": 55325,
+      "sha256": "c9fc79a26a1a3ff26f5e17eb90fd9f47e2ec82dd5c0f1b4bac6d18c50138c2b2"
     },
     {
       "file": "layouts/indoor-noise-30.json",
-      "bytes": 55256,
-      "sha256": "81fc3cd228b935f88ef405de221c103d002780a89cc683d2dee9af55a1b7e12d"
+      "bytes": 55304,
+      "sha256": "41c21a835743e56ce27fcfdd76a0497241702c00de44f63cd77b8207d093be4a"
     },
     {
       "file": "layouts/indoor-noise-insight.json",
-      "bytes": 57883,
-      "sha256": "8a129188b1411e88315faf45b220690888af845d079d7e52f81e2ddce64369a3"
+      "bytes": 57931,
+      "sha256": "a886c6030c8e651b2f8081a963fa1a717cc1dad80b029c046bbee16aa47362ac"
     },
     {
       "file": "layouts/indoor-noise.json",
-      "bytes": 38326,
-      "sha256": "5c2d2639f0218754d286f690bbd91741e4bdbc5b10f8d63919f434e781ee94f5"
+      "bytes": 38374,
+      "sha256": "d454adcecf32aa4e89bd4d8e7976bde2be4ba714deb633e426cd25cc79a8f901"
     },
     {
       "file": "layouts/indoor-pm10-24.json",
-      "bytes": 55249,
-      "sha256": "273b59ba612400c4719833d0d852b65bccfd5d03420bf21d54f04eab33fe6657"
+      "bytes": 55297,
+      "sha256": "b004c4095e3cf78490827923c74457a4305634e66a906a2aa57cb019b5cc5bad"
     },
     {
       "file": "layouts/indoor-pm10-30.json",
-      "bytes": 55245,
-      "sha256": "d289cfebce0923dc9755375e5af9cebb1160d3d52e74ca505ed19d7922cf87eb"
+      "bytes": 55293,
+      "sha256": "1fc0b5cb1015e7d5c0d7ed061dd033ac9d4f82385ca93acebd0c40aead1aa1c8"
     },
     {
       "file": "layouts/indoor-pm10-insight.json",
-      "bytes": 59894,
-      "sha256": "4470a608dc27667d99d6b18c67b41cc7eb9e8aace0598e1df9707f66adcee921"
+      "bytes": 59942,
+      "sha256": "4390074b9c079782a25304d803d260acc02bca090edc374d6d5822aaadf9a62c"
     },
     {
       "file": "layouts/indoor-pm10.json",
-      "bytes": 38313,
-      "sha256": "ded262739d65b6f96803c97e81d88d96fe3908ba32e3ed8e714eef04b7fef5a1"
+      "bytes": 38361,
+      "sha256": "7eaa322920edbe89ce7ae90c403fda6125e3c05f52f8f5179be38f4c92fb3fb0"
     },
     {
       "file": "layouts/indoor-pm25-24.json",
-      "bytes": 55260,
-      "sha256": "7090d46d842f3aad09edbf1dbac40544230274193fb35931b7d3ee8172cc47e4"
+      "bytes": 55308,
+      "sha256": "ef2f24ac2138b5067a686f7f897c8f7800b6feabf37ee6b48b61cf60f6100b1b"
     },
     {
       "file": "layouts/indoor-pm25-30.json",
-      "bytes": 55255,
-      "sha256": "7678632d46234b276a1b7ff2d1447bd766a55ac44aef5c99139465d7cc195dc2"
+      "bytes": 55303,
+      "sha256": "b0cd86b925e3b8d793aaa5726aa87fc96e3220db748ce6be0eb87531b68fcd58"
     },
     {
       "file": "layouts/indoor-pm25-insight.json",
-      "bytes": 59884,
-      "sha256": "fea6bcbc1e8400e12297006d31829922d121d96779a3df16492369e265c0d2ed"
+      "bytes": 59932,
+      "sha256": "c39cdea10688c3df5774a2f0a1d8d626330a0321f9b4837110c77fc93abe6f99"
     },
     {
       "file": "layouts/indoor-pm25.json",
-      "bytes": 38319,
-      "sha256": "4da0e5957e586b71fc322e6ffdb35efb910f999b55ca1d665b528344bcfe81b2"
+      "bytes": 38367,
+      "sha256": "390e37ff364c923f9aab49942e9daeb02da816b6a9bc29522db3eb9baa02a0b8"
     },
     {
       "file": "layouts/indoor-temperature-24.json",
-      "bytes": 55288,
-      "sha256": "362316635b968ee56693c1c55cfaeea1c96d011d13a98dd2dfc277a3f61ea9be"
+      "bytes": 55336,
+      "sha256": "7812f17b7a6856d567e31a371f1eb6e396fda0922ea73a75ba648d551ada2825"
     },
     {
       "file": "layouts/indoor-temperature-30.json",
-      "bytes": 55285,
-      "sha256": "3a134fb914684953a8de0dbf3f945d792bf40d76b3f703d2b5a44367b929abb7"
+      "bytes": 55333,
+      "sha256": "bfaa29683f4ad7c7126a11528cdf3c784ee3a89b20398f44a48f0f69a9860ad6"
     },
     {
       "file": "layouts/indoor-temperature-insight.json",
-      "bytes": 56129,
-      "sha256": "3ded381548e8b8c0d54886a2a7b3ecce651529c3866e32f9b20b82b13cef1c4d"
+      "bytes": 56177,
+      "sha256": "316b892723af51e9b00340b8cb0f3249bd7d3277a0eab872d9dd346cae1f5f66"
     },
     {
       "file": "layouts/indoor-temperature.json",
-      "bytes": 38342,
-      "sha256": "6205d0ca3da204a0ffcf0ce5438061808fda554ec350279884e66c95bcb8a63e"
+      "bytes": 38390,
+      "sha256": "475dbf7344769d09f346bc4737729efe692d9f3396b82d2f95e34dee5fad18a0"
     },
     {
       "file": "layouts/outdoor-co-24.json",
@@ -1224,8 +1224,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 73735,
-      "sha256": "6c7a12ab727caea81b3579510439dd1664e238567a44b61cb91ab780967f9fc1"
+      "bytes": 74068,
+      "sha256": "c68faed82cc0f71ec7f70aa0afe84ce99475e6aef08ac55db31221471c245a42"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1319,13 +1319,13 @@
     },
     {
       "file": "screens/indoor-co2-insight.png",
-      "bytes": 59656,
-      "sha256": "44710fb6ae5d0fdd4763a43610bc1d9d2bc3f90380bb7683604cd80e997a2ee7"
+      "bytes": 59639,
+      "sha256": "619d1577fb16bc9ef2caf5e9da505a7e1506729412191e8ee45a41a43310a377"
     },
     {
       "file": "screens/indoor-co2.png",
-      "bytes": 61949,
-      "sha256": "a7c21ce8f93a42f42c7fe03f1c52ee7cb4e46bf6d6ae03c5c622df23a3a1cffc"
+      "bytes": 62919,
+      "sha256": "3368c7ed5f4df91b2068e953c5582aa51ee14acd00313e13fdb94349e120b5a1"
     },
     {
       "file": "screens/indoor-hcho-24.png",
@@ -1339,13 +1339,13 @@
     },
     {
       "file": "screens/indoor-hcho-insight.png",
-      "bytes": 64513,
-      "sha256": "01cf77a8ca891ac4e6e3f937ee2c95e272440e0c8fdf3bed93594591e9eee455"
+      "bytes": 64496,
+      "sha256": "77e5a12fef6681df65c196d36ef1df4df7d739c6b5e5dbdee3f0bb8e12883ebc"
     },
     {
       "file": "screens/indoor-hcho.png",
-      "bytes": 59805,
-      "sha256": "8769b9875fb9b6b06acf7558c15de863633392d2d12b9415d2c095c631a7aef9"
+      "bytes": 62202,
+      "sha256": "66341728b0cec39f396ad7dff7319463575ea4587038711b62d8beb1afa0f763"
     },
     {
       "file": "screens/indoor-humidity-24.png",
@@ -1359,13 +1359,13 @@
     },
     {
       "file": "screens/indoor-humidity-insight.png",
-      "bytes": 58240,
-      "sha256": "4841070373803e304e58a6b658debd99812b0c1bb38d13263e5373b40f1b3e7a"
+      "bytes": 58223,
+      "sha256": "a820dde38004e4f05faf7b16f000a2f764209b9662acbd66a65f2546f1f752e5"
     },
     {
       "file": "screens/indoor-humidity.png",
-      "bytes": 62405,
-      "sha256": "ca33bf1c2ec1458d371b41a575a8dc2d90612630254c6a2331dbd75c06a58df0"
+      "bytes": 63016,
+      "sha256": "78a875266784ab9343a16d9bc16db8d55749866de01ce36120e30970557bd876"
     },
     {
       "file": "screens/indoor-noise-24.png",
@@ -1379,13 +1379,13 @@
     },
     {
       "file": "screens/indoor-noise-insight.png",
-      "bytes": 60585,
-      "sha256": "6f779429c3417b4cf10c1c3f0985b0f8da9363c90372725b36e94b4d2b3d035b"
+      "bytes": 60567,
+      "sha256": "c03b855f2944e8de2fedaa585ed094d0c0ab50ed733468389d17877c54eb7813"
     },
     {
       "file": "screens/indoor-noise.png",
-      "bytes": 59457,
-      "sha256": "7d294ab6ff71acbdcfa4e09516c2095238f94b5f27824cce286f665e14531cf8"
+      "bytes": 59945,
+      "sha256": "48fbd41ec1a6ee4ed0907dea842db337ed5628df48480001fbee8156f3b29a02"
     },
     {
       "file": "screens/indoor-pm10-24.png",
@@ -1399,13 +1399,13 @@
     },
     {
       "file": "screens/indoor-pm10-insight.png",
-      "bytes": 54241,
-      "sha256": "d36af396d1ddb1808b8bb7b27f1a7c9e79724c6222058fd5ae02dbd3eb11f48d"
+      "bytes": 54223,
+      "sha256": "1b2673678d3013d2962a7a632ba02ab3ab36b0cd9cd929bd4f3a35945360bf2e"
     },
     {
       "file": "screens/indoor-pm10.png",
-      "bytes": 61613,
-      "sha256": "d3bb174039ac29479eb0af4970462ffb6c1a5238d870e303a10a1e56e15f966a"
+      "bytes": 62278,
+      "sha256": "5b9950beaf9a53aac1c7fb3d7afe00fd6fa7c8364cccd309f529e22d0e0f8875"
     },
     {
       "file": "screens/indoor-pm25-24.png",
@@ -1419,13 +1419,13 @@
     },
     {
       "file": "screens/indoor-pm25-insight.png",
-      "bytes": 53800,
-      "sha256": "b7694a4955ac9dc0df95b7546af809eb4ee2485ef16d7f22b88c9120e44b2cfb"
+      "bytes": 53781,
+      "sha256": "1704df29b5e80609cf6c78c3cbec578dbf6720432e0d7eb287ea3373c9b6910c"
     },
     {
       "file": "screens/indoor-pm25.png",
-      "bytes": 59368,
-      "sha256": "2d4bc58ed7d711a9cae8d8cc91ed45bdc4de80b02fbedbf59b1a8761c09abba1"
+      "bytes": 59649,
+      "sha256": "c5c1e04c73412de59525e4d08bff7867871486f1e33f39f981bc237a341917d8"
     },
     {
       "file": "screens/indoor-temperature-24.png",
@@ -1439,13 +1439,13 @@
     },
     {
       "file": "screens/indoor-temperature-insight.png",
-      "bytes": 60245,
-      "sha256": "cffbd6f8de23e4d60de0661524cb13137850e1f8673c36b9a2ccefe304a4d10d"
+      "bytes": 60224,
+      "sha256": "b40d9347d6b5541066daf3d472eaf42552c21b9605bdb739c1f086d005645b11"
     },
     {
       "file": "screens/indoor-temperature.png",
-      "bytes": 62455,
-      "sha256": "4d553bbc7643806971748bee0f8dbc7ba27633ea45b98400d456a92d068a9093"
+      "bytes": 63293,
+      "sha256": "6a1aa877eff823e047e65a3dcfc925313dd955a9193e65b2cd6b07f2e06c275b"
     },
     {
       "file": "screens/outdoor-co-24.png",
@@ -1644,8 +1644,8 @@
     },
     {
       "file": "tools/build-spec.cjs",
-      "bytes": 7898,
-      "sha256": "5240122780eac02065f312e005dee4c2721d161a319b8a15df3ee86d04c6b4db"
+      "bytes": 8133,
+      "sha256": "0ffa49e504a30bf47d5699b04de36b608f47b7c63d2e9d05e9ee74fa40e1d346"
     },
     {
       "file": "tools/export-assets.cjs",

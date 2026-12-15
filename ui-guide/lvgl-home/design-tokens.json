@@ -248,6 +248,7 @@
     "veryPoor": "#DC2626",
     "extreme": "#7E22CE"
   },
+  "indoorMainScaleY": 1.16,
   "fontSizes": {
     "main": 188,
     "mainLong": 152,
