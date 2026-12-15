@@ -3,25 +3,17 @@
     "id": "overview",
     "route": "overview",
     "variant": "default",
-    "title": "简化设置",
+    "title": "设置首页",
     "screenshot": "screens/overview.png",
     "layout": "layouts/overview.json"
   },
   {
-    "id": "home",
-    "route": "home",
-    "variant": "default",
-    "title": "其他设置",
-    "screenshot": "screens/home.png",
-    "layout": "layouts/home.json"
-  },
-  {
-    "id": "home-bottom",
-    "route": "home",
+    "id": "overview-bottom",
+    "route": "overview",
     "variant": "scrolled-bottom",
-    "title": "其他设置",
-    "screenshot": "screens/home-bottom.png",
-    "layout": "layouts/home-bottom.json"
+    "title": "设置首页",
+    "screenshot": "screens/overview-bottom.png",
+    "layout": "layouts/overview-bottom.json"
   },
   {
     "id": "rating",
@@ -166,14 +158,6 @@
     "title": "已连接的平台",
     "screenshot": "screens/matter-services.png",
     "layout": "layouts/matter-services.json"
-  },
-  {
-    "id": "apps-link",
-    "route": "apps/link",
-    "variant": "default",
-    "title": "智能联动",
-    "screenshot": "screens/apps-link.png",
-    "layout": "layouts/apps-link.json"
   },
   {
     "id": "apps-mijia",

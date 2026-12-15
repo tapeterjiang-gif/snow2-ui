@@ -685,7 +685,7 @@
   },
   {
     "id": "settings-overview",
-    "title": "简化设置入口",
+    "title": "设置首页",
     "family": "settings",
     "type": "navigation",
     "screenshot": "screens/settings-overview.png",

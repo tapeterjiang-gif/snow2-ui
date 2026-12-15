@@ -29,7 +29,7 @@
   document.querySelectorAll('[data-device-page]').forEach(button => {
     button.addEventListener('click', () => {
       const route = { indoor: '', outdoor: '#outdoor', settings: '#settings', orbit: '#screensaver', flip: '#flip' }[button.dataset.devicePage];
-      frame.src = '../device.html?ui=20261215-settings&embed=1&device=' + Date.now() + route;
+      frame.src = '../device.html?ui=20261215-flat4&embed=1&device=' + Date.now() + route;
       document.querySelectorAll('[data-device-page]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });
   });

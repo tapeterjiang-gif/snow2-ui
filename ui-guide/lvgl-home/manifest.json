@@ -5,7 +5,7 @@
     {
       "file": "README.md",
       "bytes": 1587,
-      "sha256": "685f210825830d2dd5a8bfd4d1e70c7b7e59aae531db5602a39db95581fb9417"
+      "sha256": "487b229082b48f0fcb15d3295dd61c373a5f4349176e4812f6aaeae2022616f6"
     },
     {
       "file": "assets/LICENSE-Meteocons.txt",
@@ -424,13 +424,13 @@
     },
     {
       "file": "docs/02-交互与数据.html",
-      "bytes": 6683,
-      "sha256": "357284347d32f3b118bcdf9130a7fe8aa85d214e986896bf4de5bd5388829523"
+      "bytes": 6565,
+      "sha256": "5184e5fefc343ff8ff363150892a31b3499254a47a72623a001d3beb815393a4"
     },
     {
       "file": "docs/02-交互与数据.md",
-      "bytes": 5987,
-      "sha256": "1744a5ad9083026b1acc8c8ea89039d4dccc5bb79050a7021bb3b7043b6396cf"
+      "bytes": 5869,
+      "sha256": "c5bcf1098995905212194c8b096155d7beab22785712e359ecfa9c9b79c97f3d"
     },
     {
       "file": "docs/03-LVGL实现说明.html",
@@ -444,23 +444,23 @@
     },
     {
       "file": "docs/04-资源清单与复现.html",
-      "bytes": 6500,
-      "sha256": "8e7c7e0e25884dd1e83d5c7ddd07d5f20822b98a370efda4203cb1833cce5d49"
+      "bytes": 6494,
+      "sha256": "4d4d26e28f84cea154efc9630a02c73a46936646f82d1832f6f8b08b98463eb3"
     },
     {
       "file": "docs/04-资源清单与复现.md",
-      "bytes": 5232,
-      "sha256": "2b6c305c6ae2b02357a32796706ceae7d5a554eaac96c6ee8dd4964bdb74acf2"
+      "bytes": 5226,
+      "sha256": "7a44437d45425b5a395ecbadcae2be1f4a5711256fbf748676fd2a1053684229"
     },
     {
       "file": "docs/05-验收清单.html",
-      "bytes": 4985,
-      "sha256": "ecaee6af62891a2a838ae2b84f640c5070656fc7cde538503e8fbd4951b414ce"
+      "bytes": 4992,
+      "sha256": "6c7d1e7edcda57f1b3654aebc04cb0e591d6ff6b63e25a638c7060e5b7266e35"
     },
     {
       "file": "docs/05-验收清单.md",
-      "bytes": 3097,
-      "sha256": "5ccc7ab52aec46f8e525d122d70e7996a381e08edc3254aa50f3fcaf3f65b077"
+      "bytes": 3104,
+      "sha256": "318f7e043ed70a8bd60e6dccd84ac236ff4d79582b8288cdbb9fac460662c237"
     },
     {
       "file": "docs/indoor-co2-24-redlines.svg",
@@ -654,8 +654,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 37861,
-      "sha256": "9f360fc4a957d1f3093a34a67ac072386f106f9eeda3dc74cd8aecf8f00d3d1f"
+      "bytes": 37849,
+      "sha256": "29a00e800c673a5b7effd270b48940c7d78f02c7461121bf1bc3222e00f873e6"
     },
     {
       "file": "layouts/indoor-co2-24-selected.json",
@@ -999,8 +999,8 @@
     },
     {
       "file": "layouts/settings-overview.json",
-      "bytes": 8633,
-      "sha256": "d22e52d02f6b423ceeb3f0a930df449ccf9c36d960e39372be0fd47c26dd737b"
+      "bytes": 8658,
+      "sha256": "ef5f23e823c2b35dca0f795a577c3514e53623e8c13984ca10769c200a74883e"
     },
     {
       "file": "lvgl/snow_components.c",
@@ -1019,8 +1019,8 @@
     },
     {
       "file": "pages.json",
-      "bytes": 18668,
-      "sha256": "d561728d5c99bb7f481a5dc8941e61e4e5dca9c1d6cd74c0106aa17b4b20ba55"
+      "bytes": 18662,
+      "sha256": "4f4c3ba4f1d3d18b08c776d674f30b780fdc17a9b72665e477d12f197512c60a"
     },
     {
       "file": "prototype/assets/branding/qingping-favicon.svg",
@@ -1123,6 +1123,16 @@
       "sha256": "5b81fd709351e52592024f5d9c10af32dac862c9943425198dfd04c2ed15bdcc"
     },
     {
+      "file": "prototype/assets/icons/mijia.svg",
+      "bytes": 319,
+      "sha256": "738b09dda670c94562924c8b93cd41119cc12edd6be136cc64c9d26ee100ed4e"
+    },
+    {
+      "file": "prototype/assets/icons/wifi-high.svg",
+      "bytes": 1655,
+      "sha256": "bcabd22f477030b8a7f3a256a7083c68de3c8a8e6408b2840e3009e1c173f654"
+    },
+    {
       "file": "prototype/assets/pairing/matter-demo.svg",
       "bytes": 1374,
       "sha256": "7d4d16fe36329ee800d6a04fb993f2a9aefb41fd7bc655cc6ca5a714833e25f1"
@@ -1205,7 +1215,7 @@
     {
       "file": "prototype/index.html",
       "bytes": 74194,
-      "sha256": "d79641aa1174820576ad5fab2db823def0d64cbeda7998142799990c3ea96010"
+      "sha256": "687d0ec6559e37e7cfba9cf221be4f5f676e0d6914cfa76c47cfa83592361c0b"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1239,13 +1249,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 34063,
-      "sha256": "b3c8a4f7a82dc6deb478fb6d5f0713e2dff90eeaf81502a61ed3e1ce91916e33"
+      "bytes": 32654,
+      "sha256": "6698bf0080706ed08b15fc82a6b4efc8e0b455155e8773255a098b712c559a34"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 61744,
-      "sha256": "702c4c1a98bf3656bbae86a43d326d8c9a830a16dd37aa5210dbe8e2e5534f25"
+      "bytes": 61721,
+      "sha256": "10f4a57fecd6321b8469b96d22396f2c178b73ecb12f137171aec98f12c66802"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1619,8 +1629,8 @@
     },
     {
       "file": "screens/settings-overview.png",
-      "bytes": 29349,
-      "sha256": "bb7e070f98fcd606f915e7a8d4ca9283d77125997d530728d1cc6ca1442b245c"
+      "bytes": 51114,
+      "sha256": "95c424dbc606312e7539a3960f9ad32e589f48a76da480aec98c72be19010437"
     },
     {
       "file": "tools/build-spec.cjs",
@@ -1639,8 +1649,8 @@
     },
     {
       "file": "tools/export-reference.cjs",
-      "bytes": 8701,
-      "sha256": "d4a89d682f9b11661a514c53627ce5edd3dfac47364c1c15ab1f264b544c7944"
+      "bytes": 8696,
+      "sha256": "84284bb1dd1457c3d726d5bea7d350516cf79de6b0ad4516c18c39f104d548e0"
     },
     {
       "file": "tools/package.json",

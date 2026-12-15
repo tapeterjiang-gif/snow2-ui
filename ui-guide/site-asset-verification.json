@@ -5,16 +5,19 @@
       "images": 115
     },
     "settings.html": {
-      "images": 158
+      "images": 157
     },
     "savers.html": {
       "images": 31
+    },
+    "power.html": {
+      "images": 2
     },
     "lvgl-home/index.html": {
       "images": 99
     },
     "lvgl-settings/index.html": {
-      "images": 137
+      "images": 135
     },
     "insightStates": 16
   },

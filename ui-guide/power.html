@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f5ef"><meta name="description" content="体验 Snow 2 的关机与重启操作，查看按钮布局、图标切图与 LVGL 开发说明。"><title>Snow 2 · 关机界面</title><link rel="icon" type="image/svg+xml" href="../assets/branding/qingping-favicon.svg"><link rel="apple-touch-icon" href="../assets/branding/qingping-icon-192.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="home.css?v=9"><link rel="stylesheet" href="power.css?v=1"></head><body class="snow-home snow-power"><a class="skip-link" href="#demo">跳至关机界面</a><nav class="site-nav" aria-label="项目导航"><div class="site-nav-inner"><a class="site-brand" href="home.html">Snow 2<small>DESIGN NOTES</small></a><div class="site-links"><a href="home.html">主界面</a><a href="settings.html">设置界面</a><a href="savers.html">屏幕保护</a><a href="power.html" aria-current="page">关机界面</a></div></div></nav>
+<main class="home-main">
+<section id="demo" class="power-intro">
+ <div>
+  <span class="device-first-eyebrow"><i></i>4 英寸触摸屏 · 720 × 720</span>
+  <p class="home-product-name">Snow 2 / 关机界面</p>
+  <h1>重启或关机，<br>轻触一次即可。</h1>
+  <p class="intro-note">左侧重启，右侧关机。轻触空白处退出。<br>演示仅在预览屏内生效，不会操作真实设备。</p>
+  <div class="power-links"><a class="home-button" href="#handoff">开发交付 <span>↓</span></a><a class="text-link" href="../device.html?embed=1&amp;settings-section=system/power" target="_blank" rel="noopener">独立预览 ↗</a></div>
+ </div>
+ <div class="flat-demo">
+  <iframe title="Snow 2 关机与重启交互演示" src="../device.html?embed=1&amp;settings-section=system/power&amp;v=147"></iframe>
+  <div class="power-tools"><span role="status">轻触屏幕中的按钮体验</span><button type="button" id="reset">重新演示 ↻</button></div>
+ </div>
+</section>
+<section id="handoff" class="home-section">
+ <div class="section-heading">
+  <div><span class="section-number">01 / 开发交付</span><h2>按钮布局与切图</h2></div>
+  <p>保留顶部状态栏，操作区没有标题和返回按钮。图标与下方文字共用一个触控区域，点击后立即执行，不弹出确认框。</p>
+ </div>
+ <div class="power-specs">
+  <article><div><img src="power-assets/restart.svg" width="76" height="76" alt=""></div><h3>重启</h3><p>圆心 (221, 329) · 点击后显示青萍标志，约 1.8 秒后回到室内页。</p><a download href="power-assets/restart.svg">SVG ↓</a><a download href="power-assets/restart.png">PNG ↓</a></article>
+  <article><div><img src="power-assets/off.svg" width="76" height="76" alt=""></div><h3>关机</h3><p>圆心 (499, 329) · 点击后黑屏。演示中轻触黑屏即可回到室内页。</p><a download href="power-assets/off.svg">SVG ↓</a><a download href="power-assets/off.png">PNG ↓</a></article>
+  <article><h3>LVGL 实现</h3><p>使用两个 lv_button，分别包含圆形底、图标和文字。将点击事件绑定到整个按钮，避免子控件重复触发。</p>
+  <dl><dt>触控区域</dt><dd>221 × 284 px</dd><dt>圆形底</dt><dd>Ø 192 px · #1B1B1E</dd><dt>图标</dt><dd>76 × 76 px</dd><dt>文字</dt><dd>30 px · #F5F5F7</dd></dl></article>
+ </div>
+ <div class="power-links"><a class="home-button" href="power-assets.zip" download>下载关机界面资源包 ↓</a><a href="lvgl-settings/screens/system-power.png" download>整屏 PNG ↓</a><a href="lvgl-settings/layouts/system-power.json" download>布局 JSON ↓</a></div>
+</section>
+<footer class="home-footer"><div><b>Snow 2</b><span>4 英寸 · 720 × 720 · LVGL</span></div><div><a href="settings.html">设置界面 ↗</a><a href="#demo">回到顶部 ↑</a></div></footer>
+</main>
+<script>
+const frame=document.querySelector('iframe'), statusText=document.querySelector('[role=status]');
+const observer=new MutationObserver(update);
+function update(){
+ const doc=frame.contentDocument;
+ const preview=doc.querySelector('.power-preview[open]');
+ statusText.textContent=preview?(preview.querySelector('img')?'正在重启…':'已关机 · 轻触黑屏唤醒'):
+ doc.querySelector('#settings-page:not([hidden]) .power-options')?'轻触屏幕中的按钮体验':'轻触「重新演示」回到关机界面';
+}
+function attach(){
+ observer.disconnect();
+ const root=frame.contentDocument?.querySelector('#settings-page');
+ if(root){observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});update()}
+}
+frame.addEventListener('load',attach);
+attach();
+document.querySelector('#reset').onclick=()=>{frame.src=frame.getAttribute('src')};
+</script></body></html>

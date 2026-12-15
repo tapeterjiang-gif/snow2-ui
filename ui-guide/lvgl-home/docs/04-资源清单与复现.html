@@ -96,7 +96,7 @@
 <li>室内每项 24 小时、30 天，共 14 张默认历史页。</li>
 <li>室外每项未来 24 小时、7 天，共 20 张默认预报页。</li>
 <li>CO₂ 历史及室外温度预报各两个周期的选中示例，共 4 张。</li>
-<li>简化设置入口 1 张。</li>
+<li>设置首页 1 张。</li>
 </ul>
 <p>主参数切换后的卡片顺序按真实交互导出。导出时间固定为 2026-11-14 10:30（Asia/Shanghai），全屏资源像素比为 1。均为样例环境数据。</p>
 <h2>图像使用</h2>
@@ -119,7 +119,7 @@ CHROME_PATH=/path/to/chrome node ui-guide/lvgl-home/tools/export-assets.cjs
 node ui-guide/lvgl-home/tools/build-spec.cjs
 </code></pre>
 <p>脚本基于当前 DOM 和 Chrome 字体度量导出。操作系统字体改变会影响版式，正式复现以本包屏幕图、布局数据和开源字体差异说明为准。浏览器截图与 LVGL 的栅格化抗锯齿会略有差异。</p>
-<p>可运行的 prototype/ 通过 HTTP 服务打开。主界面入口是 prototype/index.html，室外使用 #outdoor，简化设置使用 #settings。该快照包含完整原型所依赖的模块，仅用于复核；本包的 LVGL 实现范围为主界面和数据详情页。</p>
+<p>可运行的 prototype/ 通过 HTTP 服务打开。主界面入口是 prototype/index.html，室外使用 #outdoor，设置首页使用 #settings。该快照包含完整原型所依赖的模块，仅用于复核；本包的 LVGL 实现范围为主界面和数据详情页。</p>
 <h2>素材出处与许可证</h2>
 <ul>
 <li>Roboto Condensed 源字体与 Apache 2.0 许可证来自现有项目 assets/fonts，随包附带。</li>

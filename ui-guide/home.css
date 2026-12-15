@@ -51,3 +51,13 @@
 .anchor-alias{display:block;height:0;scroll-margin-top:90px}
 
 .snow-home .device-first-screen .device-demo-controls[aria-label="选择屏幕保护"]{grid-template-columns:repeat(2,1fr)}
+
+@media(max-width:480px){
+ .snow-home .site-nav .site-nav-inner{flex-wrap:nowrap;gap:10px;padding:0 14px}
+ .snow-home .site-links{gap:clamp(7px,3vw,14px)}
+ .snow-home .site-brand{font-size:16px}
+}
+@media(max-width:355px){
+ .snow-home .site-nav .site-nav-inner{padding:0 9px;gap:6px}
+ .snow-home .site-links{gap:7px}
+}

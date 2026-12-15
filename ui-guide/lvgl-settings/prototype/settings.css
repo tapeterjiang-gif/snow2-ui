@@ -138,26 +138,14 @@
 .calibration-result{padding:12cqw 0 6cqw}.calibration-success{width:9cqw;height:9cqw;border-radius:0;background:transparent;color:#1FB6AE}.calibration-success svg{width:8cqw;height:8cqw;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .calibration-eyebrow{font-size:3.7cqw;line-height:1.5}.calibration-countdown{font-size:15cqw;margin:1.8cqw 0;line-height:1.2}
 
-.settings-simple-content{display:flex;flex-direction:column;padding:2cqw 1.11cqw 1.11cqw}
-.simple-settings-menu{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr 15cqw;gap:2cqw}
-.simple-settings-entry{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3cqw;padding:3.6cqw;border:0;border-radius:2.4cqw;background:#161618;color:#ededf2;text-align:left;font:400 3.6cqw/1.3 Arial,'PingFang SC',sans-serif;cursor:pointer}
-.simple-settings-icon{display:flex;align-items:center;justify-content:center;width:8cqw;height:8cqw;color:#b8bcc5}
-.simple-settings-icon svg{width:6.2cqw;height:6.2cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.simple-settings-entry:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.5cqw}
-.simple-settings-entry:last-child>svg{width:3cqw;height:3cqw;margin-left:auto;color:#777782;fill:none;stroke:currentColor}
-.simple-settings-entry:hover{background:#202024}.simple-settings-entry:focus-visible{outline:2px solid #1FB6AE;outline-offset:-3px}
-.simple-settings-layout{display:flex;flex-direction:column;justify-content:center;gap:6cqw;flex:1;padding:2cqw 0 5cqw}
-.simple-connection-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw;padding:0 2cqw}
-.simple-connection-entry{display:flex;flex-direction:column;align-items:center;gap:2.6cqw;padding:0;border:0;background:transparent;color:#ededf2;font:400 3.6cqw/1.3 Arial,'PingFang SC',sans-serif;cursor:pointer}
-.simple-connection-circle{display:flex;align-items:center;justify-content:center;width:19cqw;height:19cqw;border-radius:50%;background:#19191c;color:#c6c9cf}
-.simple-connection-circle svg{width:8cqw;height:8cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.simple-connection-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.11cqw;margin:7.5cqw 0 9.445cqw calc(-1 * var(--settings-inset))}
+.simple-connection-entry{display:flex;flex-direction:column;align-items:center;gap:2.22cqw;padding:0;border:0;background:transparent;color:#ededf2;font:400 3.33cqw/1.3 Arial,'PingFang SC',sans-serif;cursor:pointer}
+.simple-connection-circle{display:flex;align-items:center;justify-content:center;width:15.56cqw;height:15.56cqw;border-radius:50%;background:#19191c;color:#c6c9cf}
+.simple-connection-circle svg{width:6.67cqw;height:6.67cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .matter-brand-icon{display:block;object-fit:contain;filter:brightness(0) invert(.78)}
-.simple-connection-circle .matter-brand-icon{width:8cqw;height:8cqw}
+.simple-connection-circle .connection-entry-icon,.simple-connection-circle .matter-brand-icon{width:6.67cqw;height:6.67cqw}
 .settings-icon .matter-brand-icon{width:3.65cqw;height:3.65cqw}
-.simple-settings-list{padding:0 2.8cqw;border-radius:2.4cqw;background:#161618}
-.simple-settings-list .settings-row{min-height:14cqw}
-.simple-settings-list .settings-row:last-child{border:0}
-.simple-settings-list .settings-icon{background:transparent}
+
 .simple-connection-entry:hover .simple-connection-circle{background:#25252b}
 .simple-connection-entry:focus-visible{outline:2px solid #1FB6AE;outline-offset:1cqw;border-radius:2cqw}
 
@@ -170,13 +158,13 @@
 /* Monochrome brand wordmark, preserving the official horizontal proportions. */
 .qingping-brand-icon{display:block;object-fit:contain;filter:brightness(0) invert(.78);border-radius:0;clip-path:none}
 .settings-icon .qingping-brand-icon{width:5.2cqw;height:auto}
-.simple-connection-circle .qingping-brand-icon{width:14.5cqw;height:auto;max-height:6cqw;object-fit:contain}
+.simple-connection-circle .qingping-brand-icon{width:12cqw;height:auto;max-height:6cqw;object-fit:contain}
 
 /* Preserve the official filled SVG geometry and each original viewBox. */
 .settings-content svg.settings-metric-icon,.settings-heading svg.settings-metric-icon{fill:currentColor;stroke:none}
 
 /* At 720 px, lists run from x=48 to x=688 including the row divider. */
-.settings-content:not(.settings-simple-content) {
+#settings-page .settings-content {
   --settings-inset: 2.22cqw;
   padding-left:calc(1.11cqw + var(--settings-inset));
 }

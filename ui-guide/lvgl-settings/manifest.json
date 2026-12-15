@@ -4,8 +4,8 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 715,
-      "sha256": "3c828b65bcd855d27d591bdb76a828486efc930741a13b2a7b5253ed5bdc5996"
+      "bytes": 700,
+      "sha256": "97dd5410347fe6c916287755529315d085e43f84ce251613e6ef5d10ab64121f"
     },
     {
       "file": "assets/c/snow_settings_alarm.c",
@@ -23,14 +23,9 @@
       "sha256": "a195071b33e0b21758f54245ad8a3ad509a2933ba8b9b8bb0b4ec519199f4467"
     },
     {
-      "file": "assets/c/snow_settings_apps_link.c",
-      "bytes": 16504,
-      "sha256": "d419885fe3147b9dc4229365766e3be607e6955691e68ab116da9b90778f855e"
-    },
-    {
       "file": "assets/c/snow_settings_assets.h",
-      "bytes": 1608,
-      "sha256": "a47f66c1fe00faa276d473809c02001c72f9fe191da1a01db884507de778a817"
+      "bytes": 1648,
+      "sha256": "db4b2e405b9411307db7136543d0b1bc2e721153993b95608e2a6626d84ba339"
     },
     {
       "file": "assets/c/snow_settings_back.c",
@@ -111,6 +106,11 @@
       "file": "assets/c/snow_settings_matter.c",
       "bytes": 16501,
       "sha256": "1e0dc9b488e3aebe7e7a8fe088a31c1111d84f25da3cd20bc64de2979014e45e"
+    },
+    {
+      "file": "assets/c/snow_settings_mijia.c",
+      "bytes": 81012,
+      "sha256": "ff142d322ff3d44784da13731e77e4fd0e12411528067441d9cad8595538392d"
     },
     {
       "file": "assets/c/snow_settings_moon.c",
@@ -203,6 +203,11 @@
       "sha256": "b3a6ed8b5fb6fd95960dffb6e4aa180412eff79ad755ba8d2e4e15ab19419776"
     },
     {
+      "file": "assets/c/snow_settings_wifi_entry.c",
+      "bytes": 81017,
+      "sha256": "08e624169410a9b350af8a3ae531fa9af515679f823dd7120d054e81f7b52a5f"
+    },
+    {
       "file": "assets/c/snow_settings_wind.c",
       "bytes": 16499,
       "sha256": "fd426598401e38ea0aa0969a8259c40dd91bb1dbdc241c2183fce6b5714ebb7d"
@@ -261,11 +266,6 @@
       "file": "assets/png/apps.png",
       "bytes": 281,
       "sha256": "7527b12bd8d7f93369cc7d89a7a6907e23e3e5405db43954409c312a87ab808e"
-    },
-    {
-      "file": "assets/png/apps_link.png",
-      "bytes": 375,
-      "sha256": "66b1016ca65ebf2a2a71095fbf0c320144091f9cc7ce6cd2d1c503ae7d3cc87e"
     },
     {
       "file": "assets/png/back.png",
@@ -346,6 +346,11 @@
       "file": "assets/png/matter.png",
       "bytes": 1050,
       "sha256": "d5d785818d3b10db8132f3b847ea459ee130ac38f092f73e8ec89f0027eed871"
+    },
+    {
+      "file": "assets/png/mijia.png",
+      "bytes": 831,
+      "sha256": "5164e639ac0c2ca76bb6d000970a18bad606622e6424f80661a6375afcdc0616"
     },
     {
       "file": "assets/png/moon.png",
@@ -438,6 +443,11 @@
       "sha256": "1e2f9d8ff5b3a4062d06bdb7f8c7646bdd6ce3d4708ce5c0fd7efafefdd5a22c"
     },
     {
+      "file": "assets/png/wifi_entry.png",
+      "bytes": 662,
+      "sha256": "24ebfed51d7bdfc2d7cc4eb8ff783b4a3cb089835685f21a6f5d76ab0eb64fdf"
+    },
+    {
       "file": "assets/png/wind.png",
       "bytes": 369,
       "sha256": "33ad7a7a96c07e40ccafc54b9237a9bbbcd0f6fc4cdd4a8f8328152a7baefc19"
@@ -456,11 +466,6 @@
       "file": "assets/svg/apps.svg",
       "bytes": 15853,
       "sha256": "8426bc7f74f9149d084a30c2e4f82de3dc61a0baa4c012466a5168edd96993a8"
-    },
-    {
-      "file": "assets/svg/apps_link.svg",
-      "bytes": 267,
-      "sha256": "b17a3f6f6469217c24ca3eacfec9950f814fd29ed94a7738414e2e6314b236ea"
     },
     {
       "file": "assets/svg/back.svg",
@@ -541,6 +546,11 @@
       "file": "assets/svg/matter.svg",
       "bytes": 5667,
       "sha256": "7fb8f495a09faaed2f9e795d7f306b07d69c1583630b46cafc09a3ea31237f54"
+    },
+    {
+      "file": "assets/svg/mijia.svg",
+      "bytes": 319,
+      "sha256": "738b09dda670c94562924c8b93cd41119cc12edd6be136cc64c9d26ee100ed4e"
     },
     {
       "file": "assets/svg/moon.svg",
@@ -633,14 +643,19 @@
       "sha256": "c1d1d9435e7a7368d3f54728a360d0862a6eb9426addabe3ea00750f2a81422e"
     },
     {
+      "file": "assets/svg/wifi_entry.svg",
+      "bytes": 1655,
+      "sha256": "bcabd22f477030b8a7f3a256a7083c68de3c8a8e6408b2840e3009e1c173f654"
+    },
+    {
       "file": "assets/svg/wind.svg",
       "bytes": 798,
       "sha256": "0d84a60674fd481c3d8072a700fd919664c5f8bbe16dd06b5b7da017067f8f38"
     },
     {
       "file": "assets.json",
-      "bytes": 7682,
-      "sha256": "ae484a4a43acdd14bf6c94127e9765898b87d91a93f695bd9c76fe51612ec74a"
+      "bytes": 7879,
+      "sha256": "15bc9d25751b04000abec52f6debceda53f908ebea1e50b81c12d8b6bf9fc982"
     },
     {
       "file": "components/confirmation.png",
@@ -669,23 +684,23 @@
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 5408,
-      "sha256": "2d040801b79486524568474f77d48812ee6517633dc691d03873e03b699c3582"
+      "bytes": 5347,
+      "sha256": "52b239165d31601f5390a996c9562ab413786194f3c2d2b098de7026aad0b811"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 4417,
-      "sha256": "1e25f2e79721812aaa2de9e8e3fd7cacc40240ef4c3f5eb61f45eeba42a6c524"
+      "bytes": 4356,
+      "sha256": "5258e1b5fe9bd2d2b969e8d4508e644ec17a17fee133695c76a808bbe88e9a87"
     },
     {
       "file": "docs/02-页面与交互.html",
-      "bytes": 6726,
-      "sha256": "3f644a52c72a4411a293f1cdccfa5836b60460ba4c2b5aa1f8159db9fe0cbd27"
+      "bytes": 6774,
+      "sha256": "b94b75cfd9c73b051c2ee9f21f52260e00a802daf32910ec0bd9985f28027a5b"
     },
     {
       "file": "docs/02-页面与交互.md",
-      "bytes": 6113,
-      "sha256": "c1072ab89226c26543f38e8ec77e755a2aea1191560a65f9ae15fbb7a70bcbbd"
+      "bytes": 6161,
+      "sha256": "ac63521fb233b1e361c46f791433ebf8c8c2b5d7026a6bd333e595501f0c60c8"
     },
     {
       "file": "docs/03-LVGL开发说明.html",
@@ -699,13 +714,13 @@
     },
     {
       "file": "docs/04-资源与验收.html",
-      "bytes": 4192,
-      "sha256": "df727dfbb9fc9751648a47b072d32a1f08c96734d6b250aa83e31e034a3eff13"
+      "bytes": 4203,
+      "sha256": "27495c1ed7b698acd7b55782f038d8c70a45c6bf61d0976bafb93e83e3775797"
     },
     {
       "file": "docs/04-资源与验收.md",
-      "bytes": 3527,
-      "sha256": "a5861b205cf70ee53f84c5974f398939293c87a4ce9419806a816166ef8e6fa5"
+      "bytes": 3538,
+      "sha256": "f79eaea69f664c39e1bb31fbb7f23a3494e569aced6ddfaebec76463cd914f24"
     },
     {
       "file": "fonts/c/snow_digits_108.c",
@@ -844,13 +859,13 @@
     },
     {
       "file": "icons.json",
-      "bytes": 2586,
-      "sha256": "6c098399e4b99ba00b0625af31e9ad54488a67221d214f1c53b73ae1f389216d"
+      "bytes": 2473,
+      "sha256": "5241d3164d46c9b437cb5cda09282c44af006acfcbf4a7465381975b183ed894"
     },
     {
       "file": "index.html",
-      "bytes": 46232,
-      "sha256": "49623ae9b2a5a5f95aa2ab05408e475f73cb0265b0c6a9c53d7269312c2f5e38"
+      "bytes": 45589,
+      "sha256": "e06b3c162338d0083dd7b34377b7ca1f3341c7af637d77a005a9065696604c4b"
     },
     {
       "file": "layouts/alarm-edit-confirm.json",
@@ -896,11 +911,6 @@
       "file": "layouts/apps-code.json",
       "bytes": 4935,
       "sha256": "cc6a9eecfa1d9ef6687badc391377b36e35a18470e78738f37edf0d56c76f51e"
-    },
-    {
-      "file": "layouts/apps-link.json",
-      "bytes": 6556,
-      "sha256": "b984fa28a5da4af8c7f8ee381c28882ef36d46660751ce49c9bae523a87f925e"
     },
     {
       "file": "layouts/apps-mijia.json",
@@ -1083,16 +1093,6 @@
       "sha256": "b8a1b3685a28d84a6c4aa3a40746d9dbcbba8a96094b9c64fb9a0ba723563d4d"
     },
     {
-      "file": "layouts/home-bottom.json",
-      "bytes": 32805,
-      "sha256": "e9405b132b6d0d8101236d9f813792b19b7201c40ce22a86d39c76763c0c2514"
-    },
-    {
-      "file": "layouts/home.json",
-      "bytes": 32785,
-      "sha256": "3cdee64f5577bb28d319f469e0f96d1ec0b229eca1a41461acb931a2def7ab1c"
-    },
-    {
       "file": "layouts/language-units-bottom.json",
       "bytes": 20079,
       "sha256": "b99b214ad901eefcf4c676636c9e91e2302610255d651dc816e5ff20e4db5b64"
@@ -1118,9 +1118,14 @@
       "sha256": "ceaf9b03c476ca7f507a17021ecda85c4a64a2d824c2121e8375daf2c9fb0597"
     },
     {
+      "file": "layouts/overview-bottom.json",
+      "bytes": 38402,
+      "sha256": "cb950378d1f098ee2c109377667ddd07395bd2df5f4690f1009dab8dfaaf1a9f"
+    },
+    {
       "file": "layouts/overview.json",
-      "bytes": 15724,
-      "sha256": "ccbae45cf4653133df17f9794b4c110cda63aac26fe6669294c084d6ed723533"
+      "bytes": 38373,
+      "sha256": "8b584a473e7ee1725546ed44581fab59e39f3a3ad9c4e8908a10ed8420c68d6a"
     },
     {
       "file": "layouts/rating-bottom.json",
@@ -1359,8 +1364,8 @@
     },
     {
       "file": "pages.json",
-      "bytes": 21255,
-      "sha256": "35d8010e18283fee13fc553163a1f73eb7a4ae5e6ad71229947e70448b67bf7e"
+      "bytes": 20901,
+      "sha256": "18035007090f4322452bc814dca8857ba056c9585465dc6d2e18208fb8034f27"
     },
     {
       "file": "prototype/assets/branding/qingping-favicon.svg",
@@ -1463,6 +1468,16 @@
       "sha256": "5b81fd709351e52592024f5d9c10af32dac862c9943425198dfd04c2ed15bdcc"
     },
     {
+      "file": "prototype/assets/icons/mijia.svg",
+      "bytes": 319,
+      "sha256": "738b09dda670c94562924c8b93cd41119cc12edd6be136cc64c9d26ee100ed4e"
+    },
+    {
+      "file": "prototype/assets/icons/wifi-high.svg",
+      "bytes": 1655,
+      "sha256": "bcabd22f477030b8a7f3a256a7083c68de3c8a8e6408b2840e3009e1c173f654"
+    },
+    {
       "file": "prototype/assets/pairing/matter-demo.svg",
       "bytes": 1374,
       "sha256": "7d4d16fe36329ee800d6a04fb993f2a9aefb41fd7bc655cc6ca5a714833e25f1"
@@ -1545,7 +1560,7 @@
     {
       "file": "prototype/index.html",
       "bytes": 74194,
-      "sha256": "d79641aa1174820576ad5fab2db823def0d64cbeda7998142799990c3ea96010"
+      "sha256": "687d0ec6559e37e7cfba9cf221be4f5f676e0d6914cfa76c47cfa83592361c0b"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1579,13 +1594,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 34063,
-      "sha256": "b3c8a4f7a82dc6deb478fb6d5f0713e2dff90eeaf81502a61ed3e1ce91916e33"
+      "bytes": 32654,
+      "sha256": "6698bf0080706ed08b15fc82a6b4efc8e0b455155e8773255a098b712c559a34"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 61744,
-      "sha256": "702c4c1a98bf3656bbae86a43d326d8c9a830a16dd37aa5210dbe8e2e5534f25"
+      "bytes": 61721,
+      "sha256": "10f4a57fecd6321b8469b96d22396f2c178b73ecb12f137171aec98f12c66802"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1656,11 +1671,6 @@
       "file": "screens/apps-code.png",
       "bytes": 34509,
       "sha256": "17b73bceb5e0add75bebae2f66fbb9be77f6c58ae8a1bf6dab2c3a80d66d7225"
-    },
-    {
-      "file": "screens/apps-link.png",
-      "bytes": 23339,
-      "sha256": "2a49135e3f29e557dbf57da8cab039ef6e8bebd20604ce4c80aa7f7135983332"
     },
     {
       "file": "screens/apps-mijia.png",
@@ -1843,16 +1853,6 @@
       "sha256": "40bf4ab1e803ada544e2f2e03304eb03494625fb10ebf360910c5a7977c2e515"
     },
     {
-      "file": "screens/home-bottom.png",
-      "bytes": 55328,
-      "sha256": "52936eee283ff4bed568645de0869b0ae02685514532ee9262e6ed3ac5c67096"
-    },
-    {
-      "file": "screens/home.png",
-      "bytes": 57518,
-      "sha256": "0ddfbf667ed1103fa8a88f23afea2b627148fa570a7934472bcc75ed6a6ed3dd"
-    },
-    {
       "file": "screens/language-units-bottom.png",
       "bytes": 21760,
       "sha256": "e2aa3c360f46dc33ffcd182d29ccda6d56fb10523415f54a013dcf80c01bc5fa"
@@ -1878,9 +1878,14 @@
       "sha256": "baf1943b540efcbce3662e18f70bee0d549d8071e82ac8a8f73579a3d2cdbf82"
     },
     {
+      "file": "screens/overview-bottom.png",
+      "bytes": 57826,
+      "sha256": "b18e5a236a97b24e08b2f2d4b1fd549de2842d2f5f74c9bcd056278075dae629"
+    },
+    {
       "file": "screens/overview.png",
-      "bytes": 29349,
-      "sha256": "bb7e070f98fcd606f915e7a8d4ca9283d77125997d530728d1cc6ca1442b245c"
+      "bytes": 51114,
+      "sha256": "95c424dbc606312e7539a3960f9ad32e589f48a76da480aec98c72be19010437"
     },
     {
       "file": "screens/rating-bottom.png",
@@ -2114,8 +2119,8 @@
     },
     {
       "file": "tools/build-gallery.cjs",
-      "bytes": 3132,
-      "sha256": "07eab263e91b86ac9f938e8c050dd1fea5806158474a6ae8300a845ca8b0267a"
+      "bytes": 3143,
+      "sha256": "78781c7bf8e7fc7ad909380cf32b3751baea25334ee7b12e69a79f8b58db3b28"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -2124,13 +2129,13 @@
     },
     {
       "file": "tools/export-icons.cjs",
-      "bytes": 3752,
-      "sha256": "f3d64a2d483258bacc91da4346ab7cd7e5d43dfe35ae75cdc74cfe36d120612b"
+      "bytes": 3987,
+      "sha256": "f5a72d5f23e128ac50f9ba5012637a2a992efc4e04dab3b3624bf057cf61e298"
     },
     {
       "file": "tools/export-overview.cjs",
-      "bytes": 3334,
-      "sha256": "d76f9c141aaebe433fcbfdb3109caa94fb1a5977203e857174ad75d4635d6c2b"
+      "bytes": 3490,
+      "sha256": "403b6730f4dd95f43efc4d2109d97a1f61fbb44700224655d185328ca322dd27"
     },
     {
       "file": "tools/export-rating.cjs",
@@ -2139,13 +2144,13 @@
     },
     {
       "file": "tools/export-settings.cjs",
-      "bytes": 7429,
-      "sha256": "766df87a0c611a02b9988b74df156fd2db8e7cf4c18bda0c945a60da27f1dcff"
+      "bytes": 7403,
+      "sha256": "1f027801d32295122839bb65da3d5e8ed677c8b3cf9bced92f3e85e135712fc9"
     },
     {
       "file": "verification.json",
-      "bytes": 307,
-      "sha256": "c5bd51e939e9bb88582f8871aecd0a16a5a19ee7cd10fba996473bce623b6a9f"
+      "bytes": 306,
+      "sha256": "602e80e5af9271b40611f85adc7ae54d7955d04586fee653920acc9430b6159d"
     }
   ]
 }
