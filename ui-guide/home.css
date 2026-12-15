@@ -49,3 +49,5 @@
 .snow-home .delivery-inline .asset>span a{text-decoration:none;color:inherit}
 @media(max-width:760px){.component-reference-grid{grid-template-columns:1fr}}
 .anchor-alias{display:block;height:0;scroll-margin-top:90px}
+
+.snow-home .device-first-screen .device-demo-controls[aria-label="选择屏幕保护"]{grid-template-columns:repeat(2,1fr)}

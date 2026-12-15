@@ -10,8 +10,8 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 5355,
-      "sha256": "98e905da1830d5a04c16106098b5688a3c69280fc7d25e6959efa6acb600eeab"
+      "bytes": 5433,
+      "sha256": "02b46ac82754ef0ee94c78b4f421419acbbc9f4b2aad73d2620ec82209a66393"
     },
     {
       "file": "build-fonts.cjs",

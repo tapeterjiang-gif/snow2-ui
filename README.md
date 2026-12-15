@@ -18,7 +18,7 @@ Snow 2 室内环境监测设备的 UI 设计、交互 Demo 与 LVGL 开发交付
 - [设置界面](ui-guide/settings.html)：快捷设置、下级页面、校准与编辑流程、通用控件。
 - [屏幕保护](ui-guide/savers.html)：环境星系与翻页时钟的动态预览、切图、字体、颜色及动效说明。
 
-设备交互原型位于 [device.html](device.html)。环境地平线的原型源码保留，展示页暂缓整理。
+设备交互原型位于 [device.html](device.html)。屏幕保护提供环境星系和翻页时钟，默认使用环境星系。
 
 ## 本地预览
 

@@ -229,7 +229,8 @@ button.pollutant{transition:background-color .14s ease-out}
 .screen{--primary-height:34.221cqw;--primary-number-size:26.07cqw;--primary-long-number-size:21.14cqw;--primary-unit-size:5.192cqw;--primary-label-size:4.17cqw;--primary-rating-size:3.366cqw}
 .hero,.weather-overview.combined-weather{height:var(--primary-height);padding:2.22cqw 2.22cqw 3.33cqw}
 .hero strong,.combined-metric .outdoor-reading strong,.metric-primary .combined-metric .outdoor-reading strong{font-size:var(--primary-number-size);font-family:'Roboto Condensed',Arial,sans-serif;font-weight:500;letter-spacing:-.28cqw;line-height:1}
-.hero.long-reading strong,.combined-weather.long-reading .combined-metric .outdoor-reading strong{font-size:var(--primary-long-number-size)}
+.hero.long-reading strong{font-size:var(--primary-number-size);letter-spacing:-.827cqw;flex:none}
+.combined-weather.long-reading .combined-metric .outdoor-reading strong{font-size:var(--primary-long-number-size)}
 .hero .unit,.combined-metric .unit,.metric-primary .combined-metric .unit{font-size:var(--primary-unit-size);line-height:1;color:#fff}
 .hero .name,.weather-location>span:first-child,.metric-primary .weather-location>span:first-child{font-size:var(--primary-label-size);line-height:1.2;color:#e4e4e8}
 .primary-unit-group>.rating,.outdoor-unit-stack .primary-outdoor-rating{font-size:var(--primary-rating-size);line-height:1.2;padding:.77cqw 1.837cqw;min-width:7.5cqw}
@@ -279,8 +280,8 @@ button.pollutant{transition:background-color .14s ease-out}
 
 .weather-trend-panel .trend-axis,.history-preview .trend-axis{display:block}
 .weather-trend-panel .trend-axis>span,.history-preview .trend-axis>span{position:absolute;left:0;transform:translateY(-50%);white-space:nowrap}
-.outdoor-location-label .outdoor-updated{font-size:1.8cqw;line-height:1.3;color:#62626d;margin-left:.55cqw;font-weight:400}
-.outdoor-location-label{align-items:flex-end}.outdoor-location-label .outdoor-updated{align-self:flex-end}
+.outdoor-location-label .outdoor-updated{font-size:inherit;line-height:inherit;color:#62626d;margin-left:.55cqw;font-weight:400}
+.outdoor-location-label{align-items:flex-end;line-height:1}.outdoor-location-label .outdoor-updated{align-self:flex-end}
 
 
 /* Eight outdoor cards in four equal rows and two columns. */
@@ -297,7 +298,7 @@ if (new URLSearchParams(location.search).has('embed')) {
 <style>
 html.embedded-preview,.embedded-preview body{width:100%;height:100%;overflow:clip;background:#000}
 .embedded-preview main{max-width:none;margin:0;padding:0}
-.embedded-preview main>header,.embedded-preview .horizon-playground,.embedded-preview .foot{display:none}
+.embedded-preview main>header,.embedded-preview .foot{display:none}
 .embedded-preview .shell{width:100%;max-width:none}
 .embedded-preview .screen{border-radius:0}
 </style>
@@ -366,17 +367,25 @@ function render(){hero.style.setProperty('--tone',primary.color);hero.classList.
 // Match bars to rendered numeral ink, including the smaller long readings.
 function alignTrendAxes(){document.querySelectorAll('.history-preview,.weather-trend-panel').forEach(panel=>{if(!panel.getClientRects().length)return;const labels=[...panel.querySelectorAll('.trend-axis>span')];if(!labels.length)return;const width=Math.ceil(Math.max(...labels.map(label=>{const range=document.createRange();range.selectNodeContents(label);return range.getBoundingClientRect().width})));panel.style.setProperty('--trend-label-width',width+'px')})}
 function alignBars(){alignTrendAxes();const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');document.querySelectorAll('.hero-value,.tile-value,.pollutant-reading,.uv-reading,.pollen-reading').forEach(group=>{const strong=group.querySelector('strong');const bar=group.querySelector('.grade-bar');const css=getComputedStyle(strong);ctx.font=`${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;const m=ctx.measureText(strong.textContent);const ascent=m.actualBoundingBoxAscent;const descent=m.actualBoundingBoxDescent;const lineHeight=parseFloat(css.lineHeight);const baseline=(lineHeight-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;const indoorMain=group.classList.contains('hero-value');
- const stretch=indoorMain?1.16:1;
- const inkHeight=(ascent+descent)*stretch;
+ const reference=indoorMain ? ctx.measureText('856') : m;
+ const refHeight=reference.actualBoundingBoxAscent+reference.actualBoundingBoxDescent;
+ const inkHeight=refHeight*(indoorMain?1.16:1);
+ const stretch=inkHeight/(ascent+descent||1);
  if(indoorMain){
-   strong.style.transformOrigin='center '+(baseline+descent)+'px';
-   strong.style.transform='scaleY('+stretch+')';
+   // Keep the same baseline and height for four digits. Reserve only their visible width.
+   const narrow=hero.classList.contains('long-reading');
+   const scaleX=narrow ? 0.811 : 1;
+   strong.style.marginRight=narrow ? (scaleX-1)*strong.offsetWidth+'px' : '';
+   strong.style.transformOrigin='left '+(baseline+descent)+'px';
+   strong.style.transform='translateY('+(reference.actualBoundingBoxDescent-descent)+'px) scale('+scaleX+','+stretch+')';
  }
- const inkBottom=strong.getBoundingClientRect().top+(baseline+descent)*stretch;
+ // Readout entrance motion must not shift the stationary bar or chart.
+ const entrance=indoorMain ? (strong.parentElement.getBoundingClientRect().top-group.getBoundingClientRect().top) : 0;
+ const inkBottom=strong.getBoundingClientRect().top+(baseline+descent)*stretch-entrance;
  const inkTop=inkBottom-inkHeight;
  bar.style.height=inkHeight+'px';bar.style.transform='none';const glyphCenter=inkBottom-inkHeight/2;const barRect=bar.getBoundingClientRect();bar.style.transform=`translateY(${glyphCenter-(barRect.top+barRect.height/2)}px)`;if(indoorMain){
-   hero.querySelector('.hero-top .name').style.transform='translateY('+(ascent+descent-inkHeight)+'px)';
-   const stack=group.querySelector('.primary-unit-group');const rating=stack.querySelector('.indoor-rating-line');rating.style.top=(inkTop-stack.getBoundingClientRect().top)+'px';const history=hero.querySelector('.history-entry');if(history){history.style.top=(inkBottom-hero.getBoundingClientRect().top-history.getBoundingClientRect().height)+'px'}}})}
+   hero.querySelector('.hero-top .name').style.transform='translateY('+(refHeight-inkHeight)+'px)';
+   const stack=group.querySelector('.primary-unit-group');const rating=stack.querySelector('.indoor-rating-line');rating.style.top=(inkTop+entrance-stack.getBoundingClientRect().top)+'px';const history=hero.querySelector('.history-entry');if(history){history.style.top=(inkBottom-hero.getBoundingClientRect().top-history.getBoundingClientRect().height)+'px'}}})}
 document.fonts.ready.then(()=>{alignBars();alignWeather()});
 new ResizeObserver(()=>requestAnimationFrame(()=>{alignBars();alignWeather()})).observe(document.querySelector('.shell'));
 const historyDialog=document.getElementById('history');
@@ -410,7 +419,44 @@ function trendStatusColor(m,value,i){
 function outdoorTrend(m){const [low,high]=m.domain;const points=m.trend.slice(0,8);const y=v=>180-(v-low)/(high-low)*180;const mean=points.reduce((a,b)=>a+b,0)/points.length;const format=v=>Number.isInteger(v)?String(v):String(Number(v.toFixed(2)));const marks=`<g class="metric-trend-bars">${points.map((v,i)=>`<rect x="${i*(640-48)/(points.length-1)}" y="${y(v)}" width="48" height="${Math.max(1,180-y(v))}" rx="5" style="fill:${trendStatusColor(m,v,i)}"/>`).join('')}</g>`;return `<div class="weather-trend-plot" style="--identity:${m.identity}"><div class="trend-axis axis-temperature" aria-label="${m.name}刻度"><span style="top:0">${format(high)}</span><span style="top:${y(mean)/180*100}%">${format(Number(mean.toFixed((String(m.value).split('.')[1]||'').length)))}</span><span style="top:100%">${format(low)}</span></div><svg viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="北京${m.name}未来8小时演示趋势，平均${format(mean)}${m.unit}"><g class="chart-rulers"><path class="ruler-axis" d="M0 180H640V0"/><path class="major-ticks" d="M0 180v10M320 180v10M640 180v10M640 0h32M640 ${y(mean)}h32M640 180h32"/></g>${marks}<g class="temperature-average"><path d="M0 ${y(mean)}H640"/></g></svg></div><div class="weather-trend-times"><span>10:30</span><span>14:30</span><span>18:30</span></div>`}
 function renderOutdoor(focusIndex){const m=outdoorPrimary;const isWeather=m.id==='temperature'||m.id==='humidity';const isLong=m.value.replace(/[^0-9]/g,'').length>=4;outdoor.innerHTML=`<section class="weather-overview combined-weather ${isWeather?'':'metric-primary'} ${isLong?'long-reading':''}"><div class="outdoor-location-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>北京市 · 朝阳区</span></div><div class="weather-visual-row"><div class="combined-current" style="--tone:${m.color}"><span class="grade-bar outdoor-main-bar" role="img" aria-label="${m.name}：${m.rating}，演示评级"></span><div class="combined-readings" aria-live="polite"><div class="combined-metric"><div class="outdoor-reading"><strong>${m.value}</strong><span class="outdoor-unit-stack" style="--tone:${m.color}"><span class="outdoor-rating-line">${isWeather?'<img class="weather-icon compact-weather-icon" src="assets/weather/fill/clear-day.svg" alt="晴">':''}<span class="rating primary-outdoor-rating">${m.rating}</span></span><span class="unit">${m.unit}</span></span></div></div></div></div><div class="weather-trend-panel"><div class="weather-location" style="--tone:${m.color}"><span>${m.name}</span></div>${outdoorTrend(m)}</div></div></section><div class="outdoor-grid">${outdoorSecondary.map((item,i)=>`<button type="button" class="pollutant ${item.id==='humidity'?'outdoor-humidity':''}" style="--tone:${item.color}" data-outdoor-index="${i}" data-outdoor-metric="${item.id}" aria-label="${item.name}，${item.value}${item.unit}，${item.rating}，设为主参数"><div class="pollutant-caption"><span class="pollutant-name">${item.name}</span><span class="rating">${item.rating}</span></div><div class="pollutant-reading"><span class="grade-bar" aria-hidden="true"></span><strong>${item.value}</strong><span class="pollutant-unit">${item.unit}</span></div></button>`).join('')}</div>`;if(focusIndex!==undefined){outdoor.querySelector('.combined-weather').classList.add('is-switching');const swapped=outdoor.querySelectorAll('[data-outdoor-index]')[focusIndex];swapped.classList.add('is-swapping');swapped.focus({preventScroll:true})}requestAnimationFrame(()=>{alignBars();alignWeather()})}
 outdoor.addEventListener('click',e=>{const card=e.target.closest('[data-outdoor-index]');if(!card)return;const i=Number(card.dataset.outdoorIndex);const previous=outdoorPrimary;outdoorPrimary=outdoorSecondary[i];outdoorSecondary[i]=previous;renderOutdoor(i)});
-function alignWeather(){const readings=document.querySelector('.combined-readings');if(!readings||document.getElementById('outdoor').hidden)return;const row=document.querySelector('.weather-visual-row');row.style.transform='none';const icon=document.querySelector('.combined-current .weather-display .weather-icon');readings.style.transform='none';const number=readings.querySelector('strong');const css=getComputedStyle(number);const ctx=document.createElement('canvas').getContext('2d');ctx.font=`${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;const m=ctx.measureText(number.textContent);if(icon){icon.style.width=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)+'px';icon.style.height=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)+'px'}const baseline=(parseFloat(css.lineHeight)-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;const bottom=number.getBoundingClientRect().top+baseline+m.actualBoundingBoxDescent;const target=icon?icon.getBoundingClientRect().bottom:document.querySelector('.weather-trend-plot').getBoundingClientRect().bottom;readings.style.transform=`translateY(${target-bottom}px)`;const badge=document.querySelector('.outdoor-rating-line');if(badge){badge.style.top=(number.getBoundingClientRect().top+baseline-m.actualBoundingBoxAscent-readings.querySelector('.outdoor-unit-stack').getBoundingClientRect().top)+'px';badge.style.bottom='auto'}const bar=document.querySelector('.outdoor-main-bar');if(bar){bar.style.height=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)+'px';bar.style.alignSelf='flex-end';bar.style.transform='none';const region=document.querySelector('.combined-weather'),rc=getComputedStyle(region),rr=region.getBoundingClientRect();const pt=parseFloat(rc.paddingTop),pb=parseFloat(rc.paddingBottom);const glyphOffset=baseline+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2-parseFloat(css.lineHeight)/2;const title=document.querySelector('.weather-location');if(title){title.style.top=(number.getBoundingClientRect().top+baseline-m.actualBoundingBoxAscent-document.querySelector('.weather-trend-panel').getBoundingClientRect().top)+'px'}const desiredCenter=rr.top+pt+(rr.height-pt-pb)/2+glyphOffset;const br=bar.getBoundingClientRect();row.style.transform=`translateY(${desiredCenter-(br.top+br.height/2)+document.querySelector('.shell').getBoundingClientRect().width*.0167}px)`;if(title){const sharedTitleInset=parseFloat(getComputedStyle(document.querySelector('.hero-top')).paddingTop);title.style.top=(rr.top+pt+sharedTitleInset+document.querySelector('.shell').getBoundingClientRect().width*.0167-document.querySelector('.weather-trend-panel').getBoundingClientRect().top)+'px'}}}
+function alignWeather(){
+ if(outdoor.hidden)return;
+ const row=outdoor.querySelector('.weather-visual-row');
+ if(!row)return;
+ const readings=row.querySelector('.combined-readings');
+ const number=readings.querySelector('strong');
+ const bar=row.querySelector('.outdoor-main-bar');
+ const panel=row.querySelector('.weather-trend-panel');
+ const location=outdoor.querySelector('.outdoor-location-label');
+ const screenRect=outdoor.closest('.screen').getBoundingClientRect();
+ const px=screenRect.width/720;
+ // Share the indoor ink bounds (102..261). Location and gap take the first 32 px.
+ const locationTop=screenRect.top+102*px;
+ const bottom=locationTop+159*px;
+ const top=locationTop+location.getBoundingClientRect().height+12*px;
+ const height=bottom-top;
+ location.style.top=(locationTop-location.parentElement.getBoundingClientRect().top)+'px';
+ bar.style.height=height+'px';
+ bar.style.alignSelf='flex-end';
+ row.style.transform='none';
+ readings.style.transform='none';
+ row.style.transform='translateY('+(bottom-bar.getBoundingClientRect().bottom)+'px)';
+ const css=getComputedStyle(number);
+ const ctx=document.createElement('canvas').getContext('2d');
+ ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+ const m=ctx.measureText(number.textContent);
+ const baseline=(parseFloat(css.lineHeight)+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+ const origin=baseline+m.actualBoundingBoxDescent;
+ number.style.transformOrigin='center '+origin+'px';
+ number.style.transform='scaleY('+(height/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent||1))+')';
+ // Use the unanimated wrapper so the entrance motion cannot shift the final baseline.
+ readings.style.transform='translateY('+(bottom-readings.getBoundingClientRect().top-origin)+'px)';
+ const stack=row.querySelector('.outdoor-unit-stack');
+ const badge=row.querySelector('.outdoor-rating-line');
+ badge.style.top=(origin-height-(stack.getBoundingClientRect().top-stack.parentElement.getBoundingClientRect().top))+'px';
+ badge.style.bottom='auto';
+ panel.querySelector('.weather-location').style.top=(top-8*px-panel.getBoundingClientRect().top)+'px';
+}
 renderOutdoor();
 let currentPage='indoor';
 const pageButtons=document.querySelectorAll('.page-indicator button');
@@ -420,13 +466,10 @@ let swipeStart=null;const screen=document.querySelector('.screen');screen.addEve
 render();setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
-<script src="settings.js?v=134"></script>
+<script src="settings.js?v=147"></script>
 <script src="screensaver.js?v=133"></script>
-<script src="horizon-weather.js?v=50"></script>
-<script src="horizon.js?v=133"></script>
-<script src="horizon-playground.js?v=39"></script>
 <script src="flip-saver.js?v=134"></script>
-<script src="saver-navigation.js?v=132"></script>
+<script src="saver-navigation.js?v=133"></script>
 <script src="history.js?v=124"></script>
 <script src="outdoor-updated.js"></script>
 <script src="reading-insight.js?v=7"></script>

@@ -1,11 +1,11 @@
 {
-  "screens": 99,
+  "screens": 100,
   "browserErrors": [],
   "captureSize": [
     720,
     720
   ],
-  "captureDate": "2026-12-02",
+  "captureDate": "2026-12-15",
   "lvglCompileVerified": false,
   "targetBoardVerified": false,
   "metricIconSource": "environment_rating/design.html",

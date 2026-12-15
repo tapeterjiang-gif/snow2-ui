@@ -249,6 +249,14 @@
     "extreme": "#7E22CE"
   },
   "indoorMainScaleY": 1.16,
+  "indoorMainLongScaleX": 0.811,
+  "indoorMainInkHeight": 159,
+  "outdoorMain": {
+    "top": 102,
+    "locationHeight": 20,
+    "gap": 12,
+    "inkHeight": 127
+  },
   "fontSizes": {
     "main": 188,
     "mainLong": 152,

@@ -1,7 +1,6 @@
 (()=>{
  const modes=[
   {hash:'#screensaver',id:'environment-saver',show:'showEnvironmentSaver',hide:'hideEnvironmentSaver'},
-  {hash:'#horizon',id:'horizon-saver',show:'showHorizonSaver',hide:'hideHorizonSaver'},
   {hash:'#flip',id:'flip-saver',show:'showFlipSaver',hide:'hideFlipSaver'}
  ];
  // A preview always owns the screen; opening another preview releases the old one.

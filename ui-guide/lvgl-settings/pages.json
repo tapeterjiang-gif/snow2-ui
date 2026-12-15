@@ -456,6 +456,14 @@
     "layout": "layouts/system-about.json"
   },
   {
+    "id": "system-power",
+    "route": "system/power",
+    "variant": "default",
+    "title": "重启与关机",
+    "screenshot": "screens/system-power.png",
+    "layout": "layouts/system-power.json"
+  },
+  {
     "id": "choose-screenSaverStart",
     "route": "choose:screenSaverStart",
     "variant": "default",

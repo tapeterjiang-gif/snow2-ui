@@ -1,11 +1,11 @@
 {
-  "checkedLocalResources": 1156,
+  "checkedLocalResources": 1160,
   "pages": {
     "home.html": {
       "images": 115
     },
     "settings.html": {
-      "images": 157
+      "images": 158
     },
     "savers.html": {
       "images": 31
@@ -14,7 +14,7 @@
       "images": 99
     },
     "lvgl-settings/index.html": {
-      "images": 136
+      "images": 137
     },
     "insightStates": 16
   },

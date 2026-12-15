@@ -9,7 +9,7 @@
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
-  const deviceHashes = ['#outdoor', '#settings', '#screensaver', '#horizon', '#flip'];
+  const deviceHashes = ['#outdoor', '#settings', '#screensaver', '#flip'];
   const isDevice = params.has('embed') || params.has('device') || params.has('settings-section') || params.has('insight') || deviceHashes.includes(location.hash);
   const target = isDevice ? 'device.html' : 'ui-guide/home.html';
   location.replace(target + location.search + location.hash);
