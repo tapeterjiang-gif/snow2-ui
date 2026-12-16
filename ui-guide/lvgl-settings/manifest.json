@@ -1594,8 +1594,8 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 33039,
-      "sha256": "0169e07b11d518d97f69efdd5dc9378e5ff2a0689dd989ea84897e52f241d5b1"
+      "bytes": 33041,
+      "sha256": "f0a32c6ac80926cdbdee24dbf641cb58dc3fe5fc46cc741121d3aa929a01c127"
     },
     {
       "file": "prototype/settings.js",

@@ -201,8 +201,8 @@
 .power-preview {position:fixed;inset:0;margin:auto;width:100cqw;height:100cqw;max-width:100vw;max-height:100vh;background:black;border:0;padding:0}
 .power-preview[open] {display:grid;place-items:center;outline:0}
 .power-preview::backdrop {background:#000}
-.boot-dots{display:flex;gap:1.667cqw}
-.boot-dots i{width:1.389cqw;height:1.389cqw;background:#1FB6AE;border-radius:50%;animation:boot-pulse 1.2s ease-in-out infinite}
+.boot-dots{display:flex;gap:2.5cqw}
+.boot-dots i{width:1.94445cqw;height:1.94445cqw;background:#1FB6AE;border-radius:50%;animation:boot-pulse 1.2s ease-in-out infinite}
 .boot-dots i:nth-child(2){animation-delay:-1.04s}
 .boot-dots i:nth-child(3){animation-delay:-.88s}
 @keyframes boot-pulse{0%,60%,100%{opacity:.28}30%{opacity:1}}
