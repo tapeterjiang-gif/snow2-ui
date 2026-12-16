@@ -1559,13 +1559,13 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 74194,
-      "sha256": "687d0ec6559e37e7cfba9cf221be4f5f676e0d6914cfa76c47cfa83592361c0b"
+      "bytes": 74532,
+      "sha256": "407293482f9d4e16cce31c58c8394cd311a4539ac2daf37827adfd02447dcaf5"
     },
     {
       "file": "prototype/outdoor-updated.js",
-      "bytes": 869,
-      "sha256": "27eeccd22330eb0623a45e10e457f7b0296a6f565a9f0bee0e5c9b571b3aabf7"
+      "bytes": 890,
+      "sha256": "c129f4fbc9bb398f4c901bbb54255668ddf2966d023c4fe540f63bca567fb968"
     },
     {
       "file": "prototype/reading-insight.css",
