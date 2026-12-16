@@ -373,28 +373,6 @@
     "layout": "layouts/outdoor-pm25.json"
   },
   {
-    "id": "outdoor-pm25-24",
-    "title": "预报 · PM2.5 · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "pm25",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-pm25-24.png",
-    "layout": "layouts/outdoor-pm25-24.json"
-  },
-  {
-    "id": "outdoor-pm25-7",
-    "title": "预报 · PM2.5 · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "pm25",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-pm25-7.png",
-    "layout": "layouts/outdoor-pm25-7.json"
-  },
-  {
     "id": "outdoor-pm25-insight",
     "title": "室外 · PM2.5 · 读数解读",
     "family": "outdoor",
@@ -411,28 +389,6 @@
     "metric": "pm10",
     "screenshot": "screens/outdoor-pm10.png",
     "layout": "layouts/outdoor-pm10.json"
-  },
-  {
-    "id": "outdoor-pm10-24",
-    "title": "预报 · PM10 · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "pm10",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-pm10-24.png",
-    "layout": "layouts/outdoor-pm10-24.json"
-  },
-  {
-    "id": "outdoor-pm10-7",
-    "title": "预报 · PM10 · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "pm10",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-pm10-7.png",
-    "layout": "layouts/outdoor-pm10-7.json"
   },
   {
     "id": "outdoor-pm10-insight",
@@ -453,28 +409,6 @@
     "layout": "layouts/outdoor-o3.json"
   },
   {
-    "id": "outdoor-o3-24",
-    "title": "预报 · O₃ · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "o3",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-o3-24.png",
-    "layout": "layouts/outdoor-o3-24.json"
-  },
-  {
-    "id": "outdoor-o3-7",
-    "title": "预报 · O₃ · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "o3",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-o3-7.png",
-    "layout": "layouts/outdoor-o3-7.json"
-  },
-  {
     "id": "outdoor-o3-insight",
     "title": "室外 · O₃ · 读数解读",
     "family": "outdoor",
@@ -491,28 +425,6 @@
     "metric": "no2",
     "screenshot": "screens/outdoor-no2.png",
     "layout": "layouts/outdoor-no2.json"
-  },
-  {
-    "id": "outdoor-no2-24",
-    "title": "预报 · NO₂ · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "no2",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-no2-24.png",
-    "layout": "layouts/outdoor-no2-24.json"
-  },
-  {
-    "id": "outdoor-no2-7",
-    "title": "预报 · NO₂ · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "no2",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-no2-7.png",
-    "layout": "layouts/outdoor-no2-7.json"
   },
   {
     "id": "outdoor-no2-insight",
@@ -533,28 +445,6 @@
     "layout": "layouts/outdoor-so2.json"
   },
   {
-    "id": "outdoor-so2-24",
-    "title": "预报 · SO₂ · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "so2",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-so2-24.png",
-    "layout": "layouts/outdoor-so2-24.json"
-  },
-  {
-    "id": "outdoor-so2-7",
-    "title": "预报 · SO₂ · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "so2",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-so2-7.png",
-    "layout": "layouts/outdoor-so2-7.json"
-  },
-  {
     "id": "outdoor-so2-insight",
     "title": "室外 · SO₂ · 读数解读",
     "family": "outdoor",
@@ -571,28 +461,6 @@
     "metric": "co",
     "screenshot": "screens/outdoor-co.png",
     "layout": "layouts/outdoor-co.json"
-  },
-  {
-    "id": "outdoor-co-24",
-    "title": "预报 · CO · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "co",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-co-24.png",
-    "layout": "layouts/outdoor-co-24.json"
-  },
-  {
-    "id": "outdoor-co-7",
-    "title": "预报 · CO · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "co",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-co-7.png",
-    "layout": "layouts/outdoor-co-7.json"
   },
   {
     "id": "outdoor-co-insight",
@@ -651,28 +519,6 @@
     "metric": "uv",
     "screenshot": "screens/outdoor-uv.png",
     "layout": "layouts/outdoor-uv.json"
-  },
-  {
-    "id": "outdoor-uv-24",
-    "title": "预报 · 紫外线强度 · 24 小时",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "uv",
-    "period": 24,
-    "selected": false,
-    "screenshot": "screens/outdoor-uv-24.png",
-    "layout": "layouts/outdoor-uv-24.json"
-  },
-  {
-    "id": "outdoor-uv-7",
-    "title": "预报 · 紫外线强度 · 7 天",
-    "family": "outdoor",
-    "type": "forecast",
-    "metric": "uv",
-    "period": 7,
-    "selected": false,
-    "screenshot": "screens/outdoor-uv-7.png",
-    "layout": "layouts/outdoor-uv-7.json"
   },
   {
     "id": "outdoor-uv-insight",

@@ -3,13 +3,13 @@
   "archives": [
     {
       "file": "snow2-lvgl-home.zip",
-      "files": 334,
-      "bytes": 7289929
+      "files": 306,
+      "bytes": 6744160
     },
     {
       "file": "snow2-lvgl-settings.zip",
       "files": 431,
-      "bytes": 6869697
+      "bytes": 6870411
     },
     {
       "file": "snow2-orbit-handoff.zip",
@@ -23,8 +23,8 @@
     },
     {
       "file": "home.zip",
-      "files": 125,
-      "bytes": 3433068
+      "files": 111,
+      "bytes": 2957014
     },
     {
       "file": "settings.zip",
@@ -43,8 +43,8 @@
     },
     {
       "file": "snow2-ui.zip",
-      "files": 375,
-      "bytes": 8885247
+      "files": 361,
+      "bytes": 8409193
     }
   ],
   "allArchivesIntegrityChecked": true,

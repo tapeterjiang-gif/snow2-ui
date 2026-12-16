@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow 2 · 室外参数组合</title>
+<link rel="icon" href="../assets/branding/qingping-favicon.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="outdoor-combinations.css">
+</head>
+<body>
+<header><div class="wrap"><a href="home.html#design-demo"><span aria-hidden="true">‹</span> Snow 2　/　主界面</a><button id="reset">↺　还原默认组合</button></div></header>
+<main class="wrap">
+<section class="intro">
+ <div><h1>室外参数组合</h1><p>温度与相对湿度始终显示。轻触卡片切换主读数。仅温度或相对湿度作为主读数时显示预报趋势。</p></div>
+ <div class="summary">8 种布局　/　93 种组合　/　5,626 个城市</div>
+</section>
+<div id="gallery"></div>
+<template>
+ <article>
+  <div class="heading"><h2></h2><span class="coverage"></span><button class="zoom">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg>
+  </button></div>
+  <div class="screen"><iframe width="720" height="720"></iframe></div>
+  <div class="combo"><button class="previous" aria-label="上一种组合">‹</button><label><span></span><select></select></label><button class="next" aria-label="下一种组合">›</button></div>
+  <div class="detail" aria-live="polite"><span></span><span></span></div>
+ </article>
+</template>
+<footer>
+ <h2>数据口径</h2>
+ <p>按 2026 年 12 月 16 日的整日有效项明细统计。5,767 个请求城市中有 5,626 个返回天气数据，另 141 个未计入。每组标题显示该参数数量覆盖的城市总数，下方显示选中组合的城市数。占比均以 5,626 为基数。</p>
+ <p>每天按有效项确定布局。紫外线全天为 0 时不显示，污染物当天至少一次大于 0 即保留，单次 0 值按缺失处理。画面使用北京演示读数，默认选中每组覆盖城市最多的组合。</p>
+</footer>
+</main>
+<script src="outdoor-combinations-data.js"></script>
+<script src="outdoor-combinations.js"></script>
+</body></html>

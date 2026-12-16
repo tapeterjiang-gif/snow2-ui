@@ -252,10 +252,10 @@
   "indoorMainLongScaleX": 0.811,
   "indoorMainInkHeight": 159,
   "outdoorMain": {
-    "top": 102,
+    "top": 75,
     "locationHeight": 20,
-    "gap": 12,
-    "inkHeight": 127
+    "gap": 24,
+    "inkHeight": 142
   },
   "fontSizes": {
     "main": 188,
@@ -296,8 +296,7 @@
     ],
     "forecastWeatherMetricIds": [
       "temperature",
-      "humidity",
-      "uv"
+      "humidity"
     ]
   }
 }

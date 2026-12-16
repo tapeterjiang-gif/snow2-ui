@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const page=await b.newPage({viewport:{width:1440,height:1000}});const errors=[],bad=[],checked=new Set();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});const counts={};
-for(const file of ['home.html','settings.html','savers.html','power.html','lvgl-home/index.html','lvgl-settings/index.html']){
+for(const file of ['home.html','settings.html','savers.html','power.html','outdoor-combinations.html','lvgl-home/index.html','lvgl-settings/index.html']){
  await page.goto('http://127.0.0.1:4173/ui-guide/'+file);const urls=await page.locator('img[src],a[href]').evaluateAll(es=>es.map(e=>e.tagName==='IMG'?e.src:e.href).filter(u=>u.startsWith(location.origin)&&!u.includes('#')));
  for(const url of new Set(urls)){if(checked.has(url))continue;const r=await page.request.get(url);if(r.status()!==200)throw Error('Missing '+url+' '+r.status());checked.add(url)}
  const imgs=await page.locator('img[src]').evaluateAll(es=>es.map(e=>({src:e.src,width:e.getAttribute('width'),height:e.getAttribute('height')})));counts[file]={images:imgs.length};

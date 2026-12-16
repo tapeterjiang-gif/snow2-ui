@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const output = path.resolve('ui-guide/lvgl-home');
-const base = 'http://127.0.0.1:4173/index.html?embed=1';
-const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-indicator,.page-indicator button,.clock,.battery,#hero,.hero-top,.hero-value,.hero-value .readout,.hero-value strong,.hero-value .unit,.hero-value .rating,.grade-bar,.name,#grid,.tile,.tile-top,.tile-value,.tile-value strong,.tile .unit,.tile .rating,.history-preview,.weather-overview,.outdoor-location-label,.outdoor-location-label span,.outdoor-updated,.weather-visual-row,.combined-current,.outdoor-reading,.outdoor-reading strong,.outdoor-unit-stack,.outdoor-unit-stack .unit,.primary-outdoor-rating,.compact-weather-icon,.weather-trend-panel,.weather-location,.weather-trend-plot,.trend-axis,.trend-axis span,.weather-trend-times,.outdoor-grid,.pollutant,.pollutant-caption,.pollutant-name,.pollutant .rating,.pollutant-reading,.pollutant-reading strong,.pollutant-unit,#history-page,.hist-header,.hist-back,.hist-heading,.hist-heading small,.hist-date-range,.hist-tabs,.hist-tabs button,.hist-summary,.hist-average,.hist-average label,.hist-average strong,.hist-average span,.hist-summary-card-values,.hist-summary-card-values label,.hist-summary-card-values strong,.hist-summary-card-values small,.hist-chart,.hist-chart>svg,.hist-x,.hist-x span,.hist-y,.hist-y span,.simple-connection-entry,.simple-connection-circle,.settings-home-content,.simple-settings-list .settings-row';
+const base = 'http://127.0.0.1:4173/device.html?embed=1';
+const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-indicator,.page-indicator button,.clock,.battery,#hero,.hero-top,.hero-value,.hero-value .readout,.hero-value strong,.hero-value .unit,.hero-value .rating,.grade-bar,.name,#grid,.tile,.tile-top,.tile-value,.tile-value strong,.tile .unit,.tile .rating,.history-preview,.weather-overview,.outdoor-location-label,.outdoor-location-label span,.outdoor-updated,.weather-visual-row,.combined-current,.outdoor-reading,.outdoor-reading strong,.outdoor-unit-stack,.outdoor-unit-stack .unit,.primary-outdoor-rating,.compact-weather-icon,.weather-trend-panel,.weather-current-panel,.weather-location,.weather-trend-plot,.trend-axis,.trend-axis span,.weather-trend-times,.outdoor-grid,.pollutant,.pollutant-caption,.pollutant-name,.pollutant .rating,.pollutant-reading,.pollutant-reading strong,.pollutant-unit,#history-page,.hist-header,.hist-back,.hist-heading,.hist-heading small,.hist-date-range,.hist-tabs,.hist-tabs button,.hist-summary,.hist-average,.hist-average label,.hist-average strong,.hist-average span,.hist-summary-card-values,.hist-summary-card-values label,.hist-summary-card-values strong,.hist-summary-card-values small,.hist-chart,.hist-chart>svg,.hist-x,.hist-x span,.hist-y,.hist-y span,.simple-connection-entry,.simple-connection-circle,.settings-home-content,.simple-settings-list .settings-row';
 (async () => {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
  const page = await browser.newPage({ viewport: { width: 720, height: 720 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
@@ -55,19 +55,21 @@ const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-
     const pieces=scope==='indoor'?{status:'.status','indoor-primary':'#hero','indoor-card':'#grid button','indoor-trend':'.history-preview'}:{'outdoor-primary':'.weather-overview','outdoor-card':'.pollutant','outdoor-trend':'.weather-trend-panel'};
     for(const [name,selector] of Object.entries(pieces)){console.log('Component',name);await page.locator(selector).filter({visible:true}).first().screenshot({path:path.join(output,'components',name+'.png')});}
    }
-   await page.locator(scope==='indoor'?'.history-entry':'.weather-trend-panel').click();
-   for(const period of [24,scope==='indoor'?30:7]){
-    await page.locator(`[data-period="${period}"]`).click();
-    const id=`${scope}-${metric.id}-${period}`;
-    await capture(id,(scope==='indoor'?'历史':'预报')+' · '+metric.name+' · '+period+(period===24?' 小时':' 天'),{family:scope,type:scope==='indoor'?'history':'forecast',metric:metric.id,period,selected:false});
-    if(metric.id===(scope==='indoor'?'co2':'temperature')){
-     const box=await page.locator('.hist-chart>svg').boundingBox();
-     await page.mouse.click(box.x+box.width*.36,box.y+box.height*.5);
-     await capture(id+'-selected',(scope==='indoor'?'历史':'预报')+' · '+metric.name+' · 选中状态',{family:scope,type:scope==='indoor'?'history':'forecast',metric:metric.id,period,selected:true});
+   if(scope==='indoor'||await page.evaluate(()=>hasOutdoorForecast(outdoorPrimary))){
+    await page.locator(scope==='indoor'?'.history-entry':'.weather-trend-panel').click();
+    for(const period of [24,scope==='indoor'?30:7]){
+     await page.locator(`[data-period="${period}"]`).click();
+     const id=`${scope}-${metric.id}-${period}`;
+     await capture(id,(scope==='indoor'?'历史':'预报')+' · '+metric.name+' · '+period+(period===24?' 小时':' 天'),{family:scope,type:scope==='indoor'?'history':'forecast',metric:metric.id,period,selected:false});
+     if(metric.id===(scope==='indoor'?'co2':'temperature')){
+      const box=await page.locator('.hist-chart>svg').boundingBox();
+      await page.mouse.click(box.x+box.width*.36,box.y+box.height*.5);
+      await capture(id+'-selected',(scope==='indoor'?'历史':'预报')+' · '+metric.name+' · 选中状态',{family:scope,type:scope==='indoor'?'history':'forecast',metric:metric.id,period,selected:true});
+     }
     }
+    await page.locator('.hist-back').click();
+    if(!await page.locator(scope==='indoor'?'#hero':'#outdoor').isVisible())throw new Error('History back failed');
    }
-   await page.locator('.hist-back').click();
-   if(!await page.locator(scope==='indoor'?'#hero':'#outdoor').isVisible())throw new Error('History back failed');
    await page.locator(scope==='indoor'?'.hero-value':'.combined-current').click();
    await capture(scope+'-'+metric.id+'-insight',(scope==='indoor'?'室内':'室外')+' · '+metric.name+' · 读数解读',{family:scope,type:'insight',metric:metric.id});
    await page.keyboard.press('Escape');

@@ -2,10 +2,10 @@
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='history.css';document.head.append(sheet);
 const root=document.createElement('section');root.id='history-page';root.hidden=true;root.setAttribute('aria-label','趋势数据');document.querySelector('.screen').append(root);
 let scope='indoor',metric,period=24,series=[],selected=-1,previousFocus;
-const list=()=>scope==='indoor'?metrics:outdoorMetrics;
+const list=()=>scope==='indoor'?metrics:outdoorMetrics.filter(hasOutdoorForecast);
 const isForecast=()=>scope==='outdoor';
 const format=v=>Number(v.toFixed(metric.id==='hcho'?3:['temperature','co'].includes(metric.id)?1:0)).toString();
-function color(v){if(scope==='indoor'){const g=grading[metric.id];return g.colors[g.index(v)]}if(metric.id==='humidity'){const g=grading.humidity;return g.colors[g.index(v)]}if(metric.id==='uv')return v<=2?'#16A34A':v<=5?'#CA8A04':'#EA580C';return metric.color}
+function color(v){if(scope==='indoor'){const g=grading[metric.id];return g.colors[g.index(v)]}if(metric.id==='humidity'){const g=grading.humidity;return g.colors[g.index(v)]}return metric.color}
 function build(){const base=Number(metric.value),end=new Date();end.setMinutes(0,0,0);if(period!==24)end.setHours(0);series=Array.from({length:period},(_,i)=>{const amplitude=metric.id==='hcho'?.009:metric.id==='noise'?9:metric.id==='temperature'?3:metric.id==='humidity'?9:Math.max(base*.35,.2);const seed=metric.id.split('').reduce((s,c)=>s+c.charCodeAt(0),0);const value=Math.max(0,base+amplitude*(Math.sin(i*.63+seed)*.52+Math.cos(i*.29+seed)*.36));const date=new Date(end);if(period===24)date.setHours(end.getHours()+(isForecast()?i+1:-(period-1-i)));else date.setDate(end.getDate()+(isForecast()?i:-(period-1-i)));const spread=amplitude*(.55+.35*(1+Math.sin(i*.77+seed))/2);return {value,date,low:Math.max(0,value-spread),high:value+spread*(.85+.3*(1+Math.cos(i*.91))/2)}});selected=-1}
 const dateLabel=d=>`${d.getMonth()+1}/${d.getDate()}`;
 function smoothPath(points){const slopes=points.slice(1).map((p,i)=>(p[1]-points[i][1])/(p[0]-points[i][0]));const tangent=points.map((_,i)=>{if(!i)return slopes[0];if(i===points.length-1)return slopes.at(-1);const a=slopes[i-1],b=slopes[i];return a*b<=0?0:2*a*b/(a+b)});return points.map((p,i)=>{if(!i)return `M${p[0]} ${p[1]}`;const prev=points[i-1],dx=(p[0]-prev[0])/3;return `C${prev[0]+dx} ${prev[1]+tangent[i-1]*dx} ${p[0]-dx} ${p[1]-tangent[i]*dx} ${p[0]} ${p[1]}`}).join(' ')}
@@ -16,7 +16,7 @@ function rangeStops(low,high){
 }
 function dailyCurve(y,width){return `<defs>${series.map((d,i)=>`<linearGradient id="hist-range-${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y(d.high)}" y2="${y(d.low)}">${rangeStops(d.low,d.high)}</linearGradient>`).join('')}</defs><g class="hist-reference-ranges">${series.map((d,i)=>`<g class="hist-day-range" data-index="${i}"><path class="hist-range-stem" style="stroke:url(#hist-range-${i})" d="M${(i+.5)*width} ${y(d.high)}V${y(d.low)}"/><path class="hist-selection-line" d="M${(i+.5)*width} 0V220"/></g>`).join('')}</g>`}
 function weatherIntervals(width,y){
- if(scope!=='outdoor'||!['temperature','humidity','uv'].includes(metric.id))return '';
+ if(scope!=='outdoor'||!hasOutdoorForecast(metric))return '';
  const types=period===24?['clear','clear','cloud','rain']:['clear','cloud','cloud','rain','clear'];
  const count=types.length,groups=[];
  series.forEach((d,i)=>{const weather=types[Math.min(count-1,Math.floor(i*count/period))];const previous=groups.at(-1);if(previous&&previous.weather===weather)previous.end=i;else groups.push({weather,start:i,end:i})});
@@ -49,7 +49,7 @@ const y=v=>220-(v-low)/(high-low)*220;const width=600/period;root.innerHTML=`<di
 function pick(index){selected=Math.max(0,Math.min(period-1,index));root.querySelectorAll('.hist-bars rect').forEach((r,i)=>r.classList.toggle('selected',i===selected));root.querySelectorAll('.hist-day-range,.hist-mean-node').forEach(e=>e.classList.toggle('selected',Number(e.dataset.index)===selected));root.querySelector('.hist-summary-card').innerHTML=summaryHTML();root.querySelector('.hist-average strong').textContent=format(series[selected].value);const date=series[selected].date;root.querySelector('.hist-date-range').textContent=`${date.getFullYear()}/${dateLabel(date)}${period===24?' '+String(date.getHours()).padStart(2,'0')+':00':''}`}
 function close(){root.hidden=true;previousFocus?.focus({preventScroll:true})}
 const previousSetPage=setPage;setPage=function(page){root.hidden=true;previousSetPage(page)};
-window.openMetricHistory=(m,s='indoor')=>{previousFocus=document.activeElement;scope=s;metric=m;period=24;build();render();root.hidden=false;root.querySelector('.hist-back').focus({preventScroll:true})};
+window.openMetricHistory=(m,s='indoor')=>{if(s==='outdoor'&&!hasOutdoorForecast(m))return;previousFocus=document.activeElement;scope=s;metric=m;period=24;build();render();root.hidden=false;root.querySelector('.hist-back').focus({preventScroll:true})};
 root.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b?.classList.contains('hist-back'))close();else if(b?.dataset.period){period=Number(b.dataset.period);build();render()}else if(b?.dataset.step){const items=list();metric=items[(items.findIndex(m=>m.id===metric.id)+Number(b.dataset.step)+items.length)%items.length];build();render()}});
 root.addEventListener('pointerdown',e=>{e.stopPropagation();const chart=e.target.closest('.hist-chart');if(!chart)return;chart.setPointerCapture(e.pointerId);selectAt(e,chart)});
 function selectAt(e,chart){const svg=chart.querySelector('svg').getBoundingClientRect();pick(Math.floor((e.clientX-svg.left)/svg.width*period))}
