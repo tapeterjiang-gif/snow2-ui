@@ -23,3 +23,10 @@
  .intro-note,.power-tools{font-size:11px}.power-links{gap:15px;font-size:12px;margin-top:16px}
  .power-specs{grid-template-columns:1fr;gap:12px}
 }
+#loading{border-top:1px solid var(--home-line);min-height:0}
+#loading h2{font-size:clamp(26px,3vw,40px);font-weight:550;margin:0 0 16px}
+.boot-spec{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:14px;margin:26px 0;border-block:1px solid var(--home-line);padding:20px 0}
+.boot-spec dt,.boot-note{color:var(--home-muted)}
+.boot-spec dd{margin:0;text-align:right}
+.boot-note{font-size:13px;line-height:1.8}
+@media(max-width:760px){.boot-spec{font-size:12px;margin:16px 0;padding:14px 0}.boot-note{font-size:12px}}

@@ -13,6 +13,7 @@ function scheme(m,s){
  const detail={co2:'CO₂ 是通风状况的参考。人员增加或通风不足时读数容易升高，可结合变化趋势安排通风。',humidity:'偏干或偏湿时，可通过加湿、除湿或通风调节。湿度提示不能代替完整的建筑防霉判断。',pm25:'细颗粒物可受室外污染、烹饪和扬尘影响。可结合室外空气状况选择通风或净化。',pm10:'可吸入颗粒物常受扬尘等影响。可减少扬尘，并结合室外空气状况安排通风。',hcho:'当前使用所选参考浓度进行产品六档映射，六档并非标准原有分级；达标评价还需符合标准规定的采样时长。',noise:'瞬时读数用于了解声音变化。正式评价需结合测量时段、持续时间及对应的等效声级。'}[m.id];
  return {g,edges,end,recommended,source:m.id==='co2'?'德国 UBA 2008 CO₂ 指导值':g.standard,detail};
  }
+ if(m.id==='aqi')return {g:aqiGrade,edges:aqiGrade.edges,end:500,recommended:'0–50 · 优',source:'HJ 633—2026 · 环境空气质量指数',detail:'AQI 是无量纲的空气质量指数。数值越大，空气污染程度越高。当前数值和预报来自演示数据。'};
  if(m.id==='uv')return {g:{names:['低','中等','高','很高','极高'],colors:['#16A34A','#CA8A04','#EA580C','#DC2626','#7E22CE'],index:v=>band(v,[2,5,7,10])},edges:[2,5,7,10],end:13,recommended:'0–2 · 低',source:'紫外线指数分级',detail:'紫外线较强时可采取遮阳等防护。此处为北京演示预报，应以实际天气服务数据为准。'};
  return {g:{names:[m.rating],colors:[m.color],index:()=>0},static:true,recommended:'以天气服务发布的分级为准',source:'室外天气服务 · 演示数据',detail:m.id==='temperature'?'室外温度帮助了解冷热变化，体感还受风、湿度和日照影响。此处为演示天气状态。':'室外污染物的评级需结合数据源采用的标准和统计时段。当前展示天气服务的演示等级，不套用室内评级标准。'};
 }

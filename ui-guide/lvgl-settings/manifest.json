@@ -1554,13 +1554,13 @@
     },
     {
       "file": "prototype/history.js",
-      "bytes": 14095,
-      "sha256": "88eebf67852a33f64350c5353768887adb3b3db48b3db68b874a88822ee4c107"
+      "bytes": 14252,
+      "sha256": "9804d4b4680fa3c016072a141d24e9e0ab5be3fb55cf9a3f147b7638c61f9ede"
     },
     {
       "file": "prototype/index.html",
-      "bytes": 78634,
-      "sha256": "51461c4680b78514325f2b5e14bb764ca9de6cd9cee79cc009d4e9cfb4c3e0e7"
+      "bytes": 80047,
+      "sha256": "0284c7aa0a416ff504acf9f4b40c51c6853e17ba87f04ed654e8b87fd7ce557e"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1574,8 +1574,8 @@
     },
     {
       "file": "prototype/reading-insight.js",
-      "bytes": 11408,
-      "sha256": "fa7ca0555781d6a142c5ccef4494457426fa9c26e5a7fae175ad1ee2d7c98445"
+      "bytes": 11688,
+      "sha256": "0eb8b2280992f8cba120a5eb787133416b68b06d0708e2879033931e8595dd93"
     },
     {
       "file": "prototype/saver-navigation.js",
@@ -1589,18 +1589,18 @@
     },
     {
       "file": "prototype/screensaver.js",
-      "bytes": 16434,
-      "sha256": "a9354651443c21c520b62fe6038eaf217de42862549471c18e46f82fb1fa264f"
+      "bytes": 16483,
+      "sha256": "25edd682c3969a279197e4c124b04ec5ab86580bc12afbdf86ee4612161959de"
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 32654,
-      "sha256": "6698bf0080706ed08b15fc82a6b4efc8e0b455155e8773255a098b712c559a34"
+      "bytes": 33039,
+      "sha256": "0169e07b11d518d97f69efdd5dc9378e5ff2a0689dd989ea84897e52f241d5b1"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 61721,
-      "sha256": "10f4a57fecd6321b8469b96d22396f2c178b73ecb12f137171aec98f12c66802"
+      "bytes": 61897,
+      "sha256": "f5ae0be06c661855d151032d5a6d3a4d2f592b970d2d03151af923c09827e618"
     },
     {
       "file": "prototype/spectrum.css",

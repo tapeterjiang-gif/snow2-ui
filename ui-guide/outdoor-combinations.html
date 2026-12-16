@@ -6,14 +6,14 @@
 <title>Snow 2 · 室外参数组合</title>
 <link rel="icon" href="../assets/branding/qingping-favicon.svg">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="outdoor-combinations.css?v=2">
+<link rel="stylesheet" href="outdoor-combinations.css?v=3">
 </head>
 <body>
 <header><div class="wrap"><a href="home.html#design-demo"><span aria-hidden="true">‹</span><img src="../assets/branding/qingping-favicon.svg" width="22" height="22" alt="">Snow 2 主界面</a><button id="reset">↺　还原默认组合</button></div></header>
 <main class="wrap">
 <section class="intro">
- <div><h1>室外参数组合</h1><p>温度与相对湿度始终显示。轻触卡片切换主读数。仅温度或相对湿度作为主读数时显示预报趋势。</p></div>
- <div class="summary">8 种布局　/　93 种组合　/　5,626 个城市</div>
+ <div><h1>室外参数组合</h1><p>温度与相对湿度始终显示。轻触卡片切换主读数。仅温度、相对湿度或 AQI作为主读数时显示预报趋势。</p></div>
+ <div class="summary">9 种布局 · 93 种原始组合 + 93 种 AQI 演示</div>
 </section>
 <nav class="counts" aria-label="按参数数量跳转"></nav>
 <div id="gallery"></div>
@@ -29,10 +29,10 @@
 </template>
 <footer>
  <h2>数据口径</h2>
- <p>按 2026 年 12 月 16 日的整日有效项明细统计。5,767 个请求城市中有 5,626 个返回天气数据，另 141 个未计入。每组标题显示该参数数量覆盖的城市总数，下方显示选中组合的城市数。占比均以 5,626 为基数。</p>
+ <p>按 2026 年 12 月 16 日的整日有效项明细统计。5,767 个请求城市中有 5,626 个返回天气数据，另 141 个未计入。含 AQI 的组合仅用于演示，不计入城市统计。每组标题显示该参数数量覆盖的城市总数，下方显示选中组合的城市数。占比均以 5,626 为基数。</p>
  <p>每天按有效项确定布局。紫外线全天为 0 时不显示，污染物当天至少一次大于 0 即保留，单次 0 值按缺失处理。画面使用北京演示读数，默认选中每组覆盖城市最多的组合。</p>
 </footer>
 </main>
-<script src="outdoor-combinations-data.js?v=2"></script>
-<script src="outdoor-combinations.js?v=3"></script>
+<script src="outdoor-combinations-data.js?v=3"></script>
+<script src="outdoor-combinations.js?v=4"></script>
 </body></html>

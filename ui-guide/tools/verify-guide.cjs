@@ -40,7 +40,7 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
           },hash);
           if (hash === '#outdoor-layouts') {
             const layouts = page.locator('.outdoor-layout-grid iframe');
-            assert.equal(await layouts.count(),8);
+            assert.equal(await layouts.count(),9);
             for (const [index,screen] of (await layouts.all()).entries()) {
               await screen.scrollIntoViewIfNeeded();
               const frame = screen.contentFrame();

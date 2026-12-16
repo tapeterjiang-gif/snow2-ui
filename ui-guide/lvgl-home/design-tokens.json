@@ -114,12 +114,12 @@
     "outdoorCard": {
       "tag": "button",
       "id": "",
-      "class": "pollutant ",
+      "class": "pollutant outdoor-humidity",
       "text": null,
       "x": 23.969,
       "y": 310.391,
-      "width": 330.016,
-      "height": 87.391,
+      "width": 216,
+      "height": 120.531,
       "font": "Arial, \"PingFang SC\", sans-serif",
       "fontSize": "16px",
       "fontWeight": "400",
@@ -127,8 +127,8 @@
       "color": "rgb(255, 255, 255)",
       "background": "rgb(22, 22, 24)",
       "radius": "13.968px",
-      "padding": "9px 15.984px",
-      "gap": "7.992px",
+      "padding": "10.008px 13.968px",
+      "gap": "0px",
       "transform": "none"
     },
     "historyRoot": {
@@ -262,9 +262,9 @@
     "mainLong": 152,
     "indoorCard": 85,
     "indoorCardLong": 66,
-    "outdoorCard": 66,
-    "humidityOutdoorCard": 60,
-    "coOutdoorCard": 66,
+    "outdoorCard": 70,
+    "humidityOutdoorCard": 70,
+    "coOutdoorCard": 70,
     "historyAverage": 53,
     "historyExtreme": 27,
     "mainTitle": 30,
@@ -278,12 +278,16 @@
     "pageSwipeMaxVerticalRatio": 0.6667
   },
   "data": {
-    "outdoorMetricCount": 9,
+    "outdoorMetricCount": 10,
     "outdoorCardRows": [
-      2,
-      2,
-      2,
-      2
+      3,
+      3,
+      3
+    ],
+    "forecastMetricIds": [
+      "temperature",
+      "humidity",
+      "aqi"
     ],
     "miniTrendBuckets": 8,
     "indoorPeriods": [

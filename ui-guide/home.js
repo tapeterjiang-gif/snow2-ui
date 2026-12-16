@@ -2,8 +2,8 @@
  const $=selector=>document.querySelector(selector);
  const state={scope:'indoor',detail:'insight',period:24};
  const monitor=$('#monitor-demo-frame'),detail=$('#detail-demo-frame'),device=$('#device-demo-frame');
- const metrics={indoor:[['co2','CO₂'],['temperature','温度'],['humidity','相对湿度'],['pm25','PM2.5'],['pm10','PM10'],['hcho','甲醛'],['noise','噪音']],outdoor:[['temperature','温度'],['humidity','相对湿度'],['pm25','PM2.5'],['pm10','PM10'],['o3','O₃'],['no2','NO₂'],['so2','SO₂'],['co','CO'],['uv','紫外线强度']]};
- const descriptions={co2:'用浓度和评级了解通风状况，查看过去 8 小时的变化。',temperature:'温度与趋势一起呈现。冷热感的判断还需要结合其他环境条件。',humidity:'关注空气的干湿变化，结合当前选择的湿度参考范围查看状态。',pm25:'查看细颗粒物浓度与当前分级，并结合室外环境安排通风。',pm10:'查看可吸入颗粒物的当前读数与评级。',hcho:'甲醛使用独立传感器读数，依据当前选择的参考标准进行等级提示。',noise:'噪音以 dB(A) 呈现。瞬时变化与长时间环境评价分别理解。',o3:'查看当前室外臭氧浓度及评级。',no2:'查看当前室外二氧化氮浓度及评级。',so2:'查看当前室外二氧化硫浓度及评级。',co:'室外一氧化碳浓度使用 mg/m³，单位随读数一起呈现。',uv:'查看当前紫外线强度及评级。'};
+ const metrics={indoor:[['co2','CO₂'],['temperature','温度'],['humidity','相对湿度'],['pm25','PM2.5'],['pm10','PM10'],['hcho','甲醛'],['noise','噪音']],outdoor:[['temperature','温度'],['humidity','相对湿度'],['aqi','AQI'],['pm25','PM2.5'],['pm10','PM10'],['o3','O₃'],['no2','NO₂'],['so2','SO₂'],['co','CO'],['uv','紫外线强度']]};
+ const descriptions={aqi:'空气质量指数反映室外空气污染程度。点击趋势图，查看未来 24 小时和 7 天的 AQI 预报。',co2:'用浓度和评级了解通风状况，查看过去 8 小时的变化。',temperature:'温度与趋势一起呈现。冷热感的判断还需要结合其他环境条件。',humidity:'关注空气的干湿变化，结合当前选择的湿度参考范围查看状态。',pm25:'查看细颗粒物浓度与当前分级，并结合室外环境安排通风。',pm10:'查看可吸入颗粒物的当前读数与评级。',hcho:'甲醛使用独立传感器读数，依据当前选择的参考标准进行等级提示。',noise:'噪音以 dB(A) 呈现。瞬时变化与长时间环境评价分别理解。',o3:'查看当前室外臭氧浓度及评级。',no2:'查看当前室外二氧化氮浓度及评级。',so2:'查看当前室外二氧化硫浓度及评级。',co:'室外一氧化碳浓度使用 mg/m³，单位随读数一起呈现。',uv:'查看当前紫外线强度及评级。'};
  function ready(frame){return frame.contentDocument?.readyState==='complete'&&typeof frame.contentWindow?.setPage==='function'}
  function selectMetric(frame,scope,id){if(!ready(frame))return;const win=frame.contentWindow,doc=frame.contentDocument;win.setPage(scope);const title=metrics[scope].find(([key])=>key===id)?.[1];if(!title)return;const cards=[...doc.querySelectorAll(scope==='indoor'?'.tile':'[data-outdoor-index]')];const card=cards.find(card=>card.querySelector(scope==='indoor'?'.name':'.pollutant-name')?.textContent===title);card?.click()}
  function syncMonitor(){if(!ready(monitor))return;const doc=monitor.contentDocument;const settings=doc.querySelector('#settings-page');if(settings&&!settings.hidden){$('#monitor-context').textContent='SETTINGS / 设置';$('#monitor-name').textContent='设备设置';$('#monitor-description').textContent='你已在设备内切换到设置，可用屏幕顶部指示器或上方环境按钮返回。';$('#monitor-reading').textContent='';$('#monitor-unit').textContent='';$('#monitor-grade').hidden=true;return}
@@ -18,7 +18,7 @@
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.addEventListener('click',()=>{state.scope=b.dataset.monitorScope;if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);syncMonitor()}));
  function attachMonitor(){if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);const obs=new MutationObserver(syncMonitor);for(const selector of ['#hero','#outdoor','#settings-page']){const el=monitor.contentDocument.querySelector(selector);if(el)obs.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']})}syncMonitor()}
  monitor.addEventListener('load',attachMonitor);if(ready(monitor))attachMonitor();
- const notes={insight:{eyebrow:'READING INSIGHT',title:'当前状态，解释得更清楚。',text:'拖动分级标尺探索其他数值，松手回到当前读数。长内容可上下滚动，回到顶部后下拉收起。',quiet:'也可以从弹层顶部直接下拉。',caption:'下拉收起 · 支持内容滚动'},history:{eyebrow:'INDOOR HISTORY',title:'回看过去，观察环境变化。',text:'切换过去 24 小时和过去 30 天。点击或拖动柱形图，查看所选条目的平均、最大和最小读数。',quiet:'右上角显示所选柱对应的时间。',caption:'过去 24 小时 / 过去 30 天'},forecast:{eyebrow:'OUTDOOR FORECAST',title:'看向未来，提前了解天气。',text:'切换未来 24 小时和未来 7 天。室外仅温度和相对湿度提供预报，配合天气图标一起阅读。',quiet:'预报数据与天气状态均为演示样例。',caption:'未来 24 小时 / 未来 7 天'}};
+ const notes={insight:{eyebrow:'READING INSIGHT',title:'当前状态，解释得更清楚。',text:'拖动分级标尺探索其他数值，松手回到当前读数。长内容可上下滚动，回到顶部后下拉收起。',quiet:'也可以从弹层顶部直接下拉。',caption:'下拉收起 · 支持内容滚动'},history:{eyebrow:'INDOOR HISTORY',title:'回看过去，观察环境变化。',text:'切换过去 24 小时和过去 30 天。点击或拖动柱形图，查看所选条目的平均、最大和最小读数。',quiet:'右上角显示所选柱对应的时间。',caption:'过去 24 小时 / 过去 30 天'},forecast:{eyebrow:'OUTDOOR FORECAST',title:'看向未来，提前了解天气。',text:'切换未来 24 小时和未来 7 天。温度、相对湿度和 AQI 提供预报，温湿度还会显示天气图标。',quiet:'预报数据与天气状态均为演示样例。',caption:'未来 24 小时 / 未来 7 天'}};
  function renderDetailNotes(){document.querySelectorAll('[data-detail]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.detail===state.detail)));const n=notes[state.detail];$('#detail-notes').replaceChildren();for(const [tag,text,className]of [['span',n.eyebrow,'note-eyebrow'],['h3',n.title,''],['p',n.text,''],['p',n.quiet,'quiet-note']]){const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;$('#detail-notes').append(el)}$('#detail-caption').textContent=n.caption;$('#detail-long').hidden=state.detail!=='insight';$('#detail-reset').innerHTML='重新打开 <span>↻</span>'}
  function showDetail(mode=state.detail,period=24){
    state.detail=mode;
@@ -57,7 +57,7 @@
   });
   const captions = [
     '单张大卡片', '2 行单列', '3 行单列', '2 行 2 列',
-    '首行通栏 · 下方 2 行', '3 行 2 列', '首行通栏 · 下方 3 行', '4 行 2 列'
+    '首行通栏 · 下方 2 行', '3 行 2 列', '首行通栏 · 下方 3 行', '4 行 2 列', '3 行 3 列'
   ];
   captions.forEach((caption,index) => {
     const count = index + 2;

@@ -65,7 +65,7 @@
 /* Eight outdoor layouts, each running the same 720 px screen as the full demo. */
 .snow-home .layout-intro{font-size:14px;line-height:1.8;color:var(--home-muted);max-width:430px}
 .snow-home .layout-intro a{display:inline-block;margin-top:8px;color:var(--home-blue)}
-.outdoor-layout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.outdoor-layout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
 .layout-open{display:flex;gap:10px;align-items:center;min-height:44px;text-decoration:none}
 .layout-open h3{font-size:17px;font-weight:600}
 .layout-open span{font-size:12px;color:var(--home-muted)}

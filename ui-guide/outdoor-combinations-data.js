@@ -95,8 +95,11 @@ const outdoorCombinations = [
   [["uv", "o3", "so2", "no2", "co", "pm25", "pm10"], 1390]
 ];
 
-// Both the layout comparison and the full gallery start with the most common combination.
+// Keep the observed city distribution separate from synthetic AQI examples.
 function combinationsByCount(count) {
-  return outdoorCombinations.filter(([ids]) => ids.length === count - 2)
+  const observed = outdoorCombinations.filter(([ids]) => ids.length === count - 2)
     .sort((a,b) => b[1] - a[1]);
+  const samples = outdoorCombinations.filter(([ids]) => ids.length === count - 3)
+    .map(([ids]) => [['aqi', ...ids], null]);
+  return [...observed, ...samples];
 }

@@ -1,5 +1,5 @@
 const gallery = document.querySelector('#gallery');
-const labels = {pm25:'PM2.5',pm10:'PM10',o3:'O₃',no2:'NO₂',so2:'SO₂',co:'CO',uv:'紫外线'};
+const labels = {aqi:'AQI',pm25:'PM2.5',pm10:'PM10',o3:'O₃',no2:'NO₂',so2:'SO₂',co:'CO',uv:'紫外线'};
 const format = n => n.toLocaleString('en-US')+' 个城市 · '+(n*100/5626).toFixed(2)+'%';
 const sizes = new ResizeObserver(entries => {
   for(const {target,contentRect} of entries){
@@ -17,7 +17,7 @@ function zoom(article){
   button.setAttribute('aria-label',button.title + ' · ' + article.querySelector('h2').textContent);
   button.focus({preventScroll:true});
 }
-for(let n=2;n<=9;n++){
+for(let n=2;n<=10;n++){
   const rows = combinationsByCount(n);
   const article = document.querySelector('template').content.firstElementChild.cloneNode(true);
   const get = selector => article.querySelector(selector);
@@ -30,7 +30,8 @@ for(let n=2;n<=9;n++){
   shortcut.setAttribute('aria-label',title);
   document.querySelector('.counts').append(shortcut);
   get('h2').textContent = title;
-  get('.coverage').textContent = format(rows.reduce((total,row)=>total+row[1],0));
+  const cities = rows.reduce((total,row)=>total+(row[1] || 0),0);
+  get('.coverage').textContent = cities ? format(cities) : 'AQI 演示';
   get('.zoom').title = '放大预览';
   get('.zoom').setAttribute('aria-label','放大预览 · '+title);
   get('.zoom').onclick = ()=>zoom(article);
@@ -42,7 +43,7 @@ for(let n=2;n<=9;n++){
   rows.forEach(([ids,count],index)=>{
     const names = Object.keys(labels).filter(id=>ids.includes(id)).map(id=>labels[id]).join(' + ');
     const text = names || '仅温度和相对湿度';
-    select.add(new Option(text+'　'+count.toLocaleString('en-US')+' 个城市',index));
+    select.add(new Option(text+'　'+(count===null?'演示':count.toLocaleString('en-US')+' 个城市'),index));
     select.options[index].dataset.names = text;
   });
   article.classList.toggle('only',rows.length===1);
@@ -55,7 +56,7 @@ for(let n=2;n<=9;n++){
     get('label span').textContent = name;
     get('label').title = name;
     get('.detail span').textContent = '组合 '+(i+1)+' / '+rows.length;
-    get('.detail span:last-child').textContent = format(count);
+    get('.detail span:last-child').textContent = count===null ? 'AQI 演示 · 无城市统计' : format(count);
     // Re-open even the same combination after the user has swapped the primary card.
     const url = new URL('../device.html?embed=1&preview='+revision+++'&outdoor-items='+ids.join(',')+'#outdoor',location.href);
     if(frame.isConnected) frame.contentWindow.location.replace(url.href);

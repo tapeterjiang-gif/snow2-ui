@@ -364,6 +364,46 @@
     "layout": "layouts/outdoor-temperature-insight.json"
   },
   {
+    "id": "outdoor-aqi",
+    "title": "室外 · AQI",
+    "family": "outdoor",
+    "type": "main",
+    "metric": "aqi",
+    "screenshot": "screens/outdoor-aqi.png",
+    "layout": "layouts/outdoor-aqi.json"
+  },
+  {
+    "id": "outdoor-aqi-24",
+    "title": "预报 · AQI · 24 小时",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "aqi",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/outdoor-aqi-24.png",
+    "layout": "layouts/outdoor-aqi-24.json"
+  },
+  {
+    "id": "outdoor-aqi-7",
+    "title": "预报 · AQI · 7 天",
+    "family": "outdoor",
+    "type": "forecast",
+    "metric": "aqi",
+    "period": 7,
+    "selected": false,
+    "screenshot": "screens/outdoor-aqi-7.png",
+    "layout": "layouts/outdoor-aqi-7.json"
+  },
+  {
+    "id": "outdoor-aqi-insight",
+    "title": "室外 · AQI · 读数解读",
+    "family": "outdoor",
+    "type": "insight",
+    "metric": "aqi",
+    "screenshot": "screens/outdoor-aqi-insight.png",
+    "layout": "layouts/outdoor-aqi-insight.json"
+  },
+  {
     "id": "outdoor-pm25",
     "title": "室外 · PM2.5",
     "family": "outdoor",
