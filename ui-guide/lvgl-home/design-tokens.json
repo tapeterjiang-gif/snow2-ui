@@ -252,9 +252,9 @@
   "indoorMainLongScaleX": 0.811,
   "indoorMainInkHeight": 159,
   "outdoorMain": {
-    "top": 75,
+    "top": 79,
     "locationHeight": 20,
-    "gap": 24,
+    "gap": 20,
     "inkHeight": 142
   },
   "fontSizes": {

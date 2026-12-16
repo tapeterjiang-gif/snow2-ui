@@ -1,0 +1,89 @@
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const base = 'http://127.0.0.1:4173/ui-guide/';
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  });
+  const page = await browser.newPage({reducedMotion:'reduce'});
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.setDefaultTimeout(5000);
+  const galleries = {home:'#screen-library .grid', settings:'#settings-gallery .grid', savers:'.saver-design-grid'};
+  try {
+    for (const file of ['home','settings','savers','power','outdoor-combinations']) {
+      await page.goto(base + file + '.html');
+      await page.addStyleTag({content:'html,body{scroll-behavior:auto!important}'});
+      for (const width of [320,375,390,430,760,768,820,960,1024,1280,1440]) {
+        await page.setViewportSize({width,height:844});
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file+' overflow at '+width);
+      }
+      if (file === 'outdoor-combinations') {
+        await page.setViewportSize({width:390,height:844});
+        await page.locator('.counts [href="#count-5"]').click();
+        await page.locator('.counts [href="#count-5"][aria-current]').waitFor();
+        const target = await page.locator('#count-5').boundingBox();
+        assert.ok(target.y >= 54 && target.y <= 90);
+        continue;
+      }
+      for (const width of [1440,390]) {
+        await page.setViewportSize({width,height:844});
+        const hashes = await page.locator('.page-index a[href^="#"]').evaluateAll(links => links.map(a=>a.hash));
+        assert.ok(hashes.length >= 2);
+        for (const hash of hashes) {
+          await page.locator('.page-index summary').click();
+          await page.locator('.page-index a[href="'+hash+'"]').click();
+          await page.waitForFunction(id => {
+            const top = document.querySelector(id).getBoundingClientRect().top;
+            return top >= document.querySelector('.site-nav').offsetHeight-1 && top <= 130;
+          },hash);
+          if (hash === '#outdoor-layouts') {
+            const layouts = page.locator('.outdoor-layout-grid iframe');
+            assert.equal(await layouts.count(),8);
+            for (const [index,screen] of (await layouts.all()).entries()) {
+              await screen.scrollIntoViewIfNeeded();
+              const frame = screen.contentFrame();
+              await frame.locator('#outdoor[data-count="'+(index+2)+'"]:visible').waitFor();
+              const cards = frame.locator('[data-outdoor-index]');
+              assert.equal(await cards.count(),index+1);
+              await cards.first().click();
+              await frame.locator('.weather-location').filter({hasText:'相对湿度'}).waitFor();
+              await cards.first().click();
+              await frame.locator('.weather-location').filter({hasText:'温度'}).waitFor();
+            }
+          }
+        }
+        if (!galleries[file]) continue;
+        if (file === 'home') await page.locator('[data-library="history"]').click();
+        if (file === 'settings') await page.locator('[data-settings-filter="rating"]').click();
+        const previews = page.locator(galleries[file]+' .preview-link:visible');
+        const count = await previews.count();
+        await previews.first().click();
+        const dialog = page.locator('dialog.guide-preview[open]');
+        await dialog.waitFor();
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await dialog.locator('span').textContent(), '2 / '+count);
+        assert.equal(await dialog.locator('img').getAttribute('src'),await previews.nth(1).locator('img').evaluate(el=>el.src));
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({state:'hidden'});
+        if (file !== 'home') continue;
+        await page.locator('.redlines .preview-link').nth(1).click();
+        await dialog.locator('.preview-size').click();
+        await page.waitForFunction(() => document.querySelector('.preview-viewport').scrollWidth >= 1040);
+        await page.keyboard.press('Escape');
+        const periods = [];
+        for (const link of await page.locator('[data-data-demo]').all()) {
+          await link.click();
+          const tab = page.frameLocator('#detail-demo-frame').locator('#history-page:visible [data-period][aria-pressed="true"]');
+          periods.push(await tab.textContent());
+        }
+        assert.deepEqual(periods,['过去 24 小时','过去 30 天','未来 24 小时','未来 7 天']);
+      }
+    }
+    assert.deepEqual(errors, []);
+    console.log('Guide navigation, responsive widths, image inspection and data ranges passed.');
+  } finally {
+    await browser.close();
+  }
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -9,7 +9,7 @@ const sizes = new ResizeObserver(entries => {
 const resetters = [];
 function zoom(article){
   const open = article.classList.toggle('expanded');
-  for(const node of document.querySelectorAll('header,.intro,footer,article')){
+  for(const node of document.querySelectorAll('header,.intro,.counts,footer,article')){
     if(node !== article) node.inert = open;
   }
   const button = article.querySelector('.zoom');
@@ -18,11 +18,17 @@ function zoom(article){
   button.focus({preventScroll:true});
 }
 for(let n=2;n<=9;n++){
-  const rows = outdoorCombinations.filter(([ids])=>ids.length===n-2).sort((a,b)=>b[1]-a[1]);
+  const rows = combinationsByCount(n);
   const article = document.querySelector('template').content.firstElementChild.cloneNode(true);
   const get = selector => article.querySelector(selector);
   const select = get('select'), frame = get('iframe');
   const title = n+' 项参数';
+  article.id = 'count-'+n;
+  const shortcut = document.createElement('a');
+  shortcut.href = '#'+article.id;
+  shortcut.textContent = n;
+  shortcut.setAttribute('aria-label',title);
+  document.querySelector('.counts').append(shortcut);
   get('h2').textContent = title;
   get('.coverage').textContent = format(rows.reduce((total,row)=>total+row[1],0));
   get('.zoom').title = '放大预览';
@@ -68,3 +74,18 @@ document.addEventListener('keydown',event=>{
   const article = gallery.querySelector('.expanded');
   if(article && event.key==='Escape') zoom(article);
 });
+
+const compact = matchMedia('(max-width:1120px)');
+const shortcuts = [...document.querySelectorAll('.counts a')];
+function markCount(){
+  if(!compact.matches || document.querySelector('article.expanded')) return;
+  const current = [...gallery.children].filter(el=>el.getBoundingClientRect().top <= 85);
+  for(const link of shortcuts){
+    if(current.some(el=>'#'+el.id===link.hash && el.offsetTop===current.at(-1).offsetTop))
+      link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',markCount,{passive:true});
+window.addEventListener('resize',markCount);
+markCount();

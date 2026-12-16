@@ -28,6 +28,8 @@ const assert=require('node:assert/strict');
      const bad=[];
      const bbox=el=>el.getBoundingClientRect();
      const check=()=>{
+      const row=bbox(document.querySelector('.outdoor-location-label'));
+      if(Math.round(row.top)!==79||Math.round(row.height)!==20||Math.round(bbox(document.querySelector('.outdoor-main-bar')).top)!==119)bad.push('location row or primary reading');
       const cards=[...document.querySelectorAll('[data-outdoor-metric]')];
       const all=[outdoorPrimary.id,...cards.map(c=>c.dataset.outdoorMetric)];
       if(all.sort().join()!==['temperature','humidity',...ids].sort().join())bad.push('missing or extra metric');

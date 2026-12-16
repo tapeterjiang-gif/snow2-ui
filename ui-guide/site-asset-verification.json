@@ -1,20 +1,20 @@
 {
-  "checkedLocalResources": 965,
+  "checkedLocalResources": 967,
   "pages": {
     "home.html": {
-      "images": 101
+      "images": 102
     },
     "settings.html": {
-      "images": 157
+      "images": 158
     },
     "savers.html": {
-      "images": 31
+      "images": 32
     },
     "power.html": {
-      "images": 2
+      "images": 3
     },
     "outdoor-combinations.html": {
-      "images": 0
+      "images": 1
     },
     "lvgl-home/index.html": {
       "images": 85

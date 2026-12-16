@@ -6,11 +6,11 @@
   "assetGroups": 6,
   "assets": 19,
   "digits": 10,
-  "checkedLocalResources": 110,
+  "checkedLocalResources": 112,
   "mobileViewport": 390,
   "mobilePreview": {
     "x": 20,
-    "y": 326.171875,
+    "y": 363.359375,
     "width": 350,
     "height": 350
   },
