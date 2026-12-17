@@ -5,21 +5,44 @@
  const metrics={indoor:[['co2','CO₂'],['temperature','温度'],['humidity','相对湿度'],['pm25','PM2.5'],['pm10','PM10'],['etvoc','eTVOC'],['hcho','甲醛'],['noise','噪音']],outdoor:[['temperature','温度'],['humidity','相对湿度'],['aqi','AQI'],['pm25','PM2.5'],['pm10','PM10'],['o3','O₃'],['no2','NO₂'],['so2','SO₂'],['co','CO'],['uv','紫外线强度']]};
  const descriptions={etvoc:'VOC 指数反映挥发性有机物的综合响应，可查看变化趋势，暂不分级。',aqi:'空气质量指数反映室外空气污染程度。点击趋势图，查看未来 24 小时和 7 天的 AQI 预报。',co2:'用浓度和评级了解通风状况，查看过去 8 小时的变化。',temperature:'温度与趋势一起呈现。冷热感的判断还需要结合其他环境条件。',humidity:'关注空气的干湿变化，结合当前选择的湿度参考范围查看状态。',pm25:'白色数字为 PM2.5，点击浅灰色数字可切换到 PM10。趋势图显示 PM2.5 的变化。',pm10:'白色数字为 PM10，点击浅灰色数字可切换到 PM2.5。趋势图显示 PM10 的变化。',hcho:'甲醛使用独立传感器读数，依据当前选择的参考标准进行等级提示。',noise:'噪音以 dB(A) 呈现。瞬时变化与长时间环境评价分别理解。',o3:'查看当前室外臭氧浓度及评级。',no2:'查看当前室外二氧化氮浓度及评级。',so2:'查看当前室外二氧化硫浓度及评级。',co:'室外一氧化碳浓度使用 mg/m³，单位随读数一起呈现。',uv:'查看当前紫外线强度及评级。'};
  const initialMetric=new URLSearchParams(location.search).get('metric');
+ const sensorButtons=[...document.querySelectorAll('[data-sensors]')];
+ const requestedSensors=new URLSearchParams(location.search).get('sensors');
+ let sensors=sensorButtons.some(b=>b.dataset.sensors===requestedSensors)?requestedSensors:'both';
+ function updateSensors(){
+   for(const b of sensorButtons)b.setAttribute('aria-pressed',String(b.dataset.sensors===sensors));
+   $('#indoor-count').textContent=sensors==='both'?'8 项参数':'7 项参数';
+   $('#pm-mode').textContent=sensors==='both'?'PM2.5 和 PM10 共用一张卡片':'PM2.5 和 PM10 各有一张卡片';
+ }
+ updateSensors();
+ for(const button of sensorButtons)button.onclick=()=>{
+   if(sensors===button.dataset.sensors)return;
+   sensors=button.dataset.sensors;
+   updateSensors();
+   for(const frame of [device,monitor]){
+     if(ready(frame))frame.contentWindow.configureIndoorSensors(sensors);
+   }
+   syncMonitor();
+ };
  function initIndoor(frame){
+   frame.contentWindow.configureIndoorSensors(sensors);
    if(new URLSearchParams(location.search).get('pmDigits')==='3')frame.contentWindow.previewThreeDigitPM();
    if(metrics.indoor.some(([id])=>id===initialMetric))selectMetric(frame,'indoor',initialMetric);
  }
  function ready(frame){return frame.contentDocument?.readyState==='complete'&&typeof frame.contentWindow?.setPage==='function'}
  function selectMetric(frame,scope,id){if(!ready(frame))return;const win=frame.contentWindow,doc=frame.contentDocument;win.setPage(scope);if(scope==='indoor'){win.selectIndoor(id);return}const title=metrics[scope].find(([key])=>key===id)?.[1];if(!title)return;const cards=[...doc.querySelectorAll(scope==='indoor'?'.tile':'[data-outdoor-index]')];const card=cards.find(card=>card.querySelector(scope==='indoor'?'.name':'.pollutant-name')?.textContent===title);card?.click()}
- function syncMonitor(){if(!ready(monitor))return;const doc=monitor.contentDocument;const settings=doc.querySelector('#settings-page');if(settings&&!settings.hidden){$('#monitor-context').textContent='SETTINGS / 设置';$('#monitor-name').textContent='设备设置';$('#monitor-description').textContent='你已在设备内切换到设置，可用屏幕顶部指示器或上方环境按钮返回。';$('#monitor-reading').textContent='';$('#monitor-unit').textContent='';$('#monitor-grade').hidden=true;return}
+ function syncMonitor(){if(!ready(monitor))return;const doc=monitor.contentDocument;const settings=doc.querySelector('#settings-page');if(settings&&!settings.hidden){$('#sensor-config').hidden=true;$('#monitor-context').textContent='SETTINGS / 设置';$('#monitor-name').textContent='设备设置';$('#monitor-description').textContent='你已在设备内切换到设置，可用屏幕顶部指示器或上方环境按钮返回。';$('#monitor-reading').textContent='';$('#monitor-unit').textContent='';$('#monitor-grade').hidden=true;return}
  const scope=doc.querySelector('#outdoor').hidden?'indoor':'outdoor';state.scope=scope;
+ $('#sensor-config').hidden=scope!=='indoor';
  const container=doc.querySelector(scope==='indoor'?'#hero':'.combined-weather');if(!container)return;
  const label=container.querySelector(scope==='indoor'?'.name':'.weather-location>span');
  const title=label?.dataset.selected||label?.firstChild?.textContent||'';
  const id=metrics[scope].find(([,name])=>name===title)?.[0]||'co2';const value=container.querySelector('strong')?.textContent||'';const unit=container.querySelector('.unit')?.textContent||'';const grade=container.querySelector('.rating')?.textContent||'';const tone=getComputedStyle(container.querySelector(scope==='indoor'?'.hero-value':'.combined-current')||container).getPropertyValue('--tone').trim()||'#16a34a';
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.monitorScope===scope)));
- $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'天气图标、温度与未来 8 小时趋势集中呈现，地理位置精确到区县。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=20261217-pm-order&embed=1'+(scope==='outdoor'?'#outdoor':'');
- const picker=$('#monitor-metrics');if(picker.dataset.scope!==scope){picker.dataset.scope=scope;picker.replaceChildren(...metrics[scope].map(([key,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.metric=key;b.onclick=()=>{selectMetric(monitor,scope,key);syncMonitor()};return b}))}picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metric===id)));
+ $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'天气图标、温度与未来 8 小时趋势集中呈现，地理位置精确到区县。':scope==='indoor'&&sensors!=='both'&&['pm25','pm10'].includes(id)?title+' 单独显示读数、评级和历史趋势。点击另一张颗粒物卡片可切换主参数。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=20261217-sensors&embed=1&sensors='+sensors+(scope==='outdoor'?'#outdoor':'');
+ const picker=$('#monitor-metrics');const key=scope+'-'+sensors;
+ if(picker.dataset.scope!==key){picker.dataset.scope=key;
+ const available=metrics[scope].filter(([id])=>!['etvoc','hcho'].includes(id)||sensors==='both'||id===sensors);
+ picker.replaceChildren(...available.map(([key,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.metric=key;b.onclick=()=>{selectMetric(monitor,scope,key);syncMonitor()};return b}))}picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metric===id)));
  }
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.addEventListener('click',()=>{state.scope=b.dataset.monitorScope;if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);syncMonitor()}));
  function attachMonitor(){if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);initIndoor(monitor);const obs=new MutationObserver(syncMonitor);for(const selector of ['#hero','#outdoor','#settings-page']){const el=monitor.contentDocument.querySelector(selector);if(el)obs.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']})}syncMonitor()}
@@ -45,12 +68,24 @@
  $('#detail-long').addEventListener('click',()=>{if(!ready(detail))return;showDetail('insight');const doc=detail.contentDocument,p=doc.querySelector('.insight-explanation p');if(p){const extra=doc.createElement('p');extra.style.marginTop='2.22cqw';extra.textContent='CO₂ 的变化适合结合人员数量、门窗开闭和持续时间一起观察。单个瞬时读数不代表其他污染物的状态。通风后可回看趋势，了解读数是否逐渐回落。此处为长内容滚动的展示样例。';for(let i=0;i<5;i++)p.parentElement.append(extra.cloneNode(true));doc.querySelector('.insight-scroll').scrollTop=0}});
  // Reflect navigation performed inside the photographed screen in the outside controls.
  function syncDevice(){if(!ready(device))return;const doc=device.contentDocument;let mode='indoor';for(const [id,name]of [['environment-saver','orbit'],['flip-saver','flip']]){const el=doc.getElementById(id);if(el&&!el.hidden)mode=name}if(mode==='indoor'){if(!doc.querySelector('#settings-page')?.hidden)mode='settings';else if(!doc.querySelector('#outdoor').hidden)mode='outdoor'}document.querySelectorAll('[data-device-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.devicePage===mode)));$('#device-view-label').textContent={indoor:'室内环境 · 可直接操作',outdoor:'室外环境 · 可直接操作',settings:'设置首页 · 可直接操作',orbit:'环境星系 · 轻触屏幕唤醒',flip:'翻页时钟 · 轻触屏幕唤醒'}[mode]}
- function attachDevice(){if(!ready(device))return;if(device.src.includes("device=indoor"))initIndoor(device);const obs=new MutationObserver(syncDevice);for(const id of ['outdoor','settings-page','environment-saver','flip-saver']){const el=device.contentDocument.getElementById(id);if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden']})}syncDevice()}device.addEventListener('load',attachDevice);if(ready(device))attachDevice();
+ function attachDevice(){if(!ready(device))return;if(device.src.includes("device=indoor"))initIndoor(device);else device.contentWindow.configureIndoorSensors(sensors);const obs=new MutationObserver(syncDevice);for(const id of ['outdoor','settings-page','environment-saver','flip-saver']){const el=device.contentDocument.getElementById(id);if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden']})}syncDevice()}device.addEventListener('load',attachDevice);if(ready(device))attachDevice();
  document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>{const action=b.dataset.try;if(action==='swap'||action==='outdoor'){const scope=action==='outdoor'?'outdoor':'indoor';selectMetric(monitor,scope,action==='swap'?'temperature':'pm25');syncMonitor();$('#design-demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})}else{showDetail(action);$('#reading-interpretation').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})}}));
  document.querySelectorAll('[data-data-demo]').forEach(a=>a.addEventListener('click',()=>showDetail(a.dataset.dataDemo,Number(a.dataset.period))));
- const figures=[...document.querySelectorAll('#screen-library figure')];figures.forEach(f=>{const name=f.querySelector('a')?.pathname?.split('/').pop()||'';f.dataset.kind=name.includes('-insight')?'insight':name.startsWith('indoor-')&&/-(24|30)(?:-selected)?\.png$/.test(name)?'history':name.startsWith('outdoor-')&&/-(24|7)(?:-selected)?\.png$/.test(name)?'forecast':/^(indoor|outdoor)-/.test(name)&&!name.includes('selected')?'home':'other'});
- function filterLibrary(kind){document.querySelectorAll('[data-library]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.library===kind)));let count=0;figures.forEach(f=>{f.hidden=kind!=='all'&&f.dataset.kind!==kind;if(!f.hidden)count++});$('#library-count').textContent=`${count} 个页面 / 状态`}
- document.querySelectorAll('[data-library]').forEach(b=>b.onclick=()=>filterLibrary(b.dataset.library));filterLibrary('home');
+ for(const library of document.querySelectorAll('.environment-library')){
+   const buttons=library.querySelectorAll('[data-library]');
+   const figures=library.querySelectorAll('figure');
+   function filterLibrary(kind){
+     let count=0;
+     for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.library===kind));
+     for(const figure of figures){
+       figure.hidden=figure.dataset.kind!==kind;
+       if(!figure.hidden)count++;
+     }
+     library.querySelector('.library-filters span').textContent=count+' 个页面 / 状态';
+   }
+   for(const button of buttons)button.onclick=()=>filterLibrary(button.dataset.library);
+   filterLibrary('main');
+ }
 })();
 
 // Scale a full device viewport so the compact cards keep their native proportions.
@@ -85,4 +120,34 @@
     grid.append(item);
     sizes.observe(item.querySelector('.layout-viewport'));
   });
+})();
+
+// Both views use the same measurements, in the selected reading order.
+(() => {
+  const examples = document.querySelector('.pm-examples');
+  const buttons = document.querySelectorAll('[data-pm-order]');
+  const combinations = [[1,1],[1,2],[2,2],[2,3],[3,3]];
+  for (const button of buttons) {
+    const id = button.dataset.pmOrder;
+    const group = document.createElement('div');
+    group.dataset.order = id;
+    group.hidden = id !== 'pm25';
+    group.innerHTML = '<div class="pm-comparison pm-head"><span>位数组合</span><span>主读数区</span><span>小卡片</span></div>';
+    combinations.forEach(([fine,coarse],i) => {
+      const order = id === 'pm25' ? [fine,coarse] : [coarse,fine];
+      const label = order.join(' 位 + ') + ' 位';
+      const prefix = 'images/pm-layouts/' + id + '-' + (i+1);
+      const alt = button.textContent + ' · ' + label;
+      group.insertAdjacentHTML('beforeend', `<div class="pm-comparison pm-example">
+        <b>${label}</b>
+        <img src="${prefix}-hero.png" width="720" height="222" loading="lazy" alt="${alt} · 主读数区">
+        <img src="${prefix}-card.png" width="331" height="122" loading="lazy" alt="${alt} · 小卡片">
+      </div>`);
+    });
+    examples.append(group);
+    button.addEventListener('click', () => {
+      for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
+      for (const g of examples.children) g.hidden = g!==group;
+    });
+  }
 })();

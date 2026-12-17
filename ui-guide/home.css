@@ -85,3 +85,40 @@
 @media(max-width:560px){
  .outdoor-layout-grid{grid-template-columns:1fr}
 }
+
+.pm-comparison{display:grid;grid-template-columns:110px minmax(0,720fr) minmax(0,331fr);gap:clamp(16px,2vw,32px);align-items:center}
+.pm-head{color:var(--home-muted);font-size:12px;padding:8px 0 14px}
+.pm-example{padding:20px 0;border-top:1px solid var(--home-line)}
+.pm-example b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pm-example img{display:block;width:100%;height:auto;border-radius:12px}
+.pm-example a{border-radius:12px}
+@media(max-width:800px){
+ .pm-comparison{grid-template-columns:minmax(0,720fr) minmax(0,331fr);gap:14px}
+ .pm-example b{grid-column:1/-1}
+ .pm-head{display:none}
+}
+@media(max-width:600px){
+ .pm-example{grid-template-columns:100%;gap:12px}
+ .pm-example a:last-child{width:min(100%,331px)}
+ .pm-example img{border-radius:9px}
+}
+
+.sensor-config:not([hidden]){display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:-6px 0 24px;color:var(--home-muted);font-size:12px}
+.sensor-config .metric-picker button{font-size:12px;padding:7px 12px}
+@media(max-width:420px){.sensor-config .metric-picker button{padding:7px 8px}}
+
+.snow-home .environment-doc{scroll-margin-top:95px;padding-block:45px;border-top:1px solid var(--home-line)}
+.snow-home .environment-doc h2{font-size:30px;margin:0 0 22px}
+.snow-home .environment-doc h3{margin:38px 0 15px;font-size:19px;scroll-margin-top:95px}
+.snow-home .environment-library{scroll-margin-top:95px}
+.env-rules{background:#e9eee3;border-radius:14px;padding:24px;display:grid;gap:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.env-rules b{font-size:15px;font-weight:550}
+.snow-home .env-rules p{font-size:13px;line-height:1.8;margin:8px 0 0;color:#526658}
+.snow-home .environment-doc :is(.component-reference-grid,.redlines){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.environment-doc .component-reference-grid figure{align-self:center}
+.environment-doc .component-reference-grid img{max-height:133px;border-radius:10px}
+@media(max-width:760px){
+ .snow-home .environment-doc :is(.component-reference-grid,.redlines),.env-rules{grid-template-columns:1fr}
+ .env-rules{padding:18px;gap:18px}
+ .snow-home .environment-doc h2{font-size:25px}
+}

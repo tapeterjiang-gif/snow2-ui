@@ -86,7 +86,7 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
     await page.goto(base+'home.html?pmDigits=3');
     const demo=page.frameLocator('#monitor-demo-frame');
     await page.locator('#monitor-demo-frame').scrollIntoViewIfNeeded();
-    await demo.locator('.pm-pair [data-indoor-id="pm25"]').click();
+    await demo.locator('.pm-pair[data-indoor-id="pm25"]').click();
     for (const name of ['PM2.5','PM10']) {
       const hero=demo.locator('#hero.pm-primary');
       const reading=await hero.evaluate(async el=>{
@@ -94,23 +94,43 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
         await Promise.all(readout.getAnimations().map(a=>a.finished));
         const box=selector=>el.querySelector(selector).getBoundingClientRect();
         return {name:el.querySelector('.name').dataset.selected,title:el.querySelector('.name').textContent,
+          chartGap:(box('.history-entry').left-box('.unit').right)*720/el.closest('.screen').getBoundingClientRect().width,
           gap:box('.pm-switch').left-box('strong').right,
           unitGap:box('.unit').left-box('.pm-switch').right};
       });
       assert.equal(reading.name,name);
       assert.equal(reading.title,name==='PM2.5'?'PM2.5/10':'PM10/2.5');
-      assert.ok(reading.gap>0 && reading.unitGap>0 && reading.unitGap<18,JSON.stringify(reading));
+      assert.ok(reading.chartGap>=28 && reading.gap>0 && reading.unitGap>0 && reading.unitGap<18,JSON.stringify(reading));
       if(name==='PM2.5')await hero.locator('.pm-switch').click();
     }
     const pair=demo.locator('.pm-pair');
     for(const reverse of [true,false]){
-      await demo.locator('#grid [data-indoor-id="co2"]').click();
-      assert.equal(await pair.locator('.name').textContent(),reverse?'PM10/2.5':'PM2.5/10');
-      assert.deepEqual(await pair.locator('strong').allTextContents(),reverse?['256','123']:['123','256']);
-      assert.deepEqual(await pair.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.indoorId)),reverse?['pm10','pm25']:['pm25','pm10']);
-      await pair.locator('button').last().click();
-      assert.equal(await demo.locator('#hero strong').textContent(),reverse?'123':'256');
+      const values=reverse?['256','123']:['123','256'];
+      const title=reverse?'PM10/2.5':'PM2.5/10';
+      for(const target of ['strong:first-child','.pm-slash','strong:last-of-type','.unit','.name','.rating','.grade-bar']){
+        await demo.locator('#grid [data-indoor-id="co2"]').click();
+        assert.equal(await pair.locator('.name').textContent(),title);
+        assert.deepEqual(await pair.locator('strong').allTextContents(),values);
+        await pair.locator(target).click();
+        assert.equal(await demo.locator('#hero strong').textContent(),values[0]);
+        assert.equal(await demo.locator('#hero .name').textContent(),title);
+      }
+      await demo.locator('#hero .pm-switch').click();
     }
+    for(const sensor of ['etvoc','hcho']){
+      await page.locator('[data-sensors="'+sensor+'"]').click();
+      await page.locator('#monitor-metrics [data-metric="co2"]').click();
+      assert.equal(await page.locator('#monitor-metrics button').count(),7);
+      assert.equal(await demo.locator('#grid .tile').count(),6);
+      assert.equal(await demo.locator('.pm-pair').count(),0);
+      for(const id of ['pm25','pm10',sensor]){
+        await demo.locator('#grid [data-indoor-id="'+id+'"]').click();
+        assert.equal(await demo.locator('.pm-switch').count(),0);
+        assert.equal(await demo.locator('#hero .name').textContent(),{pm25:'PM2.5',pm10:'PM10',etvoc:'eTVOC',hcho:'甲醛'}[id]);
+      }
+    }
+    await page.locator('[data-sensors="both"]').click();
+    await pair.waitFor();
     assert.deepEqual(errors, []);
     console.log('Guide navigation, responsive widths, image inspection and data ranges passed.');
   } finally {

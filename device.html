@@ -354,19 +354,20 @@ button.pollutant{transition:background-color .14s ease-out}
 #grid .pm-pair{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 1.8cqw;gap:.55cqw}
 #grid .pm-pair .tile-value{gap:1.1cqw}
 #grid .pm-pair .readout{display:flex;align-items:baseline;gap:.5cqw}
-#grid .pm-pair strong:first-child{font-size:var(--pm-first);color:#fff}
-#grid .pm-pair strong:last-of-type{font-size:var(--pm-second);color:#c8c9d0}
-#grid .pm-pair .pm-slash{font:300 5cqw/1 Arial;color:#81818a;align-self:baseline}
-#grid .pm-pair .unit{font-size:2.6cqw}
-#grid .pm-pair .name{font-size:2.24cqw;white-space:nowrap}
-.pm-hit{position:absolute;inset:0 auto 0 0;width:24%;border:0;background:none;cursor:pointer;z-index:1}
-.pm-hit:last-child{left:24%;width:76%}
-.pm-hit:focus-visible{outline:2px solid white;outline-offset:-3px}
-#hero .pm-switch{position:absolute;display:flex;align-items:center;gap:0;margin:0;padding:0 0 0 3.75cqw;border:0;background:transparent;color:#c4c4ce;cursor:pointer;z-index:3;font:500 14.5833cqw/1 "Roboto Condensed",sans-serif;font-variant-numeric:tabular-nums}
-#hero .pm-switch::before{content:"";position:absolute;left:.95cqw;top:var(--slash-center);height:var(--slash-height);width:.56cqw;border-radius:1cqw;background:#878791;transform:translateY(-50%) skewX(-15deg)}
-#hero.pm-primary .unit{font-size:3.75cqw}
+#grid .tile[data-indoor-id="hcho"].long-reading{--digit-scale:.76}
+#grid .tile[data-indoor-id="hcho"].long-reading strong{font-size:11.78cqw}
+#grid :is(.pm-pair,[data-indoor-id="hcho"].long-reading) strong{flex:none;transform-origin:left center;transform:scaleX(var(--digit-scale))}
+#grid .pm-pair strong:first-child{color:#fff}
+#grid .pm-pair strong:last-of-type{font-size:7.64cqw;color:#c8c9d0}
+#grid .pm-pair .pm-slash{display:block;flex:none;width:1.39cqw;height:4.44cqw;font-size:0;position:relative;top:-.55cqw}
+#grid .pm-pair .pm-slash::before{content:"";position:absolute;inset:0 .5cqw;background:#81818a;border-radius:1cqw;transform:skewX(-15deg)}
+#grid .pm-pair .unit{font-size:2.917cqw}
+#grid .pm-pair .name{font-size:2.5cqw;white-space:nowrap}
+#grid .pm-pair .tile-top{position:absolute;right:1.8cqw;top:50%;transform:translateY(-50%)}
+#hero .pm-switch{position:absolute;display:flex;align-items:center;gap:0;margin:0;padding:0 0 0 3.056cqw;border:0;background:transparent;color:#b5b5bf;cursor:pointer;z-index:3;font:500 12.5cqw/1 "Roboto Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#hero .pm-switch::before{content:"";position:absolute;left:.833cqw;top:var(--slash-center);height:6.389cqw;width:.417cqw;border-radius:1cqw;background:#878791;transform:translateY(-50%) skewX(-15deg)}
+#hero.pm-primary .unit{font-size:3.611cqw;color:#dddde4}
 #hero.pm-primary .name{white-space:nowrap}
-#hero.pm-primary .name .pm-muted{color:#96969f}
 #hero .pm-switch span{transform-origin:left center;display:block;flex:none;pointer-events:none}
 #grid .voc-tile .unit,#hero.voc-primary .unit{display:none}
 /* Reserve the rating row so the ungraded title shares the other cards' baseline. */
@@ -417,7 +418,22 @@ const metrics=[
 const isPM=m=>m.id==='pm25'||m.id==='pm10';
 const particles=metrics.filter(isPM);
 let primary=metrics[0];
-const secondary=metrics.slice(1).filter(m=>m.id!=='pm10');
+let indoorMetrics=metrics;
+let combinePM=true;
+let secondary=[];
+function configureIndoorSensors(mode){
+ const hidden=mode==='etvoc'?'hcho':mode==='hcho'?'etvoc':null;
+ const preferred=isPM(primary)?primary:secondary.find(isPM)||particles[0];
+ indoorMetrics=metrics.filter(m=>m.id!==hidden);
+ combinePM=!hidden;
+ if(!indoorMetrics.includes(primary))primary=metrics[0];
+ // Keep the CO₂ slot exchange and PM preference when changing the demo configuration.
+ secondary=indoorMetrics.slice(1)
+  .filter(m=>!combinePM||m.id!=='pm10')
+  .map(m=>combinePM&&isPM(m)?preferred:m)
+  .map(m=>m===primary?metrics[0]:m);
+ render();
+}
 const hero=document.getElementById('hero');const grid=document.getElementById('grid');
 // Default schemes from the supplied environment_rating guide.
 // Temperature uses an independent illustrative PMV, not a temperature-only inference.
@@ -468,9 +484,9 @@ function previewThreeDigitPM(){
 }
 function indoorTrend(m){const chart=outdoorTrend({...m,...indoorHistory[m.id],scope:'indoor'});return chart.replace(`北京${m.name}未来8小时演示趋势`,`室内${m.name}过去8小时演示趋势`).replace('<span>10:30</span><span>14:30</span><span>18:30</span>','<span>02:30</span><span>06:30</span><span>10:30</span>')}
 function selectIndoor(id){
- const next=metrics.find(m=>m.id===id);
+ const next=indoorMetrics.find(m=>m.id===id);
  if(!next||next===primary)return;
- const slot=secondary.findIndex(m=>m===next||(isPM(m)&&isPM(next)));
+ const slot=secondary.findIndex(m=>m===next||(combinePM&&isPM(m)&&isPM(next)));
  if(slot>=0)secondary[slot]=primary;
  primary=next;
  render();
@@ -480,42 +496,37 @@ function selectIndoor(id){
 // The metric returned to the grid carries the last selected PM order.
 function otherParticle(first){return particles.find(m=>m!==first)}
 function particleTitle(first){
- return first.name+'/<span class="pm-muted">'+otherParticle(first).name.slice(2)+'</span>';
+ return first.name+'/'+otherParticle(first).name.slice(2);
 }
 function particleTile(first){
  const second=otherParticle(first);
  const level=m=>grading[m.id].index(Number(m.value));
  const worse=level(first)>=level(second)?first:second;
- const tile=document.createElement('div');
+ const tile=document.createElement('button');
+ tile.type='button';
  tile.className='tile pm-pair';
- // Keep the 720 px reference sizes and scale both numerals together for longer values.
- const digits=Math.max(first.value.length,second.value.length);
- const firstSize=digits<=2?80:186/digits;
- const secondSize=digits<=2?51:120/digits;
- tile.style.setProperty('--pm-first',firstSize/7.2+'cqw');
- tile.style.setProperty('--pm-second',secondSize/7.2+'cqw');
+ tile.dataset.indoorId=first.id;
+ tile.setAttribute('aria-label',`${first.name} ${first.value}，${second.name} ${second.value} ${first.unit}，${worse.rating}，以 ${first.name} 为主显示`);
+ tile.onclick=()=>selectIndoor(first.id);
+ // Choose the same width tier in either order, keeping the normal card height.
+ const digits=first.value.length+second.value.length;
+ const scale=digits<=4 ? 1 : digits===5 ? 0.86 : 0.76;
+ tile.style.setProperty('--digit-scale',scale);
  tile.style.setProperty('--tone',worse.color);
  tile.innerHTML=`<div class="tile-top"><span class="name">${particleTitle(first)}</span>${badge(worse)}</div>
- <div class="tile-value">${bar(worse)}<div class="readout"><strong>${first.value}</strong><span class="pm-slash">/</span><strong>${second.value}</strong><span class="unit">${first.unit}</span></div></div>`;
- for(const m of [first,second]){
-  const button=document.createElement('button');
-  button.type='button';button.className='pm-hit';button.dataset.indoorId=m.id;
-  button.setAttribute('aria-label',`${m.name}，${m.value} ${m.unit}，${m.rating}，设为主参数`);
-  button.onclick=()=>selectIndoor(m.id);
-  tile.append(button);
- }
+ <div class="tile-value">${bar(worse)}<div class="readout"><strong>${first.value}</strong><span class="pm-slash" aria-hidden="true"></span><strong>${second.value}</strong><span class="unit">${first.unit}</span></div></div>`;
  return tile;
 }
 function render(){hero.style.setProperty('--tone',primary.color);hero.classList.toggle('long-reading',primary.value.replace(/[^0-9]/g,'').length>=4);hero.innerHTML=`<div class="hero-top"><span class="name">${primary.name}</span><button type="button" class="history-entry history-preview" aria-label="查看${primary.name}历史数据">${indoorTrend(primary)}</button></div><div class="hero-value">${bar(primary)}<div class="readout"><strong>${primary.value}</strong><span class="primary-unit-group"><span class="indoor-rating-line">${badge(primary)}</span><span class="unit">${primary.unit}</span></span></div></div>`;
  hero.classList.toggle('voc-primary',primary.id==='etvoc');
- hero.classList.toggle('pm-primary',isPM(primary));
- if(isPM(primary)){
+ hero.classList.toggle('pm-primary',combinePM&&isPM(primary));
+ if(combinePM&&isPM(primary)){
   const other=otherParticle(primary);
   const swap=document.createElement('button');
   swap.type='button';swap.className='pm-switch';swap.dataset.indoorId=other.id;
   const title=hero.querySelector('.name');
   title.dataset.selected=primary.name;
-  title.innerHTML=particleTitle(primary);
+  title.textContent=particleTitle(primary);
   const secondaryValue=document.createElement('span');
   secondaryValue.textContent=other.value;
   swap.append(secondaryValue);
@@ -525,7 +536,7 @@ function render(){hero.style.setProperty('--tone',primary.color);hero.classList.
  }
  grid.replaceChildren();
  secondary.forEach(m=>{
- if(isPM(m)){grid.append(particleTile(m));return}
+ if(combinePM&&isPM(m)){grid.append(particleTile(m));return}
  const b=document.createElement('button');b.type='button';b.className='tile'+(m.value.replace(/[^0-9]/g,'').length>=4?' long-reading':'');b.style.setProperty('--tone',m.color);b.setAttribute('aria-label',`${m.name}，${m.value} ${m.unit}，${m.rating}，设为主参数`);b.innerHTML=`<div class="tile-top"><span class="name">${m.name}</span>${badge(m)}</div><div class="tile-value">${bar(m)}<div class="readout"><strong>${m.value}</strong><span class="unit">${m.unit}</span></div></div>`;b.dataset.indoorId=m.id;
  b.classList.toggle('voc-tile',m.id==='etvoc');
  b.onclick=()=>selectIndoor(m.id);
@@ -538,12 +549,12 @@ function alignTrendAxes(){document.querySelectorAll('.history-preview,.weather-t
 function alignBars(){alignTrendAxes();
  const swap=hero.querySelector('.pm-switch');
 
- const pair=grid.querySelector('.pm-pair');
- if(pair){
-  const divider=pair.querySelector('.pm-slash').getBoundingClientRect(),rect=pair.getBoundingClientRect();
-  if(rect.width){const split=(divider.left+divider.width/2-rect.left)/rect.width*100;
-  const [left,right]=pair.querySelectorAll('button');
-  left.style.width=right.style.left=split+'%';right.style.width=100-split+'%'}
+ // Keep units aligned with horizontally condensed digits.
+ for(const tile of grid.querySelectorAll('.pm-pair,[data-indoor-id="hcho"].long-reading')){
+  const scale=Number(getComputedStyle(tile).getPropertyValue('--digit-scale'));
+  for(const number of tile.querySelectorAll('strong')){
+   number.style.marginRight=(scale-1)*number.offsetWidth+'px';
+  }
  }
  const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');document.querySelectorAll('.hero-value,.tile-value,.pollutant-reading,.uv-reading,.pollen-reading').forEach(group=>{const strong=group.querySelector('strong');const bar=group.querySelector('.grade-bar');const css=getComputedStyle(strong);ctx.font=`${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;const m=ctx.measureText(strong.textContent);const ascent=m.actualBoundingBoxAscent;const descent=m.actualBoundingBoxDescent;const lineHeight=parseFloat(css.lineHeight);const baseline=(lineHeight-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;const indoorMain=group.classList.contains('hero-value');
  const reference=indoorMain ? ctx.measureText('856') : m;
@@ -578,15 +589,16 @@ function alignBars(){alignTrendAxes();
     swap.style.top=(inkBottom-hero.getBoundingClientRect().top-base-glyph.actualBoundingBoxDescent)+'px';
     const height=glyph.actualBoundingBoxAscent+glyph.actualBoundingBoxDescent;
     swap.style.setProperty('--slash-center',(base+glyph.actualBoundingBoxDescent-height/2)+'px');
-    swap.style.setProperty('--slash-height',height*.82+'px');
     // Keep the secondary digits tall and leave a gutter before the chart.
     const unit=stack.querySelector('.unit'),digits=swap.firstElementChild;
-    const room=hero.querySelector('.history-entry').getBoundingClientRect().left-stackLeft-unit.offsetWidth-hero.offsetWidth*.046;
+    const px=hero.closest('.screen').getBoundingClientRect().width/720;
+    const unitGap=9*px,chartGap=29*px;
+    const room=hero.querySelector('.history-entry').getBoundingClientRect().left-stackLeft-unit.getBoundingClientRect().width-unitGap-chartGap;
     const inset=parseFloat(font.paddingLeft);
     const width=Math.min(digits.offsetWidth,Math.max(0,room-inset));
     digits.style.transform='scaleX('+(width/digits.offsetWidth||1)+')';
     swap.style.width=(width+inset)+'px';
-    unit.style.marginLeft='calc('+swap.offsetWidth+'px + 1.5cqw)';
+    unit.style.marginLeft=(width+inset+unitGap)+'px';
    }
    const rating=stack.querySelector('.indoor-rating-line');rating.style.top=(inkTop+entrance-stack.getBoundingClientRect().top)+'px';const history=hero.querySelector('.history-entry');if(history){history.style.top=(inkBottom-hero.getBoundingClientRect().top-history.getBoundingClientRect().height)+'px'}}})}
 document.fonts.ready.then(()=>{alignBars();alignWeather()});
@@ -694,7 +706,7 @@ const pageButtons=document.querySelectorAll('.page-indicator button');
 function setPage(page){currentPage=page;const isOutdoor=page==='outdoor';outdoor.hidden=!isOutdoor;hero.hidden=isOutdoor;grid.hidden=isOutdoor;document.querySelector('.screen').setAttribute('aria-label',isOutdoor?'Snow 2 室外环境':'Snow 2 室内环境');pageButtons.forEach((b,i)=>{const active=i===(isOutdoor?1:0);b.classList.toggle('current',active);b.setAttribute('aria-pressed',String(active))});document.querySelector('.foot').innerHTML=isOutdoor?'左右滑动或点击顶部指示器切换环境页面。<span>北京演示天气与空气质量数据</span>':'点击任意小卡片，将其与主参数交换。<span>演示读数 · 评级仅为界面示意</span>';requestAnimationFrame(()=>{alignBars();if(isOutdoor)alignWeather()})}
 pageButtons[0].onclick=()=>setPage('indoor');pageButtons[1].onclick=()=>setPage('outdoor');
 let swipeStart=null;const screen=document.querySelector('.screen');screen.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;swipeStart={x:e.clientX,y:e.clientY}});screen.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)setPage(dx<0?'outdoor':'indoor')});screen.addEventListener('pointercancel',()=>swipeStart=null);
-render();setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
+configureIndoorSensors(new URLSearchParams(location.search).get('sensors'));setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
 <script src="settings.js?v=155"></script>

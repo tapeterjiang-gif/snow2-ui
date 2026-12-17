@@ -42,8 +42,8 @@
   }, {passive:true});
 
   const sets = [
-    '#screen-library .grid', '#settings-gallery .grid', '.redlines', '.data-page-grid',
-    '.saver-design-grid', '.saver-asset-grid'
+    '.environment-library .grid', '#settings-gallery .grid', '.redlines', '.data-page-grid',
+    '.saver-design-grid', '.saver-asset-grid', '.pm-examples'
   ];
   const galleries = document.querySelectorAll(sets.join(','));
   if (!galleries.length) return;

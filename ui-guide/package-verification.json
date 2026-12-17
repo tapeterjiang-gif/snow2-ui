@@ -3,8 +3,8 @@
   "archives": [
     {
       "file": "snow2-lvgl-home.zip",
-      "files": 322,
-      "bytes": 7196010
+      "files": 324,
+      "bytes": 7267651
     },
     {
       "file": "snow2-lvgl-settings.zip",
@@ -23,8 +23,8 @@
     },
     {
       "file": "home.zip",
-      "files": 119,
-      "bytes": 3363220
+      "files": 121,
+      "bytes": 3437475
     },
     {
       "file": "settings.zip",
@@ -43,8 +43,8 @@
     },
     {
       "file": "snow2-ui.zip",
-      "files": 369,
-      "bytes": 8814853
+      "files": 371,
+      "bytes": 8889108
     }
   ],
   "allArchivesIntegrityChecked": true,

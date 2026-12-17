@@ -11,3 +11,5 @@
 正文截图使用 PingFang SC / Arial，固件字体提供开源 Noto Sans SC 替代；数字字体保持 Roboto Condensed Medium。中文与单位的字宽、基线及抗锯齿需在目标板复核。正式固件中的评级计算和传感器／天气数据由数据层提供。
 
 tools/ 导出脚本按原项目工作目录组织。重新导出时将该包放在 Snow 2 UI 项目的 ui-guide/lvgl-home 下，原项目根目录启动 4173 HTTP 服务。离线查看不需要运行脚本，原型快照可在包根目录启动 HTTP 服务后访问 prototype/index.html。
+
+室内传感器配置可在原型中预览。默认同时显示 eTVOC 和甲醛，PM2.5 与 PM10 合并。使用 [仅 eTVOC](prototype/index.html?sensors=etvoc) 或 [仅甲醛](prototype/index.html?sensors=hcho) 可查看 PM2.5 和 PM10 分开显示的七项布局。整屏参考图使用默认配置。
