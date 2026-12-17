@@ -58,7 +58,7 @@ for(let n=2;n<=10;n++){
     get('.detail span').textContent = '组合 '+(i+1)+' / '+rows.length;
     get('.detail span:last-child').textContent = count===null ? 'AQI 演示 · 无城市统计' : format(count);
     // Re-open even the same combination after the user has swapped the primary card.
-    const url = new URL('../device.html?embed=1&preview='+revision+++'&outdoor-items='+ids.join(',')+'#outdoor',location.href);
+    const url = new URL('../device.html?ui=20261217-baseline&embed=1&preview='+revision+++'&outdoor-items='+ids.join(',')+'#outdoor',location.href);
     if(frame.isConnected) frame.contentWindow.location.replace(url.href);
     else frame.src = url.href;
   }

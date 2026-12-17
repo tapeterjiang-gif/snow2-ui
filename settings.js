@@ -1,7 +1,7 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=146';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=149';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;setPage=function(page){oldSetPage(page==='settings'?'indoor':page);const isSettings=page==='settings';root.hidden=!isSettings;navButton.classList.toggle('current',isSettings);navButton.setAttribute('aria-pressed',String(isSettings));if(isSettings){currentPage='settings';hero.hidden=true;grid.hidden=true;outdoor.hidden=true;pageButtons.forEach(b=>{b.classList.remove('current');b.setAttribute('aria-pressed','false')});document.querySelector('.screen').setAttribute('aria-label','Snow 2 设置');document.querySelector('.foot').innerHTML='设置交互原型 · 可上下滑动查看全部分组。<span>修改仅作用于本地演示，不会操作真实设备</span>';renderSettings()}};navButton.onclick=()=>{path=[];setPage('settings')};
 const paths={rating:'M12 5v16 M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z',wifi:'M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M9 16a4.5 4.5 0 0 1 6 0M12 20h.01',apps:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M10 5h4M11 19h2M9 11h6m-3-3v6',display:'M4 4h16v12H4zM8 21h8m-4-5v5',sound:'M9 5v14M9 5l10-2v14M9 9l10-2M9 16c-8-3-8 8 0 3m10-5c-8-3-8 8 0 3',sensor:'M4 12h3l3-8 4 16 3-8h3',alert:'M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9m4 12h4',region:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18',system:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v6m0 4h.01',back:'m15 5-7 7 7 7',chevron:'m9 5 7 7-7 7',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
@@ -291,17 +291,53 @@ function confirmDestructive({title,message,button,symbol='trash',tone='danger',o
  dialog.showModal();dialog.querySelector('[data-cancel]').focus();
 }
 // Prototype only: simulate the device screen without changing host power or saved settings.
+// The prototype receives simulated cable and battery values from the power guide.
+let chargingLevel=null;
+function drawOffScreen(preview){
+ const level=chargingLevel;
+ if(level===null){
+  preview.replaceChildren();
+  preview.setAttribute('aria-label','已关机，轻触屏幕重新开机');
+  return;
+ }
+ const full=level===100;
+ preview.setAttribute('aria-label',`${full?'已充满':'关机充电中'}，电量 ${level}%`);
+ if(!preview.querySelector('.charge-battery')){
+  preview.innerHTML=`<div class="charge-battery" aria-hidden="true">
+   <svg viewBox="0 0 240 114" class="charge-gauge">
+    <rect x="2.5" y="2.5" width="219" height="109" rx="24.5" fill="none" stroke="#F5F6F7" stroke-width="5"/>
+    <rect x="229" y="38" width="11" height="38" rx="5.5" fill="#F5F6F7"/>
+    <defs><clipPath id="battery-interior"><rect x="12" y="12" width="200" height="90" rx="15"/></clipPath></defs>
+    <rect class="charge-fill" x="12" y="12" height="90" fill="#22C55E" clip-path="url(#battery-interior)"/>
+   </svg>
+   <div class="charge-value"><span></span>%</div>
+  </div>`;
+ }
+ const battery=preview.firstElementChild;
+ battery.querySelector('.charge-fill').setAttribute('width',200*level/100);
+ battery.querySelector('.charge-value span').textContent=level;
+}
+window.setChargingPreview=level=>{
+ chargingLevel=Number.isFinite(level)?Math.max(0,Math.min(100,Math.round(level))):null;
+ const off=root.querySelector('.power-preview[data-off]');
+ if(off)drawOffScreen(off);
+};
 function previewPower(restart,loop=false){
  const preview=document.createElement('dialog');
  preview.className='power-preview';
  preview.setAttribute('aria-label',restart?'正在重启':'已关机，轻触屏幕重新开机');
- preview.innerHTML=restart?'<div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>':'';
+ if(restart)preview.innerHTML='<div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
+ else{preview.dataset.off='';drawOffScreen(preview)}
  root.append(preview);
  preview.addEventListener('close',()=>{preview.remove();path=[];setPage('indoor')},{once:true});
  preview.showModal();
+ if(!restart && initialSection==='system/charging'){
+  preview.addEventListener('cancel',event=>event.preventDefault());
+  return;
+ }
  if(loop){preview.setAttribute('aria-label','正在加载');return}
  if(restart)setTimeout(()=>preview.close(),1800);
- else preview.addEventListener('click',()=>preview.close(),{once:true});
+ else preview.addEventListener('click',()=>{if(chargingLevel===null)preview.close()});
 }
 function confirmFactoryReset(){
  confirmDestructive({title:'恢复出厂设置？',message:'将清除所有设置与绑定信息。此操作无法撤销。',button:'恢复出厂设置',symbol:'reset',onConfirm:()=>{
@@ -327,5 +363,10 @@ root.addEventListener('input',e=>{if(e.target.hasAttribute('data-comp-slider')){
 }const k=e.target.dataset.range;if(k){state[k]=Number(e.target.value);e.target.style.setProperty('--range-progress',state[k]+'%');save();root.querySelector(`[data-range-value="${k}"]`).textContent=state[k]+'%'}});
 root.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);switch(f.dataset.form){case 'developer-mqtt':developerMqtt={host:fd.get('mqttHost'),port:fd.get('mqttPort'),clientId:fd.get('mqttClientId'),username:fd.get('mqttUsername'),password:fd.get('mqttPassword'),tls:fd.has('mqttTls')};path.pop();toast='配置已保存在当前预览中，尚未连接 MQTT 服务。';break;case 'wifi':state.network=selectedNetwork;path.pop();toast='已连接演示网络';break;case 'other-wifi':if(fd.get('security')!=='None'&&!fd.get('password')){toast='请输入网络密码';renderSettings();return}state.network=fd.get('ssid');path.pop();toast='已保存演示网络';break;case 'alarm':{const alarm={time:fd.get('alarmTime'),repeat:fd.get('repeat'),ring:fd.get('ring'),snooze:fd.has('snooze')};if(editingAlarm===null)state.alarms.push(alarm);else state.alarms[editingAlarm]=alarm;editingAlarm=null;path.pop();break;}case 'rule':{const rule={metric:ruleDraft.metric,direction:fd.get('direction'),threshold:fd.get('threshold')};if(editingRule===null)state.rules.push(rule);else state.rules[editingRule]=rule;editingRule=null;path.pop();break;}case 'edit':state[f.dataset.key]=fd.get(f.dataset.key);path.pop();break;case 'comp':state.compensations[f.dataset.key]=(fd.get('sign')==='加'?'+':'−')+fd.get('amount')+' '+fd.get('unit');path.pop();break;case 'city':toast='示例搜索结果：北京市 · 朝阳区';state.city='北京市 · 朝阳区';path.pop();break}save();renderSettings()});
 const initialSection=new URLSearchParams(location.search).get('settings-section');
-syncRatings();if(initialSection==='system/power'||initialSection==='system/loading'){path=['system','system/power'];setPage('settings');if(initialSection==='system/loading')previewPower(true,true)}else if(groups.some(([id])=>id===initialSection)||initialSection==='sensor/manual'){path=initialSection==='sensor/manual'?['sensor','sensor/co2','sensor/manual']:[initialSection];setPage('settings')}else if(window.snowInitialHash==='#settings-full'){path=[];setPage('settings')}else if(window.snowInitialHash==='#settings'){setPage('settings')}else if(window.snowInitialHash==='#rating'){path=['rating'];setPage('settings')}else if(window.snowInitialHash==='#language-units'){path=['language-units'];setPage('settings')}
+syncRatings();if(['system/power','system/loading','system/charging'].includes(initialSection)){path=['system','system/power'];setPage('settings');if(initialSection==='system/loading')previewPower(true,true);
+ if(initialSection==='system/charging'){
+  const level=Number(new URLSearchParams(location.search).get('level')??75);
+  window.setChargingPreview(Number.isFinite(level)?level:75);
+  previewPower(false);
+ }}else if(groups.some(([id])=>id===initialSection)||initialSection==='sensor/manual'){path=initialSection==='sensor/manual'?['sensor','sensor/co2','sensor/manual']:[initialSection];setPage('settings')}else if(window.snowInitialHash==='#settings-full'){path=[];setPage('settings')}else if(window.snowInitialHash==='#settings'){setPage('settings')}else if(window.snowInitialHash==='#rating'){path=['rating'];setPage('settings')}else if(window.snowInitialHash==='#language-units'){path=['language-units'];setPage('settings')}
 })();

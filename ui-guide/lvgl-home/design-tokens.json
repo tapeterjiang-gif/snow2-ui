@@ -127,8 +127,8 @@
       "color": "rgb(255, 255, 255)",
       "background": "rgb(22, 22, 24)",
       "radius": "13.968px",
-      "padding": "10.008px 13.968px",
-      "gap": "0px",
+      "padding": "0px 10.008px",
+      "gap": "4.968px",
       "transform": "none"
     },
     "historyRoot": {

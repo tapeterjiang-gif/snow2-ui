@@ -584,7 +584,7 @@
       "class": "name",
       "text": "温度",
       "x": 300.016,
-      "y": 340.641,
+      "y": 336.248,
       "width": 38,
       "height": 22.813,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -596,7 +596,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -4.39225)"
     },
     {
       "tag": "span",
@@ -604,7 +604,7 @@
       "class": "rating",
       "text": "中性",
       "x": 290.078,
-      "y": 375.469,
+      "y": 375.283,
       "width": 47.938,
       "height": 25.203,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -616,7 +616,7 @@
       "radius": "72px",
       "padding": "3.024px 7.992px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -0.185647)"
     },
     {
       "tag": "div",
@@ -751,7 +751,7 @@
       "class": "name",
       "text": "相对湿度",
       "x": 604.063,
-      "y": 340.641,
+      "y": 336.662,
       "width": 76,
       "height": 22.813,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -763,7 +763,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -3.97814)"
     },
     {
       "tag": "span",
@@ -771,7 +771,7 @@
       "class": "rating",
       "text": "适宜",
       "x": 632.125,
-      "y": 375.469,
+      "y": 375.283,
       "width": 47.938,
       "height": 25.203,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -783,7 +783,7 @@
       "radius": "72px",
       "padding": "3.024px 7.992px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -0.185647)"
     },
     {
       "tag": "div",
@@ -918,7 +918,7 @@
       "class": "name",
       "text": "CO₂",
       "x": 300.016,
-      "y": 473.188,
+      "y": 467.019,
       "width": 38,
       "height": 22.813,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -930,7 +930,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -6.16846)"
     },
     {
       "tag": "span",
@@ -938,7 +938,7 @@
       "class": "rating",
       "text": "好",
       "x": 294.031,
-      "y": 508.016,
+      "y": 507.83,
       "width": 43.984,
       "height": 25.203,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -950,7 +950,7 @@
       "radius": "72px",
       "padding": "3.024px 7.992px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -0.185647)"
     },
     {
       "tag": "div",
@@ -1085,7 +1085,7 @@
       "class": "name",
       "text": "eTVOC",
       "x": 616.703,
-      "y": 473.188,
+      "y": 467.019,
       "width": 63.359,
       "height": 22.813,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -1097,7 +1097,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -6.16846)"
     },
     {
       "tag": "div",
@@ -1212,7 +1212,7 @@
       "class": "name",
       "text": "甲醛",
       "x": 300.016,
-      "y": 605.734,
+      "y": 601.114,
       "width": 38,
       "height": 22.813,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -1224,7 +1224,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -4.62025)"
     },
     {
       "tag": "span",
@@ -1232,7 +1232,7 @@
       "class": "rating",
       "text": "尚可",
       "x": 290.078,
-      "y": 640.563,
+      "y": 640.377,
       "width": 47.938,
       "height": 25.203,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -1244,7 +1244,7 @@
       "radius": "72px",
       "padding": "3.024px 7.992px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -0.185647)"
     },
     {
       "tag": "div",
@@ -1379,7 +1379,7 @@
       "class": "name",
       "text": "噪音",
       "x": 642.063,
-      "y": 605.734,
+      "y": 601.399,
       "width": 38,
       "height": 22.813,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -1391,7 +1391,7 @@
       "radius": "0px",
       "padding": "0px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -4.33525)"
     },
     {
       "tag": "span",
@@ -1399,7 +1399,7 @@
       "class": "rating",
       "text": "嘈杂",
       "x": 632.125,
-      "y": 640.563,
+      "y": 640.377,
       "width": 47.938,
       "height": 25.203,
       "font": "Arial, \"PingFang SC\", sans-serif",
@@ -1411,7 +1411,7 @@
       "radius": "72px",
       "padding": "3.024px 7.992px",
       "gap": "normal",
-      "transform": "none"
+      "transform": "matrix(1, 0, 0, 1, 0, -0.185647)"
     },
     {
       "tag": "div",

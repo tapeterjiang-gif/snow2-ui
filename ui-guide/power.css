@@ -30,3 +30,16 @@
 .boot-spec dd{margin:0;text-align:right}
 .boot-note{font-size:13px;line-height:1.8}
 @media(max-width:760px){.boot-spec{font-size:12px;margin:16px 0;padding:14px 0}.boot-note{font-size:12px}}
+
+#charging{min-height:0;border-top:1px solid var(--home-line)}
+#charging h2{font-size:clamp(26px,3vw,40px);font-weight:550;margin:0 0 16px}
+.charge-control{margin-top:24px}
+.charge-control label,.cable{display:flex;align-items:center;gap:8px}
+.charge-control label{justify-content:space-between;font-size:14px}
+.charge-control output{font-size:20px;font-variant-numeric:tabular-nums}
+.charge-control input,.cable input{accent-color:#1fb6ae;cursor:pointer}
+.charge-control input{width:100%;margin:12px 0 16px}
+.cable input{width:16px;height:16px;margin:0}
+.charge-control .home-tabs button{padding:8px 14px}
+#charge-level{appearance:none;height:6px;border-radius:6px;background:linear-gradient(to right,#1fb6ae var(--progress,75%),#d6ddd1 var(--progress,75%));margin:17px 0 22px}
+#charge-level::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:2px solid white;border-radius:50%;background:#1fb6ae;box-shadow:0 1px 4px #122d2340}

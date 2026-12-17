@@ -1,0 +1,7 @@
+{
+  "canvas":{"width":720,"height":720,"background":"#000000"},
+  "battery":{"asset":"battery.svg","x":240,"y":267,"width":240,"height":114,"stroke":5,"color":"#F5F6F7"},
+  "fill":{"x":252,"y":279,"width":200,"height":90,"clipRadius":15,"color":"#22C55E","widthFormula":"2 * percent","direction":"left-to-right"},
+  "value":{"centerX":360,"lineTop":399,"font":"Roboto Condensed Medium","fontSize":64,"scaleX":1.13,"color":"#F5F6F7","format":"{percent}%"},
+  "states":{"charging":"0–99%","full":"100%","disconnected":"screen off"}
+}
