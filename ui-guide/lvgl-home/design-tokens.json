@@ -278,6 +278,11 @@
     "pageSwipeMaxVerticalRatio": 0.6667
   },
   "data": {
+    "indoorMetricCount": 8,
+    "indoorPairedMetrics": [
+      "pm25",
+      "pm10"
+    ],
     "outdoorMetricCount": 10,
     "outdoorCardRows": [
       3,

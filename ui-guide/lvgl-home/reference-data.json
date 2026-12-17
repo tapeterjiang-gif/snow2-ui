@@ -46,6 +46,14 @@
       "level": 0
     },
     {
+      "id": "etvoc",
+      "name": "eTVOC",
+      "value": "20",
+      "unit": "",
+      "rating": "未分级",
+      "color": "#8798AC"
+    },
+    {
       "id": "hcho",
       "name": "甲醛",
       "value": "0.036",
@@ -217,6 +225,23 @@
     }
   ],
   "indoorTrends": {
+    "etvoc": {
+      "identity": "#8798AC",
+      "domain": [
+        0,
+        50
+      ],
+      "trend": [
+        14,
+        21,
+        29,
+        34,
+        26,
+        18,
+        23,
+        20
+      ]
+    },
     "co2": {
       "identity": "#15803D",
       "domain": [
@@ -345,6 +370,15 @@
     }
   },
   "grading": {
+    "etvoc": {
+      "standard": "VOC 指数 · 暂不分级",
+      "names": [
+        "未分级"
+      ],
+      "colors": [
+        "#8798AC"
+      ]
+    },
     "co2": {
       "standard": "德国 UBA 2008",
       "names": [

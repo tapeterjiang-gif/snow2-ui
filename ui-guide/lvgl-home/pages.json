@@ -222,6 +222,46 @@
     "layout": "layouts/indoor-pm10-insight.json"
   },
   {
+    "id": "indoor-etvoc",
+    "title": "室内 · eTVOC",
+    "family": "indoor",
+    "type": "main",
+    "metric": "etvoc",
+    "screenshot": "screens/indoor-etvoc.png",
+    "layout": "layouts/indoor-etvoc.json"
+  },
+  {
+    "id": "indoor-etvoc-24",
+    "title": "历史 · eTVOC · 24 小时",
+    "family": "indoor",
+    "type": "history",
+    "metric": "etvoc",
+    "period": 24,
+    "selected": false,
+    "screenshot": "screens/indoor-etvoc-24.png",
+    "layout": "layouts/indoor-etvoc-24.json"
+  },
+  {
+    "id": "indoor-etvoc-30",
+    "title": "历史 · eTVOC · 30 天",
+    "family": "indoor",
+    "type": "history",
+    "metric": "etvoc",
+    "period": 30,
+    "selected": false,
+    "screenshot": "screens/indoor-etvoc-30.png",
+    "layout": "layouts/indoor-etvoc-30.json"
+  },
+  {
+    "id": "indoor-etvoc-insight",
+    "title": "室内 · eTVOC · 读数解读",
+    "family": "indoor",
+    "type": "insight",
+    "metric": "etvoc",
+    "screenshot": "screens/indoor-etvoc-insight.png",
+    "layout": "layouts/indoor-etvoc-insight.json"
+  },
+  {
     "id": "indoor-hcho",
     "title": "室内 · 甲醛",
     "family": "indoor",

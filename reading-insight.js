@@ -4,6 +4,7 @@ const root=document.createElement('section');root.id='reading-insight';root.hidd
 let metric,scope,model,previousFocus;
 const fmt=v=>Number(v.toFixed(metric.id==='hcho'?3:metric.id==='temperature'||metric.id==='co'?1:0)).toString();
 function scheme(m,s){
+ if(m.id==='etvoc')return {g:grading.etvoc,static:true,detail:'VOC 指数反映传感器对多种挥发性有机物的综合响应。可通过历史趋势观察相对变化。该指数不代表某一种气体的浓度。'};
  if(s==='indoor'||m.id==='humidity'){
  const g=grading[m.id];if(m.id==='temperature')return {g,static:true,recommended:'需结合 PMV 综合计算',source:'PMV 七点冷热感',detail:'冷热感还与辐射温度、风速、活动量和衣着有关。当前为演示状态，不能仅用温度判断舒适度。'};
  const maximum={co2:4000,humidity:100,pm25:1000,pm10:1500,hcho:2,noise:100}[m.id];
@@ -26,7 +27,11 @@ window.openReadingInsight=(m,s='indoor')=>{
  previousFocus=document.activeElement;metric=m;scope=s;model=scheme(m,s);const value=Number(m.value),idx=model.g.index(value),tone=model.g.colors[idx];root.style.setProperty('--tone',tone);
  const scale=model.static?`<div class="insight-static">${model.g.names.map((name,i)=>`<span class="${i===idx?'active':''}" style="--tone:${model.g.colors[i]}" title="${name}"></span>`).join('')}</div>`:`<div class="insight-track" role="slider" tabindex="0" aria-label="探索${m.name}评级" aria-valuemin="0" aria-valuemax="${model.end}"><div class="insight-bands">${[0,...model.edges].map((start,i)=>`<span class="insight-band" style="width:${100/model.g.names.length}%;background:${model.g.colors[i]}"></span>`).join('')}</div><span class="insight-thumb"></span>${[0,...model.edges].map(v=>`<span class="insight-tick" style="left:${position(v)}%">${fmt(v)}</span>`).join('')}</div>`;
  root.innerHTML=`<div class="insight-sheet"><div class="insight-grabber" aria-hidden="true"></div><header class="insight-header"><div class="insight-title" id="insight-title">${m.name}<small>${s==='indoor'?'室内':'室外'} · 读数解读</small></div></header><div class="insight-scroll" tabindex="0" role="region" aria-label="读数解读内容，可上下滚动"><div class="insight-reading"><div class="insight-number"><strong>${m.value}</strong><span>${m.unit}</span></div><span class="insight-grade">${model.g.names[idx]}</span></div><div class="insight-recommend"><span>${['pm25','pm10'].includes(m.id)&&s==='indoor'?'分级参考':'建议区间'}</span><b>${model.recommended}</b></div><div class="insight-scale"><div class="insight-scale-heading"><span>评级状态</span><small>${model.static?'当前等级':'拖动查看 · 松手复位'}</small></div>${scale}<div class="insight-preview"><span class="insight-preview-value"></span><span class="insight-grade"></span></div></div><div class="insight-explanation"><h3>解读</h3><b>${verdict(value)}</b><p>${model.detail}</p></div><div class="insight-source" role="list" aria-label="参考依据"><div class="insight-source-row" role="listitem"><span>参考依据</span><b>${model.source}</b></div></div></div></div>`;
- root.hidden=false;update(value);root.focus({preventScroll:true});
+ if(m.id==='etvoc'){
+  root.querySelectorAll('.insight-grade,.insight-recommend,.insight-scale,.insight-source').forEach(el=>el.remove());
+  root.querySelector('.insight-explanation b').textContent='当前指数暂不分级';
+ }else update(value);
+ root.hidden=false;root.focus({preventScroll:true});
 };
 root.addEventListener('click',e=>{e.stopPropagation();});
 // A downward drag dismisses only from the header or the top of the scroll content.

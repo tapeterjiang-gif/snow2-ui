@@ -1119,13 +1119,13 @@
     },
     {
       "file": "layouts/overview-bottom.json",
-      "bytes": 38402,
-      "sha256": "cb950378d1f098ee2c109377667ddd07395bd2df5f4690f1009dab8dfaaf1a9f"
+      "bytes": 38404,
+      "sha256": "177a4d9383f74c57c67affad7bf54953cc5c4bb1f87b84e14484172379771f74"
     },
     {
       "file": "layouts/overview.json",
-      "bytes": 38373,
-      "sha256": "8b584a473e7ee1725546ed44581fab59e39f3a3ad9c4e8908a10ed8420c68d6a"
+      "bytes": 38375,
+      "sha256": "682e24a6f676b798208d4b9ffe99036bcb7e7b9f6c7e2630d43be9524fd09df6"
     },
     {
       "file": "layouts/rating-bottom.json",
@@ -1559,8 +1559,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 80047,
-      "sha256": "0284c7aa0a416ff504acf9f4b40c51c6853e17ba87f04ed654e8b87fd7ce557e"
+      "bytes": 85408,
+      "sha256": "7c575c8135e072fbe804b8af92d786aa93530e23fe130773e83af1ed67013577"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1574,8 +1574,8 @@
     },
     {
       "file": "prototype/reading-insight.js",
-      "bytes": 11688,
-      "sha256": "0eb8b2280992f8cba120a5eb787133416b68b06d0708e2879033931e8595dd93"
+      "bytes": 12146,
+      "sha256": "c9d573776f55127b0b90433c3469951368564a54d0b0386c39407193e51487a3"
     },
     {
       "file": "prototype/saver-navigation.js",
@@ -1589,8 +1589,8 @@
     },
     {
       "file": "prototype/screensaver.js",
-      "bytes": 16483,
-      "sha256": "25edd682c3969a279197e4c124b04ec5ab86580bc12afbdf86ee4612161959de"
+      "bytes": 16535,
+      "sha256": "10ea639a02c31121e8a0acc89f0d41bbd43a0c4a8ac98d51bdc99bec7724fb39"
     },
     {
       "file": "prototype/settings.css",
@@ -1599,8 +1599,8 @@
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 61897,
-      "sha256": "f5ae0be06c661855d151032d5a6d3a4d2f592b970d2d03151af923c09827e618"
+      "bytes": 61956,
+      "sha256": "b368c093a3b6bfe26ac622009076cd40f74cbd1a4d3d20f89c71f22eaa69b5b4"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1884,8 +1884,8 @@
     },
     {
       "file": "screens/overview.png",
-      "bytes": 51114,
-      "sha256": "95c424dbc606312e7539a3960f9ad32e589f48a76da480aec98c72be19010437"
+      "bytes": 50334,
+      "sha256": "cc93e2f9e0e9251e7ec23ad3667050a972d012d72351c671dc63486a320c0a21"
     },
     {
       "file": "screens/rating-bottom.png",

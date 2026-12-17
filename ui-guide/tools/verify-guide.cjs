@@ -81,6 +81,36 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
         assert.deepEqual(periods,['过去 24 小时','过去 30 天','未来 24 小时','未来 7 天']);
       }
     }
+    // Exercise the ordinary entrance animation, which changes the readout's offset parent.
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(base+'home.html?pmDigits=3');
+    const demo=page.frameLocator('#monitor-demo-frame');
+    await page.locator('#monitor-demo-frame').scrollIntoViewIfNeeded();
+    await demo.locator('.pm-pair [data-indoor-id="pm25"]').click();
+    for (const name of ['PM2.5','PM10']) {
+      const hero=demo.locator('#hero.pm-primary');
+      const reading=await hero.evaluate(async el=>{
+        const readout=el.querySelector('.readout');
+        await Promise.all(readout.getAnimations().map(a=>a.finished));
+        const box=selector=>el.querySelector(selector).getBoundingClientRect();
+        return {name:el.querySelector('.name').dataset.selected,title:el.querySelector('.name').textContent,
+          gap:box('.pm-switch').left-box('strong').right,
+          unitGap:box('.unit').left-box('.pm-switch').right};
+      });
+      assert.equal(reading.name,name);
+      assert.equal(reading.title,name==='PM2.5'?'PM2.5/10':'PM10/2.5');
+      assert.ok(reading.gap>0 && reading.unitGap>0 && reading.unitGap<18,JSON.stringify(reading));
+      if(name==='PM2.5')await hero.locator('.pm-switch').click();
+    }
+    const pair=demo.locator('.pm-pair');
+    for(const reverse of [true,false]){
+      await demo.locator('#grid [data-indoor-id="co2"]').click();
+      assert.equal(await pair.locator('.name').textContent(),reverse?'PM10/2.5':'PM2.5/10');
+      assert.deepEqual(await pair.locator('strong').allTextContents(),reverse?['256','123']:['123','256']);
+      assert.deepEqual(await pair.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.indoorId)),reverse?['pm10','pm25']:['pm25','pm10']);
+      await pair.locator('button').last().click();
+      assert.equal(await demo.locator('#hero strong').textContent(),reverse?'123':'256');
+    }
     assert.deepEqual(errors, []);
     console.log('Guide navigation, responsive widths, image inspection and data ranges passed.');
   } finally {
