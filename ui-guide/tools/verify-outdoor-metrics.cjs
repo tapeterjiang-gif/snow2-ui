@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('assert');
 try{const p=await b.newPage({viewport:{width:720,height:720}});p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:4173/device.html?embed=1#outdoor');await p.evaluate(()=>document.fonts.ready);
 const ids=await p.evaluate(()=>outdoorMetrics.map(m=>m.id));assert.equal(ids.length,10);assert(!ids.includes('pollen'));assert(!/花粉|Pollen/.test(await p.locator('#outdoor').innerText()));
 const rows=await p.locator('[data-outdoor-index]').evaluateAll(es=>{const ys={};for(const e of es){const r=e.getBoundingClientRect(),k=Math.round(r.y);ys[k]=(ys[k]||0)+1}return Object.values(ys)});assert.deepEqual(rows,[3,3,3]);
-const gap=await p.locator('[data-outdoor-metric=co]').evaluate(e=>e.querySelector('.rating').getBoundingClientRect().top-e.querySelector('.pollutant-unit').getBoundingClientRect().bottom);assert(gap>=6,'CO unit spacing '+gap);
+const gap=await p.locator('[data-outdoor-metric=co]').evaluate(e=>e.querySelector('.rating').getBoundingClientRect().left-e.querySelector('.pollutant-unit').getBoundingClientRect().right);assert(gap>=6,'CO unit spacing '+gap);
 for(const id of ids){const card=p.locator('[data-outdoor-metric="'+id+'"]');if(await card.count())await card.click();assert.equal(await p.evaluate(()=>outdoorPrimary.id),id);assert.equal(await p.locator('[data-outdoor-index]').count(),9);if(!['temperature','humidity','aqi'].includes(id)){
  assert.equal(await p.locator('#outdoor .weather-trend-panel,#outdoor .weather-trend-plot').count(),0);
  await p.evaluate(()=>openMetricHistory(outdoorPrimary,'outdoor'));

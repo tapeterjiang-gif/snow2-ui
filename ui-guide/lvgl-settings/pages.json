@@ -80,6 +80,14 @@
     "layout": "layouts/rating-hcho.json"
   },
   {
+    "id": "rating-voc",
+    "route": "rating/voc",
+    "variant": "default",
+    "title": "VOC 指数评级",
+    "screenshot": "screens/rating-voc.png",
+    "layout": "layouts/rating-voc.json"
+  },
+  {
     "id": "rating-noise",
     "route": "rating/noise",
     "variant": "default",

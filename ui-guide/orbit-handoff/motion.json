@@ -4,7 +4,7 @@
       "radius": 139,
       "periodSeconds": 120,
       "direction": "clockwise",
-      "count": 7
+      "count": 8
     },
     "outdoor": {
       "radius": 294,

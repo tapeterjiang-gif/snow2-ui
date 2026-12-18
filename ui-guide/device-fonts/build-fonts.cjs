@@ -6,7 +6,7 @@ fs.mkdirSync(path.join(root,'c'),{recursive:true});const declarations=[];
 for(const plan of plans)for(const size of plan.sizes){
  const name=plan.prefix+'_'+size;
  const args=[converter,'--font',path.join(root,'source',plan.source),'--size',String(size),'--bpp','4','--format','lvgl','--symbols',plan.symbols];
- if(plan.prefix==='snow_device_ui')args.push('--font',path.join(root,'source/RobotoCondensed.ttf'),'--symbols','μ₂₃Рийксу≤');
+ if(plan.prefix==='snow_device_ui')args.push('--font',path.join(root,'source/RobotoCondensed.ttf'),'--symbols','μ₂₃Рийксу≤≥');
  args.push('--lv-font-name',name,'--no-compress','-o',path.join(root,'c',name+'.c'));
  const result=spawnSync(process.execPath,args,{encoding:'utf8'});if(result.status!==0)throw Error(result.stderr||result.stdout);
  const file=path.join(root,'c',name+'.c');

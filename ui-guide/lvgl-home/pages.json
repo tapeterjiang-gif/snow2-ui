@@ -223,7 +223,7 @@
   },
   {
     "id": "indoor-etvoc",
-    "title": "室内 · eTVOC",
+    "title": "室内 · VOC 指数",
     "family": "indoor",
     "type": "main",
     "metric": "etvoc",
@@ -232,7 +232,7 @@
   },
   {
     "id": "indoor-etvoc-24",
-    "title": "历史 · eTVOC · 24 小时",
+    "title": "历史 · VOC 指数 · 24 小时",
     "family": "indoor",
     "type": "history",
     "metric": "etvoc",
@@ -243,7 +243,7 @@
   },
   {
     "id": "indoor-etvoc-30",
-    "title": "历史 · eTVOC · 30 天",
+    "title": "历史 · VOC 指数 · 30 天",
     "family": "indoor",
     "type": "history",
     "metric": "etvoc",
@@ -254,7 +254,7 @@
   },
   {
     "id": "indoor-etvoc-insight",
-    "title": "室内 · eTVOC · 读数解读",
+    "title": "室内 · VOC 指数 · 读数解读",
     "family": "indoor",
     "type": "insight",
     "metric": "etvoc",

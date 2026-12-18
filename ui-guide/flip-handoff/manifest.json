@@ -19,13 +19,13 @@
     },
     {
       "file": "assets/png/clock-frame.png",
-      "bytes": 18260,
-      "sha256": "da532591bf4549f916c7c975441c31bda8c0c23e48676584dab29e71d89c132a"
+      "bytes": 18288,
+      "sha256": "0c890e2c34c260110546ef87530b6b140b16b27a7e7b8c63de9e9f3800a3f291"
     },
     {
       "file": "assets/png/clock-reference-1234.png",
-      "bytes": 31891,
-      "sha256": "85788006959bcb206ba6acd487aaef5b34a28394118b4f38865edb2c03d03f24"
+      "bytes": 31856,
+      "sha256": "0c83dbd1f02b1483e55a61008023afaa71adf981f84e6399c382665c862d2f4e"
     },
     {
       "file": "assets/png/colon.png",
@@ -34,168 +34,168 @@
     },
     {
       "file": "assets/png/digit-0-bottom.png",
-      "bytes": 3375,
-      "sha256": "dac464f194552adbd2cfc9b1c6eeae76881043e4cf1583835b2e0268f84e4d3f"
+      "bytes": 3376,
+      "sha256": "65323338363d5c9cf272e9e60de649d4e0506ea4f123453ece9475b88f92fec9"
     },
     {
       "file": "assets/png/digit-0-top.png",
-      "bytes": 4789,
-      "sha256": "bb63419977a67319e65e0bc020dbf83d55814094ac208f9bbacc0a42519f5768"
+      "bytes": 4780,
+      "sha256": "5712c72f34ecc342fce44808016c6e38a051e66dc9f3fc9157248f5ffced8b25"
     },
     {
       "file": "assets/png/digit-0.png",
-      "bytes": 8426,
-      "sha256": "3409d5b37b007d98ecb6409283bf141f938cc2b3317cb275bf5a6b812b69c746"
+      "bytes": 8421,
+      "sha256": "9a4866b19bea721f5c22c9e91ce60fcf312c91d32cbb8cbda3f7f1376ed4aed7"
     },
     {
       "file": "assets/png/digit-1-bottom.png",
       "bytes": 1889,
-      "sha256": "283419a336fd47ea16a6702486963eb922c641b186ae35acf50153543f131701"
+      "sha256": "38c9eb3f190606af74aad1b7f13aa63d098668c2f807a825076d23bf15f89ea7"
     },
     {
       "file": "assets/png/digit-1-top.png",
-      "bytes": 4220,
-      "sha256": "eba9f0ad402962067d3ce583ee3b61d0e44d0132b1c319bd4ddb03360f2d226d"
+      "bytes": 4213,
+      "sha256": "6e1582c8f8bc5511ebfa6e9948d29dc335f0f72991e4c201b70964537790da73"
     },
     {
       "file": "assets/png/digit-1.png",
-      "bytes": 6423,
-      "sha256": "680195bd0af557d3aeb3f0bb16ec7624877dc9d38b7240c778a8065a90005a8b"
+      "bytes": 6422,
+      "sha256": "42a912f9db2385e832936b28a33b58269f2236d0bbb3ad78ca205e46cc5487a6"
     },
     {
       "file": "assets/png/digit-2-bottom.png",
-      "bytes": 2548,
-      "sha256": "b617573d29aa169b7fa4f52488a64fd00e0d9682f5b0dd27df6a45ca0445babc"
+      "bytes": 2551,
+      "sha256": "328be71760e7fd655f70e7475de5153c7e32f10c8724126f40854b127e72ff22"
     },
     {
       "file": "assets/png/digit-2-top.png",
-      "bytes": 5031,
-      "sha256": "287be0ac54d3020b4c4ffd41ed9a9d4ccfe35c6847d898991ed6ff2c5c45c94c"
+      "bytes": 5023,
+      "sha256": "b996073af3e8ef035d9c61a7c537b6b12f0b3ec8f755f69e40c39df85529d75c"
     },
     {
       "file": "assets/png/digit-2.png",
       "bytes": 7867,
-      "sha256": "447abda09d0722c84eed070a8172f98fa32cae7fd55ec4da4ad3945cff87b0ea"
+      "sha256": "aba3837cc9c9592d086d38f6a11fe99c789e085b1f4c9113d548e0b0e254ff37"
     },
     {
       "file": "assets/png/digit-3-bottom.png",
       "bytes": 3427,
-      "sha256": "95e22599b1c80a3be06ed00eddfb02166ffb287c3608f247d89a9348c901ddfa"
+      "sha256": "cdd982636fc52471c94b34019c8fd2294814d47117dcfe6e106c2777ed3ebe69"
     },
     {
       "file": "assets/png/digit-3-top.png",
-      "bytes": 5038,
-      "sha256": "1b7d314dd30af4d76cfa10792f6589a54f573f122a480d01bdf7c76f065ee2ac"
+      "bytes": 5030,
+      "sha256": "2970b56627940f22661538081c3aff739c283747670fce2d598eedfb1a7297b3"
     },
     {
       "file": "assets/png/digit-3.png",
-      "bytes": 8665,
-      "sha256": "db86cba00c5a47e60769b1b5cd78742af43b9afae0ce539ca305886e1895655f"
+      "bytes": 8653,
+      "sha256": "e442e5ac0d2c8740fbb61128bf1153027bfd6ddde0d3d03fc66506a7b790b3cb"
     },
     {
       "file": "assets/png/digit-4-bottom.png",
-      "bytes": 2328,
-      "sha256": "e8ed97f827f3244e289c7b438cbfce30b3a25b61047355084488850f0ce0519e"
+      "bytes": 2329,
+      "sha256": "68af35dcd780425478c6791b011e2ffdb751efac6d920d9c8c57bc4add0b2550"
     },
     {
       "file": "assets/png/digit-4-top.png",
-      "bytes": 4256,
-      "sha256": "6becb9b1176696da28fa4d7e02368f62a7d5406a86d9caadabc5845c3aef32df"
+      "bytes": 4248,
+      "sha256": "89675424ad3f5c8ccee853b7546165fcbc43fa270ae1a912356e8d6c734e1aef"
     },
     {
       "file": "assets/png/digit-4.png",
-      "bytes": 6888,
-      "sha256": "775eda704253c46f37c3f24a49ce1052ea55232bbdf67bb43a322d352c8e937a"
+      "bytes": 6891,
+      "sha256": "4292b6cdeab3b2a3d1ae7ee03ad2edb2e07b2d8cd94515a43596cdf5ad4b91d6"
     },
     {
       "file": "assets/png/digit-5-bottom.png",
-      "bytes": 3346,
-      "sha256": "c0f01c4b314cbf70c6adacc75137b4dbb96ac8be69f50d24ed7c36b367c4ac2b"
+      "bytes": 3347,
+      "sha256": "b402cde7d2e947303714b464da991dfa85c3c18371a3b9b077c8e510d4d72396"
     },
     {
       "file": "assets/png/digit-5-top.png",
-      "bytes": 4621,
-      "sha256": "e7e7cccda844822cc074b38ab8ce705925b95131df7a0dc764367bda4c6335dd"
+      "bytes": 4611,
+      "sha256": "f17dad70b240f7d1334f3423e2bbcf40248cd13cd6b8aef5ce23fdc754c4d634"
     },
     {
       "file": "assets/png/digit-5.png",
-      "bytes": 8166,
-      "sha256": "97f45eb3786fd2067cf70666d9b8cded13900803a144dd5651bf2c3080d18950"
+      "bytes": 8152,
+      "sha256": "908a50690ec089cac810a11da0dd3dbe5638484a065d7113fec1ce36b7c5f037"
     },
     {
       "file": "assets/png/digit-6-bottom.png",
       "bytes": 3496,
-      "sha256": "20943f104bd0c9d29c98ba88604e1abfd250e886e073995e795302148b62c4dd"
+      "sha256": "c454859b775213f831ad6a51b6252b66e0eb5a4eae9753780a7b7b76278139e4"
     },
     {
       "file": "assets/png/digit-6-top.png",
-      "bytes": 4853,
-      "sha256": "2bbcf1abcf76503b45dbd38ddb43101319b555c74661d36f8199bf234dfbcc8f"
+      "bytes": 4843,
+      "sha256": "4e854e26f83c64c47050519c4983771894f27223539b50a8a7a9a76277f09b45"
     },
     {
       "file": "assets/png/digit-6.png",
-      "bytes": 8554,
-      "sha256": "3e824629d7a53e84e0e996edebca448ff97c93f230b46bce456750d92dbd64b5"
+      "bytes": 8545,
+      "sha256": "daf2ec8ab77b5d4ae562c42ef7212dd6eedf487f8a8f4c605c041b9e1ffa54da"
     },
     {
       "file": "assets/png/digit-7-bottom.png",
       "bytes": 2536,
-      "sha256": "4ab6bbe25910bcdf267757434fa25d0109cf6a335b8dbfd4eaf9d34cb0de315c"
+      "sha256": "134912045e28e83a01fa9cc44d4a3dc385666a2d27464dff6a995598ac16dcbd"
     },
     {
       "file": "assets/png/digit-7-top.png",
-      "bytes": 4362,
-      "sha256": "843dde66e98a0a56528c0421d4ba6c350a49dfac2fe8cfce2ff065bc49d64b4f"
+      "bytes": 4353,
+      "sha256": "814ab11de300285cf999ff4d0d995ab00918287e4cfadfb67847cb225d145043"
     },
     {
       "file": "assets/png/digit-7.png",
-      "bytes": 7185,
-      "sha256": "6c9cad4695967696fa6e56c95485d2d416c53f75a9d8a40e17e206bdce1318af"
+      "bytes": 7181,
+      "sha256": "2f4c51ac53d2bf432b9a192bf525f9d304e178245fc9d94482ab5fca775361b6"
     },
     {
       "file": "assets/png/digit-8-bottom.png",
       "bytes": 3700,
-      "sha256": "f3027a22beacf6417adac8482336e9d34e9effb2920d34bf6e4b98c75d5d5ec8"
+      "sha256": "a78d8255578f43724b75796221a50b656ab96432278bc6de0d3d6240a87d7fea"
     },
     {
       "file": "assets/png/digit-8-top.png",
-      "bytes": 5259,
-      "sha256": "f0f9a9e59119104a7e052e9207e9a2599f6820a46a33d1520f66ba277e27ef76"
+      "bytes": 5249,
+      "sha256": "fee4429aec7f8e5d14dc2566b1f52036812d33deb43b8c58f4bbf47bb6bf687d"
     },
     {
       "file": "assets/png/digit-8.png",
       "bytes": 9150,
-      "sha256": "3d06bd17b501db505e826b7573b8dabf2294da0e47d6dd9f061902cec198756a"
+      "sha256": "ac7b390ade5b2a44ed08508fcf818aad93d4b2fd9df50d04d844a3195c44ab2c"
     },
     {
       "file": "assets/png/digit-9-bottom.png",
       "bytes": 3286,
-      "sha256": "4235d70b6210554bb791135fb6905c0a265389098934b506c1da12046d53e2eb"
+      "sha256": "23e22d205c770a34087ab3959b303fe15bc3b59685b41d883590c49012a62fd2"
     },
     {
       "file": "assets/png/digit-9-top.png",
-      "bytes": 5061,
-      "sha256": "d984fedebcd4378df317f40662f4b118c5b0c17bbb11ae3a0c5c3611c0213fb4"
+      "bytes": 5051,
+      "sha256": "5795d747dfcda5702bde6d7695e90bddc8792f5beb97e62b8f206075a210e57c"
     },
     {
       "file": "assets/png/digit-9.png",
-      "bytes": 8594,
-      "sha256": "1a3e0969ce888d5de1de728d6095e57972f83630cddca501ee62045cb101b241"
+      "bytes": 8581,
+      "sha256": "005f7f352426c24a0772ef7f05087413d5dced8d0d103870d20ae7ad5aa69ace"
     },
     {
       "file": "assets/png/digit-panel.png",
-      "bytes": 5858,
-      "sha256": "adf745635a9663189f7ee10ca9cfeb6c669f95116375baca7a44de237ad72d65"
+      "bytes": 5849,
+      "sha256": "8438beeae2f3ccb6eda0614e7fec9efc998279e12b419ffe4abaa91fc0810916"
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 106615,
-      "sha256": "83cddceac3b4f4c2a20625f21693f11f63bb709a9ef3d1daed4f0c89960f8265"
+      "bytes": 106343,
+      "sha256": "ce60ba14fe291f6d0064505e7b01a77da82c1acae3e634886040e91202f4e80f"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 106259,
-      "sha256": "b4c7df9b5c077e7615e7f91371a60e1bb431cc834a7a82de5c727bd9af3df46f"
+      "bytes": 105980,
+      "sha256": "20bd00fab474175f813248994e8e0f9d151f6b04e1396a1f441745ab2ded60f0"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -220,12 +220,12 @@
     {
       "file": "assets.json",
       "bytes": 6547,
-      "sha256": "c1e8b359f3e57f5b7b760cc5588938a47fd2c39e537e5c305756e277151bb17d"
+      "sha256": "6cc5e20245d85f1efaef6a57585dccd74786b52a47c6bb05f8ffbc964ea0d7e5"
     },
     {
       "file": "colors.json",
-      "bytes": 3153,
-      "sha256": "37c8b83cfca5c5ce20060cadcb530f802cdb0271d324bb3b78f6555b9360128a"
+      "bytes": 3615,
+      "sha256": "1a1a33db99343dd5bd89c07809fcccb8580c5b6975813ec13bb1bb7940836bcd"
     },
     {
       "file": "fonts/c/snow_flip_digits_22.c",
@@ -254,33 +254,33 @@
     },
     {
       "file": "fonts/c/snow_flip_ui_11.c",
-      "bytes": 32919,
-      "sha256": "e55d7b631cb8a4e5684c3ecdab8482ade0124ec55b9115f4313f893d4b39af07"
+      "bytes": 37467,
+      "sha256": "ef86975da5bddec8066dbc9c5b449d3c730ccfcc8e9d90c2ee5935cf977786d9"
     },
     {
       "file": "fonts/c/snow_flip_ui_12.c",
-      "bytes": 36915,
-      "sha256": "1c4e701d348fa2f1a412de0ca9eed15e97990e35a7fc878f16d7f9fbccc2b471"
+      "bytes": 41927,
+      "sha256": "c74bf2006f49befd256526296a500169a73a91244217a906427e88ecf5d0e1b2"
     },
     {
       "file": "fonts/c/snow_flip_ui_13.c",
-      "bytes": 39862,
-      "sha256": "a91ab2a712a7a0189977a08d5693b9b471f7f1f7619dca291b83119965a96d88"
+      "bytes": 45426,
+      "sha256": "eb98b6b01b5ea2c08312d662a3fcfb18cbed7263e30a436122c00a546e62323c"
     },
     {
       "file": "fonts/c/snow_flip_ui_20.c",
-      "bytes": 72588,
-      "sha256": "15a3c2cee544209ff5d984176460c318aa0c830e8c9da4aa132c82247a1e8a0f"
+      "bytes": 83361,
+      "sha256": "480fa7ed862f2c0b68484b25f29843820037ad41240d8e26b17aa680df911cde"
     },
     {
       "file": "fonts/characters-ui.txt",
-      "bytes": 166,
-      "sha256": "89aacf26abf408bc207ace7fad0ee633a31cdd7d8d1283fecd7b2184e79c1367"
+      "bytes": 191,
+      "sha256": "fe1fb7dd9c2e28f6076cb84c224d35e0e4b27b1b32c491bbb5f47be526e147fb"
     },
     {
       "file": "fonts/font-plan.json",
       "bytes": 424,
-      "sha256": "8552bd9f988f36ad8bfe1b10fb225747a1adef891dc23f89a0136f10a4043440"
+      "sha256": "3891d208ed4463c74161a2c287c5663d6dca456786d6ce20bdecf4f74ae0b9c3"
     },
     {
       "file": "fonts/source/NotoSansSC-OFL.txt",
@@ -309,8 +309,8 @@
     },
     {
       "file": "layout.json",
-      "bytes": 12248,
-      "sha256": "b5ff76c8f116554597eb63880f6aa040e9fb3555218dc67816bff6971a340aa8"
+      "bytes": 12465,
+      "sha256": "6d28ab0ddc351fcdc6caafcc226cef964c27a485fc65685ec8a22000c563be67"
     },
     {
       "file": "motion.json",
@@ -324,18 +324,18 @@
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 4860,
-      "sha256": "63771726f8c287186a04d14515111beadf4d4aa34bbb0ef7220027e0b9dadec2"
+      "bytes": 4962,
+      "sha256": "6ff0543f7ff7352600c2d26c03a709c8687b200958fe177e7a27e13495509dc3"
     },
     {
       "file": "tools/export-fonts.cjs",
-      "bytes": 1804,
-      "sha256": "f7625e546830ab72128232aaef0088adc91481443dbae0ceeff1235eaa74faa8"
+      "bytes": 1847,
+      "sha256": "1756c37abd1ce2d2c25a09659f9fd96cdfde0c2cbf96b79c824ef3861e9853d1"
     },
     {
       "file": "tools/export.cjs",
-      "bytes": 7474,
-      "sha256": "42ca293bc891f8358979e7ea67dec48f414ace96b7c25b41845cd5cf4a534d1b"
+      "bytes": 7475,
+      "sha256": "4e16677afae9994956c30cf217af83cf7fc9403a557bd915e294df40879bd15c"
     },
     {
       "file": "verification.json",
@@ -344,8 +344,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 10397,
-      "sha256": "71078f46c39b900f0b89632e689ada81e167a6400df929884761955176bf958e"
+      "bytes": 10383,
+      "sha256": "83101ed39e1c40d62be32693403dc178ec87a8f7355410fe88876ad185239ec6"
     }
   ]
 }

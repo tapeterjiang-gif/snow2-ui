@@ -17,6 +17,7 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
       await page.addStyleTag({content:'html,body{scroll-behavior:auto!important}'});
       for (const width of [320,375,390,430,760,768,820,960,1024,1280,1440]) {
         await page.setViewportSize({width,height:844});
+        await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file+' overflow at '+width);
       }
       if (file === 'outdoor-combinations') {
@@ -46,7 +47,7 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
               const frame = screen.contentFrame();
               await frame.locator('#outdoor[data-count="'+(index+2)+'"]:visible').waitFor();
               const cards = frame.locator('[data-outdoor-index]');
-              assert.equal(await cards.count(),index+1);
+              assert.equal(await cards.count(),[6,8].includes(index+2)?index:index+1);
               await cards.first().click();
               await frame.locator('.weather-location').filter({hasText:'相对湿度'}).waitFor();
               await cards.first().click();
@@ -126,7 +127,7 @@ const base = 'http://127.0.0.1:4173/ui-guide/';
       for(const id of ['pm25','pm10',sensor]){
         await demo.locator('#grid [data-indoor-id="'+id+'"]').click();
         assert.equal(await demo.locator('.pm-switch').count(),0);
-        assert.equal(await demo.locator('#hero .name').textContent(),{pm25:'PM2.5',pm10:'PM10',etvoc:'eTVOC',hcho:'甲醛'}[id]);
+        assert.equal(await demo.locator('#hero .name').textContent(),{pm25:'PM2.5',pm10:'PM10',etvoc:'VOC 指数',hcho:'甲醛'}[id]);
       }
     }
     await page.locator('[data-sensors="both"]').click();

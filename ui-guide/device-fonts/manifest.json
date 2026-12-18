@@ -3,25 +3,25 @@
     720,
     720
   ],
-  "fontCount": 39,
-  "uiCharacterCount": 610,
+  "fontCount": 42,
+  "uiCharacterCount": 893,
   "bpp": 4,
   "targetBoardVerified": false,
   "files": [
     {
       "file": "README.md",
-      "bytes": 5433,
-      "sha256": "02b46ac82754ef0ee94c78b4f421419acbbc9f4b2aad73d2620ec82209a66393"
+      "bytes": 5448,
+      "sha256": "bc3f409a4be714598eb59f252ece6eddd08d342522c0473678206590aad53610"
     },
     {
       "file": "build-fonts.cjs",
-      "bytes": 1898,
-      "sha256": "1accbd1ff41499c65e26abc16fabeeae51bcea2740a63d87b3326fa5690486da"
+      "bytes": 1901,
+      "sha256": "3712d0b1ee4f9099c52b91df3a2a044af33530d8aed3ea05919742e82fe65858"
     },
     {
       "file": "build-plan.json",
-      "bytes": 2772,
-      "sha256": "297a090c3be834479da0aa94f2987d0634dc70446e1f2aa2ce712179b1e08e26"
+      "bytes": 3654,
+      "sha256": "f9d8f3a97ee916900cb4a2cdad60f23850fd269dcc216383148f8ec4f1769a3b"
     },
     {
       "file": "c/snow_device_digits_108.c",
@@ -99,6 +99,11 @@
       "sha256": "0d047ffd299d04e17b4308f8d0d4b9544af4de8e4f9ad59fd99f3ce484923489"
     },
     {
+      "file": "c/snow_device_digits_72.c",
+      "bytes": 57719,
+      "sha256": "4c5ba4916ead02a38b8c1369c10d715e9b0cc88b060181d9a456fab84a799d67"
+    },
+    {
       "file": "c/snow_device_digits_85.c",
       "bytes": 77295,
       "sha256": "dbab234f10caf845ba78a522c53ea9143494b81d1f0650d18f8dade7f832a3e3"
@@ -109,9 +114,14 @@
       "sha256": "4ba11e6ea83c89ce3c38b7e08ffc97832b9b0f87527147c95b1c4919792fd29b"
     },
     {
+      "file": "c/snow_device_digits_96.c",
+      "bytes": 96990,
+      "sha256": "98b07d72c1a445e301e4cc66d64be1d9437998a5d267e4230ef0c4362245c289"
+    },
+    {
       "file": "c/snow_device_fonts.h",
-      "bytes": 1510,
-      "sha256": "1a7611d5e8fdbbea96a1ad70f47613b4dd37ae26676c508254cae1cdc8f4954e"
+      "bytes": 1626,
+      "sha256": "b7906b5b41c304e8cc702324ad3a5fcadeeb24eec59f6e3062b664253eb468df"
     },
     {
       "file": "c/snow_device_orbit_35.c",
@@ -120,118 +130,123 @@
     },
     {
       "file": "c/snow_device_ui_10.c",
-      "bytes": 258508,
-      "sha256": "9ab959bbd6b743dc862c0c98b824fa0795e8cded5c0aabda604c223827aaf722"
+      "bytes": 383865,
+      "sha256": "d4c0fb5b25093f860cdea7618e3742d68ba4d309a70fb4e8afc59b7863d121d6"
     },
     {
       "file": "c/snow_device_ui_11.c",
-      "bytes": 289762,
-      "sha256": "4f42069db2ea57d97f6a4af9abbc8002c3bbe77e0a51c359e6ee72f50a64801d"
+      "bytes": 432418,
+      "sha256": "0b47dc874a6337e13f9b844925ed75c53500c12548b6ee92c2eeca8c917a7f85"
     },
     {
       "file": "c/snow_device_ui_12.c",
-      "bytes": 324695,
-      "sha256": "c66a73e777a220f1a2a7ff37c2f28d7486512e506d018fc5f7ad1b0c121fa0c9"
+      "bytes": 484823,
+      "sha256": "7b6d82cf3d6ec9afbe8bb55655761433087336ded3c6438fa029bef057a61657"
     },
     {
       "file": "c/snow_device_ui_13.c",
-      "bytes": 357097,
-      "sha256": "0dc0709bd2c19adee5663babba948171aa7dbc6d81ca64ce7f8e43a5e5d96e77"
+      "bytes": 534282,
+      "sha256": "6927d474edfa57903b9c312056ae9e00a7fdf0690df55ffc5b98830358bd2475"
     },
     {
       "file": "c/snow_device_ui_14.c",
-      "bytes": 399405,
-      "sha256": "5bbf969d09fa9bece884504273e6e4c8574cd37419d732c10219a1cce06351fd"
+      "bytes": 597486,
+      "sha256": "e88c36add49cf048a60b486e1153df136b6e1749a8e1d80290589d6c4372c6bc"
     },
     {
       "file": "c/snow_device_ui_15.c",
-      "bytes": 444349,
-      "sha256": "f91699a571cf5983e35266199da0400d3961e81b071db27065b3e229476e4f6f"
+      "bytes": 667054,
+      "sha256": "d355f1d0ad51b7f7755f39425066add0d2289eea0f72d15b40da50aea12a19fc"
     },
     {
       "file": "c/snow_device_ui_16.c",
-      "bytes": 482195,
-      "sha256": "57400bcdaf956e412a53c3885a92fdac5ff8a5f023df19dab3c245b936c11a1f"
+      "bytes": 724091,
+      "sha256": "a7ab9fba5d7d33e517562d9c5750d1d258c7a80c886905a5bda5ce433aab96f3"
     },
     {
       "file": "c/snow_device_ui_18.c",
-      "bytes": 583426,
-      "sha256": "1be0eacd8fc56d12b86d7579809359f892886f94dd3226e4a2f70928e5cd135b"
+      "bytes": 880336,
+      "sha256": "c7e908e2c6d0cb49a10ec54c26e12ab1dfa859d94bbb67c858ce780b285bae45"
     },
     {
       "file": "c/snow_device_ui_19.c",
-      "bytes": 641243,
-      "sha256": "c3865c0094b282be460d01fcb8d52c8371d5b3489182e17281c6d86258906eae"
+      "bytes": 968121,
+      "sha256": "46b261c69ee9d1b2e7c58d0e197b7a98b3048ae26124a91efa13bff0ecef30cd"
     },
     {
       "file": "c/snow_device_ui_20.c",
-      "bytes": 686670,
-      "sha256": "cbfd44143e4faa13e7e5aefca591451f56b346144c1cce9be618e977f57f751b"
+      "bytes": 1038503,
+      "sha256": "d5a968bfd4a7cbf282c6ebf0dff874f5ce816d8f8ca057c7971317c916fb2fe3"
+    },
+    {
+      "file": "c/snow_device_ui_21.c",
+      "bytes": 1144360,
+      "sha256": "a6071c83d372bb5f1f5e3b15d6ab90dd6deee89b2a5475ea00ee5f7da7edea5d"
     },
     {
       "file": "c/snow_device_ui_22.c",
-      "bytes": 813215,
-      "sha256": "d290ed0a3cb608c7ffc3c03bfa696b4530c709fd3ae4ee132ee7fe96a7526d81"
+      "bytes": 1233245,
+      "sha256": "308d5647115b47130cb1a98a4d6f8cb5277b94c6ea97792884333723f64067ed"
     },
     {
       "file": "c/snow_device_ui_24.c",
-      "bytes": 940310,
-      "sha256": "94cff17263b052fc47fcf4f42bf618623c2ba72f12519498df55f19161b0408c"
+      "bytes": 1424251,
+      "sha256": "3b1abee35a4f9faf1f7f11357bc82fe46ae4401e2a5e6ff75f611af436c978a4"
     },
     {
       "file": "c/snow_device_ui_25.c",
-      "bytes": 996441,
-      "sha256": "7687eab6ab907e6cd575fc6b4390bedfe8ce68c8977ae6023a257171cb2eef08"
+      "bytes": 1509397,
+      "sha256": "05e38c63422a61b9b9aed9c185514b2fcc02a1a286036144a523c8c562dbdd45"
     },
     {
       "file": "c/snow_device_ui_26.c",
-      "bytes": 1064524,
-      "sha256": "80dcfd119a0c8caaae08ed93f7b549c88f47e70f1b218add03354c5e298ba5ae"
+      "bytes": 1611646,
+      "sha256": "103e5932475f8ed7a7f4c8f0715ed567ecf6855b155893a25389428984612b69"
     },
     {
       "file": "c/snow_device_ui_27.c",
-      "bytes": 1135033,
-      "sha256": "4edc6f88b0b3a6c1cd430f13387ece9dcbed358f8823d2086a0bf21ace9f3626"
+      "bytes": 1718949,
+      "sha256": "67a14cfcf1b9f824e420358f541c9fd4d8a667bbab438f6b35a0c9351f06f3fe"
     },
     {
       "file": "c/snow_device_ui_28.c",
-      "bytes": 1212645,
-      "sha256": "c385a375104683840cf18741789f9bdce766ac58590138feedfcb2901d3c6e5d"
+      "bytes": 1837098,
+      "sha256": "f3e55ad752ad5eedc52c7731f93aeee7260a5bb700bf43a62d5721891057b194"
     },
     {
       "file": "c/snow_device_ui_30.c",
-      "bytes": 1369522,
-      "sha256": "126655e08e1d18ab14408c85ff492ba55dea88663d69725ad8930b05a1a85e86"
+      "bytes": 2075008,
+      "sha256": "80a247e168450403cf90462a8159909eed5086471fed6fff61809d04a2f6b890"
     },
     {
       "file": "c/snow_device_ui_32.c",
-      "bytes": 1544466,
-      "sha256": "84eb7cea055c3972449a15bfea46dbae88ee152fec4dfcccc71ddc1cbc59d512"
+      "bytes": 2342141,
+      "sha256": "b2ecaf363c06abb250d6b167017b67febfb12e81e31b506e7dca9b6d5f5a0329"
     },
     {
       "file": "c/snow_device_ui_36.c",
-      "bytes": 1919014,
-      "sha256": "8eda3e0c6c765c0a107c4b4929b85223a58760f23556219eae4bc6346094447d"
+      "bytes": 2916292,
+      "sha256": "e25888caf41df5c16abe9a038f97f5a25e1cab8c87b24625589ad1ce50f2895d"
     },
     {
       "file": "c/snow_device_ui_37.c",
-      "bytes": 2016820,
-      "sha256": "29635c71fa59846908eac16a507a1dc899f053ead5bcaa22471286f458b380a0"
+      "bytes": 3064051,
+      "sha256": "473236be043f069968142053a238c36977d1a402d28639f1396fa929aba024ba"
     },
     {
       "file": "c/snow_device_ui_9.c",
-      "bytes": 231911,
-      "sha256": "a6b53336b604b2c883459dbf48257cd38c70fabef855fe1a0b2918c001c98528"
+      "bytes": 343656,
+      "sha256": "092103f43c31b8aff898853c21bf976fc93cae719b02a024985655d48a952fa5"
     },
     {
       "file": "characters-ui.txt",
-      "bytes": 1671,
-      "sha256": "6e113fb4a2a930fac50c6f31099160dd8cdc0136fbc9a3e036c8059fe556a250"
+      "bytes": 2520,
+      "sha256": "2270b0f030acb8ce42e3a2f46f89d416d5decd4011a78e1c6aa93ed7f0b8d4b2"
     },
     {
       "file": "font-plan.json",
-      "bytes": 1206,
-      "sha256": "1b43520201958a33a42a10a67a14f8fde452d1d9003d45ec100342c4c4cb4a33"
+      "bytes": 1239,
+      "sha256": "88fe3744efae75491869a65526955591064b0e46598159125b59214620407519"
     },
     {
       "file": "source/NotoSansSC-OFL.txt",

@@ -76,7 +76,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 359288,
+    "bytes": 361903,
     "role": "reference-only"
   },
   {
@@ -84,7 +84,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 397830,
+    "bytes": 400573,
     "role": "reference-only"
   },
   {
@@ -108,7 +108,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": true,
-    "bytes": 5782,
+    "bytes": 5767,
     "role": "template-only"
   },
   {
@@ -116,7 +116,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": true,
-    "bytes": 5476,
+    "bytes": 5402,
     "role": "template-only"
   }
 ]

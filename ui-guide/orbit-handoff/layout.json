@@ -59,12 +59,12 @@
       "scope": "indoor",
       "title": "温度",
       "anchor": [
-        468.67464,
-        273.33504
+        458.28792,
+        261.71208
       ],
       "bounds": {
-        "x": 413.59375,
-        "y": 243.09375,
+        "x": 403.203125,
+        "y": 231.46875,
         "width": 110.15625,
         "height": 60.46875
       },
@@ -106,12 +106,12 @@
       "scope": "indoor",
       "title": "相对湿度",
       "anchor": [
-        495.51480000000004,
-        390.93048000000005
+        499.00032,
+        360
       ],
       "bounds": {
-        "x": 440.421875,
-        "y": 360.6875,
+        "x": 443.921875,
+        "y": 329.765625,
         "width": 110.15625,
         "height": 60.46875
       },
@@ -153,12 +153,12 @@
       "scope": "indoor",
       "title": "PM2.5",
       "anchor": [
-        420.31007999999997,
-        485.23463999999996
+        458.28792,
+        458.28792
       ],
       "bounds": {
-        "x": 365.21875,
-        "y": 455,
+        "x": 403.203125,
+        "y": 428.046875,
         "width": 110.15625,
         "height": 60.46875
       },
@@ -200,12 +200,12 @@
       "scope": "indoor",
       "title": "PM10",
       "anchor": [
-        299.68992000000003,
-        485.23463999999996
+        360,
+        499.00032
       ],
       "bounds": {
-        "x": 244.609375,
-        "y": 455,
+        "x": 304.921875,
+        "y": 468.765625,
         "width": 110.15625,
         "height": 60.46875
       },
@@ -245,14 +245,61 @@
     },
     {
       "scope": "indoor",
-      "title": "甲醛",
+      "title": "VOC 指数",
       "anchor": [
-        224.4852,
-        390.93048000000005
+        261.71208,
+        458.28792
       ],
       "bounds": {
-        "x": 169.40625,
-        "y": 360.6875,
+        "x": 206.625,
+        "y": 428.046875,
+        "width": 110.15625,
+        "height": 60.46875
+      },
+      "titleStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 14.4,
+        "weight": "400",
+        "lineHeight": "20.16px",
+        "color": "rgb(141, 165, 176)",
+        "letterSpacing": "0.936px"
+      },
+      "valueStyle": {
+        "family": "Rajdhani, monospace",
+        "size": 34.56,
+        "weight": "500",
+        "lineHeight": "34.56px",
+        "color": "rgb(226, 239, 242)",
+        "letterSpacing": "0.864px"
+      },
+      "unitStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 11.16,
+        "weight": "400",
+        "lineHeight": "11.16px",
+        "color": "rgb(120, 144, 157)",
+        "letterSpacing": "normal"
+      },
+      "gradeStyle": {
+        "family": "Arial, \"PingFang SC\", sans-serif",
+        "size": 10.44,
+        "weight": "400",
+        "lineHeight": "10.44px",
+        "color": "rgb(22, 163, 74)",
+        "letterSpacing": "normal"
+      },
+      "tone": "#16A34A"
+    },
+    {
+      "scope": "indoor",
+      "title": "甲醛",
+      "anchor": [
+        220.99968,
+        360
+      ],
+      "bounds": {
+        "x": 165.921875,
+        "y": 329.765625,
         "width": 110.15625,
         "height": 60.46875
       },
@@ -294,12 +341,12 @@
       "scope": "indoor",
       "title": "噪音",
       "anchor": [
-        251.32536000000002,
-        273.33504
+        261.71208,
+        261.71208
       ],
       "bounds": {
-        "x": 196.234375,
-        "y": 243.09375,
+        "x": 206.625,
+        "y": 231.46875,
         "width": 110.15625,
         "height": 60.46875
       },
@@ -379,10 +426,10 @@
         "size": 10.44,
         "weight": "400",
         "lineHeight": "10.44px",
-        "color": "rgb(8, 145, 178)",
+        "color": "rgb(13, 148, 136)",
         "letterSpacing": "normal"
       },
-      "tone": "#0891B2"
+      "tone": "#0D9488"
     },
     {
       "scope": "outdoor",
@@ -426,10 +473,10 @@
         "size": 10.44,
         "weight": "400",
         "lineHeight": "10.44px",
-        "color": "rgb(22, 163, 74)",
+        "color": "rgb(165, 148, 8)",
         "letterSpacing": "normal"
       },
-      "tone": "#16A34A"
+      "tone": "#A59408"
     },
     {
       "scope": "outdoor",
@@ -473,10 +520,10 @@
         "size": 10.44,
         "weight": "400",
         "lineHeight": "10.44px",
-        "color": "rgb(22, 163, 74)",
+        "color": "rgb(165, 148, 8)",
         "letterSpacing": "normal"
       },
-      "tone": "#16A34A"
+      "tone": "#A59408"
     },
     {
       "scope": "outdoor",
@@ -708,10 +755,10 @@
         "size": 10.44,
         "weight": "400",
         "lineHeight": "10.44px",
-        "color": "rgb(217, 119, 6)",
+        "color": "rgb(234, 88, 12)",
         "letterSpacing": "normal"
       },
-      "tone": "#D97706"
+      "tone": "#EA580C"
     },
     {
       "scope": "outdoor",
@@ -755,10 +802,10 @@
         "size": 10.44,
         "weight": "400",
         "lineHeight": "10.44px",
-        "color": "rgb(202, 138, 4)",
+        "color": "rgb(247, 228, 0)",
         "letterSpacing": "normal"
       },
-      "tone": "#CA8A04"
+      "tone": "#F7E400"
     }
   ],
   "timestamp": {
@@ -943,6 +990,21 @@
     ]
   ],
   "indoorGrades": {
+    "etvoc": {
+      "standard": "青萍 VOC 指数",
+      "names": [
+        "正常",
+        "偏高",
+        "高",
+        "很高"
+      ],
+      "colors": [
+        "#16A34A",
+        "#A59408",
+        "#EA580C",
+        "#DC2626"
+      ]
+    },
     "co2": {
       "standard": "德国 UBA 2008",
       "names": [
@@ -952,7 +1014,7 @@
       ],
       "colors": [
         "#16A34A",
-        "#65A30D",
+        "#A59408",
         "#EA580C"
       ]
     },
@@ -1003,7 +1065,7 @@
       "colors": [
         "#16A34A",
         "#65A30D",
-        "#CA8A04",
+        "#A59408",
         "#EA580C",
         "#DC2626",
         "#7E22CE"
@@ -1022,7 +1084,7 @@
       "colors": [
         "#16A34A",
         "#65A30D",
-        "#CA8A04",
+        "#A59408",
         "#EA580C",
         "#DC2626",
         "#7E22CE"
@@ -1041,14 +1103,14 @@
       "colors": [
         "#16A34A",
         "#65A30D",
-        "#CA8A04",
+        "#A59408",
         "#EA580C",
         "#DC2626",
         "#7E22CE"
       ]
     },
     "noise": {
-      "standard": "WHO《社区噪声指南》",
+      "standard": "WHO 社区噪声指南 · 住宅",
       "names": [
         "安静",
         "偏吵",
@@ -1069,31 +1131,39 @@
       "name": "温度",
       "value": "12",
       "unit": "°C",
-      "rating": "稍凉",
-      "color": "#0891B2"
+      "rating": "凉爽",
+      "color": "#0D9488"
+    },
+    {
+      "id": "aqi",
+      "name": "AQI",
+      "value": "48",
+      "unit": "",
+      "rating": "优",
+      "color": "#16A34A"
     },
     {
       "id": "pm25",
       "name": "PM2.5",
       "value": "24",
       "unit": "μg/m³",
-      "rating": "优",
-      "color": "#16A34A"
+      "rating": "中等",
+      "color": "#A59408"
     },
     {
       "id": "pm10",
       "name": "PM10",
       "value": "48",
       "unit": "μg/m³",
-      "rating": "优",
-      "color": "#16A34A"
+      "rating": "中等",
+      "color": "#A59408"
     },
     {
       "id": "o3",
       "name": "O₃",
       "value": "68",
       "unit": "μg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A"
     },
     {
@@ -1101,7 +1171,7 @@
       "name": "NO₂",
       "value": "24",
       "unit": "μg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A"
     },
     {
@@ -1109,7 +1179,7 @@
       "name": "SO₂",
       "value": "4",
       "unit": "μg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A"
     },
     {
@@ -1117,7 +1187,7 @@
       "name": "CO",
       "value": "0.5",
       "unit": "mg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A"
     },
     {
@@ -1125,16 +1195,16 @@
       "name": "相对湿度",
       "value": "38",
       "unit": "%RH",
-      "rating": "偏干",
-      "color": "#D97706"
+      "rating": "干燥",
+      "color": "#EA580C"
     },
     {
       "id": "uv",
       "name": "紫外线强度",
       "value": "3",
       "unit": "",
-      "rating": "中等",
-      "color": "#CA8A04"
+      "rating": "中",
+      "color": "#F7E400"
     }
   ]
 }

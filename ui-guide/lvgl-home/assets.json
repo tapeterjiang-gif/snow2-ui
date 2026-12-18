@@ -22,19 +22,19 @@
   {
     "id": "icon_back",
     "file": "assets/png/icon_back.png",
-    "width": 28,
-    "height": 28,
+    "width": 32,
+    "height": 32,
     "alpha": true,
     "source": "prototype SVG",
     "cSymbol": "snow_icon_back",
-    "storageBytes": 3136,
+    "storageBytes": 4096,
     "svg": "assets/svg/back.svg"
   },
   {
     "id": "icon_back_2x",
     "file": "assets/png/icon_back_2x.png",
-    "width": 56,
-    "height": 56,
+    "width": 64,
+    "height": 64,
     "alpha": true,
     "source": "prototype SVG",
     "svg": "assets/svg/back.svg"

@@ -4,7 +4,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 const output = path.resolve('ui-guide/lvgl-home');
 const base = 'http://127.0.0.1:4173/device.html?embed=1';
-const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-indicator,.page-indicator button,.clock,.battery,#hero,.hero-top,.hero-value,.hero-value .readout,.hero-value strong,.hero-value .unit,.hero-value .rating,.grade-bar,.name,#grid,.tile,.pm-slash,.pm-switch,.pm-other-name,.tile-top,.tile-value,.tile-value strong,.tile .unit,.tile .rating,.history-preview,.weather-overview,.outdoor-location-label,.outdoor-location-label span,.outdoor-updated,.weather-visual-row,.combined-current,.outdoor-reading,.outdoor-reading strong,.outdoor-unit-stack,.outdoor-unit-stack .unit,.primary-outdoor-rating,.compact-weather-icon,.weather-trend-panel,.weather-current-panel,.weather-location,.weather-trend-plot,.trend-axis,.trend-axis span,.weather-trend-times,.outdoor-grid,.pollutant,.pollutant-caption,.pollutant-name,.pollutant .rating,.pollutant-reading,.pollutant-reading strong,.pollutant-unit,#history-page,.hist-header,.hist-back,.hist-heading,.hist-heading small,.hist-date-range,.hist-tabs,.hist-tabs button,.hist-summary,.hist-average,.hist-average label,.hist-average strong,.hist-average span,.hist-summary-card-values,.hist-summary-card-values label,.hist-summary-card-values strong,.hist-summary-card-values small,.hist-chart,.hist-chart>svg,.hist-x,.hist-x span,.hist-y,.hist-y span,.simple-connection-entry,.simple-connection-circle,.settings-home-content,.simple-settings-list .settings-row';
+const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-indicator,.page-indicator button,.clock,.battery,#hero,.hero-top,.hero-value,.hero-value .readout,.hero-value strong,.hero-value .unit,.hero-value .rating,.grade-bar,.name,#grid,.tile,.pm-slash,.pm-switch,.pm-other-name,.tile-top,.tile-value,.tile-value strong,.tile .unit,.tile .rating,.history-preview,.weather-overview,.outdoor-location-label,.outdoor-location-label span,.outdoor-updated,.weather-visual-row,.combined-current,.outdoor-reading,.outdoor-reading strong,.outdoor-unit-stack,.outdoor-unit-stack .unit,.primary-outdoor-rating,.compact-weather-icon,.weather-trend-panel,.weather-current-panel,.weather-location,.weather-trend-plot,.trend-axis,.trend-axis span,.weather-trend-times,.outdoor-grid,.pollutant,.pollutant-caption,.pollutant-name,.pollutant .rating,.pollutant-reading,.pollutant-reading strong,.pollutant-unit,#history-page,.hist-header,.hist-back,.hist-heading,.hist-date-range,.hist-tabs,.hist-tabs button,.hist-summary,.hist-stat,.hist-stat label,.hist-stat strong,.hist-stat span,.hist-chart,.hist-chart>svg,.hist-x,.hist-x span,.hist-y,.hist-y span,.simple-connection-entry,.simple-connection-circle,.settings-home-content,.simple-settings-list .settings-row';
 (async () => {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
  const page = await browser.newPage({ viewport: { width: 720, height: 720 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
@@ -40,7 +40,7 @@ const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-
  }
  await page.goto(base);
  await settled();
- const dataset = await page.evaluate(() => ({indoor:metrics,outdoor:outdoorMetrics,indoorTrends:indoorHistory,grading:Object.fromEntries(Object.entries(grading).map(([id,g])=>[id,{standard:g.standard,names:g.names,colors:g.colors}])),gradePalette:aqColors}));
+ const dataset = await page.evaluate(() => ({indoor:metrics,outdoor:outdoorMetrics,indoorTrends:indoorHistory,grading:Object.fromEntries(Object.entries(grading).map(([id,g])=>[id,{standard:g.standard,names:g.names,colors:g.colors}])),outdoorClimate:{temperature:outdoorGrades.temperature,humidity:outdoorGrades.humidity},gradePalette:aqColors}));
  fs.writeFileSync(path.join(output,'reference-data.json'),JSON.stringify(dataset,null,2));
  for (const scope of ['indoor','outdoor']) {
   for (const metric of dataset[scope]) {
@@ -77,14 +77,19 @@ const selectors = '#reading-insight,#reading-insight *,.status,.wifi-icon,.page-
     if(!await page.locator(scope==='indoor'?'#hero':'#outdoor').isVisible())throw new Error('History back failed');
    }
    await page.locator(scope==='indoor'?'.hero-value':'.combined-current').click();
+   await page.evaluate(async()=>{
+     const icon=document.querySelector('.insight-icon i');
+     if(icon){const img=new Image();img.src=getComputedStyle(icon).maskImage.slice(5,-2);await img.decode()}
+   });
    await capture(scope+'-'+metric.id+'-insight',(scope==='indoor'?'室内':'室外')+' · '+metric.name+' · 读数解读',{family:scope,type:'insight',metric:metric.id});
    await page.keyboard.press('Escape');
   }
  }
  await page.goto(base+'&capture=simple-settings#settings');
  await capture('settings-overview','设置首页',{family:'settings',type:'navigation'});
- const allText=pages.map(p=>JSON.parse(fs.readFileSync(path.join(output,p.layout),'utf8')).elements.map(e=>e.text||'').join('')).join('')+(await page.evaluate(()=>document.body.innerText))+[...dataset.indoor,...dataset.outdoor].map(m=>m.name+m.unit+m.rating).join('');
- fs.writeFileSync(path.join(output,'fonts','characters-ui.txt'),[...new Set(pages.map(p=>p.title).join('')+allText+'平均最大最小预报数据历史室内室外环境相对湿度温度甲醛噪音紫外线强度北京市朝阳区刚刚分钟前小时前好尚可中等差很差极差冷凉稍凉中性稍暖暖热偏干适宜偏湿安静偏吵嘈杂很吵优低未知暂无数据未连接更新设置青萍评级标准0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%°μ³₂₃µ−—.:/-() ')].sort().join(''));
+ const insightChars=(fs.readFileSync('reading-insight.js','utf8').match(/[\u4e00-\u9fff]+/g)||[]).join('');
+ const allText=insightChars+pages.map(p=>JSON.parse(fs.readFileSync(path.join(output,p.layout),'utf8')).elements.map(e=>e.text||'').join('')).join('')+(await page.evaluate(()=>document.body.innerText))+[...dataset.indoor,...dataset.outdoor].map(m=>m.name+m.unit+m.rating).join('');
+ fs.writeFileSync(path.join(output,'fonts','characters-ui.txt'),[...new Set(pages.map(p=>p.title).join('')+allText+'酷寒严寒寒冷轻寒偏冷凉爽温和温暖偏热炎热酷热极热干燥适中潮湿昨日今日明日：≥略湿正常偏高很高数据积累中最近分钟上一小时睡眠平均最大最小预报数据历史室内室外环境相对湿度温度甲醛噪音紫外线强度北京市朝阳区刚刚分钟前小时前好尚可中等差很差极差冷凉稍凉中性稍暖暖热偏干适宜偏湿安静偏吵嘈杂很吵优低未知暂无数据未连接更新设置青萍评级标准0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%°μ³₂₃µ−—.:/-() ')].sort().join(''));
  fs.writeFileSync(path.join(output,'pages.json'),JSON.stringify(pages,null,2));
  fs.writeFileSync(path.join(output,'verification.json'),JSON.stringify({captureTime:'2026-11-14T10:30:00+08:00',screens:pages.length,viewport:'720x720',browserErrors:errors,historyBackTest:true},null,2));
  if(errors.length)throw new Error(errors.join('\n'));

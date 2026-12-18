@@ -7,7 +7,7 @@ const out=path.resolve('ui-guide/orbit-handoff');
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{window.__frames=[];window.requestAnimationFrame=cb=>(window.__frames.push(cb),window.__frames.length);window.cancelAnimationFrame=()=>{};performance.now=()=>0});
  await page.route('**/screensaver.js*',async route=>{const response=await route.fetch();const body=(await response.text()).replace('window.hideEnvironmentSaver=close;','window.__orbitExport={updateDaylight,daylightStops};window.hideEnvironmentSaver=close;');await route.fulfill({response,body})});
- await page.goto('http://127.0.0.1:4173/index.html?embed=1&export=orbit#screensaver');await page.evaluate(()=>document.fonts.ready);await page.addStyleTag({content:'*{animation:none!important;transition:none!important}#environment-saver{box-shadow:none!important}'});
+ await page.goto('http://127.0.0.1:4173/device.html?embed=1&export=orbit#screensaver');await page.evaluate(()=>document.fonts.ready);await page.addStyleTag({content:'*{animation:none!important;transition:none!important}#environment-saver{box-shadow:none!important}'});
  await page.evaluate(()=>{const callbacks=window.__frames.splice(0);callbacks.forEach(cb=>cb(0))});
  const setTime=hour=>page.evaluate(hour=>{window.__orbitExport.updateDaylight(new Date(2026,10,14,Math.floor(hour),(hour%1)*60));document.querySelector('.orbit-source').textContent='室外环境数据更新于 1 分钟前'},hour);
  await setTime(12);

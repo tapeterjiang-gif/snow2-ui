@@ -19,6 +19,7 @@ reports=[]
 for folder in ['lvgl-home','lvgl-settings','orbit-handoff','flip-handoff']:
  directory=GUIDE/folder;manifest(directory);reports.append(archive('snow2-'+folder+'.zip',[p for p in directory.rglob('*') if p.is_file()],prefix='snow2-'+folder,base=directory))
 home=[* (GUIDE/'lvgl-home/screens').glob('*.png'),*(GUIDE/'lvgl-home/components').glob('*.png'),*(GUIDE/'lvgl-home/assets/png').glob('*.png'),*(GUIDE/'lvgl-home/assets/svg').glob('*.svg'),*(GUIDE/'lvgl-home/docs').glob('*-redlines.svg')]
+home.extend(GUIDE/'lvgl-home/prototype/assets/icons/environment-rating'/name for name in ['aqi.svg', 'co.svg', 'no2.svg', 'o3.svg', 'outdoor-humidity.svg', 'outdoor-temperature.svg', 'pm.svg', 'so2.svg', 'uv-index.svg'])
 settings=[*(GUIDE/'lvgl-settings/components').glob('*.png'),*(GUIDE/'lvgl-settings/screens').glob('*.png'),*(GUIDE/'lvgl-settings/assets/png').glob('*.png'),*(GUIDE/'lvgl-settings/assets/svg').glob('*.svg'),GUIDE/'images/setting.png']
 savers=[*(GUIDE/'orbit-handoff/assets/png').glob('*.png'),*(GUIDE/'orbit-handoff/assets/svg').glob('*.svg'),*(GUIDE/'flip-handoff/assets/png').glob('*.png'),*(GUIDE/'flip-handoff/assets/svg').glob('*.svg'),GUIDE/'images/clock.png']
 calibration=[GUIDE/'images'/name for name in ['co2-prepare.png','co2-confirm.png','co2-running.png','co2-complete.png']]

@@ -16,7 +16,7 @@
       "unit": "°C",
       "rating": "中性",
       "color": "#16A34A",
-      "level": 0
+      "level": 3
     },
     {
       "id": "humidity",
@@ -25,7 +25,7 @@
       "unit": "%RH",
       "rating": "适宜",
       "color": "#16A34A",
-      "level": 0
+      "level": 1
     },
     {
       "id": "pm25",
@@ -34,7 +34,7 @@
       "unit": "μg/m³",
       "rating": "尚可",
       "color": "#65A30D",
-      "level": 0
+      "level": 1
     },
     {
       "id": "pm10",
@@ -43,15 +43,16 @@
       "unit": "μg/m³",
       "rating": "尚可",
       "color": "#65A30D",
-      "level": 0
+      "level": 1
     },
     {
       "id": "etvoc",
-      "name": "eTVOC",
+      "name": "VOC 指数",
       "value": "20",
       "unit": "",
-      "rating": "未分级",
-      "color": "#8798AC"
+      "level": 0,
+      "rating": "正常",
+      "color": "#16A34A"
     },
     {
       "id": "hcho",
@@ -60,7 +61,7 @@
       "unit": "mg/m³",
       "rating": "尚可",
       "color": "#65A30D",
-      "level": 0
+      "level": 1
     },
     {
       "id": "noise",
@@ -69,7 +70,7 @@
       "unit": "dB(A)",
       "rating": "嘈杂",
       "color": "#EA580C",
-      "level": 1
+      "level": 2
     }
   ],
   "outdoor": [
@@ -78,8 +79,6 @@
       "name": "温度",
       "value": "12",
       "unit": "°C",
-      "rating": "稍凉",
-      "color": "#0891B2",
       "identity": "#F97316",
       "domain": [
         8,
@@ -95,7 +94,10 @@
         18,
         16,
         14
-      ]
+      ],
+      "level": 5,
+      "rating": "凉爽",
+      "color": "#0D9488"
     },
     {
       "id": "aqi",
@@ -134,69 +136,74 @@
         49,
         47,
         46
-      ]
+      ],
+      "level": 0
     },
     {
       "id": "pm25",
       "name": "PM2.5",
       "value": "24",
       "unit": "μg/m³",
-      "rating": "优",
-      "color": "#16A34A",
-      "identity": "#667A83"
+      "rating": "中等",
+      "color": "#A59408",
+      "identity": "#667A83",
+      "level": 2
     },
     {
       "id": "pm10",
       "name": "PM10",
       "value": "48",
       "unit": "μg/m³",
-      "rating": "优",
-      "color": "#16A34A",
-      "identity": "#667A83"
+      "rating": "中等",
+      "color": "#A59408",
+      "identity": "#667A83",
+      "level": 2
     },
     {
       "id": "o3",
       "name": "O₃",
       "value": "68",
       "unit": "μg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A",
-      "identity": "#667A83"
+      "identity": "#667A83",
+      "level": 0
     },
     {
       "id": "no2",
       "name": "NO₂",
       "value": "24",
       "unit": "μg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A",
-      "identity": "#667A83"
+      "identity": "#667A83",
+      "level": 0
     },
     {
       "id": "so2",
       "name": "SO₂",
       "value": "4",
       "unit": "μg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A",
-      "identity": "#667A83"
+      "identity": "#667A83",
+      "level": 0
     },
     {
       "id": "co",
       "name": "CO",
       "value": "0.5",
       "unit": "mg/m³",
-      "rating": "优",
+      "rating": "好",
       "color": "#16A34A",
-      "identity": "#667A83"
+      "identity": "#667A83",
+      "level": 0
     },
     {
       "id": "humidity",
       "name": "相对湿度",
       "value": "38",
       "unit": "%RH",
-      "rating": "偏干",
-      "color": "#D97706",
       "identity": "#0891B2",
       "domain": [
         20,
@@ -212,21 +219,25 @@
         29,
         33,
         36
-      ]
+      ],
+      "level": 0,
+      "rating": "干燥",
+      "color": "#EA580C"
     },
     {
       "id": "uv",
       "name": "紫外线强度",
       "value": "3",
       "unit": "",
-      "rating": "中等",
-      "color": "#CA8A04",
-      "identity": "#CA8A04"
+      "rating": "中",
+      "color": "#F7E400",
+      "identity": "#CA8A04",
+      "level": 1
     }
   ],
   "indoorTrends": {
     "etvoc": {
-      "identity": "#8798AC",
+      "identity": "#89941A",
       "domain": [
         0,
         50
@@ -371,12 +382,18 @@
   },
   "grading": {
     "etvoc": {
-      "standard": "VOC 指数 · 暂不分级",
+      "standard": "青萍 VOC 指数",
       "names": [
-        "未分级"
+        "正常",
+        "偏高",
+        "高",
+        "很高"
       ],
       "colors": [
-        "#8798AC"
+        "#16A34A",
+        "#A59408",
+        "#EA580C",
+        "#DC2626"
       ]
     },
     "co2": {
@@ -388,7 +405,7 @@
       ],
       "colors": [
         "#16A34A",
-        "#65A30D",
+        "#A59408",
         "#EA580C"
       ]
     },
@@ -439,7 +456,7 @@
       "colors": [
         "#16A34A",
         "#65A30D",
-        "#CA8A04",
+        "#A59408",
         "#EA580C",
         "#DC2626",
         "#7E22CE"
@@ -458,7 +475,7 @@
       "colors": [
         "#16A34A",
         "#65A30D",
-        "#CA8A04",
+        "#A59408",
         "#EA580C",
         "#DC2626",
         "#7E22CE"
@@ -477,14 +494,14 @@
       "colors": [
         "#16A34A",
         "#65A30D",
-        "#CA8A04",
+        "#A59408",
         "#EA580C",
         "#DC2626",
         "#7E22CE"
       ]
     },
     "noise": {
-      "standard": "WHO《社区噪声指南》",
+      "standard": "WHO 社区噪声指南 · 住宅",
       "names": [
         "安静",
         "偏吵",
@@ -499,10 +516,92 @@
       ]
     }
   },
+  "outdoorClimate": {
+    "temperature": {
+      "standard": "青萍 · 参考 CMA、JMA",
+      "edges": [
+        -30,
+        -20,
+        -10,
+        0,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "names": [
+        "酷寒",
+        "严寒",
+        "寒冷",
+        "轻寒",
+        "偏冷",
+        "凉爽",
+        "温和",
+        "温暖",
+        "偏热",
+        "炎热",
+        "酷热",
+        "极热"
+      ],
+      "colors": [
+        "#4338CA",
+        "#1D4ED8",
+        "#0369A1",
+        "#0284C7",
+        "#0891B2",
+        "#0D9488",
+        "#16A34A",
+        "#CA8A04",
+        "#D97706",
+        "#EA580C",
+        "#DC2626",
+        "#BE123C"
+      ],
+      "graphic": [
+        "#818CF8",
+        "#60A5FA",
+        "#45A5EE",
+        "#38BDF8",
+        "#22D3EE",
+        "#2DD4BF",
+        "#4ADE80",
+        "#FACC15",
+        "#FBB746",
+        "#FB923C",
+        "#F87171",
+        "#FB7185"
+      ]
+    },
+    "humidity": {
+      "standard": "青萍 · 参考 JMA",
+      "edges": [
+        50,
+        80
+      ],
+      "names": [
+        "干燥",
+        "适中",
+        "潮湿"
+      ],
+      "colors": [
+        "#EA580C",
+        "#16A34A",
+        "#1D4ED8"
+      ],
+      "graphic": [
+        "#FB923C",
+        "#4ADE80",
+        "#60A5FA"
+      ]
+    }
+  },
   "gradePalette": [
     "#16A34A",
     "#65A30D",
-    "#CA8A04",
+    "#A59408",
     "#EA580C",
     "#DC2626",
     "#7E22CE"

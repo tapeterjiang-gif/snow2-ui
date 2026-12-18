@@ -6,7 +6,7 @@ expected={p['prefix']+'_'+str(n) for p in plans for n in p['sizes']}
 assert {p.stem for p in font_files}==expected
 header=(folder/'c/snow_device_fonts.h').read_text()
 assert set(re.findall(r'LV_FONT_DECLARE\((\w+)\)',header))==expected
-assert len(set((folder/'characters-ui.txt').read_text()))==610
+assert len(set((folder/'characters-ui.txt').read_text()))==893
 for p in font_files:
  text=p.read_text();assert ('const lv_font_t '+p.stem) in text or ('lv_font_t '+p.stem) in text
  assert 'Retain the corresponding notices' in text
@@ -28,7 +28,7 @@ for plan in build_plans:
 entries=[]
 for p in sorted(folder.rglob('*')):
  if p.is_file() and p.name!='manifest.json':entries.append({'file':p.relative_to(folder).as_posix(),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
-(folder/'manifest.json').write_text(json.dumps({'canvas':[720,720],'fontCount':39,'uiCharacterCount':610,'bpp':4,'targetBoardVerified':False,'files':entries},ensure_ascii=False,indent=2))
+(folder/'manifest.json').write_text(json.dumps({'canvas':[720,720],'fontCount':42,'uiCharacterCount':893,'bpp':4,'targetBoardVerified':False,'files':entries},ensure_ascii=False,indent=2))
 for name,paths in [('snow2-device-fonts.zip',[p for p in folder.rglob('*') if p.is_file()]),('snow2-device-font-sources.zip',[p for p in (folder/'source').glob('*') if p.is_file()]+[folder/'README.md'])]:
  with zipfile.ZipFile(root/name,'w',zipfile.ZIP_DEFLATED) as z:
   for p in sorted(paths):z.write(p,'snow2-device-fonts/'+p.relative_to(folder).as_posix())

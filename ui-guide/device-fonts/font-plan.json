@@ -15,8 +15,10 @@
       60,
       65,
       66,
+      72,
       85,
       88,
+      96,
       108,
       130,
       152,
@@ -58,6 +60,7 @@
       18,
       19,
       20,
+      21,
       22,
       24,
       25,
@@ -70,8 +73,8 @@
       37
     ],
     "license": "OFL-1.1",
-    "supplement": "RobotoCondensed.ttf / μ₂₃Рийксу≤ / Apache-2.0",
-    "symbolCount": 610,
+    "supplement": "RobotoCondensed.ttf / μ₂₃Рийксу≤≥ / Apache-2.0",
+    "symbolCount": 893,
     "bpp": 4,
     "compression": false
   }

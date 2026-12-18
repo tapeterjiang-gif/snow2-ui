@@ -54,13 +54,13 @@
     },
     {
       "file": "assets/png/orbit-reference-night.png",
-      "bytes": 359288,
-      "sha256": "b673a7b691592af67e223356091f8e5598c5268d2b3ca6d4619061c0d8c6a01f"
+      "bytes": 361903,
+      "sha256": "6016a95bd2cd5e2b01e501d49d81c834fa11da9ab5dfeb0e490641b2f0aab1b3"
     },
     {
       "file": "assets/png/orbit-reference-noon.png",
-      "bytes": 397830,
-      "sha256": "99352b26fb08839ed9212fc3c6ccd6da8fe00164bfd541b799fdb3a2ae4642eb"
+      "bytes": 400573,
+      "sha256": "820c9a894ad0197c05f41a62e75094a3b2ad1137a4d4c0115d8e8a308429d394"
     },
     {
       "file": "assets/png/orbit-static-rings.png",
@@ -74,13 +74,13 @@
     },
     {
       "file": "assets/png/outer-ticks-template.png",
-      "bytes": 5782,
-      "sha256": "49c34a2a761d4155640429fd458cfb41fb22caa807fd1cc1dc751ccc40b7dd21"
+      "bytes": 5767,
+      "sha256": "21cf5d403887d8d7f11a986d91d4bd55e07f42cacfbaabe4cca6bda7b39a9715"
     },
     {
       "file": "assets/png/rating-arcs-template.png",
-      "bytes": 5476,
-      "sha256": "fb7e97f5a63da805c16e4a038ec6297a9926970a9914fd06555d6ed5c37cf703"
+      "bytes": 5402,
+      "sha256": "fc0221e4a6b3ca57b5dd3cfe4477e44013dd42c1d1f7111b8f4369820ada7f71"
     },
     {
       "file": "assets/svg/indoor-orbit-template.svg",
@@ -104,23 +104,23 @@
     },
     {
       "file": "assets/svg/outer-ticks-template.svg",
-      "bytes": 8614,
-      "sha256": "6235dd51b64f9a1d83cf49e3865c25bf24f3be952c889b1cc8ee46551917e9e6"
+      "bytes": 8616,
+      "sha256": "4a2a81d4430d39278b3e29f07c34d3480616e0bff0ff831360e5ef78e975e729"
     },
     {
       "file": "assets/svg/rating-arcs-template.svg",
       "bytes": 4160,
-      "sha256": "2c880bdaa3910579468a7bfce11d0c137b645b72f4e94713813a203d6ab71c0c"
+      "sha256": "dac98663c85d955c4396a739d24d584a643d52a2c9d56cd21d4de1552fa7f2d5"
     },
     {
       "file": "assets.json",
       "bytes": 2567,
-      "sha256": "2ef853a8583de9299e71b13c8ba820c763c99da4384fefc7f47b1d51d8c4238c"
+      "sha256": "ec453119e5e1195dff1adc983c1d54f7d2f1bf42fc0df270a71394aad894fcae"
     },
     {
       "file": "colors.json",
-      "bytes": 2822,
-      "sha256": "ed45cb7463255134527553bc6f8fa84c58f3fd59c65dce98839a7f4249e0cb00"
+      "bytes": 3546,
+      "sha256": "45cd8f7159ce3bae6b71f01e76b49fcbaddd08bc958df80047ad54837979186c"
     },
     {
       "file": "fonts/c/snow_orbit_digits_35.c",
@@ -134,38 +134,38 @@
     },
     {
       "file": "fonts/c/snow_orbit_ui_10.c",
-      "bytes": 45468,
-      "sha256": "91301af2ca8fd0d16fcf8ed6eec3db1dcbf88e2ceff18f3e2eab82c4aff5deaa"
+      "bytes": 51186,
+      "sha256": "baee522616afab3e926aecfd49b1c0bf576f988c9db3345a83cfe7397f8f17a1"
     },
     {
       "file": "fonts/c/snow_orbit_ui_11.c",
-      "bytes": 48931,
-      "sha256": "05d5e4196b90e3ef74c1ede0af3e64ce7fcabda0bb5c98d64398493f4018227c"
+      "bytes": 55490,
+      "sha256": "fb743e9d249d2553d1af7780e9fff9ed52a800d55deb4fdef29647e2a0eb0eb5"
     },
     {
       "file": "fonts/c/snow_orbit_ui_13.c",
-      "bytes": 58717,
-      "sha256": "21d6b6d5ec7b230d666ecf093a60315e9705fbcce07872cc2dc11aa25ac3c6f8"
+      "bytes": 66701,
+      "sha256": "b599ec65d085da95081af401e50a9e93ec2a9a66ede700a92a429d79c97f5493"
     },
     {
       "file": "fonts/c/snow_orbit_ui_14.c",
-      "bytes": 65599,
-      "sha256": "f9f7e03f4e52d318100a90d96f955762e47ad4c85251dcd01a5cb9c561ce03ae"
+      "bytes": 74598,
+      "sha256": "d5c6508d97655449dd736232691557cfbfbecea9b2b52bdec827f8520ae8e88e"
     },
     {
       "file": "fonts/c/snow_orbit_ui_9.c",
-      "bytes": 41491,
-      "sha256": "9084bbf446480ee85964064c1ede48b46b74d7bf3b0a4d257f6b6e1ad695c426"
+      "bytes": 46642,
+      "sha256": "ab71e06827ccfdc20abc1eb36169d1d03d9b9c601d003bdc249edd7788f12c9b"
     },
     {
       "file": "fonts/characters-ui.txt",
-      "bytes": 229,
-      "sha256": "2cc5ac3f495dc41b655730107e8b606182dfd0511644de895722b4b4f087bf46"
+      "bytes": 266,
+      "sha256": "86f3e04013b6d21caeb3439d84d3a9ee00f924f9b0539ac031258c19a72b53d6"
     },
     {
       "file": "fonts/font-plan.json",
       "bytes": 390,
-      "sha256": "0a72a4e10d473cd06520c3e8ca3a8f4011e9da7c6b3048b853fc5991a3cc08db"
+      "sha256": "3a716ad9f3448ac76d5d27d26c641eea235b21d77476f7f15e7bf37c14cc1f96"
     },
     {
       "file": "fonts/source/NotoSansSC-OFL.txt",
@@ -199,13 +199,13 @@
     },
     {
       "file": "layout.json",
-      "bytes": 25239,
-      "sha256": "f3a7caeae5a4a1bf0ac1c97a6a41c7078a34d9c19408ca149e09f14e67ab3742"
+      "bytes": 26804,
+      "sha256": "50a2bf0e0b6f86f57146d11adf085de73092ad4d49aec4ad3d1c548adae33728"
     },
     {
       "file": "motion.json",
       "bytes": 954,
-      "sha256": "360d6b64a13213fffc83579589c291eea11d967fa53dff453b16db87c126a0a9"
+      "sha256": "dcf6431154cd60403b7628ac617f644bfe59129295ad0c606966755fc3c73e32"
     },
     {
       "file": "prototype-code/screensaver.css",
@@ -214,28 +214,28 @@
     },
     {
       "file": "prototype-code/screensaver.js",
-      "bytes": 16434,
-      "sha256": "a9354651443c21c520b62fe6038eaf217de42862549471c18e46f82fb1fa264f"
+      "bytes": 17021,
+      "sha256": "ec2a90146b9aee27842ef46ca28950a6ed020a0ae09ec7566501eb7be428277e"
     },
     {
       "file": "tools/export-fonts.cjs",
-      "bytes": 2025,
-      "sha256": "60fbba3b1e724a887a3db6c45e70ebc88cafb1a66ceda15b1d5e549b1440f05d"
+      "bytes": 2130,
+      "sha256": "c5d6c9189fff73aac265cf8f75f192d7b0356f48d10d44144cbe7389e731bd9b"
     },
     {
       "file": "tools/export.cjs",
-      "bytes": 8068,
-      "sha256": "c7f03024ef1f7dbb2851988923b4290596972f9937bc7577057f9b03607b6f4c"
+      "bytes": 8069,
+      "sha256": "9f9a3b1103b4b168e8442cd955c62dd14e8445207a740277dc20c0879c913c18"
     },
     {
       "file": "verification.json",
       "bytes": 154,
-      "sha256": "c304b6a74b585ea4d9a6c3e5a918c4e7078f0cf7a8a12d09618739dd8c0b69e1"
+      "sha256": "48184c94588cd32bc8c1bdd5ab6073465da5592e6cbadf492e68942039657e9a"
     },
     {
       "file": "开发指南.md",
-      "bytes": 9412,
-      "sha256": "3e4b45eae82267cddf42cb61ee2a59ec5893c2b34c2ce699f02cd5cbbe4c82f9"
+      "bytes": 9403,
+      "sha256": "993c2dc36d25d176ca00e9b8b3be868be0adb06a77f658ce1b92b75d204fedd0"
     }
   ]
 }

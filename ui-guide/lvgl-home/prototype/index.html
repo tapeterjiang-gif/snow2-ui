@@ -346,8 +346,6 @@ button.pollutant{transition:background-color .14s ease-out}
 #hero.pm-primary .name{white-space:nowrap}
 #hero .pm-switch span{transform-origin:left center;display:block;flex:none;pointer-events:none}
 #grid .voc-tile .unit,#hero.voc-primary .unit{display:none}
-/* Reserve the rating row so the ungraded title shares the other cards' baseline. */
-#grid .voc-tile .tile-top::after{content:"";height:3.5cqw}
 </style>
 <script>
 window.snowInitialHash = location.hash;
@@ -387,7 +385,7 @@ const metrics=[
 {id:'humidity',name:'相对湿度',value:'56',unit:'%RH',rating:'适宜',color:'#29ce73',level:0},
 {id:'pm25',name:'PM2.5',value:'12',unit:'μg/m³',rating:'好',color:'#29ce73',level:0},
 {id:'pm10',name:'PM10',value:'28',unit:'μg/m³',rating:'好',color:'#29ce73',level:0},
-{id:'etvoc',name:'eTVOC',value:'20',unit:''},
+{id:'etvoc',name:'VOC 指数',value:'20',unit:''},
 {id:'hcho',name:'甲醛',value:'0.036',unit:'mg/m³',rating:'好',color:'#29ce73',level:0},
 {id:'noise',name:'噪音',value:'48',unit:'dB(A)',rating:'较安静',color:'#a8d93c',level:1}
 ];
@@ -414,11 +412,11 @@ const hero=document.getElementById('hero');const grid=document.getElementById('g
 // Default schemes from the supplied environment_rating guide.
 // Temperature uses an independent illustrative PMV, not a temperature-only inference.
 const aqNames=['好','尚可','中等','差','很差','极差'];
-const aqColors=['#16A34A','#65A30D','#CA8A04','#EA580C','#DC2626','#7E22CE'];
+const aqColors=['#16A34A','#65A30D','#A59408','#EA580C','#DC2626','#7E22CE'];
 function band(value,limits){const i=limits.findIndex(limit=>value<=limit);return i<0?limits.length:i}
 const grading={
-etvoc:{standard:'VOC 指数 · 暂不分级',names:['未分级'],colors:['#8798AC'],index:()=>0},
-co2:{standard:'德国 UBA 2008',names:['好','中等','差'],colors:['#16A34A','#65A30D','#EA580C'],index:v=>v<1000?0:v<=2000?1:2},
+etvoc:{standard:'青萍 VOC 指数',names:['正常','偏高','高','很高'],colors:['#16A34A','#A59408','#EA580C','#DC2626'],edges:[150,250,400],index:v=>Number.isInteger(v)&&v>=1&&v<=500?band(v,[150,250,400]):-1},
+co2:{standard:'德国 UBA 2008',names:['好','中等','差'],colors:['#16A34A','#A59408','#EA580C'],index:v=>v<1000?0:v<=2000?1:2},
 temperature:{standard:'PMV 七点冷热感',names:['冷','凉','稍凉','中性','稍暖','暖','热'],colors:['#1D4ED8','#0284C7','#0891B2','#16A34A','#CA8A04','#EA580C','#DC2626'],index:()=>3},
 humidity:{standard:'德国 UBA 湿度指南',names:['偏干','适宜','偏湿'],colors:['#D97706','#16A34A','#1D4ED8'],index:v=>v<40?0:v<=60?1:2},
 pm25:{standard:'欧洲 EEA',names:aqNames,colors:aqColors,index:v=>band(v,[5,15,50,90,140])},
@@ -426,17 +424,19 @@ pm10:{standard:'欧洲 EEA',names:aqNames,colors:aqColors,index:v=>band(v,[15,45
 hcho:{standard:'WHO 2010',names:aqNames,colors:aqColors,index:v=>band(v,[.025,.05,.1,.2,.5])},
 noise:{standard:'WHO《社区噪声指南》',names:['安静','偏吵','嘈杂','很吵'],colors:['#16A34A','#CA8A04','#EA580C','#DC2626'],index:v=>band(v,[35,45,55])}
 };
-metrics.forEach(m=>{const g=grading[m.id];const i=g.index(Number(m.value));m.rating=g.names[i];m.color=g.colors[i]});
+metrics.forEach(m=>applyGrade(m,grading[m.id]));
 const labelColors={
+'未知':['#F1F5F9','#334155'],
+'正常':['#DCFCE7','#14532D'],'偏高':['#FEF9C3','#713F12'],'高':['#FFEDD5','#7C2D12'],'很高':['#FEE2E2','#7F1D1D'],'略湿':['#E0F2FE','#0C4A6E'],
 '好':['#DCFCE7','#14532D'],'尚可':['#ECFCCB','#365314'],'中等':['#FEF9C3','#713F12'],'差':['#FFEDD5','#7C2D12'],'很差':['#FEE2E2','#7F1D1D'],'极差':['#F3E8FF','#581C87'],
 '冷':['#DBEAFE','#1E3A8A'],'凉':['#E0F2FE','#0C4A6E'],'稍凉':['#CFFAFE','#155E75'],'中性':['#DCFCE7','#14532D'],'稍暖':['#FEF9C3','#713F12'],'暖':['#FFEDD5','#7C2D12'],'热':['#FEE2E2','#7F1D1D'],
 '偏干':['#FEF3C7','#78350F'],'适宜':['#DCFCE7','#14532D'],'偏湿':['#DBEAFE','#1E3A8A'],
 '安静':['#DCFCE7','#14532D'],'偏吵':['#FEF9C3','#713F12'],'嘈杂':['#FFEDD5','#7C2D12'],'很吵':['#FEE2E2','#7F1D1D']
 };
-function badge(m){if(m.id==="etvoc")return "";const [bg,fg]=m.id==='co2'&&m.rating==='中等'?['#ECFCCB','#365314']:labelColors[m.rating];return `<span class="rating" style="--label-bg:${bg};--label-fg:${fg}">${m.rating}</span>`}
+function badge(m){const [bg,fg]=labelColors[m.rating];return `<span class="rating" style="--label-bg:${bg};--label-fg:${fg}">${m.rating}</span>`}
 function bar(m){return `<span class="grade-bar" aria-hidden="true"></span>`}
 const indoorHistory={
-etvoc:{identity:'#8798AC',domain:[0,50],trend:[14,21,29,34,26,18,23,20]},
+etvoc:{identity:'#89941A',domain:[0,50],trend:[14,21,29,34,26,18,23,20]},
 co2:{identity:'#15803D',domain:[400,1600],trend:[740,860,1100,1280,1040,940,900,880,856]},
 temperature:{identity:'#F97316',domain:[18,30],trend:[22.1,22.4,23,23.8,24.2,24.8,25.1,24.9,24.6]},
 humidity:{identity:'#0891B2',domain:[30,70],trend:[48,50,54,59,61,60,58,57,56]},
@@ -457,6 +457,30 @@ function previewThreeDigitPM(){
   Object.assign(m,{value:String(value),rating:g.names[level],color:g.colors[level],level});
  });
  render();
+}
+// Samples are completed minute means. Preserve missing slots and exclude partial hours.
+function periodMean(id,minutes,endMinute,period){
+ const g=grading[id];
+ function average(values,min){
+   const valid=values.filter(v=>Number.isFinite(v)&&v>=0);
+   if(valid.length<min)return null;
+   return Number((valid.reduce((a,b)=>a+b,0)/valid.length).toPrecision(13));
+ }
+ if(id==='hcho')return average(minutes.slice(-g.minutes),g.minutes);
+ const end=minutes.length-endMinute%(period==='day'?1440:60);
+ const hours=Array.from({length:period==='day'?24:period==='NowCast'?12:1},(_,i)=>{
+   const until=end-i*60;
+   return until<=0?null:average(minutes.slice(Math.max(0,until-60),until),45);
+ });
+ if(period==='day')return average(hours,g.dayHours);
+ if(period!=='NowCast')return hours[0];
+ if(hours.slice(0,3).filter(Number.isFinite).length<2)return null;
+ const valid=hours.filter(Number.isFinite),max=Math.max(...valid);
+ if(!max)return 0;
+ const weight=Math.max(.5,Math.min(...valid)/max);
+ let total=0,mass=0;
+ hours.forEach((v,i)=>{if(v!==null){total+=v*weight**i;mass+=weight**i}});
+ return Number((total/mass).toPrecision(13));
 }
 function indoorTrend(m){const chart=outdoorTrend({...m,...indoorHistory[m.id],scope:'indoor'});return chart.replace(`北京${m.name}未来8小时演示趋势`,`室内${m.name}过去8小时演示趋势`).replace('<span>10:30</span><span>14:30</span><span>18:30</span>','<span>02:30</span><span>06:30</span><span>10:30</span>')}
 function selectIndoor(id){
@@ -537,6 +561,23 @@ function alignTileCaption(tile,ctx,inkTop,inkBottom){
  name.style.transform=`translateY(${inkTop-titleTop}px)`;
  if(badge)badge.style.transform=`translateY(${inkBottom-bottom}px)`;
 }
+// Shared ink edge in the 720 px device coordinate system.
+const heroBottomY=266;
+function alignHeroUnit(unit,ctx,bottom,entrance=0){
+ if(!unit?.textContent)return;
+ const css=getComputedStyle(unit);
+ ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+ const m=ctx.measureText(unit.textContent);
+ const baseline=(parseFloat(css.lineHeight)+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+ unit.style.translate='none';
+ const edge=unit.getBoundingClientRect().top-entrance+baseline+m.actualBoundingBoxDescent;
+ // Snap to whole device pixels before the screen is scaled for preview.
+ const px=unit.closest('.screen').getBoundingClientRect().width/720;
+ const localTop=unit.getBoundingClientRect().top-entrance-bottom;
+ const top=(bottom-edge+localTop)/px;
+ const snap=unit.closest('.pm-primary')?top:Math.ceil(top);
+ unit.style.translate='0 '+(snap*px-localTop)+'px';
+}
 function alignBars(){alignTrendAxes();
  const swap=hero.querySelector('.pm-switch');
 
@@ -553,6 +594,7 @@ function alignBars(){alignTrendAxes();
  const inkHeight=refHeight*(indoorMain?1.16:1);
  const stretch=inkHeight/(ascent+descent||1);
  if(indoorMain){
+   strong.style.translate="none";
    // Keep the same baseline and height for four digits. Reserve only their visible width.
    const narrow=hero.classList.contains('long-reading');
    const scaleX=swap ? Math.min(1,2.52/primary.value.length) : (narrow ? 0.811 : 1);
@@ -563,8 +605,16 @@ function alignBars(){alignTrendAxes();
  // Readout entrance motion must not shift the stationary bar or chart.
  const entrance=indoorMain ? (strong.parentElement.getBoundingClientRect().top-group.getBoundingClientRect().top) : 0;
  const marker=group.querySelector('.reading-baseline');
- const inkBottom=marker ? marker.getBoundingClientRect().top+descent
+ let inkBottom=marker ? marker.getBoundingClientRect().top+descent
    : strong.getBoundingClientRect().top+(baseline+descent)*stretch-entrance;
+ if(indoorMain && group.getClientRects().length){
+   const screen=hero.closest('.screen').getBoundingClientRect();
+   const px=screen.width/720;
+   const target=screen.top+heroBottomY*px;
+   strong.style.translate='0 '+(target-inkBottom+px)+'px';
+   inkBottom=target;
+   alignHeroUnit(group.querySelector('.unit'),ctx,target,entrance);
+ }
  const inkTop=inkBottom-inkHeight;
  if(group.classList.contains('pollutant-reading') && group.getClientRects().length){
    // Use only the remaining row width for the numeral. Preserve its ink height.
@@ -624,12 +674,45 @@ function trendChart(points,label){const pts=points.map((y,i)=>`${i*50},${y}`).jo
 const aqiGrade={
  edges:[50,100,150,200,300],
  names:['优','良','轻度污染','中度污染','重度污染','严重污染'],
- colors:['#16A34A','#CA8A04','#EA580C','#DC2626','#9333EA','#991B46'],
- index(value){return band(value,this.edges)}
+ colors:['#16A34A','#CA8A04','#EA580C','#DC2626','#7E22CE','#9F1239'],
+ index(value){return Number.isInteger(value)&&value>=0&&value<=500?band(value,this.edges):-1}
 };
+// Qingping v0.58.0. Beijing gas samples are one-hour means in the displayed units.
+function roundEven(v){
+ const n=Math.floor(v);
+ return v-n===.5?n+n%2:Math.round(v);
+}
+function gasGrade(edges,precision=1){
+ return {standard:'中国 HJ 633—2026 · 1 小时',names:aqNames,colors:aqColors,edges,
+   index:v=>band(roundEven(v*precision)/precision,edges)};
+}
+// Qingping environment_rating 2ebc1f9, outdoor_temperature_rate / outdoor_humidity_rate.
+// Bounds are inclusive on the warmer or more humid side. Grade before display rounding.
+function outdoorClimateGrade(spec,valid=()=>true){
+ return {...spec,index(value){
+   if(!Number.isFinite(value)||!valid(value))return -1;
+   const band=spec.edges.findIndex(limit=>value<limit);
+   return band<0?spec.edges.length:band;
+ }};
+}
+const outdoorGrades={
+ temperature:outdoorClimateGrade({"standard": "青萍 · 参考 CMA、JMA", "edges": [-30, -20, -10, 0, 10, 15, 20, 25, 30, 35, 40], "names": ["酷寒", "严寒", "寒冷", "轻寒", "偏冷", "凉爽", "温和", "温暖", "偏热", "炎热", "酷热", "极热"], "colors": ["#4338CA", "#1D4ED8", "#0369A1", "#0284C7", "#0891B2", "#0D9488", "#16A34A", "#CA8A04", "#D97706", "#EA580C", "#DC2626", "#BE123C"], "graphic": ["#818CF8", "#60A5FA", "#45A5EE", "#38BDF8", "#22D3EE", "#2DD4BF", "#4ADE80", "#FACC15", "#FBB746", "#FB923C", "#F87171", "#FB7185"]}),
+ humidity:outdoorClimateGrade({"standard": "青萍 · 参考 JMA", "edges": [50, 80], "names": ["干燥", "适中", "潮湿"], "colors": ["#EA580C", "#16A34A", "#1D4ED8"], "graphic": ["#FB923C", "#4ADE80", "#60A5FA"]},rh=>rh>=0&&rh<=100),
+ aqi:aqiGrade,pm25:grading.pm25,pm10:grading.pm10,
+ o3:gasGrade([160,200,300,400,800]),no2:gasGrade([100,200,700,1200,2340]),
+ co:gasGrade([5,10,35,60,90],10),
+ so2:{...gasGrade([150,500,650]),names:aqNames.slice(0,4),colors:aqColors.slice(0,4)},
+ uv:{standard:'WHO 全球太阳紫外线指数',names:['低','中','高','很高','极高'],
+     colors:['#289500','#F7E400','#F85900','#D8001D','#6B49C8'],edges:[2,5,7,10],index:v=>band(Math.round(v),[2,5,7,10])}
+};
+function applyGrade(m,g){
+ if(!g)return;
+ const level=m.value==null||String(m.value).trim()===''?-1:g.index(Number(m.value));
+ Object.assign(m,{level,rating:g.names[level]??'未知',color:g.colors[level]??'#64748B'});
+}
 const currentAqi=48;
 const outdoorMetrics=[
-{id:'temperature',name:'温度',value:'12',unit:'°C',rating:'稍凉',color:'#0891B2',identity:'#F97316',domain:[8,22],trend:[12,13,15,17,19,20,18,16,14]},
+{id:'temperature',name:'温度',value:'12',unit:'°C',identity:'#F97316',domain:[8,22],trend:[12,13,15,17,19,20,18,16,14]},
 {id:'aqi',name:'AQI',value:String(currentAqi),unit:'',rating:aqiGrade.names[aqiGrade.index(currentAqi)],color:aqiGrade.colors[aqiGrade.index(currentAqi)],identity:'#16A34A',domain:[30,80],trend:[46,43,48,54,63,68,59,52,47,44,41,38,36,40,43,47,53,58,60,55,52,49,47,46]},
 {id:'pm25',name:'PM2.5',value:'24',unit:'μg/m³',rating:'优',color:'#16A34A',identity:'#667A83'},
 {id:'pm10',name:'PM10',value:'48',unit:'μg/m³',rating:'优',color:'#16A34A',identity:'#667A83'},
@@ -637,12 +720,13 @@ const outdoorMetrics=[
 {id:'no2',name:'NO₂',value:'24',unit:'μg/m³',rating:'优',color:'#16A34A',identity:'#667A83'},
 {id:'so2',name:'SO₂',value:'4',unit:'μg/m³',rating:'优',color:'#16A34A',identity:'#667A83'},
 {id:'co',name:'CO',value:'0.5',unit:'mg/m³',rating:'优',color:'#16A34A',identity:'#667A83'},
-{id:'humidity',name:'相对湿度',value:'38',unit:'%RH',rating:'偏干',color:'#D97706',identity:'#0891B2',domain:[20,50],trend:[38,36,33,29,26,25,29,33,36]},
+{id:'humidity',name:'相对湿度',value:'38',unit:'%RH',identity:'#0891B2',domain:[20,50],trend:[38,36,33,29,26,25,29,33,36]},
 {id:'uv',name:'紫外线强度',value:'3',unit:'',rating:'中等',color:'#CA8A04',identity:'#CA8A04'},
 ];
 function hasOutdoorForecast(metric){
  return ['temperature','humidity','aqi'].includes(metric.id) && Array.isArray(metric.trend) && metric.trend.length>=8;
 }
+outdoorMetrics.forEach(m=>applyGrade(m,outdoorGrades[m.id]));
 let outdoorPM=null;
 let outdoorPrimary=outdoorMetrics[0];let outdoorSecondary=outdoorMetrics.slice(1);
 
@@ -666,14 +750,11 @@ const dailyExtras = new URLSearchParams(location.search).get('outdoor-items');
  outdoor.style.setProperty('--card-rows', rows);
 }
 // Trends use per-period grades. Outdoor thermal grades are independent demo states.
-function trendStatusColor(m,value,i){
- if(m.id==='aqi')return aqiGrade.colors[aqiGrade.index(value)];
- if(m.scope==='indoor'){const g=grading[m.id];return g.colors[g.index(value)]}
- if(m.id==='temperature'){return ['#0891B2','#0891B2','#16A34A','#16A34A','#16A34A','#16A34A','#16A34A','#16A34A','#0891B2'][i]}
- if(m.id==='humidity'){const g=grading.humidity;return g.colors[g.index(value)]}
- return m.color;
+function trendStatusColor(m,value){
+ const g=(m.scope==='indoor'?grading:outdoorGrades)[m.id];
+ return g?(g.colors[g.index(value)]??'#64748B'):m.color;
 }
-function outdoorTrend(m){const [low,high]=m.domain;const points=m.trend.slice(0,8);const y=v=>180-(v-low)/(high-low)*180;const mean=points.reduce((a,b)=>a+b,0)/points.length;const format=v=>Number.isInteger(v)?String(v):String(Number(v.toFixed(2)));const marks=`<g class="metric-trend-bars">${points.map((v,i)=>`<rect x="${i*(640-48)/(points.length-1)}" y="${y(v)}" width="48" height="${Math.max(1,180-y(v))}" rx="5" style="fill:${trendStatusColor(m,v,i)}"/>`).join('')}</g>`;return `<div class="weather-trend-plot" style="--identity:${m.identity}"><div class="trend-axis axis-temperature" aria-label="${m.name}刻度"><span style="top:0">${format(high)}</span><span style="top:${y(mean)/180*100}%">${format(Number(mean.toFixed((String(m.value).split('.')[1]||'').length)))}</span><span style="top:100%">${format(low)}</span></div><svg viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="北京${m.name}未来8小时演示趋势，平均${format(mean)}${m.unit}"><g class="chart-rulers"><path class="ruler-axis" d="M0 180H640V0"/><path class="major-ticks" d="M0 180v10M320 180v10M640 180v10M640 0h32M640 ${y(mean)}h32M640 180h32"/></g>${marks}<g class="temperature-average"><path d="M0 ${y(mean)}H640"/></g></svg></div><div class="weather-trend-times"><span>10:30</span><span>14:30</span><span>18:30</span></div>`}
+function outdoorTrend(m){const [low,high]=m.domain;const points=m.trend.slice(0,8);const y=v=>180-(v-low)/(high-low)*180;const mean=points.reduce((a,b)=>a+b,0)/points.length;const format=v=>Number.isInteger(v)?String(v):String(Number(v.toFixed(2)));const marks=`<g class="metric-trend-bars">${points.map((v,i)=>`<rect x="${i*(640-48)/(points.length-1)}" y="${y(v)}" width="48" height="${Math.max(1,180-y(v))}" rx="5" style="fill:${trendStatusColor(m,v)}"/>`).join('')}</g>`;return `<div class="weather-trend-plot" style="--identity:${m.identity}"><div class="trend-axis axis-temperature" aria-label="${m.name}刻度"><span style="top:0">${format(high)}</span><span style="top:${y(mean)/180*100}%">${format(Number(mean.toFixed((String(m.value).split('.')[1]||'').length)))}</span><span style="top:100%">${format(low)}</span></div><svg viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="北京${m.name}未来8小时演示趋势，平均${format(mean)}${m.unit}"><g class="chart-rulers"><path class="ruler-axis" d="M0 180H640V0"/><path class="major-ticks" d="M0 180v10M320 180v10M640 180v10M640 0h32M640 ${y(mean)}h32M640 180h32"/></g>${marks}<g class="temperature-average"><path d="M0 ${y(mean)}H640"/></g></svg></div><div class="weather-trend-times"><span>10:30</span><span>14:30</span><span>18:30</span></div>`}
 function outdoorTitle(item){
  return outdoorPM&&isPM(item)?item.name+'/'+outdoorPM.name.slice(2):item.name;
 }
@@ -681,7 +762,7 @@ function outdoorCard(item,i){
  const paired=outdoorPM&&isPM(item);
  const dense=paired&&item.value.length+outdoorPM.value.length>=5;
  // Compare service grades, never apply indoor concentration thresholds.
- const grade=paired&&aqiGrade.names.indexOf(outdoorPM.rating)>aqiGrade.names.indexOf(item.rating)?outdoorPM:item;
+ const grade=paired&&outdoorPM.level>item.level?outdoorPM:item;
  return `<button type="button" class="pollutant ${paired?'pm-pair':''} ${dense?'pm-dense':''} ${item.id==='humidity'?'outdoor-humidity':''}" style="--tone:${grade.color}" data-outdoor-index="${i}" data-outdoor-metric="${item.id}" aria-label="${paired?item.name+" "+item.value+"，"+outdoorPM.name+" "+outdoorPM.value:item.name+" "+item.value}${item.unit}，${grade.rating}，设为主参数"><div class="pollutant-caption"><span class="pollutant-name">${outdoorTitle(item)}</span><span class="rating">${grade.rating}</span></div><div class="pollutant-reading"><span class="grade-bar" aria-hidden="true"></span><strong>${item.value}</strong>${paired?`<span class="pm-slash" aria-hidden="true"></span><strong>${outdoorPM.value}</strong>`:''}<span class="pollutant-unit">${item.unit}</span><i class="reading-baseline" aria-hidden="true"></i></div></button>`;
 }
 function renderOutdoor(focusIndex){const m=outdoorPrimary;const hasTrend=hasOutdoorForecast(m);const isLong=m.value.replace(/[^0-9]/g,'').length>=4;outdoor.innerHTML=`<section class="weather-overview combined-weather ${hasTrend?'':'metric-primary'} ${isLong?'long-reading':''}"><div class="outdoor-location-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>北京市 朝阳区</span></div><div class="weather-visual-row"><div class="combined-current" style="--tone:${m.color}"><span class="grade-bar outdoor-main-bar" role="img" aria-label="${m.name}：${m.rating}，演示评级"></span><div class="combined-readings" aria-live="polite"><div class="combined-metric"><div class="outdoor-reading"><strong>${m.value}</strong>${outdoorPM&&isPM(m)?`<button type="button" class="outdoor-pm-switch" aria-label="切换为 ${outdoorPM.name} 主读数">${outdoorPM.value}</button>`:''}<span class="outdoor-unit-stack" style="--tone:${m.color}">${hasTrend?`<span class="outdoor-rating-line">${m.id==='aqi'?'':'<img class="weather-icon compact-weather-icon" src="assets/weather/fill/clear-day.svg" alt="晴">'}<span class="rating primary-outdoor-rating">${m.rating}</span></span>`:""}<span class="unit">${m.unit}</span></span></div></div></div></div><div class="${hasTrend?'weather-trend-panel':'weather-current-panel'}"><div class="weather-location" style="--tone:${m.color}"><span>${outdoorTitle(m)}</span>${hasTrend?'':`<span class="rating primary-outdoor-rating">${m.rating}</span>`}</div>${hasTrend?outdoorTrend(m):''}</div></div></section><div class="outdoor-grid">${outdoorSecondary.map(outdoorCard).join('')}</div>`;const swap=outdoor.querySelector('.outdoor-pm-switch');
@@ -707,7 +788,7 @@ function alignWeather(){
  const screenRect=outdoor.closest('.screen').getBoundingClientRect();
  const px=screenRect.width/720;
  // Anchor the digits independently of the location row.
- const bottom=screenRect.top+261*px;
+ const bottom=screenRect.top+heroBottomY*px;
  const height=142*px;
  const titleTop=screenRect.top+94*px; // Match the indoor title independently of digit height.
  bar.style.height=height+'px';
@@ -739,11 +820,14 @@ function alignWeather(){
  const scaleY=height/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent||1);
  number.style.marginRight=(scaleX-1)*number.offsetWidth+'px';
  number.style.transformOrigin='left '+origin+'px';
- number.style.transform='scale('+scaleX+','+scaleY+')';
+ // Rounded digits extend one raster row below the measured descent.
+ const overshoot=m.actualBoundingBoxDescent>0?px:0;
+ number.style.transform='translateY('+(-overshoot)+'px) scale('+scaleX+','+scaleY+')';
  // Use the unanimated wrapper so the entrance motion cannot shift the final baseline.
  readings.style.transform='translateY('+(bottom-readings.getBoundingClientRect().top-origin)+'px)';
  const stack=row.querySelector('.outdoor-unit-stack');
  const badge=row.querySelector('.outdoor-rating-line');
+ alignHeroUnit(stack.querySelector('.unit'),ctx,bottom,stack.parentElement.getBoundingClientRect().top-readings.getBoundingClientRect().top);
  if(badge){
  badge.style.top=(origin-height-(stack.getBoundingClientRect().top-stack.parentElement.getBoundingClientRect().top))+'px';
  badge.style.bottom='auto';
@@ -759,11 +843,11 @@ let swipeStart=null;const screen=document.querySelector('.screen');screen.addEve
 configureIndoorSensors(new URLSearchParams(location.search).get('sensors'));setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
-<script src="settings.js?v=159"></script>
-<script src="screensaver.js?v=135"></script>
-<script src="flip-saver.js?v=134"></script>
+<script src="settings.js?v=0603"></script>
+<script src="screensaver.js?v=0602"></script>
+<script src="flip-saver.js?v=0580"></script>
 <script src="saver-navigation.js?v=133"></script>
-<script src="history.js?v=126"></script>
+<script src="history.js?v=0602"></script>
 <script src="outdoor-updated.js?v=155"></script>
-<script src="reading-insight.js?v=9"></script>
+<script src="reading-insight.js?v=3490b54"></script>
 </html>

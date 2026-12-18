@@ -14,7 +14,7 @@ const output=path.resolve('ui-guide/lvgl-home');
  const symbols=await page.locator('.simple-connection-entry').evaluateAll(es=>es.map(e=>({key:e.dataset.go,svg:e.querySelector('svg')?.outerHTML})));
  const rating=await page.locator('[data-go=rating] .settings-icon svg').evaluate(e=>e.outerHTML);
  const gear=await page.locator('[data-go=home] .settings-icon svg').evaluate(e=>e.outerHTML);
- const vectorIcons=[{key:'wifi',svg:wifi,size:28},{key:'back',svg:back,size:28},{key:'rating',svg:rating,size:44},{key:'gear',svg:gear,size:44},...symbols.filter(x=>x.svg).map(x=>({...x,key:x.key==='wifi'?'wifi_connection':x.key,size:58}))];
+ const vectorIcons=[{key:'wifi',svg:wifi,size:28},{key:'back',svg:back,size:32},{key:'rating',svg:rating,size:44},{key:'gear',svg:gear,size:44},...symbols.filter(x=>x.svg).map(x=>({...x,key:x.key==='wifi'?'wifi_connection':x.key,size:58}))];
  const brand=fs.readFileSync('assets/branding/qingping-logo.svg').toString('base64');
  const brandSvg=`<svg xmlns="http://www.w3.org/2000/svg" width="137" height="137" viewBox="0 0 137 137"><defs><clipPath id="qingping-round"><circle cx="68.5" cy="68.5" r="68.5"/></clipPath></defs><image href="data:image/svg+xml;base64,${brand}" width="137" height="137" clip-path="url(#qingping-round)"/></svg>`;
  vectorIcons.push({key:'apps',svg:brandSvg,size:137});

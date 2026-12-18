@@ -37,21 +37,19 @@ const samples=[[5,8],[8,15],[25,48],[86,125],[123,256]];
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
 
-// Demo ratings supplied per sample, independent of the indoor thresholds.
+// Read the same PM scheme as the device.
 async function exportOutdoor(page){
-  const grades=[[0,0],[0,0],[0,0],[2,1],[2,3]];
+
   const settle=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
   for(const count of [6,8]){
     const items=count===6?'pm25,pm10,o3,no2':'pm25,pm10,o3,no2,so2,co';
     await page.goto('http://127.0.0.1:4173/device.html?embed=1&outdoor-items='+items+'#outdoor');
     await page.evaluate(()=>document.fonts.ready);
     for(const [i,values] of samples.entries()){
-      await page.evaluate(({values,levels})=>{
-        outdoorMetrics.filter(isPM).forEach((m,j)=>Object.assign(m,{
-          value:String(values[j]),rating:aqiGrade.names[levels[j]],color:aqiGrade.colors[levels[j]]
-        }));
+      await page.evaluate(values=>{
+        outdoorMetrics.filter(isPM).forEach((m,j)=>{m.value=String(values[j]);applyGrade(m,outdoorGrades[m.id])});
         renderOutdoor();
-      },{values,levels:grades[i]});
+      },values);
       for(const id of ['pm25','pm10']){
         const file=part=>path.join(dir,'outdoor-'+(part==='card'?count+'-':'')+id+'-'+(i+1)+'-'+part+'.png');
         await page.locator('.pollutant.pm-pair').click();

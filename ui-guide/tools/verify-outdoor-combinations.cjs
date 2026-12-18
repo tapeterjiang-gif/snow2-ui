@@ -30,7 +30,7 @@ const assert=require('node:assert/strict');
      const paired=[4,6].includes(ids.length)&&ids.includes('pm25')&&ids.includes('pm10');
      const check=()=>{
       const row=bbox(document.querySelector('.outdoor-location-label'));
-      if(Math.round(row.top)!==79||Math.round(row.height)!==20||Math.round(bbox(document.querySelector('.outdoor-main-bar')).top)!==119)bad.push('location row or primary reading');
+      if(Math.round(row.top)!==79||Math.round(row.height)!==20||Math.round(bbox(document.querySelector('.outdoor-main-bar')).top)!==124)bad.push('location row or primary reading');
       const cards=[...document.querySelectorAll('[data-outdoor-metric]')];
       const all=[outdoorPrimary.id,...cards.map(c=>c.dataset.outdoorMetric)];
       if(paired){
