@@ -27,11 +27,16 @@ const assert=require('node:assert/strict');
      const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
      const bad=[];
      const bbox=el=>el.getBoundingClientRect();
+     const paired=[4,6].includes(ids.length)&&ids.includes('pm25')&&ids.includes('pm10');
      const check=()=>{
       const row=bbox(document.querySelector('.outdoor-location-label'));
       if(Math.round(row.top)!==79||Math.round(row.height)!==20||Math.round(bbox(document.querySelector('.outdoor-main-bar')).top)!==119)bad.push('location row or primary reading');
       const cards=[...document.querySelectorAll('[data-outdoor-metric]')];
       const all=[outdoorPrimary.id,...cards.map(c=>c.dataset.outdoorMetric)];
+      if(paired){
+       if(!outdoorPM||cards.length!==ids.length||document.querySelectorAll('.pm-pair[data-outdoor-index],.outdoor-pm-switch').length!==1)bad.push('PM grouping');
+       all.push(outdoorPM?.id);
+      }
       if(all.sort().join()!==['temperature','humidity',...ids].sort().join())bad.push('missing or extra metric');
       const ys=new Set(cards.map(c=>bbox(c).y));
       const weather=['temperature','humidity','aqi'];
@@ -56,11 +61,15 @@ const assert=require('node:assert/strict');
       }
      };
      await tick();check();
-     for(let j=0;j<=ids.length;j++){
+     for(let j=0;j<document.querySelectorAll("[data-outdoor-index]").length;j++){
       const card=document.querySelector('[data-outdoor-index="'+j+'"]');
       const target=card.dataset.outdoorMetric;
       card.click();await tick();
       if(outdoorPrimary.id!==target)bad.push('swap');
+      if(paired&&isPM(outdoorPrimary)){
+       document.querySelector('.outdoor-pm-switch').click();await tick();
+       if(outdoorPrimary.id!=='pm10')bad.push('PM order');
+      }
       check();
      }
      return bad;

@@ -414,13 +414,13 @@
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 8857,
-      "sha256": "cfe83affb7b22ec0fef9b4d4a747221a57b766a2df41488336f7b3c91e40f09c"
+      "bytes": 9402,
+      "sha256": "47b24e3c06a96d1da7382a1226ce44da17349fabe052e677adf91ea2399491e6"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 6067,
-      "sha256": "dcfb88a161ee68fbea78c59d31e7b6528f5d19eba8a96057da0797da9e4662a3"
+      "bytes": 6612,
+      "sha256": "9aa08eba57f7aaf46f775f56b4393dd5ecb2d04d6d148ae879038d647f832484"
     },
     {
       "file": "docs/02-交互与数据.html",
@@ -1194,8 +1194,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 88296,
-      "sha256": "7c7e7bccadbb26afa2e81a3b8a494905804aa56d8b1ce5a5f2502d00435facbd"
+      "bytes": 91359,
+      "sha256": "6ea725895292f69c9500183bee8cd80fa3563921b11f5f948d5549d6c94d3f4c"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1229,13 +1229,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 33041,
-      "sha256": "f0a32c6ac80926cdbdee24dbf641cb58dc3fe5fc46cc741121d3aa929a01c127"
+      "bytes": 34170,
+      "sha256": "d271c0cc263062389a5437c54d9b43df8a8f633831beb5f2e6f8754d6d9aed35"
     },
     {
       "file": "prototype/settings.js",
       "bytes": 61956,
-      "sha256": "b368c093a3b6bfe26ac622009076cd40f74cbd1a4d3d20f89c71f22eaa69b5b4"
+      "sha256": "167a808890973d04b5f82176912431f1b07a3e52b7caa0de6a7971257ad39103"
     },
     {
       "file": "prototype/spectrum.css",

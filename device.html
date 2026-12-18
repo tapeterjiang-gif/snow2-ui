@@ -303,7 +303,7 @@ button.pollutant{transition:background-color .14s ease-out}
 }
 #outdoor[data-rows="1"]{--card-number:25cqw;--card-label:4.72cqw;--card-unit:4.72cqw;--card-grade:3.61cqw;--card-bar:1.94cqw;--card-pad:4.44cqw;--card-gap:1.67cqw}
 #outdoor[data-count="3"]{--card-number:18.33cqw;--card-label:3.89cqw;--card-unit:3.89cqw;--card-grade:2.92cqw;--card-bar:1.53cqw;--card-pad:3.33cqw}
-#outdoor[data-count="4"],#outdoor[data-count="5"]{--card-number:13.89cqw;--card-label:3.06cqw;--card-unit:3.61cqw;--card-grade:2.5cqw}
+#outdoor[data-count="4"],#outdoor[data-count="5"],#outdoor[data-count="6"][data-rows="2"]{--card-number:13.89cqw;--card-label:3.06cqw;--card-unit:3.61cqw;--card-grade:2.5cqw}
 #outdoor[data-rows="4"]{--card-number:9.72cqw;--card-label:2.5cqw;--card-unit:3.06cqw;--card-grade:2.08cqw;--card-bar:1.25cqw}
 #outdoor[data-count="10"]{--card-number:9.72cqw;--card-label:2.22cqw;--card-unit:2.22cqw;--card-grade:1.94cqw;--card-bar:1.11cqw;--card-pad:1.39cqw;--card-gap:.69cqw}
 #outdoor .pollutant{padding:0 var(--card-pad);gap:var(--card-gap);background:#161618;border-radius:1.94cqw}
@@ -321,6 +321,12 @@ button.pollutant{transition:background-color .14s ease-out}
 .weather-current-panel .weather-location{position:absolute;right:0;gap:4.44cqw}
 .weather-current-panel .weather-location .rating{font-size:3.89cqw;padding:.84cqw 2.5cqw}
 
+#outdoor .pm-pair{--card-pad:1.8cqw;--card-gap:.7cqw;--card-unit:2.917cqw;--card-label:2.5cqw}
+#outdoor .pm-pair.pm-dense{--card-unit:2.5cqw;--card-grade:2.08cqw;--card-gap:.62cqw;--card-pad:1.67cqw}
+#outdoor .pm-dense .pollutant-caption .rating{padding-inline:.38em}
+#outdoor .pm-pair strong+span+strong{font-size:calc(var(--card-number)*.65);color:#c8c9d0}
+#outdoor .outdoor-pm-switch{background:none;border:0;color:#c8c9d0;padding:0;font:500 11cqw/1 "Roboto Condensed",sans-serif;cursor:pointer;white-space:nowrap}
+#outdoor .outdoor-pm-switch::before{content:"/";font-weight:300;margin-right:1.67cqw;color:#81818a}
 #grid .pm-pair{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 1.8cqw;gap:.55cqw}
 #grid .pm-pair .tile-value{gap:1.1cqw}
 #grid .pm-pair .readout{display:flex;align-items:baseline;gap:.5cqw}
@@ -329,8 +335,8 @@ button.pollutant{transition:background-color .14s ease-out}
 #grid :is(.pm-pair,[data-indoor-id="hcho"].long-reading) strong{flex:none;transform-origin:left center;transform:scaleX(var(--digit-scale))}
 #grid .pm-pair strong:first-child{color:#fff}
 #grid .pm-pair strong:last-of-type{font-size:7.64cqw;color:#c8c9d0}
-#grid .pm-pair .pm-slash{display:block;flex:none;width:1.39cqw;height:4.44cqw;font-size:0;position:relative;top:-.55cqw}
-#grid .pm-pair .pm-slash::before{content:"";position:absolute;inset:0 .5cqw;background:#81818a;border-radius:1cqw;transform:skewX(-15deg)}
+:is(#grid,#outdoor) .pm-pair .pm-slash{display:block;flex:none;width:1.39cqw;height:4.44cqw;font-size:0;position:relative;top:-.55cqw}
+:is(#grid,#outdoor) .pm-pair .pm-slash::before{content:"";position:absolute;inset:0 .5cqw;background:#81818a;border-radius:1cqw;transform:skewX(-15deg)}
 #grid .pm-pair .unit{font-size:2.917cqw}
 #grid .pm-pair .name{font-size:2.5cqw;white-space:nowrap}
 #grid .pm-pair .tile-top{position:absolute;right:1.8cqw;top:50%;transform:translateY(-50%)}
@@ -566,10 +572,14 @@ function alignBars(){alignTrendAxes();
    const gap=parseFloat(getComputedStyle(group).columnGap);
    const available=group.getBoundingClientRect().width-bar.getBoundingClientRect().width-gap
      -(unit.textContent?unit.getBoundingClientRect().width+gap:0);
-   const width=strong.offsetWidth;
-   const scale=Math.min(1,Math.max(0,available)/width);
-   strong.style.transform='scaleX('+scale+')';
-   strong.style.marginRight=(scale-1)*width+'px';
+   const numbers=[...group.querySelectorAll('strong')];
+   const slash=group.querySelector('.pm-slash');
+   const room=available-(slash?slash.offsetWidth+2*gap:0);
+   const scale=Math.min(1,Math.max(0,room)/numbers.reduce((w,n)=>w+n.offsetWidth,0));
+   for(const n of numbers){
+     n.style.transform='scaleX('+scale+')';
+     n.style.marginRight=(scale-1)*n.offsetWidth+'px';
+   }
  }
  if(group.matches('.tile-value,.pollutant-reading') && group.getClientRects().length){
    alignTileCaption(group.parentElement,ctx,inkTop,inkBottom);
@@ -633,6 +643,7 @@ const outdoorMetrics=[
 function hasOutdoorForecast(metric){
  return ['temperature','humidity','aqi'].includes(metric.id) && Array.isArray(metric.trend) && metric.trend.length>=8;
 }
+let outdoorPM=null;
 let outdoorPrimary=outdoorMetrics[0];let outdoorSecondary=outdoorMetrics.slice(1);
 
 // A daily list, never the current reading, determines which cards are present.
@@ -642,9 +653,14 @@ const dailyExtras = new URLSearchParams(location.search).get('outdoor-items');
  const valid = new Set(dailyExtras===null ? byId.keys() : dailyExtras.split(','));
  outdoorSecondary = ['humidity','aqi','pm25','pm10','o3','no2','so2','co','uv']
    .filter(id => id === 'humidity' || valid.has(id)).map(id => byId.get(id));
+ const count=outdoorSecondary.length+1;
+ if([6,8].includes(count)&&valid.has('pm25')&&valid.has('pm10')){
+   outdoorPM=byId.get('pm10');
+   outdoorSecondary=outdoorSecondary.filter(m=>m!==outdoorPM);
+ }
  const cards = outdoorSecondary.length;
  const rows = cards===9 ? 3 : cards<=3 ? cards : Math.ceil(cards/2);
- outdoor.dataset.count = cards+1;
+ outdoor.dataset.count = count;
  outdoor.dataset.rows = rows;
  outdoor.toggleAttribute('data-wide', cards > 3 && cards < 9 && cards % 2 === 1);
  outdoor.style.setProperty('--card-rows', rows);
@@ -658,7 +674,27 @@ function trendStatusColor(m,value,i){
  return m.color;
 }
 function outdoorTrend(m){const [low,high]=m.domain;const points=m.trend.slice(0,8);const y=v=>180-(v-low)/(high-low)*180;const mean=points.reduce((a,b)=>a+b,0)/points.length;const format=v=>Number.isInteger(v)?String(v):String(Number(v.toFixed(2)));const marks=`<g class="metric-trend-bars">${points.map((v,i)=>`<rect x="${i*(640-48)/(points.length-1)}" y="${y(v)}" width="48" height="${Math.max(1,180-y(v))}" rx="5" style="fill:${trendStatusColor(m,v,i)}"/>`).join('')}</g>`;return `<div class="weather-trend-plot" style="--identity:${m.identity}"><div class="trend-axis axis-temperature" aria-label="${m.name}刻度"><span style="top:0">${format(high)}</span><span style="top:${y(mean)/180*100}%">${format(Number(mean.toFixed((String(m.value).split('.')[1]||'').length)))}</span><span style="top:100%">${format(low)}</span></div><svg viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="北京${m.name}未来8小时演示趋势，平均${format(mean)}${m.unit}"><g class="chart-rulers"><path class="ruler-axis" d="M0 180H640V0"/><path class="major-ticks" d="M0 180v10M320 180v10M640 180v10M640 0h32M640 ${y(mean)}h32M640 180h32"/></g>${marks}<g class="temperature-average"><path d="M0 ${y(mean)}H640"/></g></svg></div><div class="weather-trend-times"><span>10:30</span><span>14:30</span><span>18:30</span></div>`}
-function renderOutdoor(focusIndex){const m=outdoorPrimary;const hasTrend=hasOutdoorForecast(m);const isLong=m.value.replace(/[^0-9]/g,'').length>=4;outdoor.innerHTML=`<section class="weather-overview combined-weather ${hasTrend?'':'metric-primary'} ${isLong?'long-reading':''}"><div class="outdoor-location-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>北京市 朝阳区</span></div><div class="weather-visual-row"><div class="combined-current" style="--tone:${m.color}"><span class="grade-bar outdoor-main-bar" role="img" aria-label="${m.name}：${m.rating}，演示评级"></span><div class="combined-readings" aria-live="polite"><div class="combined-metric"><div class="outdoor-reading"><strong>${m.value}</strong><span class="outdoor-unit-stack" style="--tone:${m.color}">${hasTrend?`<span class="outdoor-rating-line">${m.id==='aqi'?'':'<img class="weather-icon compact-weather-icon" src="assets/weather/fill/clear-day.svg" alt="晴">'}<span class="rating primary-outdoor-rating">${m.rating}</span></span>`:""}<span class="unit">${m.unit}</span></span></div></div></div></div><div class="${hasTrend?'weather-trend-panel':'weather-current-panel'}"><div class="weather-location" style="--tone:${m.color}"><span>${m.name}</span>${hasTrend?'':`<span class="rating primary-outdoor-rating">${m.rating}</span>`}</div>${hasTrend?outdoorTrend(m):''}</div></div></section><div class="outdoor-grid">${outdoorSecondary.map((item,i)=>`<button type="button" class="pollutant ${item.id==='humidity'?'outdoor-humidity':''}" style="--tone:${item.color}" data-outdoor-index="${i}" data-outdoor-metric="${item.id}" aria-label="${item.name}，${item.value}${item.unit}，${item.rating}，设为主参数"><div class="pollutant-caption"><span class="pollutant-name">${item.name}</span><span class="rating">${item.rating}</span></div><div class="pollutant-reading"><span class="grade-bar" aria-hidden="true"></span><strong>${item.value}</strong><span class="pollutant-unit">${item.unit}</span><i class="reading-baseline" aria-hidden="true"></i></div></button>`).join('')}</div>`;if(focusIndex!==undefined){outdoor.querySelector('.combined-weather').classList.add('is-switching');const swapped=outdoor.querySelectorAll('[data-outdoor-index]')[focusIndex];swapped.classList.add('is-swapping');swapped.focus({preventScroll:true})}requestAnimationFrame(()=>{alignBars();alignWeather()})}
+function outdoorTitle(item){
+ return outdoorPM&&isPM(item)?item.name+'/'+outdoorPM.name.slice(2):item.name;
+}
+function outdoorCard(item,i){
+ const paired=outdoorPM&&isPM(item);
+ const dense=paired&&item.value.length+outdoorPM.value.length>=5;
+ // Compare service grades, never apply indoor concentration thresholds.
+ const grade=paired&&aqiGrade.names.indexOf(outdoorPM.rating)>aqiGrade.names.indexOf(item.rating)?outdoorPM:item;
+ return `<button type="button" class="pollutant ${paired?'pm-pair':''} ${dense?'pm-dense':''} ${item.id==='humidity'?'outdoor-humidity':''}" style="--tone:${grade.color}" data-outdoor-index="${i}" data-outdoor-metric="${item.id}" aria-label="${paired?item.name+" "+item.value+"，"+outdoorPM.name+" "+outdoorPM.value:item.name+" "+item.value}${item.unit}，${grade.rating}，设为主参数"><div class="pollutant-caption"><span class="pollutant-name">${outdoorTitle(item)}</span><span class="rating">${grade.rating}</span></div><div class="pollutant-reading"><span class="grade-bar" aria-hidden="true"></span><strong>${item.value}</strong>${paired?`<span class="pm-slash" aria-hidden="true"></span><strong>${outdoorPM.value}</strong>`:''}<span class="pollutant-unit">${item.unit}</span><i class="reading-baseline" aria-hidden="true"></i></div></button>`;
+}
+function renderOutdoor(focusIndex){const m=outdoorPrimary;const hasTrend=hasOutdoorForecast(m);const isLong=m.value.replace(/[^0-9]/g,'').length>=4;outdoor.innerHTML=`<section class="weather-overview combined-weather ${hasTrend?'':'metric-primary'} ${isLong?'long-reading':''}"><div class="outdoor-location-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>北京市 朝阳区</span></div><div class="weather-visual-row"><div class="combined-current" style="--tone:${m.color}"><span class="grade-bar outdoor-main-bar" role="img" aria-label="${m.name}：${m.rating}，演示评级"></span><div class="combined-readings" aria-live="polite"><div class="combined-metric"><div class="outdoor-reading"><strong>${m.value}</strong>${outdoorPM&&isPM(m)?`<button type="button" class="outdoor-pm-switch" aria-label="切换为 ${outdoorPM.name} 主读数">${outdoorPM.value}</button>`:''}<span class="outdoor-unit-stack" style="--tone:${m.color}">${hasTrend?`<span class="outdoor-rating-line">${m.id==='aqi'?'':'<img class="weather-icon compact-weather-icon" src="assets/weather/fill/clear-day.svg" alt="晴">'}<span class="rating primary-outdoor-rating">${m.rating}</span></span>`:""}<span class="unit">${m.unit}</span></span></div></div></div></div><div class="${hasTrend?'weather-trend-panel':'weather-current-panel'}"><div class="weather-location" style="--tone:${m.color}"><span>${outdoorTitle(m)}</span>${hasTrend?'':`<span class="rating primary-outdoor-rating">${m.rating}</span>`}</div>${hasTrend?outdoorTrend(m):''}</div></div></section><div class="outdoor-grid">${outdoorSecondary.map(outdoorCard).join('')}</div>`;const swap=outdoor.querySelector('.outdoor-pm-switch');
+ if(swap){
+   swap.onkeydown=e=>e.stopPropagation();
+   swap.onclick=e=>{
+     e.stopPropagation();
+     [outdoorPrimary,outdoorPM]=[outdoorPM,outdoorPrimary];
+     renderOutdoor();
+     outdoor.querySelector('.outdoor-pm-switch').focus({preventScroll:true});
+   };
+ }
+ if(focusIndex!==undefined){outdoor.querySelector('.combined-weather').classList.add('is-switching');const swapped=outdoor.querySelectorAll('[data-outdoor-index]')[focusIndex];swapped.classList.add('is-swapping');swapped.focus({preventScroll:true})}requestAnimationFrame(()=>{alignBars();alignWeather()})}
 outdoor.addEventListener('click',e=>{const card=e.target.closest('[data-outdoor-index]');if(!card)return;const i=Number(card.dataset.outdoorIndex);const previous=outdoorPrimary;outdoorPrimary=outdoorSecondary[i];outdoorSecondary[i]=previous;renderOutdoor(i)});
 function alignWeather(){
  if(outdoor.hidden)return;
@@ -686,7 +722,20 @@ function alignWeather(){
  const baseline=(parseFloat(css.lineHeight)+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
  const origin=baseline+m.actualBoundingBoxDescent;
  // Match the indoor width-to-height ratio and reserve only the visible width.
- const scaleX=142/159/Number(css.getPropertyValue('--outdoor-number-scale'));
+ let scaleX=142/159/Number(css.getPropertyValue('--outdoor-number-scale'));
+ const secondaryPM=row.querySelector('.outdoor-pm-switch');
+ if(secondaryPM){
+   // Reserve the right-hand title and preserve both numerals' baseline.
+   const gap=parseFloat(getComputedStyle(row).gap);
+   const fixed=bar.offsetWidth+parseFloat(getComputedStyle(bar.parentElement).gap)
+     +row.querySelector('.outdoor-unit-stack').offsetWidth+2*parseFloat(getComputedStyle(number.parentElement).gap);
+   const available=row.clientWidth-panel.offsetWidth-gap-fixed-5; // Allow for fractional glyph and flex widths.
+   const ratio=Math.min(1,available/(number.offsetWidth*scaleX+secondaryPM.offsetWidth));
+   scaleX*=ratio;
+   secondaryPM.style.transformOrigin='left center';
+   secondaryPM.style.transform='scaleX('+ratio+')';
+   secondaryPM.style.marginRight=(ratio-1)*secondaryPM.offsetWidth+'px';
+ }
  const scaleY=height/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent||1);
  number.style.marginRight=(scaleX-1)*number.offsetWidth+'px';
  number.style.transformOrigin='left '+origin+'px';
@@ -710,7 +759,7 @@ let swipeStart=null;const screen=document.querySelector('.screen');screen.addEve
 configureIndoorSensors(new URLSearchParams(location.search).get('sensors'));setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
-<script src="settings.js?v=158"></script>
+<script src="settings.js?v=159"></script>
 <script src="screensaver.js?v=135"></script>
 <script src="flip-saver.js?v=134"></script>
 <script src="saver-navigation.js?v=133"></script>

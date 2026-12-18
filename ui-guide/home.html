@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Snow 2 界面设计说明：体验 720 × 720 触摸屏上的室内外环境、读数解读与历史预报，查看参数组合、切图及 LVGL 开发资源。"><title>Snow 2 · 主界面设计</title><meta name="theme-color" content="#f4f5ef"><link rel="icon" type="image/svg+xml" href="../assets/branding/qingping-favicon.svg"><link rel="apple-touch-icon" href="../assets/branding/qingping-icon-192.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="home.css?v=14"><link rel="stylesheet" href="device-fonts.css?v=1"><link rel="stylesheet" href="guide.css?v=1"><script defer src="guide.js?v=3"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Snow 2 界面设计说明：体验 720 × 720 触摸屏上的室内外环境、读数解读与历史预报，查看参数组合、切图及 LVGL 开发资源。"><title>Snow 2 · 主界面设计</title><meta name="theme-color" content="#f4f5ef"><link rel="icon" type="image/svg+xml" href="../assets/branding/qingping-favicon.svg"><link rel="apple-touch-icon" href="../assets/branding/qingping-icon-192.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="home.css?v=15"><link rel="stylesheet" href="device-fonts.css?v=1"><link rel="stylesheet" href="guide.css?v=1"><script defer src="guide.js?v=3"></script></head>
 <body class="snow-home"><a class="skip-link" href="#design-demo">跳至界面设计</a>
 <nav class="site-nav" aria-label="项目导航"><div class="site-nav-inner"><a class="site-brand" href="home.html"><img src="../assets/branding/qingping-favicon.svg" width="26" height="26" alt="青萍">Snow 2<small>DESIGN NOTES</small></a><div class="site-links"><a href="home.html" aria-current="page">主界面</a><a href="settings.html">设置界面</a><a href="savers.html">屏幕保护</a><a href="power.html">关机界面</a></div><details class="page-index"><summary aria-label="本页目录"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg><span>本页目录</span></summary><div><a href="#device-demo">真机演示</a><a href="#design-demo">室内与室外</a><a href="#pm-layouts">PM 位数组合</a><a href="#outdoor-layouts">室外布局 · 2–10 项</a><a href="#reading-interpretation">读数解读</a><a href="#data-pages">历史与预报</a><a href="#lvgl-handoff">开发包</a><a href="#indoor-development">室内页面 · 开发说明</a><a href="#screen-library">室内图库</a><a href="#outdoor-development">室外页面 · 开发说明</a><a href="#outdoor-library">室外图库</a><a href="#resources">共用图标与素材</a><a href="#device-fonts">设备字体</a><a href="#common-development">通用开发说明</a></div></details></div></nav>
 <main class="home-main">
@@ -27,12 +27,19 @@
 </section>
 <section id="pm-layouts" class="home-section" aria-labelledby="pm-layout-title">
   <div class="section-heading">
-    <div><span class="section-number">室内环境 / 布局对照</span><h2 id="pm-layout-title">PM 读数的 5 种位数组合</h2></div>
-    <p>同时配备 eTVOC 和甲醛传感器时，PM 合并显示。主读数区显示主项评级，卡片显示两项中较差的评级。<br>切换主项可对照同一组数据，点击图片可放大或下载。</p>
+    <div><span class="section-number">室内与室外 / 布局对照</span><h2 id="pm-layout-title">PM 读数的 5 种位数组合</h2></div>
+    <p>室内同时配备 eTVOC 和甲醛、室外 6 项或 8 项同时包含两种 PM 时，合并显示。主读数区显示主项评级，卡片显示两项中较差的评级。<br>切换主项可对照同一组数据，点击图片可放大或下载。</p>
+  </div>
+  <div class="pm-controls">
+  <div class="home-tabs" role="group" aria-label="PM 布局">
+    <button type="button" data-pm-layout="indoor" aria-pressed="true">室内</button>
+    <button type="button" data-pm-layout="6" aria-pressed="false">室外 6 项</button>
+    <button type="button" data-pm-layout="8" aria-pressed="false">室外 8 项</button>
   </div>
   <div class="home-tabs" role="group" aria-label="PM 主项">
     <button type="button" data-pm-order="pm25" aria-pressed="true">PM2.5 为主</button>
     <button type="button" data-pm-order="pm10" aria-pressed="false">PM10 为主</button>
+  </div>
   </div>
   <div class="pm-examples"></div>
 </section>
@@ -72,7 +79,7 @@
 <section class="delivery-block environment-doc" id="outdoor-development">
       <span class="section-number">OUTDOOR / 开发说明</span>
       <h2>室外页面</h2>
-      <div class="env-rules"><div><b>参数布局</b><p>室外 2 至 10 项参数，温度和相对湿度始终保留。位置行显示区县和更新时间，卡片数量随数据源调整。</p></div><div><b>读数与切换</b><p>主读数字号约 197 px，四位及以上约 160 px。横向缩至 85.05%，可见字高 142 px。点卡片切换主项，卡片内不绘制趋势。</p></div><div><b>预报数据</b><p>仅温度、相对湿度和 AQI 提供未来 24 小时和 7 天的预报。其他指标不显示趋势入口。温湿度预报的首柱和天气变化处显示天气图标。</p></div></div>
+      <div class="env-rules"><div><b>参数布局</b><p>室外 2 至 10 项参数，温度和相对湿度始终保留。位置行显示区县和更新时间，6 项和 8 项若同时包含 PM2.5 和 PM10，合并为一张卡片，分别排成 2 行 2 列和 3 行 2 列。缺项时保留首行通栏。</p></div><div><b>读数与切换</b><p>主读数字号约 197 px，四位及以上约 160 px。横向缩至 85.05%，可见字高 142 px。点卡片切换主项，卡片内不绘制趋势。</p></div><div><b>预报数据</b><p>仅温度、相对湿度和 AQI 提供未来 24 小时和 7 天的预报。其他指标不显示趋势入口。温湿度预报的首柱和天气变化处显示天气图标。</p></div></div>
       <h3 id="outdoor-components">组件切图</h3>
       <div class="component-reference-grid"><figure><a href="lvgl-home/components/outdoor-primary.png" download><img src="lvgl-home/components/outdoor-primary.png?v=sensors" alt="室外主读数区" loading="lazy"></a><figcaption>室外主读数区 · <a href="lvgl-home/components/outdoor-primary.png" download>PNG ↓</a></figcaption></figure><figure><a href="lvgl-home/components/outdoor-card.png" download><img src="lvgl-home/components/outdoor-card.png?v=outcard" alt="室外卡片" loading="lazy"></a><figcaption>室外卡片 · <a href="lvgl-home/components/outdoor-card.png" download>PNG ↓</a></figcaption></figure><figure><a href="lvgl-home/components/outdoor-trend.png" download><img src="lvgl-home/components/outdoor-trend.png?v=sensors" alt="室外趋势" loading="lazy"></a><figcaption>室外趋势 · <a href="lvgl-home/components/outdoor-trend.png" download>PNG ↓</a></figcaption></figure></div>
       <h3 id="outdoor-redlines">布局标注</h3>
@@ -95,4 +102,4 @@ lv_obj_set_style_text_font(
 <article class="delivery-document" id="dev-doc-4"><span class="compact-doc-number">04 / 验收</span><h3>对照画面，再验证设备。</h3><ul><li>核对数字、单位、评级色和文字基线，检查长读数与缺测。</li><li>检查参数交换、弹层滚动与下拉、图表选择和返回。</li><li>检查连续切换后的帧率、内存和动画释放。</li><li>现有资源已做 Web 导出检查，<b>LVGL 编译与目标板显示待验证</b>。</li></ul><a class="compact-doc-link" href="lvgl-home/docs/05-验收清单.md" download>完整验收清单 ↓</a></article>
 </div></section><section class="delivery-block"><h2>共用状态栏与设置入口</h2><div class="component-reference-grid"><figure><a href="lvgl-home/components/status.png" download><img src="lvgl-home/components/status.png?v=20261215-status" alt="状态栏" loading="lazy"></a><figcaption>状态栏 · <a href="lvgl-home/components/status.png" download>PNG ↓</a></figcaption></figure><figure><a href="lvgl-home/screens/settings-overview.png"><img src="lvgl-home/screens/settings-overview.png" width="720" height="720" loading="lazy" alt="设置首页"></a><figcaption><b>设置首页</b><br><a href="lvgl-home/screens/settings-overview.png" download>PNG 原图</a> · <a href="lvgl-home/layouts/settings-overview.json" download>布局 JSON</a></figcaption></figure></div></section></div></section>
 <footer class="home-footer"><div><b>Snow 2</b><span>界面设计与开发说明</span></div><div><a href="https://tapeterjiang-gif.github.io/environment_rating/index.html" target="_blank" rel="noopener">环境评级参考 ↗</a><a href="https://tapeterjiang-gif.github.io/qingping-brand/" target="_blank" rel="noopener">青萍品牌规范 ↗</a><span>示例数据 · 720 × 720</span></div></footer></main>
-<script src="device-demo.js?v=141"></script><script src="outdoor-combinations-data.js?v=3"></script><script src="home.js?v=40"></script></body></html>
+<script src="device-demo.js?v=141"></script><script src="outdoor-combinations-data.js?v=3"></script><script src="home.js?v=42"></script></body></html>

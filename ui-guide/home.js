@@ -38,7 +38,7 @@
  const title=label?.dataset.selected||label?.firstChild?.textContent||'';
  const id=metrics[scope].find(([,name])=>name===title)?.[0]||'co2';const value=container.querySelector('strong')?.textContent||'';const unit=container.querySelector('.unit')?.textContent||'';const grade=container.querySelector('.rating')?.textContent||'';const tone=getComputedStyle(container.querySelector(scope==='indoor'?'.hero-value':'.combined-current')||container).getPropertyValue('--tone').trim()||'#16a34a';
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.monitorScope===scope)));
- $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'天气图标、温度与未来 8 小时趋势集中呈现，地理位置精确到区县。':scope==='indoor'&&sensors!=='both'&&['pm25','pm10'].includes(id)?title+' 单独显示读数、评级和历史趋势。点击另一张颗粒物卡片可切换主参数。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=20261217-baseline&embed=1&sensors='+sensors+(scope==='outdoor'?'#outdoor':'');
+ $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'天气图标、温度与未来 8 小时趋势集中呈现，地理位置精确到区县。':scope==='indoor'&&sensors!=='both'&&['pm25','pm10'].includes(id)?title+' 单独显示读数、评级和历史趋势。点击另一张颗粒物卡片可切换主参数。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=20261218-pm&embed=1&sensors='+sensors+(scope==='outdoor'?'#outdoor':'');
  const picker=$('#monitor-metrics');const key=scope+'-'+sensors;
  if(picker.dataset.scope!==key){picker.dataset.scope=key;
  const available=metrics[scope].filter(([id])=>!['etvoc','hcho'].includes(id)||sensors==='both'||id===sensors);
@@ -98,13 +98,13 @@
   });
   const captions = [
     '单张大卡片', '2 行单列', '3 行单列', '2 行 2 列',
-    '首行通栏 · 下方 2 行', '3 行 2 列', '首行通栏 · 下方 3 行', '4 行 2 列', '3 行 3 列'
+    '合并 PM · 2 行 2 列', '3 行 2 列', '合并 PM · 3 行 2 列', '4 行 2 列', '3 行 3 列'
   ];
   captions.forEach((caption,index) => {
     const count = index + 2;
     const [[ids]] = combinationsByCount(count);
     const title = count + ' 项参数';
-    const url = '../device.html?ui=20261217-baseline&embed=1&outdoor-items=' + ids.join(',') + '#outdoor';
+    const url = '../device.html?ui=20261218-pm&embed=1&outdoor-items=' + ids.join(',') + '#outdoor';
     const item = document.createElement('article');
     item.innerHTML = `
       <a class="layout-open" target="_blank" rel="noopener">
@@ -127,27 +127,34 @@
   const examples = document.querySelector('.pm-examples');
   const buttons = document.querySelectorAll('[data-pm-order]');
   const combinations = [[1,1],[1,2],[2,2],[2,3],[3,3]];
-  for (const button of buttons) {
-    const id = button.dataset.pmOrder;
-    const group = document.createElement('div');
-    group.dataset.order = id;
-    group.hidden = id !== 'pm25';
-    group.innerHTML = '<div class="pm-comparison pm-head"><span>位数组合</span><span>主读数区</span><span>小卡片</span></div>';
-    combinations.forEach(([fine,coarse],i) => {
-      const order = id === 'pm25' ? [fine,coarse] : [coarse,fine];
-      const label = order.join(' 位 + ') + ' 位';
-      const prefix = 'images/pm-layouts/' + id + '-' + (i+1);
-      const alt = button.textContent + ' · ' + label;
+  const layouts = document.querySelectorAll('[data-pm-layout]');
+  let layout = 'indoor', order = 'pm25';
+  function show(){
+    for(const b of layouts)b.setAttribute('aria-pressed',String(b.dataset.pmLayout===layout));
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.pmOrder===order));
+    for(const g of examples.children)g.hidden=g.dataset.order!==order||g.dataset.layout!==layout;
+  }
+  for(const b of layouts)b.onclick=()=>{layout=b.dataset.pmLayout;show()};
+  for(const b of buttons)b.onclick=()=>{order=b.dataset.pmOrder;show()};
+  for(const tab of layouts)for(const button of buttons){
+    const id=button.dataset.pmOrder, mode=tab.dataset.pmLayout;
+    const outdoor=mode!=='indoor';
+    const group=document.createElement('div');
+    group.dataset.order=id;
+    group.dataset.layout=mode;
+    group.innerHTML='<div class="pm-comparison pm-head"><span>位数组合</span><span>主读数区</span><span>小卡片</span></div>';
+    combinations.forEach(([fine,coarse],i)=>{
+      const label=(id==='pm25'?[fine,coarse]:[coarse,fine]).join(' 位 + ')+' 位';
+      const prefix='images/pm-layouts/'+(outdoor?'outdoor-':'');
+      const sample=id+'-'+(i+1);
+      const alt=tab.textContent+' · '+button.textContent+' · '+label;
       group.insertAdjacentHTML('beforeend', `<div class="pm-comparison pm-example">
         <b>${label}</b>
-        <img src="${prefix}-hero.png" width="720" height="222" loading="lazy" alt="${alt} · 主读数区">
-        <img src="${prefix}-card.png?v=aligned" width="331" height="122" loading="lazy" alt="${alt} · 小卡片">
+        <img src="${prefix}${sample}-hero.png" width="720" height="${outdoor?230:222}" loading="lazy" alt="${alt} · 主读数区">
+        <img src="${prefix}${outdoor?mode+'-':''}${sample}-card.png?v=aligned" width="331" height="${mode==='6'?187:122}" loading="lazy" alt="${alt} · 小卡片">
       </div>`);
     });
     examples.append(group);
-    button.addEventListener('click', () => {
-      for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
-      for (const g of examples.children) g.hidden = g!==group;
-    });
   }
+  show();
 })();

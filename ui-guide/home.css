@@ -122,3 +122,6 @@
  .env-rules{padding:18px;gap:18px}
  .snow-home .environment-doc h2{font-size:25px}
 }
+
+.pm-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.pm-controls .home-tabs{flex-wrap:wrap;margin-bottom:0}
