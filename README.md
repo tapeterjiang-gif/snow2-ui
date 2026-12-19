@@ -17,10 +17,10 @@ Snow 2 室内环境监测设备的 UI 设计、交互 Demo 与 LVGL 开发交付
 
 - [主界面](ui-guide/home.html)：室内与室外环境、读数解读、历史及预报数据。
 - [设置界面](ui-guide/settings.html)：快捷设置、下级页面、校准与编辑流程、通用控件。
-- [屏幕保护](ui-guide/savers.html)：环境星系与翻页时钟的动态预览、切图、字体、颜色及动效说明。
+- [屏幕保护](ui-guide/savers.html)：指针时钟与翻页时钟的动态预览、切图、字体、颜色及动效说明。
 - [关机界面](ui-guide/power.html)：交互预览、按钮布局和图标下载。
 
-设备交互原型位于 [device.html](device.html)。屏幕保护提供环境星系和翻页时钟，默认使用环境星系。
+设备交互原型位于 [device.html](device.html)。屏幕保护提供指针时钟和翻页时钟，默认使用指针时钟。环境星系暂时停用，源码与素材保留。
 
 ## 本地预览
 
@@ -38,7 +38,7 @@ python3 -m http.server 4173
 
 [设备字体使用指南](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/home.html#device-fonts) · [统一 LVGL 设备字库下载](https://tapeterjiang-gif.github.io/snow2-ui/ui-guide/snow2-device-fonts.zip)
 
-统一字库包括读数与翻页时钟的 Roboto Condensed、环境星系的 Rajdhani，以及界面中文 Noto Sans SC。用途、字号、接入方法、字符覆盖与对应许可均在主页面中说明。
+统一字库包括读数的 Roboto Condensed、翻页时钟的 Oswald、环境星系的 Rajdhani，以及界面中文 Noto Sans SC。用途、字号、接入方法、字符覆盖与对应许可均在主页面中说明。
 
 ## 开发资料
 
@@ -47,7 +47,7 @@ python3 -m http.server 4173
 | `ui-guide/lvgl-home/` | 主界面与下级页面的切图、布局、图标、字库及说明 |
 | `ui-guide/lvgl-settings/` | 设置页面与状态、图标、字库及开发说明 |
 | `ui-guide/orbit-handoff/` | 环境星系切图、字体、颜色、布局及动效规格 |
-| `ui-guide/flip-handoff/` | 翻页时钟素材、数字半片、字库与动效规格 |
+| `ui-guide/flip-handoff/` | 指针时钟和翻页时钟素材、数字半片、字库与动效规格 |
 | `ui-guide/tools/` | 资源导出、打包与网页验证工具 |
 | `assets/` | 品牌、字体、天气等共用资源 |
 

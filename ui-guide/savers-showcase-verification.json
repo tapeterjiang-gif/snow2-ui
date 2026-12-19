@@ -1,12 +1,15 @@
 {
   "styles": 2,
   "previewScenes": 3,
+  "subdialFlip": true,
+  "analogLanguages": 6,
   "flipAnimation": true,
   "wakeAndReplay": true,
-  "assetGroups": 6,
-  "assets": 19,
+  "assetGroups": 2,
+  "weatherIcons": 25,
+  "assets": 28,
   "digits": 10,
-  "checkedLocalResources": 112,
+  "checkedLocalResources": 130,
   "mobileViewport": 390,
   "mobilePreview": {
     "x": 20,

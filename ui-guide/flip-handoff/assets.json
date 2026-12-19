@@ -1,5 +1,37 @@
 [
   {
+    "file": "assets/png/analog-dial.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 186270,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/analog-reference-day.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 276642,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/analog-reference-night.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 277261,
+    "role": "reference-only"
+  },
+  {
+    "file": "assets/png/analog-reference-second.png",
+    "width": 720,
+    "height": 720,
+    "hasTransparency": false,
+    "bytes": 276712,
+    "role": "reference-only"
+  },
+  {
     "file": "assets/png/background.png",
     "width": 720,
     "height": 720,
@@ -12,7 +44,7 @@
     "width": 648,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 18288,
+    "bytes": 11365,
     "role": "runtime-asset"
   },
   {
@@ -20,23 +52,15 @@
     "width": 648,
     "height": 332,
     "hasTransparency": false,
-    "bytes": 31856,
+    "bytes": 18740,
     "role": "reference-only"
-  },
-  {
-    "file": "assets/png/colon.png",
-    "width": 22,
-    "height": 332,
-    "hasTransparency": true,
-    "bytes": 846,
-    "role": "runtime-asset"
   },
   {
     "file": "assets/png/digit-0-bottom.png",
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 3376,
+    "bytes": 1206,
     "role": "optional-prebaked"
   },
   {
@@ -44,7 +68,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 4780,
+    "bytes": 1163,
     "role": "optional-prebaked"
   },
   {
@@ -52,7 +76,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 8421,
+    "bytes": 2251,
     "role": "optional-prebaked"
   },
   {
@@ -60,7 +84,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 1889,
+    "bytes": 543,
     "role": "optional-prebaked"
   },
   {
@@ -68,7 +92,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 4213,
+    "bytes": 761,
     "role": "optional-prebaked"
   },
   {
@@ -76,7 +100,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 6422,
+    "bytes": 1194,
     "role": "optional-prebaked"
   },
   {
@@ -84,7 +108,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 2551,
+    "bytes": 1041,
     "role": "optional-prebaked"
   },
   {
@@ -92,7 +116,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 5023,
+    "bytes": 1460,
     "role": "optional-prebaked"
   },
   {
@@ -100,7 +124,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 7867,
+    "bytes": 2403,
     "role": "optional-prebaked"
   },
   {
@@ -108,7 +132,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 3427,
+    "bytes": 1472,
     "role": "optional-prebaked"
   },
   {
@@ -116,7 +140,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 5030,
+    "bytes": 1463,
     "role": "optional-prebaked"
   },
   {
@@ -124,7 +148,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 8653,
+    "bytes": 2832,
     "role": "optional-prebaked"
   },
   {
@@ -132,7 +156,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 2329,
+    "bytes": 766,
     "role": "optional-prebaked"
   },
   {
@@ -140,7 +164,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 4248,
+    "bytes": 1076,
     "role": "optional-prebaked"
   },
   {
@@ -148,7 +172,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 6891,
+    "bytes": 1751,
     "role": "optional-prebaked"
   },
   {
@@ -156,7 +180,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 3347,
+    "bytes": 1406,
     "role": "optional-prebaked"
   },
   {
@@ -164,7 +188,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 4611,
+    "bytes": 1069,
     "role": "optional-prebaked"
   },
   {
@@ -172,7 +196,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 8152,
+    "bytes": 2389,
     "role": "optional-prebaked"
   },
   {
@@ -180,7 +204,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 3496,
+    "bytes": 1496,
     "role": "optional-prebaked"
   },
   {
@@ -188,7 +212,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 4843,
+    "bytes": 1398,
     "role": "optional-prebaked"
   },
   {
@@ -196,7 +220,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 8545,
+    "bytes": 2786,
     "role": "optional-prebaked"
   },
   {
@@ -204,7 +228,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 2536,
+    "bytes": 1025,
     "role": "optional-prebaked"
   },
   {
@@ -212,7 +236,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 4353,
+    "bytes": 971,
     "role": "optional-prebaked"
   },
   {
@@ -220,7 +244,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 7181,
+    "bytes": 1886,
     "role": "optional-prebaked"
   },
   {
@@ -228,7 +252,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 3700,
+    "bytes": 1590,
     "role": "optional-prebaked"
   },
   {
@@ -236,7 +260,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 5249,
+    "bytes": 1533,
     "role": "optional-prebaked"
   },
   {
@@ -244,7 +268,7 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 9150,
+    "bytes": 3007,
     "role": "optional-prebaked"
   },
   {
@@ -252,7 +276,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 3286,
+    "bytes": 1477,
     "role": "optional-prebaked"
   },
   {
@@ -260,7 +284,7 @@
     "width": 149,
     "height": 166,
     "hasTransparency": true,
-    "bytes": 5051,
+    "bytes": 1426,
     "role": "optional-prebaked"
   },
   {
@@ -268,23 +292,23 @@
     "width": 149,
     "height": 332,
     "hasTransparency": true,
-    "bytes": 8581,
+    "bytes": 2787,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-panel.png",
     "width": 149,
     "height": 332,
-    "hasTransparency": true,
-    "bytes": 5849,
-    "role": "runtime-asset"
+    "hasTransparency": false,
+    "bytes": 2954,
+    "role": "optional-prebaked"
   },
   {
     "file": "assets/png/flip-reference-day.png",
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 106343,
+    "bytes": 105227,
     "role": "reference-only"
   },
   {
@@ -292,23 +316,207 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 105980,
+    "bytes": 102505,
     "role": "reference-only"
   },
   {
     "file": "assets/png/weather-clear-day.png",
-    "width": 64,
-    "height": 74,
+    "width": 116,
+    "height": 116,
     "hasTransparency": true,
-    "bytes": 1235,
+    "bytes": 2744,
     "role": "runtime-asset"
   },
   {
     "file": "assets/png/weather-clear-night.png",
-    "width": 64,
-    "height": 74,
+    "width": 116,
+    "height": 116,
     "hasTransparency": true,
-    "bytes": 1018,
+    "bytes": 1938,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-dust.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 1956,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-extreme-rain.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 4898,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-extreme-snow.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 4467,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-few-clouds-day.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3379,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-few-clouds-night.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3258,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-fog.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2417,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-haze.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 1614,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-heavy-rain.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3475,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-heavy-snow.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3019,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-light-rain.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2960,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-light-snow.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2705,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-moderate-rain.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3195,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-moderate-snow.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2852,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-overcast.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3999,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-partly-cloudy-day.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2348,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-partly-cloudy-night.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2432,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-rain.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2566,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-showers-day.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3996,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-showers-night.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3986,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-sleet.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 3108,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-snow.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2696,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-thunderstorms-rain.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 2999,
+    "role": "runtime-asset"
+  },
+  {
+    "file": "assets/png/weather-unknown.png",
+    "width": 116,
+    "height": 116,
+    "hasTransparency": true,
+    "bytes": 1629,
     "role": "runtime-asset"
   }
 ]

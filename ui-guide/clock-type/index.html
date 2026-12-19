@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Snow 2 · 翻页时钟字体对比</title>
+<link rel="stylesheet" href="../../flip-saver.css?v=clock8">
+<style>
+@font-face{font-family:Current;src:url(../../assets/fonts/RobotoCondensed-Medium.ttf)}
+@font-face{font-family:Barlow;src:url(barlowcondensed.ttf)}
+@font-face{font-family:Oswald;src:url(oswald.ttf);font-weight:200 700}
+@font-face{font-family:Saira;src:url(sairacondensed.ttf)}
+@font-face{font-family:Bebas;src:url(bebasneue.ttf)}
+@font-face{font-family:Teko;src:url(teko.ttf);font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#18362e;font:15px Arial,'PingFang SC',sans-serif}
+main{width:min(1140px,94%);margin:26px auto}header,nav,summary,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:23px;margin:0;font-weight:600}small{font-size:13px;color:#63756f}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #ccd5cf;background:transparent;border-radius:9px;padding:8px 14px}button[aria-pressed=true]{background:#073b53;color:white;border-color:#073b53}
+#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;margin:25px 0}
+.card{padding:0;border:0;text-align:left;min-width:0}.line{margin:0 2px 9px}.line b{font-size:16px}.line i{font-style:normal;color:#008678;margin-right:10px}
+.strip{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:720/376;background:#090b0d;border-radius:14px;color:#eeece3}
+.strip .flip-clock{top:3.05556cqw}
+.card:hover .strip,.card:focus-visible .strip{outline:3px solid #1fb6ae}
+dialog{border:none;background:#090b0d;color:white;padding:12px;border-radius:20px;width:min(94vw,calc(92dvh - 60px),744px)}
+dialog::backdrop{background:#010609bd}iframe{display:block;width:100%;aspect-ratio:1;border:0}dialog nav{padding:4px 8px 10px}dialog button{border-color:#444}
+@media(max-width:780px){#items{grid-template-columns:1fr}nav{gap:5px}button{font-size:13px;padding:8px}.line small{font-size:12px}}
+</style>
+<main><header><h1>Snow 2　翻页时钟字体</h1><nav id="times"></nav></header><div id="items"></div><small>点击任一款查看完整屏保。六款数字以相近的可见高度排版，翻板和中缝尺寸一致。</small></main>
+<dialog><nav><b></b><button onclick="advance()">翻一分钟</button><button onclick="this.closest('dialog').close()">关闭</button></nav><iframe title="翻页时钟预览"></iframe></dialog>
+<script>
+const faces=[
+ ['Current','Roboto Condensed','当前版本',400],
+ ['Barlow','Barlow Condensed','圆润厚实',400],
+ ['Oswald','Oswald','修长硬朗',500],
+ ['Saira','Saira Condensed','方圆过渡',400],
+ ['Bebas','Bebas Neue','复古站牌',400],
+ ['Teko','Teko','方形机械',500]
+];
+const times=['09:30','10:08','12:34','18:59','23:57'];
+let value='09:30',styles=[],selected;
+const dialog=document.querySelector('dialog'),frame=document.querySelector('iframe');
+const letter=i=>'ABCDEF'[i];
+function half(n,c){return '<span class="flip-half flip-'+c+'"><span>'+n+'</span></span>'}
+function paint(clock,time,animate){
+ const numbers=time.replace(':','');
+ clock.querySelectorAll('.flip-digit').forEach((el,i)=>{
+ const prev=el.querySelector('span span')?.textContent,n=numbers[i];
+ if(prev===n)return;
+ el.innerHTML=half(n,'top')+half(n,'bottom');
+ if(animate&&prev&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const lower=el.querySelector('.flip-bottom span');lower.textContent=prev;
+ el.insertAdjacentHTML('beforeend',half(prev,'leaf flip-leaf-old')+half(n,'leaf flip-leaf-new'));
+ el.querySelectorAll('.flip-leaf').forEach(leaf=>leaf.onanimationend=()=>{lower.textContent=n;leaf.remove()});
+ }
+ });
+}
+function setTime(t){value=t;document.querySelectorAll('#times button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===t)));document.querySelectorAll('.strip').forEach(el=>paint(el,t,true))}
+function advance(){const d=new Date(2026,11,19,+value.slice(0,2),+value.slice(3)+1);setTime(d.toTimeString().slice(0,5));frame.contentWindow.offset+=60000}
+function full(i){
+ selected=i;dialog.querySelector('b').textContent=letter(i)+' · '+faces[i][1];dialog.showModal();
+ frame.src='../../device.html?embed=1&sample='+i+'#flip';
+}
+dialog.onclose=()=>frame.src='about:blank';
+frame.onload=async()=>{
+ const doc=frame.contentDocument,w=frame.contentWindow;if(!w.showFlipSaver)return;
+ const [key,,,weight]=faces[selected];
+ const Native=w.Date;w.offset=0;
+ const time=new Native(2026,11,19,+value.slice(0,2),+value.slice(3)).getTime();
+ w.Date=class extends Native{constructor(...a){super(...(a.length?a:[time+w.offset]))}};
+ const face=new w.FontFace(key,"url("+new URL(selected?['','barlowcondensed','oswald','sairacondensed','bebasneue','teko'][selected]+'.ttf':'../../assets/fonts/RobotoCondensed-Medium.ttf',location.href)+")",{weight:String(weight)});
+ await face.load();doc.fonts.add(face);
+ const css=doc.createElement('style');css.textContent='.flip-half>span{'+styles[selected]+'}';doc.head.append(css);
+ w.showFlipSaver();doc.getElementById('flip-saver').addEventListener('click',()=>dialog.close());
+};
+(async()=>{
+ const ctx=document.createElement('canvas').getContext('2d');
+ for(const [i,[key,name,note,weight]] of faces.entries()){
+ const spec=weight+' 257px '+key;
+ await document.fonts.load(spec);ctx.font=spec;const m=ctx.measureText('0');
+ const sy=216/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);
+ const sx=Math.min(sy,113/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight));
+ const shift=sy*((m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)-(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent))/2;
+ styles[i]='font-family:'+key+';font-weight:'+weight+';transform:'+(i?'translateY('+shift/7.2+'cqw) scale('+sx+','+sy+')':'scale(.891,1.152)');
+ const button=document.createElement('button');button.className='card';
+ const pair='<span class="flip-pair"><span class="flip-digit"></span><span class="flip-digit"></span><i></i></span>';
+ button.innerHTML='<span class="line"><b><i>'+letter(i)+'</i>'+name+'</b><small>'+note+'</small></span><span class="strip"><span class="flip-clock">'+pair+pair+'</span></span>';
+ button.onclick=()=>full(i);items.append(button);
+ const style=document.createElement('style');style.textContent='.card:nth-child('+(i+1)+') .flip-half>span{'+styles[i]+'}';document.head.append(style);
+ }
+ for(const t of times){const b=document.createElement('button');b.textContent=t;b.onclick=()=>setTime(t);document.querySelector('#times').append(b)}
+ setTime(value);
+})();
+</script></html>

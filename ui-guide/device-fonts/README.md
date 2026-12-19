@@ -6,7 +6,8 @@
 
 | 字体 | 字重 | 用途 | 许可 |
 | --- | --- | --- | --- |
-| Roboto Condensed Medium | 500 | 室内外读数、历史及预报数据、设置数字、翻页时钟 | 当前文件为 Apache 2.0 |
+| Roboto Condensed Medium | 500 | 室内外读数、历史及预报数据、设置数字、时钟环境读数 | 当前文件为 Apache 2.0 |
+| Oswald Medium | 500 | 翻页时钟的时分数字 | OFL 1.1 |
 | Rajdhani Medium | 500 | 环境星系读数 | OFL 1.1 |
 | Noto Sans SC | 400 | 中文标题、评级、单位、设置条目及说明 | OFL 1.1；μ、₂、₃、≤ 及当前俄文语言名中缺少的字符使用 Roboto Condensed Regular 补字 |
 
@@ -18,7 +19,8 @@
 
 | C 名称前缀 | 字号 / px |
 | --- | --- |
-| `snow_device_digits_` | 22、27、32、34、35、39、53、60、65、66、72、85、88、96、108、130、152、188、257 |
+| `snow_device_digits_` | 22、27、32、34、35、39、53、60、65、66、72、85、88、96、108、130、152、188 |
+| `snow_device_flip_` | 257 |
 | `snow_device_orbit_` | 35 |
 | `snow_device_ui_` | 9、10、11、12、13、14、15、16、18、19、20、21、22、24、25、26、27、28、30、32、36、37 |
 
@@ -72,6 +74,7 @@ node build-fonts.cjs
 
 - 当前 Roboto Condensed TTF 内部指向 Apache 2.0，随包提供 `source/RobotoCondensed-LICENSE.txt`，保留原始版权与许可；不能以新版 Roboto 的 OFL 文件替代当前版本许可。
 - Noto Sans SC：`(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.` 随包保留 OFL 1.1。
+- Oswald Medium 由 Oswald 可变字体固定至 500 字重，保留 source/Oswald-OFL.txt。
 - Rajdhani：`Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)`，随包保留 OFL 1.1。
 - C 字库是源字体的字符裁剪及位图转换。中文混合字库同时包含 OFL 字体和 Apache 2.0 补字，随分发保留两套许可及版权信息；衍生字体使用 Snow 2 专用名称，不以保留名称发布。
 - 不包含苹方、Arial、San Francisco 的设备字库。不能将网页调用这些系统字体的方式视为固件内置授权。

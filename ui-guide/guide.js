@@ -115,7 +115,7 @@
   for (const gallery of galleries) {
     const hint = gallery.parentElement.querySelector(':scope > .section-description');
     if (hint && gallery.matches('.grid')) hint.append(' 点击图片可放大，按左右方向键切换。');
-    const images = [...gallery.querySelectorAll('img')];
+    const images = [...gallery.querySelectorAll('img:not([data-preview-control])')];
     for (const img of images) {
       let link = img.closest('a');
       if (!link) {

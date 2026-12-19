@@ -1,0 +1,96 @@
+{
+  "environment": "Chromium · 720 × 720 · UTC · reduced motion · sample readings",
+  "languages": [
+    "zh-CN",
+    "zh-TW",
+    "en",
+    "ja",
+    "de",
+    "ru"
+  ],
+  "fields": [
+    "sensors",
+    "outdoor-items",
+    "year",
+    "month",
+    "day",
+    "hour",
+    "minute"
+  ],
+  "cases": [
+    [
+      "both",
+      "aqi",
+      2028,
+      2,
+      28,
+      23,
+      59
+    ],
+    [
+      "hcho",
+      "",
+      2026,
+      12,
+      31,
+      23,
+      59
+    ],
+    [
+      "etvoc",
+      "aqi,pm25,pm10,uv",
+      2026,
+      6,
+      30,
+      5,
+      59
+    ],
+    [
+      "both",
+      "",
+      2026,
+      10,
+      1,
+      17,
+      59
+    ],
+    [
+      "both",
+      "aqi",
+      2026,
+      10,
+      1,
+      11,
+      59
+    ],
+    [
+      "both",
+      "aqi",
+      2026,
+      10,
+      1,
+      9,
+      9
+    ]
+  ],
+  "passedPerClock": 36,
+  "stress": {
+    "temperature": "-12.5",
+    "humidity": "100",
+    "co2": "10000",
+    "pm25": "125",
+    "pm10": "210",
+    "hcho": "1.000",
+    "etvoc": "350",
+    "noise": "105"
+  },
+  "checks": [
+    "sample text widths at 8 sensors (ru)",
+    "analog 8 or 28 minute rotation",
+    "analog date and AQI fallback",
+    "flip metric order and width",
+    "flip date, weekday, HH:mm and clear weather at minute change",
+    "two/three top cards"
+  ],
+  "hardwareTested": false
+}

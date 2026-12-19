@@ -2,13 +2,14 @@
   'use strict';
   const frame = document.getElementById('saver-demo-frame');
   const caption = document.getElementById('saver-demo-caption');
+  const weather = document.getElementById('clock-weather');
   const minute = document.getElementById('saver-next-minute');
-  const names = { orbit: '环境星系', flip: '翻页时钟' };
-  const descriptions = { orbit: '室内读数在内圈，室外读数在外圈，随轨道缓缓流转。', flip: '室外信息在上、室内读数在下，时间按分钟翻页。' };
-  let selected = 'orbit', scene = 'auto', previewClock, observer, generation = 0, minuteTimer, attachedDocument;
+  const names = { analog: '指针时钟', flip: '翻页时钟' };
+  const descriptions = { analog: '每分钟顺时针翻转一个小表盘，按环境评级标准的顺序轮换室内读数。', flip: '室外信息在上、室内读数在下，时间按分钟翻页。' };
+  let selected = 'analog', scene = 'auto', previewClock, observer, generation = 0, minuteTimer, attachedDocument;
   function active() {
     const doc = frame.contentDocument;
-    return doc && ['environment-saver', 'flip-saver'].some(id => {
+    return doc && ['analog-saver', 'flip-saver'].some(id => {
       const el = doc.getElementById(id);
       return el && !el.hidden;
     });
@@ -31,16 +32,17 @@
   }
   function replay() {
     const win = frame.contentWindow;
-    if (!previewClock || !win.showEnvironmentSaver || !win.showFlipSaver) return;
+    if (!previewClock || !win.showAnalogSaver || !win.showFlipSaver) return;
+    win.snowClockWeather = JSON.parse(weather.selectedOptions[0].dataset.weather);
     setClock();
-    win.hideEnvironmentSaver();
+    win.hideAnalogSaver();
     win.hideFlipSaver();
-    win[selected === 'orbit' ? 'showEnvironmentSaver' : 'showFlipSaver']();
+    win[({analog:'showAnalogSaver',flip:'showFlipSaver'})[selected]]();
     updateCaption();
   }
   function attachPreview() {
     const win = frame.contentWindow;
-    if (!win.showEnvironmentSaver || !win.showFlipSaver || attachedDocument === win.document) return;
+    if (!win.showAnalogSaver || !win.showFlipSaver || attachedDocument === win.document) return;
     attachedDocument = win.document;
     if (observer) observer.disconnect();
     const NativeDate = win.Date;
@@ -53,12 +55,20 @@
     };
     replay();
     observer = new MutationObserver(updateCaption);
-    ['environment-saver', 'flip-saver'].forEach(id => {
+    ['analog-saver', 'flip-saver'].forEach(id => {
       const el = win.document.getElementById(id);
       if (el) observer.observe(el, { attributes: true, attributeFilter: ['hidden'] });
     });
   }
+  weather.addEventListener('change', replay);
+  document.querySelectorAll('[data-try-weather]').forEach(button=>button.addEventListener('click',()=>{
+    weather.value=button.dataset.tryWeather;
+    document.querySelector('[data-scene="'+button.dataset.period+'"]').click();
+    document.getElementById('saver-showcase').scrollIntoView({block:'start'});
+  }));
   frame.addEventListener('load', attachPreview);
+  const language = document.getElementById('dial-language');
+  language.addEventListener('change', () => selectSaver(selected));
   function selectSaver(value) {
     selected = value;
     generation++;
@@ -66,12 +76,12 @@
     previewClock = null;
     clearTimeout(minuteTimer);
     minute.disabled = false;
-    minute.hidden = value !== 'flip';
+    minute.textContent = value === 'flip' ? '演示翻页 ↷' : '演示翻盘 ↷';
     frame.title = names[value] + '动态 Demo';
     caption.textContent = names[value] + ' · 正在加载';
     document.getElementById('saver-current-description').textContent = descriptions[value];
     document.querySelectorAll('[data-saver]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.saver === value)));
-    frame.src = '../device.html?ui=20261215-settings&embed=1&website=savers&seq=' + generation + (value === 'orbit' ? '#screensaver' : '#flip');
+    frame.src = '../device.html?ui=duo1&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '#'+value;
   }
   document.querySelectorAll('[data-saver]').forEach(button => button.addEventListener('click', () => selectSaver(button.dataset.saver)));
   document.querySelectorAll('[data-scene]').forEach(button => button.addEventListener('click', () => {
@@ -82,6 +92,12 @@
   document.getElementById('saver-replay').addEventListener('click', replay);
   minute.addEventListener('click', () => {
     if (!previewClock || !active()) return;
+    if (selected === 'analog') {
+      frame.contentWindow.turnAnalogDials();
+      minute.disabled = true;
+      minuteTimer = setTimeout(updateCaption, 1500);
+      return;
+    }
     previewClock.offset += 60000;
     minute.disabled = true;
     minuteTimer = setTimeout(updateCaption, 1900);
@@ -96,8 +112,12 @@
       library.querySelectorAll('[data-asset-group]').forEach(el => { el.hidden = el.dataset.assetGroup !== button.dataset.assetFilter; });
     }
     library.querySelectorAll('[data-asset-filter]').forEach(button => button.addEventListener('click', () => filter(button)));
-    filter(library.querySelector('[data-asset-filter]'));
+    const showWeather=()=>filter(library.querySelector('[data-asset-filter="weather"]'));
+    if(location.hash==='#weather-icons')showWeather();
+    else filter(library.querySelector('[data-asset-filter]'));
+    document.querySelectorAll('a[href="#weather-icons"]').forEach(a=>a.addEventListener('click',showWeather));
+    window.addEventListener('hashchange',()=>{if(location.hash==='#weather-icons')showWeather()});
   });
   // Also handles a cached iframe that finished loading before this deferred script.
-  if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.showEnvironmentSaver) attachPreview();
+  if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.showAnalogSaver) attachPreview();
 })();

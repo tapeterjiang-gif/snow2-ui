@@ -10,18 +10,18 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 5448,
-      "sha256": "b4db5152c0aa310739ffdf226ba74e024398ea862d02299abcb082c6d94c1cc0"
+      "bytes": 5636,
+      "sha256": "069474bdb2d1cf753e5bd8795324cdb9aad5e37a6376379a9b3439142251cfc8"
     },
     {
       "file": "build-fonts.cjs",
-      "bytes": 1901,
-      "sha256": "3712d0b1ee4f9099c52b91df3a2a044af33530d8aed3ea05919742e82fe65858"
+      "bytes": 2003,
+      "sha256": "bb063664e46e26603369675d720e93c705c6c9dab3c67f67b7e8c77da44447ef"
     },
     {
       "file": "build-plan.json",
-      "bytes": 3672,
-      "sha256": "4898e420111dc182a23a184efba15462c9d6dbec595a109d6dda34a0646d6ef5"
+      "bytes": 3868,
+      "sha256": "98f1b5cf3867d38a7b45554ca30fc0bcb4075a6a61a7a2b5ea2281f51ef35c95"
     },
     {
       "file": "c/snow_device_digits_108.c",
@@ -47,11 +47,6 @@
       "file": "c/snow_device_digits_22.c",
       "bytes": 10850,
       "sha256": "9733f39cc29ac8b505f5b7212468295a9752b8fa48ae57aed94000c047cb7120"
-    },
-    {
-      "file": "c/snow_device_digits_257.c",
-      "bytes": 637711,
-      "sha256": "545eb6ade727c5c6d083b4e5e9f633bf41e022e97f0fb03f073edd3101ff3ac9"
     },
     {
       "file": "c/snow_device_digits_27.c",
@@ -119,9 +114,14 @@
       "sha256": "98b07d72c1a445e301e4cc66d64be1d9437998a5d267e4230ef0c4362245c289"
     },
     {
+      "file": "c/snow_device_flip_257.c",
+      "bytes": 680328,
+      "sha256": "06a52a1a4a1ee096f6742d218eaa1f0e4fd8976d24815ddd8200e29a15d3d323"
+    },
+    {
       "file": "c/snow_device_fonts.h",
-      "bytes": 1626,
-      "sha256": "b7906b5b41c304e8cc702324ad3a5fcadeeb24eec59f6e3062b664253eb468df"
+      "bytes": 1624,
+      "sha256": "6967ea94ff50fd4a57c6cd0f641989477c4c9dce63ea579aace594bc19e9b0de"
     },
     {
       "file": "c/snow_device_orbit_35.c",
@@ -245,8 +245,8 @@
     },
     {
       "file": "font-plan.json",
-      "bytes": 1239,
-      "sha256": "0872e4dbcbfa19df1672bdecf7192e90f3d313368e9b63e1314a94c09085b557"
+      "bytes": 1469,
+      "sha256": "f8b2092a3796123e7d055f38eccb3834de0e04c31796b14d9fac7f5855769794"
     },
     {
       "file": "source/NotoSansSC-OFL.txt",
@@ -257,6 +257,16 @@
       "file": "source/NotoSansSC-Regular.woff",
       "bytes": 1564084,
       "sha256": "dc20a86875ff056a6332c353bc9a82d199bb2e5aae1d444f912c1fbff783bfa5"
+    },
+    {
+      "file": "source/Oswald-Medium.ttf",
+      "bytes": 88912,
+      "sha256": "af594d79ba13a1a5c370c3be2f098d3a69c55f5733d7054281b4fd187e3b56c2"
+    },
+    {
+      "file": "source/Oswald-OFL.txt",
+      "bytes": 4390,
+      "sha256": "0687c51a3126ae6963389181135a2eaea02f2e88f31230d27409952f28e84da5"
     },
     {
       "file": "source/Rajdhani-Medium.ttf",

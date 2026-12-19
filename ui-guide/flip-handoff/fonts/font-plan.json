@@ -1,28 +1,43 @@
 [
   {
-    "family": "Roboto Condensed",
-    "file": "RobotoCondensed-Medium.ttf",
+    "family": "Oswald",
+    "file": "Oswald-Medium.ttf",
     "sizes": [
-      257,
-      39,
-      34,
-      22
+      257
     ],
     "prefix": "snow_flip_digits",
     "bpp": 4,
-    "symbolCount": 13
+    "symbolCount": 10
+  },
+  {
+    "family": "Roboto Condensed",
+    "file": "RobotoCondensed-Medium.ttf",
+    "sizes": [
+      51,
+      50,
+      45,
+      43,
+      39,
+      46,
+      38,
+      32,
+      29
+    ],
+    "prefix": "snow_flip_digits",
+    "bpp": 4,
+    "symbolCount": 15
   },
   {
     "family": "Noto Sans SC",
     "file": "NotoSansSC-Regular.woff",
     "sizes": [
       20,
-      13,
-      12,
-      11
+      18,
+      16
     ],
     "prefix": "snow_flip_ui",
+    "fallback": "RobotoCondensed.ttf",
     "bpp": 4,
-    "symbolCount": 84
+    "symbolCount": 217
   }
 ]

@@ -1,0 +1,279 @@
+{
+  "purpose": "Snow 2 screensaver weather assets and local preview. Select by condition, using day/night when present.",
+  "localeOrder": [
+    "zh-CN",
+    "zh-TW",
+    "en",
+    "ja",
+    "de",
+    "ru"
+  ],
+  "conditions": {
+    "clear": {
+      "day": "clear-day",
+      "night": "clear-night",
+      "labels": [
+        "晴",
+        "晴",
+        "Clear",
+        "晴れ",
+        "Klar",
+        "Ясно"
+      ]
+    },
+    "fewClouds": {
+      "day": "few-clouds-day",
+      "night": "few-clouds-night",
+      "labels": [
+        "少云",
+        "少雲",
+        "Fair",
+        "晴れ時々くもり",
+        "Heiter",
+        "Малооблачно"
+      ]
+    },
+    "partlyCloudy": {
+      "day": "partly-cloudy-day",
+      "night": "partly-cloudy-night",
+      "labels": [
+        "多云",
+        "多雲",
+        "Cloudy",
+        "くもり",
+        "Wolkig",
+        "Облачно"
+      ]
+    },
+    "overcast": {
+      "icon": "overcast",
+      "labels": [
+        "阴",
+        "陰",
+        "Overcast",
+        "くもり",
+        "Bedeckt",
+        "Пасмурно"
+      ]
+    },
+    "rain": {
+      "icon": "rain",
+      "labels": [
+        "雨",
+        "雨",
+        "Rain",
+        "雨",
+        "Regen",
+        "Дождь"
+      ]
+    },
+    "lightRain": {
+      "icon": "light-rain",
+      "labels": [
+        "小雨",
+        "小雨",
+        "Light rain",
+        "小雨",
+        "Leichter Regen",
+        "Слабый дождь"
+      ]
+    },
+    "moderateRain": {
+      "icon": "moderate-rain",
+      "labels": [
+        "中雨",
+        "中雨",
+        "Moderate rain",
+        "雨",
+        "Mäßiger Regen",
+        "Умеренный дождь"
+      ]
+    },
+    "heavyRain": {
+      "icon": "heavy-rain",
+      "labels": [
+        "大雨",
+        "大雨",
+        "Heavy rain",
+        "大雨",
+        "Starkregen",
+        "Сильный дождь"
+      ]
+    },
+    "extremeRain": {
+      "icon": "extreme-rain",
+      "labels": [
+        "暴雨",
+        "暴雨",
+        "Downpour",
+        "豪雨",
+        "Starkregen",
+        "Ливень"
+      ]
+    },
+    "showers": {
+      "day": "showers-day",
+      "night": "showers-night",
+      "labels": [
+        "阵雨",
+        "陣雨",
+        "Showers",
+        "にわか雨",
+        "Schauer",
+        "Ливень"
+      ]
+    },
+    "thunderRain": {
+      "icon": "thunderstorms-rain",
+      "labels": [
+        "雷雨",
+        "雷雨",
+        "T-storm",
+        "雷雨",
+        "Gewitter",
+        "Гроза"
+      ]
+    },
+    "snow": {
+      "icon": "snow",
+      "labels": [
+        "雪",
+        "雪",
+        "Snow",
+        "雪",
+        "Schnee",
+        "Снег"
+      ]
+    },
+    "lightSnow": {
+      "icon": "light-snow",
+      "labels": [
+        "小雪",
+        "小雪",
+        "Light snow",
+        "小雪",
+        "Leichter Schnee",
+        "Слабый снег"
+      ]
+    },
+    "moderateSnow": {
+      "icon": "moderate-snow",
+      "labels": [
+        "中雪",
+        "中雪",
+        "Moderate snow",
+        "雪",
+        "Mäßiger Schnee",
+        "Умеренный снег"
+      ]
+    },
+    "heavySnow": {
+      "icon": "heavy-snow",
+      "labels": [
+        "大雪",
+        "大雪",
+        "Heavy snow",
+        "大雪",
+        "Starker Schnee",
+        "Сильный снег"
+      ]
+    },
+    "extremeSnow": {
+      "icon": "extreme-snow",
+      "labels": [
+        "暴雪",
+        "暴雪",
+        "Intense snow",
+        "大雪",
+        "Starkschnee",
+        "Снегопад"
+      ]
+    },
+    "sleet": {
+      "icon": "sleet",
+      "labels": [
+        "雨夹雪",
+        "雨夾雪",
+        "Sleet",
+        "みぞれ",
+        "Schneeregen",
+        "Мокрый снег"
+      ]
+    },
+    "fog": {
+      "icon": "fog",
+      "labels": [
+        "雾",
+        "霧",
+        "Fog",
+        "霧",
+        "Nebel",
+        "Туман"
+      ]
+    },
+    "haze": {
+      "icon": "haze",
+      "labels": [
+        "霾",
+        "霾",
+        "Haze",
+        "もや",
+        "Dunst",
+        "Мгла"
+      ]
+    },
+    "dust": {
+      "icon": "dust",
+      "labels": [
+        "沙尘",
+        "沙塵",
+        "Dust",
+        "黄砂",
+        "Staub",
+        "Пыль"
+      ]
+    },
+    "unknown": {
+      "icon": "unknown",
+      "labels": [
+        "--",
+        "--",
+        "--",
+        "--",
+        "--",
+        "--"
+      ]
+    }
+  },
+  "groups": {
+    "天空": [
+      "clear",
+      "fewClouds",
+      "partlyCloudy",
+      "overcast"
+    ],
+    "降雨": [
+      "rain",
+      "lightRain",
+      "moderateRain",
+      "heavyRain",
+      "extremeRain",
+      "showers",
+      "thunderRain"
+    ],
+    "降雪与混合降水": [
+      "snow",
+      "lightSnow",
+      "moderateSnow",
+      "heavySnow",
+      "extremeSnow",
+      "sleet"
+    ],
+    "能见度与缺测": [
+      "fog",
+      "haze",
+      "dust",
+      "unknown"
+    ]
+  }
+}

@@ -22,11 +22,21 @@
       108,
       130,
       152,
-      188,
-      257
+      188
     ],
     "symbols": "0123456789.-−/",
     "license": "Apache-2.0"
+  },
+  {
+    "family": "Oswald",
+    "weight": 500,
+    "source": "Oswald-Medium.ttf",
+    "prefix": "snow_device_flip",
+    "sizes": [
+      257
+    ],
+    "symbols": "0123456789",
+    "license": "OFL-1.1"
   },
   {
     "family": "Rajdhani",

@@ -1,5 +1,5 @@
 {
-  "checkedLocalResources": 1036,
+  "checkedLocalResources": 1003,
   "pages": {
     "home.html": {
       "images": 172
@@ -8,7 +8,7 @@
       "images": 166
     },
     "savers.html": {
-      "images": 32
+      "images": 19
     },
     "power.html": {
       "images": 3

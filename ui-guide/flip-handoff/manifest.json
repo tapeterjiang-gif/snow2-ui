@@ -4,13 +4,33 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 839,
-      "sha256": "3f4c845cb67a67ac4f5834319370ff3429ea1d9a9dbd7332c7f9c825f5c25cf0"
+      "bytes": 2045,
+      "sha256": "be019e7337d363318443225fab26e5af5a139dfa4632b5b6a3ae0e429bdeb972"
     },
     {
       "file": "assets/LICENSE-Meteocons.txt",
       "bytes": 1072,
       "sha256": "b1271915b2aa8b5867a01ee6a93ae81c4829bae5712f01034f5165a366bbfd66"
+    },
+    {
+      "file": "assets/png/analog-dial.png",
+      "bytes": 186270,
+      "sha256": "5f9cbf2fc90737aafe8a032393c8c95ed47530f69e59b1bd9dddc3acf3b5b7a4"
+    },
+    {
+      "file": "assets/png/analog-reference-day.png",
+      "bytes": 276642,
+      "sha256": "a49e48cd666ba6062aa606751d2090b3c7dd587eb00bf36dda6ea8e494e6a5fb"
+    },
+    {
+      "file": "assets/png/analog-reference-night.png",
+      "bytes": 277261,
+      "sha256": "44aa8f7e446d3ea3a067bd84202e000576d59842e851320dd5dae488a45c7b52"
+    },
+    {
+      "file": "assets/png/analog-reference-second.png",
+      "bytes": 276712,
+      "sha256": "61740b9e3efe1f1746b9387da5d5ffe45eb25d9586c9c6f9040675f604b32b1d"
     },
     {
       "file": "assets/png/background.png",
@@ -19,198 +39,318 @@
     },
     {
       "file": "assets/png/clock-frame.png",
-      "bytes": 18288,
-      "sha256": "0c890e2c34c260110546ef87530b6b140b16b27a7e7b8c63de9e9f3800a3f291"
+      "bytes": 11365,
+      "sha256": "3d03bded9b36c3d49d7b3086d8875b5884946d40c04fc5f7b6f0de81215bdf62"
     },
     {
       "file": "assets/png/clock-reference-1234.png",
-      "bytes": 31856,
-      "sha256": "0c83dbd1f02b1483e55a61008023afaa71adf981f84e6399c382665c862d2f4e"
-    },
-    {
-      "file": "assets/png/colon.png",
-      "bytes": 846,
-      "sha256": "feaa6184b5d39d140bf041795887d069752e96f61dc132fbf112cc61bf2e363b"
+      "bytes": 18740,
+      "sha256": "1b5dbf8260fc19be597dc1623494ea0fa988d42f0a86d159e43385936866ad54"
     },
     {
       "file": "assets/png/digit-0-bottom.png",
-      "bytes": 3376,
-      "sha256": "65323338363d5c9cf272e9e60de649d4e0506ea4f123453ece9475b88f92fec9"
+      "bytes": 1206,
+      "sha256": "70b06c0e67d690697aaa51bdb3ca37cb72895e915affb73e18fd3df0dab3f800"
     },
     {
       "file": "assets/png/digit-0-top.png",
-      "bytes": 4780,
-      "sha256": "5712c72f34ecc342fce44808016c6e38a051e66dc9f3fc9157248f5ffced8b25"
+      "bytes": 1163,
+      "sha256": "1cfd53d5d4c38b7ccb0f930a75ef248d856fcb24753cc7243ec693cbf2356b14"
     },
     {
       "file": "assets/png/digit-0.png",
-      "bytes": 8421,
-      "sha256": "9a4866b19bea721f5c22c9e91ce60fcf312c91d32cbb8cbda3f7f1376ed4aed7"
+      "bytes": 2251,
+      "sha256": "f5429641b1ef62f72da52fed45fea5475e074536febb6afdb009d673702b4f3a"
     },
     {
       "file": "assets/png/digit-1-bottom.png",
-      "bytes": 1889,
-      "sha256": "38c9eb3f190606af74aad1b7f13aa63d098668c2f807a825076d23bf15f89ea7"
+      "bytes": 543,
+      "sha256": "0868ebada062d9b87316a73153d5cf1f9ccd7baa971fa08575c33276b2cde29e"
     },
     {
       "file": "assets/png/digit-1-top.png",
-      "bytes": 4213,
-      "sha256": "6e1582c8f8bc5511ebfa6e9948d29dc335f0f72991e4c201b70964537790da73"
+      "bytes": 761,
+      "sha256": "07120127264e56899776dfd0b2abae03603d95e0081e85951dc84d421f8bada6"
     },
     {
       "file": "assets/png/digit-1.png",
-      "bytes": 6422,
-      "sha256": "42a912f9db2385e832936b28a33b58269f2236d0bbb3ad78ca205e46cc5487a6"
+      "bytes": 1194,
+      "sha256": "2cd760b8f8a312dbf0dc69dd3c1ebd0f82e1a5c9b783d1864c85c5f7c96460bc"
     },
     {
       "file": "assets/png/digit-2-bottom.png",
-      "bytes": 2551,
-      "sha256": "328be71760e7fd655f70e7475de5153c7e32f10c8724126f40854b127e72ff22"
+      "bytes": 1041,
+      "sha256": "9d9f1ef3b36343f5dcb6e91dd59d6ac523d69ab5f7d66f06f286adbc8cdd89d0"
     },
     {
       "file": "assets/png/digit-2-top.png",
-      "bytes": 5023,
-      "sha256": "b996073af3e8ef035d9c61a7c537b6b12f0b3ec8f755f69e40c39df85529d75c"
+      "bytes": 1460,
+      "sha256": "aca96e353dc4ccc78c5475fe9e2777889fdc9125e0b7c4297562dca9b2ea6889"
     },
     {
       "file": "assets/png/digit-2.png",
-      "bytes": 7867,
-      "sha256": "aba3837cc9c9592d086d38f6a11fe99c789e085b1f4c9113d548e0b0e254ff37"
+      "bytes": 2403,
+      "sha256": "aee95966454587dd9c51abeee9cb69ba0d48a4256c792b1a083edd97466034ed"
     },
     {
       "file": "assets/png/digit-3-bottom.png",
-      "bytes": 3427,
-      "sha256": "cdd982636fc52471c94b34019c8fd2294814d47117dcfe6e106c2777ed3ebe69"
+      "bytes": 1472,
+      "sha256": "dc75df96974ecb94ff0700b663265944f9e012cab6adfd1b36542d39a974159c"
     },
     {
       "file": "assets/png/digit-3-top.png",
-      "bytes": 5030,
-      "sha256": "2970b56627940f22661538081c3aff739c283747670fce2d598eedfb1a7297b3"
+      "bytes": 1463,
+      "sha256": "646192cd6c08d4eb1fe4d9e3a41067610e170e38117427dc9052c19c66ef87c6"
     },
     {
       "file": "assets/png/digit-3.png",
-      "bytes": 8653,
-      "sha256": "e442e5ac0d2c8740fbb61128bf1153027bfd6ddde0d3d03fc66506a7b790b3cb"
+      "bytes": 2832,
+      "sha256": "be39e44324e93fa28c1030ea567e5ad684d3f82a04506d5de3efed940f24bb49"
     },
     {
       "file": "assets/png/digit-4-bottom.png",
-      "bytes": 2329,
-      "sha256": "68af35dcd780425478c6791b011e2ffdb751efac6d920d9c8c57bc4add0b2550"
+      "bytes": 766,
+      "sha256": "1101b856101d91d382548d46c366117def0f5046fe9c90791cf9ee2ef6afa4ca"
     },
     {
       "file": "assets/png/digit-4-top.png",
-      "bytes": 4248,
-      "sha256": "89675424ad3f5c8ccee853b7546165fcbc43fa270ae1a912356e8d6c734e1aef"
+      "bytes": 1076,
+      "sha256": "81f3b8cf420fbb54fa4b943fb9d980e9b4f7b8ee4a4eb067ea059e42e29d9890"
     },
     {
       "file": "assets/png/digit-4.png",
-      "bytes": 6891,
-      "sha256": "4292b6cdeab3b2a3d1ae7ee03ad2edb2e07b2d8cd94515a43596cdf5ad4b91d6"
+      "bytes": 1751,
+      "sha256": "395ff642139685c6eeb0b9e21d8778d0cb4c9d01cfe02e68f4ab3348688a220f"
     },
     {
       "file": "assets/png/digit-5-bottom.png",
-      "bytes": 3347,
-      "sha256": "b402cde7d2e947303714b464da991dfa85c3c18371a3b9b077c8e510d4d72396"
+      "bytes": 1406,
+      "sha256": "7dd70086bb056daac0ee4cdce39457c43840cfa286b9a2e17c556c61371cce57"
     },
     {
       "file": "assets/png/digit-5-top.png",
-      "bytes": 4611,
-      "sha256": "f17dad70b240f7d1334f3423e2bbcf40248cd13cd6b8aef5ce23fdc754c4d634"
+      "bytes": 1069,
+      "sha256": "fc5dce0debcb2f9b2d551c67a17e6350ae0f5903afdb73fd9a8ae787eac93cb8"
     },
     {
       "file": "assets/png/digit-5.png",
-      "bytes": 8152,
-      "sha256": "908a50690ec089cac810a11da0dd3dbe5638484a065d7113fec1ce36b7c5f037"
+      "bytes": 2389,
+      "sha256": "1ca13b99450bcaeff58f7ea98186457591cfbeee7b201ef9f56549999a177c76"
     },
     {
       "file": "assets/png/digit-6-bottom.png",
-      "bytes": 3496,
-      "sha256": "c454859b775213f831ad6a51b6252b66e0eb5a4eae9753780a7b7b76278139e4"
+      "bytes": 1496,
+      "sha256": "ef289f9e2f7637905cdba9cab91b236121cb07a942ad057199ef425feca83e45"
     },
     {
       "file": "assets/png/digit-6-top.png",
-      "bytes": 4843,
-      "sha256": "4e854e26f83c64c47050519c4983771894f27223539b50a8a7a9a76277f09b45"
+      "bytes": 1398,
+      "sha256": "012faf640e0480b4b693a9574c4164cca283645816c227f0b6496764e6ba185e"
     },
     {
       "file": "assets/png/digit-6.png",
-      "bytes": 8545,
-      "sha256": "daf2ec8ab77b5d4ae562c42ef7212dd6eedf487f8a8f4c605c041b9e1ffa54da"
+      "bytes": 2786,
+      "sha256": "9211dbbb01fb3ac3496c8213db2c2ec7a6d04d14315871a916ceb50816ac7ffe"
     },
     {
       "file": "assets/png/digit-7-bottom.png",
-      "bytes": 2536,
-      "sha256": "134912045e28e83a01fa9cc44d4a3dc385666a2d27464dff6a995598ac16dcbd"
+      "bytes": 1025,
+      "sha256": "326c0704d6af2a9b9d3c176257667a02894fe520140d635a3777f43fbe6ecded"
     },
     {
       "file": "assets/png/digit-7-top.png",
-      "bytes": 4353,
-      "sha256": "814ab11de300285cf999ff4d0d995ab00918287e4cfadfb67847cb225d145043"
+      "bytes": 971,
+      "sha256": "a63defc377e5ebe1672181829fa2f1ce3939c78cd435121dee373a70fad0a352"
     },
     {
       "file": "assets/png/digit-7.png",
-      "bytes": 7181,
-      "sha256": "2f4c51ac53d2bf432b9a192bf525f9d304e178245fc9d94482ab5fca775361b6"
+      "bytes": 1886,
+      "sha256": "ae0b2f6d16dcee574d852432470368479402681df793f1cc12eb59130a5c44bc"
     },
     {
       "file": "assets/png/digit-8-bottom.png",
-      "bytes": 3700,
-      "sha256": "a78d8255578f43724b75796221a50b656ab96432278bc6de0d3d6240a87d7fea"
+      "bytes": 1590,
+      "sha256": "0a77a8bac63f05047aade22586e8e65e244e9cea84e40d37636b0c22928961ff"
     },
     {
       "file": "assets/png/digit-8-top.png",
-      "bytes": 5249,
-      "sha256": "fee4429aec7f8e5d14dc2566b1f52036812d33deb43b8c58f4bbf47bb6bf687d"
+      "bytes": 1533,
+      "sha256": "bf67a7a2eee07f67423a3d0197eda795aa4c4f0f0e39d0a1421ad32bed1db7f8"
     },
     {
       "file": "assets/png/digit-8.png",
-      "bytes": 9150,
-      "sha256": "ac7b390ade5b2a44ed08508fcf818aad93d4b2fd9df50d04d844a3195c44ab2c"
+      "bytes": 3007,
+      "sha256": "036307446540ac11b4a0c40558ade1441ff5d6b6043beba68f54ec2f223887e7"
     },
     {
       "file": "assets/png/digit-9-bottom.png",
-      "bytes": 3286,
-      "sha256": "23e22d205c770a34087ab3959b303fe15bc3b59685b41d883590c49012a62fd2"
+      "bytes": 1477,
+      "sha256": "0ff9578251d764a6a45d54db98356f250447c3b65bed1aa843e356cae930bfc9"
     },
     {
       "file": "assets/png/digit-9-top.png",
-      "bytes": 5051,
-      "sha256": "5795d747dfcda5702bde6d7695e90bddc8792f5beb97e62b8f206075a210e57c"
+      "bytes": 1426,
+      "sha256": "d70dd8c83c36cb7629f7a5a91211dd415f18d053f4b5fa32ba0e7a435d2240ff"
     },
     {
       "file": "assets/png/digit-9.png",
-      "bytes": 8581,
-      "sha256": "005f7f352426c24a0772ef7f05087413d5dced8d0d103870d20ae7ad5aa69ace"
+      "bytes": 2787,
+      "sha256": "c50fd2c41ae6633fe151fb71e9d2b298bb50cf93dba2562d6662171c47badee2"
     },
     {
       "file": "assets/png/digit-panel.png",
-      "bytes": 5849,
-      "sha256": "8438beeae2f3ccb6eda0614e7fec9efc998279e12b419ffe4abaa91fc0810916"
+      "bytes": 2954,
+      "sha256": "fc5db975ab4c93d391c0042f52cd52607bf4362bcc22564d29bc3f2b9fa1a16c"
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 106343,
-      "sha256": "ce60ba14fe291f6d0064505e7b01a77da82c1acae3e634886040e91202f4e80f"
+      "bytes": 105227,
+      "sha256": "1ce07d8cd5a5600edeb1e98cc77115fc22f5914ec525775ca6657ebdfaa36e42"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 105980,
-      "sha256": "20bd00fab474175f813248994e8e0f9d151f6b04e1396a1f441745ab2ded60f0"
+      "bytes": 102505,
+      "sha256": "8a822c9e04279036fb056afecbe4d4f6008758f216139d238cbd1198315f4f68"
     },
     {
       "file": "assets/png/weather-clear-day.png",
-      "bytes": 1235,
-      "sha256": "7992314a648f69ccc9fa6b5770816ee143ddf4cd7bd7b3ce65215262d27242be"
+      "bytes": 2744,
+      "sha256": "86c8dc2aca6b66a40af4650825ba01e24ba0079149d88e0d362759a985c336ab"
     },
     {
       "file": "assets/png/weather-clear-night.png",
-      "bytes": 1018,
-      "sha256": "52e65876e0bddb660509bee3bf0190d5e91b04bbe046efe0e6f9b9580689d7e8"
+      "bytes": 1938,
+      "sha256": "a099b17238aeba51c51581551dd061a69d4b7c038cd454b31d2500dab9a86284"
+    },
+    {
+      "file": "assets/png/weather-dust.png",
+      "bytes": 1956,
+      "sha256": "deec483542e1fabb604c5f4a8a4f12e258e34e6c68c7fe54a8dd0b3e142cc5ac"
+    },
+    {
+      "file": "assets/png/weather-extreme-rain.png",
+      "bytes": 4898,
+      "sha256": "eda832f720644e5170c0e03334af72a622458677a366dd35cd5447f18311c608"
+    },
+    {
+      "file": "assets/png/weather-extreme-snow.png",
+      "bytes": 4467,
+      "sha256": "210008f4a916c1fd11764fc8ae5363a4399e732455a0b7a32f00a788ebaed536"
+    },
+    {
+      "file": "assets/png/weather-few-clouds-day.png",
+      "bytes": 3379,
+      "sha256": "56101ff407a130f3d1f06f4ba2e9eecabf5069891a30b154f2def47e9e9081b7"
+    },
+    {
+      "file": "assets/png/weather-few-clouds-night.png",
+      "bytes": 3258,
+      "sha256": "4db2f087f1616be4e40c8f0e6598401640d6ef71fd03cc4842086fbb45f7fb2a"
+    },
+    {
+      "file": "assets/png/weather-fog.png",
+      "bytes": 2417,
+      "sha256": "1431b05e6be43f8d02d435232430642af0c060215dbb6a9c1b28d5c47f971581"
+    },
+    {
+      "file": "assets/png/weather-haze.png",
+      "bytes": 1614,
+      "sha256": "8cde28e2c098d2f065c57125622fb4a235b21ffb29f3ffd2fc7578ba86ff60a9"
+    },
+    {
+      "file": "assets/png/weather-heavy-rain.png",
+      "bytes": 3475,
+      "sha256": "bd35dab61ceb151a7d93884690e7f2f249ff49eb809058770f67421d5b9eb7d1"
+    },
+    {
+      "file": "assets/png/weather-heavy-snow.png",
+      "bytes": 3019,
+      "sha256": "c8094f1c58c904a9c6f0c5b2bca9a8b89e93f0872c57160964ad702aa7cae8d2"
+    },
+    {
+      "file": "assets/png/weather-light-rain.png",
+      "bytes": 2960,
+      "sha256": "2b5c631ac90bacd79dc42689f42c5f8297d7b099698ed1cc01e98c8a5a2bd1f6"
+    },
+    {
+      "file": "assets/png/weather-light-snow.png",
+      "bytes": 2705,
+      "sha256": "af23daa142b7b980eca95e057b5bdb488f41a6ba0b26aa6081f32538191f1543"
+    },
+    {
+      "file": "assets/png/weather-moderate-rain.png",
+      "bytes": 3195,
+      "sha256": "578241870e1504129e8a285f3f8fb2a7febe2a199abe938b80ff83f2d534ae1f"
+    },
+    {
+      "file": "assets/png/weather-moderate-snow.png",
+      "bytes": 2852,
+      "sha256": "e6aeffb05f19365a5ed17792360663f43dafa35724054af98fc0ce4daf52f9e5"
+    },
+    {
+      "file": "assets/png/weather-overcast.png",
+      "bytes": 3999,
+      "sha256": "5908cbe19974e56206bb07b5fde27e838928c995c4423a1d56dbfeb05f0448d8"
+    },
+    {
+      "file": "assets/png/weather-partly-cloudy-day.png",
+      "bytes": 2348,
+      "sha256": "ba5ceb058855659152deba8f56253ffe1b52a66735d48a62b41cb6498febcd80"
+    },
+    {
+      "file": "assets/png/weather-partly-cloudy-night.png",
+      "bytes": 2432,
+      "sha256": "a6c5444a550820e0bd09b9abbc9531804532a9df6c5dea70aea054c3a4585934"
+    },
+    {
+      "file": "assets/png/weather-rain.png",
+      "bytes": 2566,
+      "sha256": "25e51bfe8a79314a8617b307a327bbf995d9333297501b764bbac7744d3c3d77"
+    },
+    {
+      "file": "assets/png/weather-showers-day.png",
+      "bytes": 3996,
+      "sha256": "92c102f7bbe6906e1b18122c77754070becc4d1f8d736f850c5e51fa260d89b5"
+    },
+    {
+      "file": "assets/png/weather-showers-night.png",
+      "bytes": 3986,
+      "sha256": "61136088ba1e250419343d8aff079e872457b5fab65723d6a4d17b73d1fa293d"
+    },
+    {
+      "file": "assets/png/weather-sleet.png",
+      "bytes": 3108,
+      "sha256": "a4e06ddd5efbf2804eade2589b8d8f2c40c0cdc64ebfbf80dc4f9dff9b509ec5"
+    },
+    {
+      "file": "assets/png/weather-snow.png",
+      "bytes": 2696,
+      "sha256": "e997d862b0e5fc4357fb96af5b249a62d98f63ce63adfb8af5c3972dd16e4bf1"
+    },
+    {
+      "file": "assets/png/weather-thunderstorms-rain.png",
+      "bytes": 2999,
+      "sha256": "0226b22c5f4bb9e8e62e95dc61566688b779dfd2a959f25713547e95bd8d9443"
+    },
+    {
+      "file": "assets/png/weather-unknown.png",
+      "bytes": 1629,
+      "sha256": "c4ebd2b3a70ed9b6ea30bcaee8bb321692d8ecbdd084c5a7e0b3de629f66dc7b"
+    },
+    {
+      "file": "assets/svg/analog-dial.svg",
+      "bytes": 7392,
+      "sha256": "211aff454dce915b4b39ccd8f38899724f41fe8ad4d5f95c9de3d7844caad056"
+    },
+    {
+      "file": "assets/svg/analog-hands.svg",
+      "bytes": 669,
+      "sha256": "67600aa4dca27da8e6a948bf28318b45f7793c4195550c4bd003a87e6903af56"
     },
     {
       "file": "assets/svg/clear-day.svg",
-      "bytes": 814,
-      "sha256": "678eb317115626052e90f3bca3001923d9c40cd41bcf1c10b4510a0deb1cdfae"
+      "bytes": 628,
+      "sha256": "59d07bf115400a6ccb1e494fbfc8ca1ee811e3d5776c1518d7c8e0fd8d080775"
     },
     {
       "file": "assets/svg/clear-night.svg",
@@ -218,69 +358,214 @@
       "sha256": "adcd28815876209a4a54525bc1c93fdae510d6d53023eb883614350e320fa1c6"
     },
     {
+      "file": "assets/svg/dust.svg",
+      "bytes": 477,
+      "sha256": "997f857a2e9e212de6e0218c8e7713213cea5cccfd39ec21985248f9ff81665a"
+    },
+    {
+      "file": "assets/svg/extreme-rain.svg",
+      "bytes": 1393,
+      "sha256": "9bd3c83328dd93cb8414bd8dfe2836794cab578b6b9fc09e7862179f6286d213"
+    },
+    {
+      "file": "assets/svg/extreme-snow.svg",
+      "bytes": 1731,
+      "sha256": "544d8dbebb8666536d391fc5623e783611b3d59efc4de57fe708eeb60c9de4d0"
+    },
+    {
+      "file": "assets/svg/few-clouds-day.svg",
+      "bytes": 897,
+      "sha256": "2cf60d3b9f907a62cbe5ad5801999b7ac56fc6c18e2db9a3d17c9ba07b3dee31"
+    },
+    {
+      "file": "assets/svg/few-clouds-night.svg",
+      "bytes": 750,
+      "sha256": "2a8630de0f44eb2516e522de7faabb6d35ac6731dd12448b2a1d203740b0f68c"
+    },
+    {
+      "file": "assets/svg/fog.svg",
+      "bytes": 1108,
+      "sha256": "35699e3d6f3025b381f4cfbdb80aedfc0e62cc28d0ffb57d1a152e339618d716"
+    },
+    {
+      "file": "assets/svg/haze.svg",
+      "bytes": 384,
+      "sha256": "5779bf562afdb2baa22ad20cccaca4e7821d9046d62a2ef7b48c9324f93a0ad5"
+    },
+    {
+      "file": "assets/svg/heavy-rain.svg",
+      "bytes": 881,
+      "sha256": "c36e9ee724bfbd8c6bb61c8c1034bdcba50d7ed0c520e997447d1f3e959a0bf1"
+    },
+    {
+      "file": "assets/svg/heavy-snow.svg",
+      "bytes": 991,
+      "sha256": "081f6ac886889eed5de6e7c48dbd46ee1579d9f12fc32befd12a28cd66a28efd"
+    },
+    {
+      "file": "assets/svg/light-rain.svg",
+      "bytes": 679,
+      "sha256": "7505ff2d8b05ebdecfcaaaf43eca90f49df96960e8c9adfd5b1a6e9b6f594dca"
+    },
+    {
+      "file": "assets/svg/light-snow.svg",
+      "bytes": 651,
+      "sha256": "9df1e840202f944d3472606461a9d61f565eb38ab0cfc83383e3e0a4414c57cd"
+    },
+    {
+      "file": "assets/svg/moderate-rain.svg",
+      "bytes": 778,
+      "sha256": "f46006633780be69b8fe665d89f131305ab0fe05315320bd47d7fc399c27d100"
+    },
+    {
+      "file": "assets/svg/moderate-snow.svg",
+      "bytes": 815,
+      "sha256": "67aea10e52ead42422f2f77d79fd8fc5b568cdc803161f57af9f330e01292be4"
+    },
+    {
+      "file": "assets/svg/overcast.svg",
+      "bytes": 886,
+      "sha256": "080b14a87cf8c70fe0f620a27bb622026eec4e76ba2b55a94db0c0f4d507fbf0"
+    },
+    {
+      "file": "assets/svg/partly-cloudy-day.svg",
+      "bytes": 1444,
+      "sha256": "9d1232144ab3f4a14a5e0eb6061cd34de1f2bed1656b24965d3bd5f9f41dab50"
+    },
+    {
+      "file": "assets/svg/partly-cloudy-night.svg",
+      "bytes": 998,
+      "sha256": "c91a028b292541f921a07f03f3f6042d4b20ecc049c586e58898b4378c7ee83e"
+    },
+    {
+      "file": "assets/svg/rain.svg",
+      "bytes": 1374,
+      "sha256": "c340133ac3375be9a31c88e53dcc65b952ed923da3445b580d1e261623f7a487"
+    },
+    {
+      "file": "assets/svg/showers-day.svg",
+      "bytes": 1197,
+      "sha256": "9d2ad63109d0f4513da8751ea4cf62fd5e77a37d8fd1d3e16ed8419378ed584e"
+    },
+    {
+      "file": "assets/svg/showers-night.svg",
+      "bytes": 1052,
+      "sha256": "08e186c96b59371b55085b31b86866066d3ae1c4914c98bbb02dffd4a9518b5c"
+    },
+    {
+      "file": "assets/svg/sleet.svg",
+      "bytes": 764,
+      "sha256": "9ebced566bc727796bed44890770328857885c58a8685125df1d49def993e925"
+    },
+    {
+      "file": "assets/svg/snow.svg",
+      "bytes": 2088,
+      "sha256": "0ac377d7ac0ef20c71409d818642a1c6580d72b4f4c02b0e161ee3b120a4c818"
+    },
+    {
+      "file": "assets/svg/thunderstorms-rain.svg",
+      "bytes": 1736,
+      "sha256": "5e1298ad79377c74e4b84529627eb1ab1dd7da897a52ee2b83cfe4dad8776d46"
+    },
+    {
+      "file": "assets/svg/unknown.svg",
+      "bytes": 449,
+      "sha256": "6bcf1bfab1099483c093342137fce08f5585978096a252189661e5f2f1fe0d0a"
+    },
+    {
       "file": "assets.json",
-      "bytes": 6547,
-      "sha256": "6cc5e20245d85f1efaef6a57585dccd74786b52a47c6bb05f8ffbc964ea0d7e5"
+      "bytes": 11039,
+      "sha256": "534153454d4807537d2fc6916ef5f7d840273ae17c2e1ce95ffeacb06d8075b7"
+    },
+    {
+      "file": "clock-checks.json",
+      "bytes": 1361,
+      "sha256": "f0c6856f17a9591212d4cd533e929fec3d02da4266257bd443435db1d68a4586"
     },
     {
       "file": "colors.json",
-      "bytes": 3615,
-      "sha256": "1a1a33db99343dd5bd89c07809fcccb8580c5b6975813ec13bb1bb7940836bcd"
-    },
-    {
-      "file": "fonts/c/snow_flip_digits_22.c",
-      "bytes": 10360,
-      "sha256": "ca5e0d6c9cad39752426c24ceb8bf63b8ecd7a6922ffe605acf07fa2c6fee084"
+      "bytes": 534,
+      "sha256": "a8224c354887b5c64890040964db6521875c67e17f6df5aed537bbbf15cccdf5"
     },
     {
       "file": "fonts/c/snow_flip_digits_257.c",
-      "bytes": 629904,
-      "sha256": "40cbab5d889ebfaaa0c8eb6c010f5be34d42c433dfdfdb271a942fb7de22af1d"
+      "bytes": 680185,
+      "sha256": "cf675ff902e12e7b668056230fb101a0d430d7e759ffdbf0edd333f71cd8e3c8"
     },
     {
-      "file": "fonts/c/snow_flip_digits_34.c",
-      "bytes": 16818,
-      "sha256": "365cf553ddc7d3b1e5ede61cb100c36b42622c57d4710ab871cc29962e548900"
+      "file": "fonts/c/snow_flip_digits_29.c",
+      "bytes": 15428,
+      "sha256": "750eddd2fb676e51af72a83cb7edd955b18b5f60be1d7a67d33a4626e985a244"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_32.c",
+      "bytes": 16986,
+      "sha256": "47ed19c3a3ec975e1ef4cf0cd92fb48bca0bbea3ae379d3877c7871a938cfd61"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_38.c",
+      "bytes": 22499,
+      "sha256": "0ea415a8831feb669468556ea70ef2b1b46a7ccfb28babf786c73e3456a95f69"
     },
     {
       "file": "fonts/c/snow_flip_digits_39.c",
-      "bytes": 20218,
-      "sha256": "444da0f2cfa92171f708b20448274163e296896c944676c037b2c1595d02be52"
+      "bytes": 22763,
+      "sha256": "61c601463925f9f1a63cf19ca96577c6c4b5703701457cf2211992ba9517e765"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_43.c",
+      "bytes": 25998,
+      "sha256": "2575f3763c82128506b265d236000b6f863cfea291aefed76ee9cf257c49f404"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_45.c",
+      "bytes": 28225,
+      "sha256": "3e624f69e31098ef9e9fe4259c1d1617b18ff87c88e898d6d6b3c933e5b4d377"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_46.c",
+      "bytes": 29775,
+      "sha256": "816dea39c0abc6d9b5c037e8ebfd162e845e0b838744be7ae21ebd976230f755"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_50.c",
+      "bytes": 33861,
+      "sha256": "97b188313778f5a846e588f0ae839f3046c22efcacb5c2be1eb7d8cfd70b3ef6"
+    },
+    {
+      "file": "fonts/c/snow_flip_digits_51.c",
+      "bytes": 36094,
+      "sha256": "09c8100bb3e249d53737336dda94f0d3b840c96da5be2ed00fc621e05f453f83"
     },
     {
       "file": "fonts/c/snow_flip_fonts.h",
-      "bytes": 320,
-      "sha256": "39bf8f639dbe88169b7897a18bd37b90aa85fd71a406ceed41aa46033a4796f0"
+      "bytes": 514,
+      "sha256": "91d2697dcf853befc3b47507cf2fde7e7d5f39d1cb3308d71beadb4c70f5030b"
     },
     {
-      "file": "fonts/c/snow_flip_ui_11.c",
-      "bytes": 37467,
-      "sha256": "ef86975da5bddec8066dbc9c5b449d3c730ccfcc8e9d90c2ee5935cf977786d9"
+      "file": "fonts/c/snow_flip_ui_16.c",
+      "bytes": 145112,
+      "sha256": "9713f351d067382d103f563234371cd79ddb8a75bf61f5428278909c235d2d47"
     },
     {
-      "file": "fonts/c/snow_flip_ui_12.c",
-      "bytes": 41927,
-      "sha256": "c74bf2006f49befd256526296a500169a73a91244217a906427e88ecf5d0e1b2"
-    },
-    {
-      "file": "fonts/c/snow_flip_ui_13.c",
-      "bytes": 45426,
-      "sha256": "eb98b6b01b5ea2c08312d662a3fcfb18cbed7263e30a436122c00a546e62323c"
+      "file": "fonts/c/snow_flip_ui_18.c",
+      "bytes": 171479,
+      "sha256": "0ea90e6b77ac21337de1e20375c3b6c8ceec499e298c63baeabff822dd2274cc"
     },
     {
       "file": "fonts/c/snow_flip_ui_20.c",
-      "bytes": 83361,
-      "sha256": "480fa7ed862f2c0b68484b25f29843820037ad41240d8e26b17aa680df911cde"
+      "bytes": 198932,
+      "sha256": "50a2b0c8a9ea379934283b29a6b83dc2838e7f158462f15868af459ce2c2e9ad"
     },
     {
       "file": "fonts/characters-ui.txt",
-      "bytes": 191,
-      "sha256": "fe1fb7dd9c2e28f6076cb84c224d35e0e4b27b1b32c491bbb5f47be526e147fb"
+      "bytes": 490,
+      "sha256": "9bba153303f43e03df83be1fc90100251343c626ab978ab648769c5c0492931d"
     },
     {
       "file": "fonts/font-plan.json",
-      "bytes": 424,
-      "sha256": "3891d208ed4463c74161a2c287c5663d6dca456786d6ce20bdecf4f74ae0b9c3"
+      "bytes": 671,
+      "sha256": "a9f40ca8e0dca2b91f55554480336ff64b4fec0e804080a2c910ce1b530366e2"
     },
     {
       "file": "fonts/source/NotoSansSC-OFL.txt",
@@ -291,6 +576,16 @@
       "file": "fonts/source/NotoSansSC-Regular.woff",
       "bytes": 1564084,
       "sha256": "dc20a86875ff056a6332c353bc9a82d199bb2e5aae1d444f912c1fbff783bfa5"
+    },
+    {
+      "file": "fonts/source/Oswald-Medium.ttf",
+      "bytes": 88912,
+      "sha256": "af594d79ba13a1a5c370c3be2f098d3a69c55f5733d7054281b4fd187e3b56c2"
+    },
+    {
+      "file": "fonts/source/Oswald-OFL.txt",
+      "bytes": 4390,
+      "sha256": "0687c51a3126ae6963389181135a2eaea02f2e88f31230d27409952f28e84da5"
     },
     {
       "file": "fonts/source/RobotoCondensed-LICENSE.txt",
@@ -309,43 +604,68 @@
     },
     {
       "file": "layout.json",
-      "bytes": 12465,
-      "sha256": "6d28ab0ddc351fcdc6caafcc226cef964c27a485fc65685ec8a22000c563be67"
+      "bytes": 1670,
+      "sha256": "f0eb7803eb72b5f9367388774fc7e2b1633a93a7a9de9e941545e4615d62b88b"
+    },
+    {
+      "file": "locales.json",
+      "bytes": 5016,
+      "sha256": "e1b92fd2c0703af3e12ac37754d0e97202298e872bec59e804497ef20120a6ed"
     },
     {
       "file": "motion.json",
-      "bytes": 788,
-      "sha256": "c02fe89dcf2e9dfda63abe45eb9c47465fff6d6915cba6fc1837ff329c124e07"
+      "bytes": 846,
+      "sha256": "ca3596142cc5f35f86d12b25790f1766b35f88a942bba5d233b56644ffde8f66"
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 12638,
-      "sha256": "e30b9265e2e31af8d868720a8f11b59a06c3724368cc36159216390e23d85bfa"
+      "bytes": 7088,
+      "sha256": "f8590fa620408ed703d5c0c799fbc9eda13047d09675007d43105b1b5711f671"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 4962,
-      "sha256": "6ff0543f7ff7352600c2d26c03a709c8687b200958fe177e7a27e13495509dc3"
+      "bytes": 12840,
+      "sha256": "21970ee93c6950d8fbaee871751739275ba8f91e772235f619fe6d85b587d685"
+    },
+    {
+      "file": "tools/check-clocks.cjs",
+      "bytes": 6182,
+      "sha256": "267e0e91060ca961004fd969a5e69be533bc7ffebfa2343bb0fc0bcc62cf1c11"
     },
     {
       "file": "tools/export-fonts.cjs",
-      "bytes": 1847,
-      "sha256": "1756c37abd1ce2d2c25a09659f9fd96cdfde0c2cbf96b79c824ef3861e9853d1"
+      "bytes": 2873,
+      "sha256": "5c623d658d8b19cc231dde6202615f52695d30b9423e98b4c47368de109ec5e1"
     },
     {
       "file": "tools/export.cjs",
-      "bytes": 7475,
-      "sha256": "4e16677afae9994956c30cf217af83cf7fc9403a557bd915e294df40879bd15c"
+      "bytes": 5923,
+      "sha256": "79ee7573b33e0839c242ebfd307e2bbd9d6f9ead02ab38090f715c4cfbf05604"
     },
     {
       "file": "verification.json",
-      "bytes": 191,
-      "sha256": "084c55aff8f3aa7ca5ab435a1803369d83901e8511b8bcfd6ea644c3c235b0e3"
+      "bytes": 183,
+      "sha256": "63e1953f648c67dd11fafc2a76808af261482222ff6124c5a0494ace498875f6"
+    },
+    {
+      "file": "weather-board.png",
+      "bytes": 146620,
+      "sha256": "0f2103807e42af3bd9c63bae93bdb648f1760c811209ece261a152c61c8fc702"
+    },
+    {
+      "file": "weather.json",
+      "bytes": 5015,
+      "sha256": "40ea90ea85cbba60b001937f5422ed418492e1b8abbfe1066a3b8fe98a7f54c4"
+    },
+    {
+      "file": "天气图标.md",
+      "bytes": 1225,
+      "sha256": "aed1b463bb3453ca2d7e4fe2595b85b68f5f51f4136671cba01f2a615e72d1c8"
     },
     {
       "file": "开发指南.md",
-      "bytes": 10383,
-      "sha256": "83101ed39e1c40d62be32693403dc178ec87a8f7355410fe88876ad185239ec6"
+      "bytes": 19205,
+      "sha256": "3a32c1f8fac2858d6735ce979e03973d368e6131cc40fce7ad5b1c09a1ca82f2"
     }
   ]
 }

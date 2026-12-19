@@ -10,7 +10,7 @@ for(const plan of plans)for(const size of plan.sizes){
  args.push('--lv-font-name',name,'--no-compress','-o',path.join(root,'c',name+'.c'));
  const result=spawnSync(process.execPath,args,{encoding:'utf8'});if(result.status!==0)throw Error(result.stderr||result.stdout);
  const file=path.join(root,'c',name+'.c');
- const notice=plan.prefix==='snow_device_ui'?'Noto Sans SC: (c) 2014-2021 Adobe; OFL-1.1.\n * Supplement symbols and Cyrillic: Roboto Condensed, Copyright 2011 Google Inc.; Apache-2.0.':plan.prefix==='snow_device_orbit'?'Rajdhani: Copyright (c) 2014 Indian Type Foundry; OFL-1.1.':'Roboto Condensed: Copyright 2011 Google Inc. All Rights Reserved.; Apache-2.0.';
+ const notice=plan.prefix==='snow_device_flip'?'Oswald Medium: Copyright 2016 The Oswald Project Authors. OFL-1.1.':plan.prefix==='snow_device_ui'?'Noto Sans SC: (c) 2014-2021 Adobe; OFL-1.1.\n * Supplement symbols and Cyrillic: Roboto Condensed, Copyright 2011 Google Inc.; Apache-2.0.':plan.prefix==='snow_device_orbit'?'Rajdhani: Copyright (c) 2014 Indian Type Foundry; OFL-1.1.':'Roboto Condensed: Copyright 2011 Google Inc. All Rights Reserved.; Apache-2.0.';
  const content=fs.readFileSync(file,'utf8').split(root+path.sep).join('');
  fs.writeFileSync(file,'/* Snow 2 device font: subset and bitmap conversion, 4bpp.\n * '+notice+'\n * Retain the corresponding notices and license texts in source/.\n */\n'+content);
  declarations.push('LV_FONT_DECLARE('+name+');');

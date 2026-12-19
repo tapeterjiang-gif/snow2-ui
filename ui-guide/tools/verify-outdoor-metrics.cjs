@@ -21,7 +21,7 @@ if(id==='aqi'){
  await p.keyboard.press('Escape');
 }
 await p.locator('.weather-trend-panel').click();await p.locator('#history-page').waitFor({state:'visible'});await p.locator('.hist-tabs button').last().click();assert((await p.locator('.hist-tabs button').last().innerText()).includes('7'));if(id==='aqi'){assert.equal(await p.locator('.hist-weather-icon').count(),0);assert.equal(await p.locator('.hist-day-range').count(),7)}await p.locator('.hist-back').click()}
-await p.evaluate(()=>showEnvironmentSaver());assert.equal(await p.locator('.orbit-outer').count(),9);const steps=await p.locator('.orbit-outer').evaluateAll(es=>{const a=es.map(e=>(Math.atan2(parseFloat(e.style.top)-50,parseFloat(e.style.left)-50)*180/Math.PI+360)%360).sort((a,b)=>a-b);return a.map((v,i)=>(a[(i+1)%a.length]-v+360)%360)});steps.forEach(a=>assert(Math.abs(a-40)<.02,'Orbit spacing '+a));
+await p.evaluate(()=>showAnalogSaver());assert.equal(await p.locator('#analog-saver .a-air span').innerText(),'AQI');
 await p.evaluate(()=>showFlipSaver());assert.equal(await p.locator('.flip-outdoor-single>div').count(),3);assert(!/花粉|Pollen/.test(await p.locator('#flip-saver').innerText()));
-await p.goto('http://127.0.0.1:4173/device.html?embed=1&lang=en#screensaver');assert.equal(await p.locator('.orbit-outer').count(),9);assert(!/Pollen/.test(await p.locator('#environment-saver').innerText()));assert.deepEqual(errors,[]);console.log(JSON.stringify({outdoorMetrics:10,cards:9,rows,swaps:ids.length,forecasts:3,currentOnly:7,screensavers:2,orbitSpacing:40,errors}));
+await p.goto('http://127.0.0.1:4173/device.html?embed=1&lang=en#screensaver');assert(await p.locator('#analog-saver').isVisible());assert.equal(await p.locator('#environment-saver').count(),0);assert.deepEqual(errors,[]);console.log(JSON.stringify({outdoorMetrics:10,cards:9,rows,swaps:ids.length,forecasts:3,currentOnly:7,screensavers:2,errors}));
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

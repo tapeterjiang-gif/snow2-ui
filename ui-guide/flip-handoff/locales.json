@@ -1,0 +1,260 @@
+{
+  "zh-CN": {
+    "analog": {
+      "temperature": "温度",
+      "humidity": "湿度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "甲醛",
+      "etvoc": "VOC 指数",
+      "noise": "噪音"
+    },
+    "flip": {
+      "temperature": "温度",
+      "humidity": "湿度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "甲醛",
+      "etvoc": "VOC",
+      "noise": "噪音"
+    },
+    "analogWeekSunFirst": [
+      "周日",
+      "周一",
+      "周二",
+      "周三",
+      "周四",
+      "周五",
+      "周六"
+    ],
+    "flipWeekSunFirst": [
+      "星期日",
+      "星期一",
+      "星期二",
+      "星期三",
+      "星期四",
+      "星期五",
+      "星期六"
+    ],
+    "dateOrder": "MM/DD",
+    "weatherExample": "北京 · 晴",
+    "humidityFallback": "室外湿度"
+  },
+  "zh-TW": {
+    "analog": {
+      "temperature": "溫度",
+      "humidity": "濕度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "甲醛",
+      "etvoc": "VOC 指數",
+      "noise": "噪音"
+    },
+    "flip": {
+      "temperature": "溫度",
+      "humidity": "濕度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "甲醛",
+      "etvoc": "VOC",
+      "noise": "噪音"
+    },
+    "analogWeekSunFirst": [
+      "週日",
+      "週一",
+      "週二",
+      "週三",
+      "週四",
+      "週五",
+      "週六"
+    ],
+    "flipWeekSunFirst": [
+      "星期日",
+      "星期一",
+      "星期二",
+      "星期三",
+      "星期四",
+      "星期五",
+      "星期六"
+    ],
+    "dateOrder": "MM/DD",
+    "weatherExample": "北京 · 晴",
+    "humidityFallback": "室外濕度"
+  },
+  "en": {
+    "analog": {
+      "temperature": "Temp",
+      "humidity": "Humidity",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Noise"
+    },
+    "flip": {
+      "temperature": "Temp",
+      "humidity": "RH",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Noise"
+    },
+    "analogWeekSunFirst": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "flipWeekSunFirst": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "dateOrder": "MM/DD",
+    "weatherExample": "Beijing · Clear",
+    "humidityFallback": "Outdoor RH"
+  },
+  "ja": {
+    "analog": {
+      "temperature": "温度",
+      "humidity": "湿度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "騒音"
+    },
+    "flip": {
+      "temperature": "温度",
+      "humidity": "湿度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "騒音"
+    },
+    "analogWeekSunFirst": [
+      "日",
+      "月",
+      "火",
+      "水",
+      "木",
+      "金",
+      "土"
+    ],
+    "flipWeekSunFirst": [
+      "日曜日",
+      "月曜日",
+      "火曜日",
+      "水曜日",
+      "木曜日",
+      "金曜日",
+      "土曜日"
+    ],
+    "dateOrder": "MM/DD",
+    "weatherExample": "北京 · 晴れ",
+    "humidityFallback": "屋外湿度"
+  },
+  "de": {
+    "analog": {
+      "temperature": "Temp.",
+      "humidity": "Feuchte",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Lärm"
+    },
+    "flip": {
+      "temperature": "Temp.",
+      "humidity": "Feuchte",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Lärm"
+    },
+    "analogWeekSunFirst": [
+      "So",
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa"
+    ],
+    "flipWeekSunFirst": [
+      "So",
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa"
+    ],
+    "dateOrder": "DD/MM",
+    "weatherExample": "Peking · Klar",
+    "humidityFallback": "Außen-RF"
+  },
+  "ru": {
+    "analog": {
+      "temperature": "Темп.",
+      "humidity": "Влажн.",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Шум"
+    },
+    "flip": {
+      "temperature": "Темп.",
+      "humidity": "Влажн.",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Шум"
+    },
+    "analogWeekSunFirst": [
+      "вс",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "flipWeekSunFirst": [
+      "вс",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "dateOrder": "DD/MM",
+    "weatherExample": "Пекин · Ясно",
+    "humidityFallback": "Влажн. вне"
+  }
+}

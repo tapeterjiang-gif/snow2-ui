@@ -5,7 +5,7 @@
   "width": 720,
   "height": 720,
   "title": "屏幕保护",
-  "text": "屏幕保护\n预览\n启动时间\n5 分钟\n屏保样式\n环境星系\n翻页时钟",
+  "text": "屏幕保护\n预览\n启动时间\n5 分钟\n屏保样式\n指针时钟\n翻页时钟",
   "scrollTop": 0,
   "elements": [
     {
@@ -317,7 +317,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "环境星系",
+      "text": "指针时钟",
       "x": 66.9375,
       "y": 318.53125,
       "width": 568.28125,

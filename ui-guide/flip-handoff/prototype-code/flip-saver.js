@@ -1,13 +1,223 @@
 (()=>{
-const css=document.createElement('link');css.rel='stylesheet';css.href='flip-saver.css?v=134';document.head.append(css);
-const root=document.createElement('section');root.id='flip-saver';root.hidden=true;root.tabIndex=0;root.setAttribute('aria-label','翻页时钟屏保，轻触退出');document.querySelector('.screen').append(root);
-let timer,previous,last='',timeouts=[];
-const half=(v,c)=>`<span class="flip-half ${c}"><span>${v}</span></span>`;
-function digit(v){return `<div class="flip-digit">${half(v,'flip-top')}${half(v,'flip-bottom')}<i></i></div>`}
-function alignIndicators(){if(root.hidden)return;const ctx=document.createElement('canvas').getContext('2d');root.querySelectorAll('.flip-metric,.flip-outdoor-item').forEach(el=>{const number=el.querySelector('strong'),bar=el.querySelector('.flip-status')||el.querySelector(':scope > i');if(!number||!bar)return;const css=getComputedStyle(number);ctx.font=`${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;const ink=ctx.measureText(number.textContent);const ascent=ink.fontBoundingBoxAscent??parseFloat(css.fontSize)*.9,descent=ink.fontBoundingBoxDescent??parseFloat(css.fontSize)*.2;const top=number.getBoundingClientRect().top-el.getBoundingClientRect().top+(parseFloat(css.lineHeight)-ascent-descent)/2+ascent-ink.actualBoundingBoxAscent;bar.style.top=top+'px';bar.style.height=(ink.actualBoundingBoxAscent+ink.actualBoundingBoxDescent)+'px'})}
-new ResizeObserver(()=>alignIndicators()).observe(root);
-function tick(){const now=new Date(),value=String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');if(last!==value){root.querySelectorAll('.flip-digit').forEach((el,i)=>{const old=last[i]??value[i];el.innerHTML=half(value[i],'flip-top')+half(value[i],'flip-bottom')+'<i></i>';if(old!==value[i]&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.insertAdjacentHTML('beforeend',half(old,'flip-leaf flip-leaf-old')+half(value[i],'flip-leaf flip-leaf-new'));timeouts.push(setTimeout(()=>el.querySelectorAll('.flip-leaf').forEach(n=>n.remove()),850))}});last=value}}
-window.showFlipSaver=()=>{clearInterval(timer);timeouts.forEach(clearTimeout);timeouts=[];previous=document.activeElement;last='';root.hidden=false;const ids=['temperature','humidity','co2','pm25',indoorMetrics.includes(metrics.find(m=>m.id==='hcho'))?'hcho':'etvoc','noise'];root.innerHTML=`<div class="flip-ambient"></div><div class="flip-clock" aria-label="当前时间">${digit('0')}${digit('0')}<span class="flip-colon"><i></i><i></i></span>${digit('0')}${digit('0')}</div><div class="flip-indoor">${ids.map(id=>{const m=metrics.find(m=>m.id===id),pm=metrics.find(m=>m.id==='pm10');const worst=id==='pm25'&&grading.pm10.index(+pm.value)>grading.pm25.index(+m.value)?pm:m;return `<div class="flip-metric" style="--tone:${worst.color}"><div class="flip-metric-heading"><span>${id==='pm25'?'PM2.5 / PM10':m.name}</span><small>${worst.rating}</small></div><div class="flip-metric-value"><strong>${m.value}${id==='pm25'?`<em>/</em>${pm.value}`:''}</strong><span>${m.unit}</span></div><i class="flip-status"></i></div>`}).join('')}</div><footer class="flip-outdoor flip-outdoor-single"><div class="flip-outdoor-climate"><img class="flip-climate-icon" src="assets/weather/fill/${new Date().getHours()>=6&&new Date().getHours()<18?'clear-day':'clear-night'}.svg" alt="晴"><label>室外温湿度</label><div><strong>${outdoorMetrics.find(m=>m.id==='temperature').value}</strong><small>°C</small><em>/</em><strong>${outdoorMetrics.find(m=>m.id==='humidity').value}</strong><small>%RH</small></div></div>${['uv','pm25'].map(id=>{const m=outdoorMetrics.find(m=>m.id===id),pm=outdoorMetrics.find(m=>m.id==='pm10');return `<div class="flip-outdoor-item" style="--tone:${id==='pm25'&&pm.level>m.level?pm.color:m.color}"><label>${id==='pm25'?'PM2.5 / PM10':id==='uv'?'紫外线':m.name}</label><div><strong>${m.value}${id==='pm25'?`<em>/</em>${pm.value}`:''}</strong>${id==='uv'?`<small>${m.rating}</small>`:`<small>${m.unit}</small>`}</div><i></i></div>`}).join('')}</footer>`;tick();document.fonts.ready.then(()=>requestAnimationFrame(alignIndicators));timer=setInterval(tick,1000);root.focus({preventScroll:true})};
-function close(){clearInterval(timer);timeouts.forEach(clearTimeout);root.hidden=true;root.innerHTML='';previous?.focus({preventScroll:true});if(location.hash==='#flip')history.replaceState(null,'',location.pathname+location.search)}
-root.addEventListener('click',close);root.addEventListener('keydown',e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();close()}});['pointerdown','pointerup'].forEach(n=>root.addEventListener(n,e=>e.stopPropagation()));const button=document.createElement('button');button.className='saver-preview-trigger';button.textContent='预览翻页时钟';button.onclick=showFlipSaver;document.querySelector('body > header, body header').append(button);window.hideFlipSaver=close;if(window.snowInitialHash==='#flip')showFlipSaver();
+const css=document.createElement('link');
+css.rel='stylesheet';css.href='flip-saver.css?v=weather1';document.head.append(css);
+const two=v=>String(v).padStart(2,'0');
+const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
+const inside=id=>indoorMetrics.find(m=>m.id===id);
+const outside=id=>[outdoorPrimary,...outdoorSecondary].find(m=>m.id===id);
+function weather(day,lang){
+ const selection=window.snowClockWeather;
+ const icon=selection?.[day?'day':'night']||('clear-'+(day?'day':'night'));
+ const label=selection?.labels[lang]||{'zh-CN':'晴','zh-TW':'晴',en:'Clear',ja:'晴れ',de:'Klar',ru:'Ясно'}[lang];
+ return {src:'assets/weather/fill/'+icon+'.svg',label,icon};
+}
+const glyph=n=>`<span data-digit="${n}">${n}</span>`;
+const leaves=(top,bottom)=>`<span class="flip-half flip-top">${glyph(top)}</span><span class="flip-half flip-bottom">${glyph(bottom)}</span>`;
+const pair=()=>'<div class="flip-pair"><div class="flip-digit"></div><div class="flip-digit"></div><i></i></div>';
+function setPanel(panel,previous,current){
+ if(previous===current)return;
+ panel.querySelectorAll('.flip-leaf').forEach(el=>el.remove());
+ const digits=panel.querySelectorAll('.flip-digit');
+ const animate=previous&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ digits.forEach((digit,i)=>{
+  digit.innerHTML=leaves(current[i],animate?previous[i]:current[i]);
+ });
+ if(!animate)return;
+ const leaf=(text,side)=>`<div class="flip-half flip-leaf flip-leaf-${side}">${glyph(text[0])}${glyph(text[1])}</div>`;
+ panel.insertAdjacentHTML('beforeend',leaf(previous,'old')+leaf(current,'new'));
+ const incoming=panel.lastElementChild;
+ incoming.onanimationend=()=>{
+  digits.forEach((digit,i)=>digit.querySelector('.flip-bottom').innerHTML=glyph(current[i]));
+  panel.querySelectorAll('.flip-leaf').forEach(el=>el.remove());
+ };
+}
+function flipFace(root){
+ const lang=root.lang=clockLanguage(),labels=clockLabels[lang];
+ const dayName=new Intl.DateTimeFormat(lang,{weekday:lang.startsWith('zh')||lang==='ja'?'long':'short'});
+ root.innerHTML=`<div class="flip-outdoor-single"></div><div class="flip-clock">${pair()}${pair()}</div><div class="flip-indoor"></div>`;
+ const panels=root.querySelectorAll('.flip-pair');
+ let old='';
+ return (d,day,refresh)=>{
+  const value=two(d.getHours())+two(d.getMinutes());
+  if(value!==old){
+   panels.forEach((panel,i)=>setPanel(panel,old.slice(i*2,i*2+2),value.slice(i*2,i*2+2)));
+   old=value;
+   root.querySelector('.flip-clock').setAttribute('aria-label',two(d.getHours())+':'+two(d.getMinutes()));
+  }
+  if(!refresh)return;
+  const temp=outside('temperature'),rh=outside('humidity'),aqi=outside('aqi');
+  const sky=weather(day,lang);
+  const date=[two(d.getMonth()+1),two(d.getDate())];
+  if(lang==='de'||lang==='ru')date.reverse();
+  root.querySelector('.flip-outdoor-single').innerHTML=`
+   <div class="flip-weather ${String(temp.value).length+String(rh.value).length>5?'compact':''} ${day?'day':'night'}"><img alt="" class="flip-climate-icon" src="${sky.src}">
+   <div><span></span><strong>${temp.value}°<em>/</em>${rh.value}<small>%</small></strong></div></div>
+   ${aqi?`<div class="flip-air"><span>AQI</span><strong>${aqi.value}</strong><i style="--tone:${aqi.color}"></i></div>`:''}
+   <div class="flip-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
+  const caption=root.querySelector('.flip-weather span');
+  caption.textContent=labels.city+' · '+sky.label;
+  if(caption.scrollWidth>caption.clientWidth)caption.textContent=sky.label;
+  if(caption.scrollWidth>caption.clientWidth)caption.classList.add('compact-label');
+  const items=indoorOrder.map(inside).filter(Boolean);
+  root.querySelector('.flip-indoor').innerHTML=items.map(m=>{
+   const name=({etvoc:'VOC',humidity:lang==='en'?'RH':labels.humidity,hcho:labels.hcho||'HCHO'})[m.id]||labels[m.id]||m.name;
+   return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,3.55/String(m.value).length)}">${m.value}</strong><i></i></div>`;
+  }).join('');
+ };
+}
+function dial(){
+ const ticks=Array.from({length:60},(_,i)=>{
+  const major=i%5===0;
+  return `<path d="M360 69v${major?21:9}" transform="rotate(${i*6} 360 360)" stroke="${major?'#e4e6e9':'#616972'}" stroke-width="${major?5:3}" stroke-linecap="round"/>`;
+ }).join('');
+ return `<svg class="analog-dial" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" font-family="Roboto Condensed, sans-serif">
+ <defs><radialGradient id="face"><stop stop-color="#1b2025"/><stop offset="1" stop-color="#0d1014"/></radialGradient></defs>
+ <circle cx="360" cy="360" r="310" stroke="#333940" stroke-width="2" fill="url(#face)"/>
+ <circle cx="360" cy="360" r="303" stroke="#21272e" fill="none"/>${ticks}</svg>`;
+}
+const clockLabels={
+ 'zh-CN':{temperature:'温度',humidity:'湿度',noise:'噪音',hcho:'甲醛',etvoc:'VOC 指数',city:'北京',rh:'室外湿度',sun:'晴天',moon:'晴夜'},
+ 'zh-TW':{temperature:'溫度',humidity:'濕度',noise:'噪音',hcho:'甲醛',etvoc:'VOC 指數',city:'北京',rh:'室外濕度',sun:'晴天',moon:'晴夜'},
+ en:{temperature:'Temp',humidity:'Humidity',noise:'Noise',city:'Beijing',rh:'Outdoor RH',sun:'Sunny',moon:'Clear night'},
+ ja:{temperature:'温度',humidity:'湿度',noise:'騒音',city:'北京',rh:'屋外湿度',sun:'晴れ',moon:'晴れの夜'},
+ de:{temperature:'Temp.',humidity:'Feuchte',noise:'Lärm',city:'Peking',rh:'Außen-RF',sun:'Sonnig',moon:'Klare Nacht'},
+ ru:{temperature:'Темп.',humidity:'Влажн.',noise:'Шум',city:'Пекин',rh:'Влажн. вне',sun:'Ясно',moon:'Ясная ночь'}
+};
+function clockLanguage(){
+ const preview=new URLSearchParams(location.search).get('clockLang');
+ if(Object.hasOwn(clockLabels,preview))return preview;
+ try{
+  const {language}=JSON.parse(localStorage.getItem('snow2-settings-demo')||'{}');
+  return {'繁體中文':'zh-TW',English:'en','日本語':'ja',Deutsch:'de','Русский':'ru'}[language]||'zh-CN';
+ }catch{return 'zh-CN'}
+}
+const slots=[[360,222],[498,360],[360,498],[222,360]];
+const marks=Array.from({length:37},(_,i)=>`<path transform="rotate(${i*7.5-135})" d="M0 -63v${i%6?6:10}"/>`).join('');
+function instrument([x,y]){
+ return `<div class="subdial" style="left:${x/7.2}%;top:${y/7.2}%"></div>`;
+}
+function readout(m,labels){
+ const label=labels[m.id]||({etvoc:'VOC',hcho:'HCHO'}[m.id]||m.name);
+ const compact=label.length>5;
+ const size=[46,39,35][Math.min(2,Math.max(0,String(m.value).length-3))];
+ return `<svg class="subdial-face" viewBox="-74 -74 148 148" text-anchor="middle" fill="#f5f6f7" font-family="Roboto Condensed, sans-serif">
+ <circle r="71" fill="#080b0f" stroke="#2b3036" stroke-width="2"/>
+ <g stroke="${m.color}" stroke-width="3.5" stroke-linecap="round">${marks}</g>
+ <circle r="51" fill="#10151b"/>
+ <text y="12" font-size="${size}" font-weight="500">${m.value}</text>
+ <text y="${compact?37:41}" fill="#b9c1cb" font-family="Arial,PingFang SC,sans-serif" font-size="${compact?15:18}">${label}</text></svg>`;
+}
+function setInstrument(el,m,labels,animate=false){
+ const old=el.querySelector('.subdial-face');
+ el.insertAdjacentHTML('beforeend',readout(m,labels));
+ const next=el.lastElementChild;
+ next.querySelectorAll('text').forEach((text,i)=>{
+  const limit=i?64:88;
+  if(text.getComputedTextLength()>limit){
+   text.setAttribute('lengthAdjust','spacingAndGlyphs');
+   text.setAttribute('textLength',limit);
+  }
+ });
+ if(!animate||!old||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  old?.remove();
+  return;
+ }
+ const pose=(angle,light,lift=0)=>({
+  transform:`translateZ(${lift}cqw) rotateX(${angle}deg)`,
+  filter:`brightness(${light}) drop-shadow(0 ${lift*.55}cqw ${lift*.6}cqw #000b)`
+ });
+ const flat=pose(0,1);
+ old.animate([flat,{...pose(-32,1.14,2),offset:.42},pose(-90,.25,1)],{
+  duration:440,easing:'cubic-bezier(.36,0,.68,.78)',fill:'forwards'
+ }).onfinish=()=>old.remove();
+ next.animate([pose(90,.32,1),{...pose(48,.92,2),offset:.32},
+  {...pose(-12,1.14,1),offset:.72},{...pose(3,1),offset:.91},flat],{
+  delay:440,duration:560,easing:'cubic-bezier(.22,.38,.38,1)',fill:'backwards'
+ });
+}
+function analogFace(root){
+ const lang=root.lang=clockLanguage(),labels=clockLabels[lang];
+ const dayName=new Intl.DateTimeFormat(lang,{weekday:'short'});
+ root.innerHTML=dial()+slots.map(instrument).join('')+`<div class="analog-info"></div>
+ <svg class="analog-hands" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg">
+ <g stroke="#06090d" stroke-width="3" fill="#f3f4f4">
+ <rect class="hour" x="350" y="150" width="20" height="237" rx="10"/>
+ <rect class="minute" x="353" y="97" width="14" height="295" rx="7"/></g>
+ <g class="second" fill="#ff704b"><rect x="358.5" y="79" width="3" height="338" rx="1.5"/><circle cx="360" cy="413" r="6"/></g>
+ <circle cx="360" cy="360" r="13" fill="#ff704b"/><circle cx="360" cy="360" r="6" fill="#17191d"/></svg>`;
+ const hands=['hour','minute','second'].map(c=>root.querySelector('.'+c));
+ const dials=root.querySelectorAll('.subdial');
+ const order=indoorOrder.filter(inside);
+ const visible=order.slice(0,slots.length);
+ let position=0,nextMetric=slots.length;
+ function refreshDials(){
+  dials.forEach((el,i)=>setInstrument(el,inside(visible[i]),labels));
+ }
+ const turning=()=>root.getAnimations({subtree:true}).some(a=>a.effect.target.closest('.subdial'));
+ const update=(d,day,refresh)=>{
+  const sec=d.getSeconds(),min=d.getMinutes()+sec/60;
+  [(d.getHours()+min/60)*30,min*6,sec*6].forEach((a,i)=>hands[i].setAttribute('transform',`rotate(${a} 360 360)`));
+  if(!refresh)return;
+  if(!turning())refreshDials();
+  const temp=outside('temperature');
+  const air=outside('aqi')||outside('humidity');
+  const sky=weather(day,lang);
+  root.querySelector('.analog-info').innerHTML=`
+   <div class="a-date"><span>${dayName.format(d)}</span><b>${two(d.getDate())}</b></div>
+   <div class="a-weather ${sky.icon==='clear-night'?'is-night':day?'is-day':''}"><img alt="" src="${sky.src}"></div>
+   <div class="a-temp"><span>${labels.city}</span><b>${temp.value}°</b><i style="--tone:${temp.color}"></i></div>
+   <div class="a-air"><span>${air.id==='aqi'?'AQI':labels.rh}</span><b${air.id==='aqi'?'':' data-rh'}>${air.value}${air.id==='aqi'?'':'%'}</b><i style="--tone:${air.color}"></i></div>`;
+  root.querySelector('.a-weather img').alt=sky.icon.startsWith('clear-')?(day?labels.sun:labels.moon):sky.label;
+ };
+ update.turn=()=>{
+  if(turning()||order.length<=slots.length)return;
+  visible[position]=order[nextMetric];
+  setInstrument(dials[position],inside(visible[position]),labels,true);
+  position=(position+1)%slots.length;
+  nextMetric=(nextMetric+1)%order.length;
+ };
+ return update;
+}
+function register(kind,name,draw){
+ const key=kind.toLowerCase(),root=document.createElement('section');
+ root.id=key+'-saver';root.className='snow-clock';root.hidden=true;root.tabIndex=0;
+ root.setAttribute('aria-label',name+'屏保，轻触退出');document.querySelector('.screen').append(root);
+ let timer,rotation,previous;
+ const show=window['show'+kind+'Saver']=()=>{
+  clearTimeout(timer);clearInterval(rotation);
+  if(root.hidden)previous=document.activeElement;
+  root.hidden=false;
+  const update=draw(root);
+  if(update.turn){
+   window.turnAnalogDials=()=>{
+    clearInterval(rotation);
+    update.turn();
+    rotation=setInterval(update.turn,60000);
+   };
+   rotation=setInterval(update.turn,60000);
+  }
+  let stamp;
+  function tick(){
+   const d=new Date(),day=d.getHours()>=6&&d.getHours()<18;
+   const next=Math.floor(+d/60000);
+   update(d,day,next!==stamp);stamp=next;
+   timer=setTimeout(tick,1000-d.getMilliseconds()+3);
+  }
+  tick();root.focus({preventScroll:true});
+ };
+ const close=window['hide'+kind+'Saver']=()=>{
+  if(root.hidden)return;
+  if(kind==='Analog')delete window.turnAnalogDials;
+  clearTimeout(timer);clearInterval(rotation);root.hidden=true;root.replaceChildren();previous?.focus({preventScroll:true});
+  if(location.hash==='#'+key)history.replaceState(null,'',location.pathname+location.search);
+ };
+ root.onclick=close;
+ root.onkeydown=e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();close()}};
+ for(const n of ['pointerdown','pointerup'])root.addEventListener(n,e=>e.stopPropagation());
+ const button=document.createElement('button');button.className='saver-preview-trigger';button.textContent='预览'+name;
+ button.onclick=()=>window['show'+kind+'Saver']();document.querySelector('body header')?.append(button);
+ if(window.snowInitialHash==='#'+key)show();
+}
+register('Analog','指针时钟',analogFace);
+register('Flip','翻页时钟',flipFace);
 })();

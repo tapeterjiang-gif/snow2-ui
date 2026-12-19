@@ -18,7 +18,7 @@ LV_FONT_DECLARE(snow_device_digits_108);
 LV_FONT_DECLARE(snow_device_digits_130);
 LV_FONT_DECLARE(snow_device_digits_152);
 LV_FONT_DECLARE(snow_device_digits_188);
-LV_FONT_DECLARE(snow_device_digits_257);
+LV_FONT_DECLARE(snow_device_flip_257);
 LV_FONT_DECLARE(snow_device_orbit_35);
 LV_FONT_DECLARE(snow_device_ui_9);
 LV_FONT_DECLARE(snow_device_ui_10);

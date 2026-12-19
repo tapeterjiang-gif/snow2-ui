@@ -1,49 +1,9 @@
 {
-  "minuteOnly": true,
-  "pollMilliseconds": 1000,
-  "oldHalf": {
-    "durationMilliseconds": 360,
-    "rotationDegrees": [
-      0,
-      -90
-    ],
-    "pivot": "bottom edge of top half",
-    "easing": [
-      0.45,
-      0,
-      0.8,
-      0.45
-    ],
-    "brightness": [
-      1,
-      0.8,
-      0.4
-    ]
-  },
-  "newHalf": {
-    "delayMilliseconds": 360,
-    "durationMilliseconds": 460,
-    "rotationDegrees": [
-      90,
-      -4,
-      1.5,
-      0
-    ],
-    "pivot": "top edge of bottom half",
-    "easing": [
-      0.15,
-      0.55,
-      0.3,
-      1
-    ],
-    "brightness": [
-      0.45,
-      0.98,
-      1
-    ]
-  },
-  "cleanupMilliseconds": 850,
-  "clockPerspectivePx": 1008,
-  "digitPerspectivePx": 648,
-  "reducedMotion": "replace changed digits without animation"
+ "analog":{"intervalMs":1000,"pivot":[360,360],"handOpacity":1,
+ "subdials":{"clockwiseFromTop":["temperature","humidity","co2","pm25","pm10","hcho","etvoc","noise"],
+ "periodMs":60000,"dialsPerTurn":1,"skipMissing":true,"outMs":440,"inMs":560,"perspectivePx":230.4,"maxLiftPx":14.4,"rotationX":[0,-32,-90,90,48,-12,3,0],"rotateTogether":["face","ticks","value","label"]}},
+ "flip":{"minuteOnly":true,"pollMilliseconds":1000,"pairPerspectivePx":2304,"flipUnit":"two-digit panel",
+ "oldHalf":{"durationMilliseconds":360,"rotationDegrees":[0,-90],"pivot":"bottom","easing":"ease-in","brightness":[1,0.45]},
+ "newHalf":{"delayMilliseconds":360,"durationMilliseconds":460,"rotationDegrees":[90,0,5,0],"offsets":[0,0.75,0.87,1],"pivot":"top","easing":"ease-out","brightness":[0.45,1]},
+ "reducedMotion":"replace changed digits without animation"}
 }

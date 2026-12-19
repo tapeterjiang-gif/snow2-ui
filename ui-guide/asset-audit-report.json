@@ -1,6 +1,6 @@
 {
-  "totalImages": 628,
-  "referencedImages": 457,
+  "totalImages": 627,
+  "referencedImages": 456,
   "unusedImages": [
     {
       "file": "snow2-history-range.png",
@@ -934,11 +934,6 @@
     {
       "file": "ui-guide/flip-handoff/assets/png/weather-clear-day.png",
       "referenceCount": 2,
-      "runtimeTemplate": false
-    },
-    {
-      "file": "ui-guide/flip-handoff/assets/png/colon.png",
-      "referenceCount": 4,
       "runtimeTemplate": false
     },
     {

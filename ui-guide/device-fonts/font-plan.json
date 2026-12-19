@@ -22,11 +22,23 @@
       108,
       130,
       152,
-      188,
-      257
+      188
     ],
     "license": "Apache-2.0",
     "symbolCount": 14,
+    "bpp": 4,
+    "compression": false
+  },
+  {
+    "family": "Oswald",
+    "weight": 500,
+    "source": "Oswald-Medium.ttf",
+    "prefix": "snow_device_flip",
+    "sizes": [
+      257
+    ],
+    "license": "OFL-1.1",
+    "symbolCount": 10,
     "bpp": 4,
     "compression": false
   },

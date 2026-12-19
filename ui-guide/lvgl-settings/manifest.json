@@ -710,12 +710,12 @@
     {
       "file": "docs/02-页面与交互.html",
       "bytes": 8355,
-      "sha256": "b3287f6092aaa58aab38863f9e2d5143a020a2915bf0bac7b77d12349e6b1766"
+      "sha256": "a653fe55d6bb854a65a7b9f590ca6b8662c31b5d692272e321677fe95a238778"
     },
     {
       "file": "docs/02-页面与交互.md",
       "bytes": 7742,
-      "sha256": "3fc9637da1a36ea60148150bbfd141005ecd1533883ca8ba6597a0388387f1b4"
+      "sha256": "0b35d5fc6cc402eadc293a99fcbd20f0964d58a23b97e27cb75a07436d5f5797"
     },
     {
       "file": "docs/03-LVGL开发说明.html",
@@ -879,8 +879,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 47715,
-      "sha256": "ea9df43806167e836d27c82d185bd1f04640ac738c435fb831e5bd4776110581"
+      "bytes": 47724,
+      "sha256": "b54b5a5a347be445dc7f923b28c86b605b3bab8957e1c524b60b12d36187e845"
     },
     {
       "file": "layouts/alarm-edit-confirm.json",
@@ -1040,7 +1040,7 @@
     {
       "file": "layouts/display-manual.json",
       "bytes": 14193,
-      "sha256": "d186e532022577fe5b61465ad86708c4ae31a1db0345b1de62a2d6efecc475f4"
+      "sha256": "62b9f9c6dc1ced76fb41779d3336138eaf679b2b697a7191bb3f800a1c038b7d"
     },
     {
       "file": "layouts/display-night.json",
@@ -1055,12 +1055,12 @@
     {
       "file": "layouts/display-saver.json",
       "bytes": 10206,
-      "sha256": "365f6ce6316a351e14e76a7f35ee58f0bc0138f80500ab7a05fd1d7812ab355c"
+      "sha256": "19b1d1e6fdd482707b5a8e3ce2dd7aca577385d3da7763ec78d5be70054cbeec"
     },
     {
       "file": "layouts/display.json",
       "bytes": 14209,
-      "sha256": "3b184c8ca0558427f6245a86c65c30712cf1157826d30bc84eabf684929e4084"
+      "sha256": "8aa1ce27198943e822913d156e8c6aecb7a1241fad8e3ee0b3c47047ab25bddc"
     },
     {
       "file": "layouts/edit-date.json",
@@ -1463,6 +1463,16 @@
       "sha256": "f42db2dd16e642258e35782916eceb1dcdbea06fb958d77ad71dc5963587e8fd"
     },
     {
+      "file": "prototype/assets/fonts/Oswald-Medium.ttf",
+      "bytes": 88912,
+      "sha256": "af594d79ba13a1a5c370c3be2f098d3a69c55f5733d7054281b4fd187e3b56c2"
+    },
+    {
+      "file": "prototype/assets/fonts/Oswald-OFL.txt",
+      "bytes": 4390,
+      "sha256": "0687c51a3126ae6963389181135a2eaea02f2e88f31230d27409952f28e84da5"
+    },
+    {
       "file": "prototype/assets/fonts/Rajdhani-Medium.ttf",
       "bytes": 384348,
       "sha256": "12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2"
@@ -1604,8 +1614,8 @@
     },
     {
       "file": "prototype/assets/weather/fill/clear-day.svg",
-      "bytes": 814,
-      "sha256": "678eb317115626052e90f3bca3001923d9c40cd41bcf1c10b4510a0deb1cdfae"
+      "bytes": 628,
+      "sha256": "59d07bf115400a6ccb1e494fbfc8ca1ee811e3d5776c1518d7c8e0fd8d080775"
     },
     {
       "file": "prototype/assets/weather/fill/clear-night.svg",
@@ -1613,9 +1623,74 @@
       "sha256": "adcd28815876209a4a54525bc1c93fdae510d6d53023eb883614350e320fa1c6"
     },
     {
+      "file": "prototype/assets/weather/fill/dust.svg",
+      "bytes": 477,
+      "sha256": "997f857a2e9e212de6e0218c8e7713213cea5cccfd39ec21985248f9ff81665a"
+    },
+    {
+      "file": "prototype/assets/weather/fill/extreme-rain.svg",
+      "bytes": 1393,
+      "sha256": "9bd3c83328dd93cb8414bd8dfe2836794cab578b6b9fc09e7862179f6286d213"
+    },
+    {
+      "file": "prototype/assets/weather/fill/extreme-snow.svg",
+      "bytes": 1731,
+      "sha256": "544d8dbebb8666536d391fc5623e783611b3d59efc4de57fe708eeb60c9de4d0"
+    },
+    {
+      "file": "prototype/assets/weather/fill/few-clouds-day.svg",
+      "bytes": 897,
+      "sha256": "2cf60d3b9f907a62cbe5ad5801999b7ac56fc6c18e2db9a3d17c9ba07b3dee31"
+    },
+    {
+      "file": "prototype/assets/weather/fill/few-clouds-night.svg",
+      "bytes": 750,
+      "sha256": "2a8630de0f44eb2516e522de7faabb6d35ac6731dd12448b2a1d203740b0f68c"
+    },
+    {
       "file": "prototype/assets/weather/fill/fog.svg",
       "bytes": 1108,
       "sha256": "35699e3d6f3025b381f4cfbdb80aedfc0e62cc28d0ffb57d1a152e339618d716"
+    },
+    {
+      "file": "prototype/assets/weather/fill/haze.svg",
+      "bytes": 384,
+      "sha256": "5779bf562afdb2baa22ad20cccaca4e7821d9046d62a2ef7b48c9324f93a0ad5"
+    },
+    {
+      "file": "prototype/assets/weather/fill/heavy-rain.svg",
+      "bytes": 881,
+      "sha256": "c36e9ee724bfbd8c6bb61c8c1034bdcba50d7ed0c520e997447d1f3e959a0bf1"
+    },
+    {
+      "file": "prototype/assets/weather/fill/heavy-snow.svg",
+      "bytes": 991,
+      "sha256": "081f6ac886889eed5de6e7c48dbd46ee1579d9f12fc32befd12a28cd66a28efd"
+    },
+    {
+      "file": "prototype/assets/weather/fill/light-rain.svg",
+      "bytes": 679,
+      "sha256": "7505ff2d8b05ebdecfcaaaf43eca90f49df96960e8c9adfd5b1a6e9b6f594dca"
+    },
+    {
+      "file": "prototype/assets/weather/fill/light-snow.svg",
+      "bytes": 651,
+      "sha256": "9df1e840202f944d3472606461a9d61f565eb38ab0cfc83383e3e0a4414c57cd"
+    },
+    {
+      "file": "prototype/assets/weather/fill/moderate-rain.svg",
+      "bytes": 778,
+      "sha256": "f46006633780be69b8fe665d89f131305ab0fe05315320bd47d7fc399c27d100"
+    },
+    {
+      "file": "prototype/assets/weather/fill/moderate-snow.svg",
+      "bytes": 815,
+      "sha256": "67aea10e52ead42422f2f77d79fd8fc5b568cdc803161f57af9f330e01292be4"
+    },
+    {
+      "file": "prototype/assets/weather/fill/overcast.svg",
+      "bytes": 886,
+      "sha256": "080b14a87cf8c70fe0f620a27bb622026eec4e76ba2b55a94db0c0f4d507fbf0"
     },
     {
       "file": "prototype/assets/weather/fill/partly-cloudy-day.svg",
@@ -1633,6 +1708,21 @@
       "sha256": "c340133ac3375be9a31c88e53dcc65b952ed923da3445b580d1e261623f7a487"
     },
     {
+      "file": "prototype/assets/weather/fill/showers-day.svg",
+      "bytes": 1197,
+      "sha256": "9d2ad63109d0f4513da8751ea4cf62fd5e77a37d8fd1d3e16ed8419378ed584e"
+    },
+    {
+      "file": "prototype/assets/weather/fill/showers-night.svg",
+      "bytes": 1052,
+      "sha256": "08e186c96b59371b55085b31b86866066d3ae1c4914c98bbb02dffd4a9518b5c"
+    },
+    {
+      "file": "prototype/assets/weather/fill/sleet.svg",
+      "bytes": 764,
+      "sha256": "9ebced566bc727796bed44890770328857885c58a8685125df1d49def993e925"
+    },
+    {
       "file": "prototype/assets/weather/fill/snow.svg",
       "bytes": 2088,
       "sha256": "0ac377d7ac0ef20c71409d818642a1c6580d72b4f4c02b0e161ee3b120a4c818"
@@ -1641,6 +1731,11 @@
       "file": "prototype/assets/weather/fill/thunderstorms-rain.svg",
       "bytes": 1736,
       "sha256": "5e1298ad79377c74e4b84529627eb1ab1dd7da897a52ee2b83cfe4dad8776d46"
+    },
+    {
+      "file": "prototype/assets/weather/fill/unknown.svg",
+      "bytes": 449,
+      "sha256": "6bcf1bfab1099483c093342137fce08f5585978096a252189661e5f2f1fe0d0a"
     },
     {
       "file": "prototype/assets/weather/sky/cloud-field.svg",
@@ -1654,13 +1749,13 @@
     },
     {
       "file": "prototype/flip-saver.css",
-      "bytes": 12638,
-      "sha256": "e30b9265e2e31af8d868720a8f11b59a06c3724368cc36159216390e23d85bfa"
+      "bytes": 7088,
+      "sha256": "f8590fa620408ed703d5c0c799fbc9eda13047d09675007d43105b1b5711f671"
     },
     {
       "file": "prototype/flip-saver.js",
-      "bytes": 4962,
-      "sha256": "6ff0543f7ff7352600c2d26c03a709c8687b200958fe177e7a27e13495509dc3"
+      "bytes": 12840,
+      "sha256": "21970ee93c6950d8fbaee871751739275ba8f91e772235f619fe6d85b587d685"
     },
     {
       "file": "prototype/history.css",
@@ -1674,8 +1769,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 96760,
-      "sha256": "cbfb5692286ac59f5b385155422062110af725562b5065032f03771d8559ff7d"
+      "bytes": 96775,
+      "sha256": "50e643302e8788f78d6ac1f069724e21ddfb4fd528e4501e039dac1d00d35428"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1694,8 +1789,8 @@
     },
     {
       "file": "prototype/saver-navigation.js",
-      "bytes": 855,
-      "sha256": "fc5d3ffe590355e4aebdc3597e79bbe15b22c3d628827f875b414eebee22b9ca"
+      "bytes": 1014,
+      "sha256": "23d23957d244297313b195ae7380c3eaf2a06bc4f089fb3ddffcb0de8da9e0b1"
     },
     {
       "file": "prototype/screensaver.css",
@@ -1714,8 +1809,8 @@
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 75355,
-      "sha256": "ac4704cd34b26df54cbb86b96b57e217f18ef3ae4b0e17864a743e395aebe5f7"
+      "bytes": 75356,
+      "sha256": "a1b0bbbc5a311cf7fa27e7fabc16d8e4f362fb6b41804bf1dd13ee090148b42d"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1899,8 +1994,8 @@
     },
     {
       "file": "screens/display-manual.png",
-      "bytes": 35228,
-      "sha256": "4e639936ab3dfd00b59e1e0f4f57ef843560bf29426e488222218859b7e866f6"
+      "bytes": 34829,
+      "sha256": "81d263f6ac6f4fea7d945371e9a86ea65e5a8b7517b96a533ab713ad7ef6b397"
     },
     {
       "file": "screens/display-night.png",
@@ -1914,13 +2009,13 @@
     },
     {
       "file": "screens/display-saver.png",
-      "bytes": 26927,
-      "sha256": "35ccb07493a97157f2c2e10e143ac16c61c65e031630f756adadfb7c7ac03cad"
+      "bytes": 26302,
+      "sha256": "315facbd2011ad77c0c35b1ce8868cda9917e2e71eea7470869599920b4fb959"
     },
     {
       "file": "screens/display.png",
-      "bytes": 34709,
-      "sha256": "b945628171fbf084e5650c686afee7e0a942fc5035a3d076a96435360c1162f2"
+      "bytes": 34301,
+      "sha256": "63cfd751964de9e0dd283382e41eeda1984bc39acfc9aee4440ac8d441f2a3de"
     },
     {
       "file": "screens/edit-date.png",

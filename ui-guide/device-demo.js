@@ -28,7 +28,7 @@
   new ResizeObserver(() => { canvas.style.transform = `scale(${scene.clientWidth / 1000}) translate(-140px, -170px)`; }).observe(scene);
   document.querySelectorAll('[data-device-page]').forEach(button => {
     button.addEventListener('click', () => {
-      const route = { indoor: '', outdoor: '#outdoor', settings: '#settings', orbit: '#screensaver', flip: '#flip' }[button.dataset.devicePage];
+      const route = { indoor: '', outdoor: '#outdoor', settings: '#settings', analog: '#analog', flip: '#flip' }[button.dataset.devicePage];
       frame.src = '../device.html?ui=20261217-baseline&embed=1&device=' + Date.now() + route;
       document.querySelectorAll('[data-device-page]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });

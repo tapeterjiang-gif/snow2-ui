@@ -1,12 +1,75 @@
-const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),{PNG}=require('pngjs');const out=path.resolve('ui-guide/flip-handoff');
-(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const p=await b.newPage({viewport:{width:720,height:720},deviceScaleFactor:1});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[2026,10,14,12,34,0]))}static now(){return new RealDate(2026,10,14,12,34,0).getTime()}};const interval=window.setInterval;window.setInterval=(fn,ms,...args)=>ms===1000?0:interval(fn,ms,...args)});await p.goto('http://127.0.0.1:4173/device.html?embed=1&export=flip#flip');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await p.addStyleTag({content:'*{animation:none!important;transition:none!important}'});
-const geometry=await p.evaluate(()=>{const bounds=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}};const style=e=>{const s=getComputedStyle(e);return{family:s.fontFamily,size:parseFloat(s.fontSize),weight:s.fontWeight,lineHeight:s.lineHeight,letterSpacing:s.letterSpacing,color:s.color,background:s.background,borderRadius:s.borderRadius,padding:s.padding}};return{canvas:[720,720],clock:bounds(document.querySelector('.flip-clock')),digit:bounds(document.querySelector('.flip-digit')),topHalf:bounds(document.querySelector('.flip-top')),bottomHalf:bounds(document.querySelector('.flip-bottom')),colon:bounds(document.querySelector('.flip-colon')),indoor:bounds(document.querySelector('.flip-indoor')),outdoor:bounds(document.querySelector('.flip-outdoor-single')),digits:[...document.querySelectorAll('.flip-digit')].map(bounds),styles:{clock:style(document.querySelector('.flip-half>span')),indoorValue:style(document.querySelector('.flip-metric-value strong')),indoorTitle:style(document.querySelector('.flip-metric-heading>span')),indoorUnit:style(document.querySelector('.flip-metric-value>span')),indoorGrade:style(document.querySelector('.flip-metric-heading small')),indoorSlash:style(document.querySelector('.flip-metric-value em')),outdoorValue:style(document.querySelector('.flip-outdoor-single strong')),outdoorTitle:style(document.querySelector('.flip-outdoor-single label')),outdoorUnit:style(document.querySelector('.flip-outdoor-single small')),outdoorSlash:style(document.querySelector('.flip-outdoor-single em'))},indoorMetrics:[...document.querySelectorAll('.flip-metric')].map(e=>({title:e.querySelector('.flip-metric-heading>span').textContent,bounds:bounds(e),tone:e.style.getPropertyValue('--tone'),gradeStyle:style(e.querySelector('small')),bar:bounds(e.querySelector('.flip-status'))})),outdoorItems:[...document.querySelector('.flip-outdoor-single').children].map(e=>({title:e.querySelector('label').textContent,bounds:bounds(e),tone:e.style.getPropertyValue('--tone'),bar:e.querySelector(':scope>i')?bounds(e.querySelector(':scope>i')):null})),status:Object.fromEntries(Object.entries(grading).map(([id,g])=>[id,{names:g.names,colors:g.colors}]))}});fs.writeFileSync(path.join(out,'layout.json'),JSON.stringify(geometry,null,2));
-await p.screenshot({path:path.join(out,'assets/png/flip-reference-day.png')});await p.locator('.flip-climate-icon').evaluate(img=>img.src='assets/weather/fill/clear-night.svg');await p.waitForTimeout(50);await p.screenshot({path:path.join(out,'assets/png/flip-reference-night.png')});await p.locator('.flip-climate-icon').evaluate(img=>img.src='assets/weather/fill/clear-day.svg');await p.locator('.flip-clock').screenshot({path:path.join(out,'assets/png/clock-reference-1234.png')});
-// Hide non-saver objects to prevent content underneath leaking into alpha slices.
-await p.addStyleTag({content:'html,body,.screen{background:transparent!important}.screen>*:not(#flip-saver),.screen>*:not(#flip-saver) *{visibility:hidden!important}#flip-saver>*{visibility:hidden!important}'});await p.screenshot({path:path.join(out,'assets/png/background.png'),omitBackground:true});
-await p.addStyleTag({content:'#flip-saver{background:transparent!important}#flip-saver>.flip-clock{visibility:visible!important}.flip-half>span{visibility:hidden!important}'});await p.locator('.flip-clock').screenshot({path:path.join(out,'assets/png/clock-frame.png'),omitBackground:true});await p.addStyleTag({content:'.flip-clock{top:0!important;left:0!important;width:648px!important;height:332px!important}.flip-digit:first-child{width:149px!important}.flip-half>span{height:332px!important;line-height:332px!important}'});await p.locator('.flip-digit').first().screenshot({path:path.join(out,'assets/png/digit-panel.png'),omitBackground:true});await p.locator('.flip-colon').screenshot({path:path.join(out,'assets/png/colon.png'),omitBackground:true});
-await p.addStyleTag({content:'.flip-half>span{visibility:visible!important}'});
-for(let digit=0;digit<=9;digit++){await p.locator('.flip-digit').first().evaluate((el,value)=>el.querySelectorAll('.flip-half>span').forEach(span=>span.textContent=String(value)),digit);await p.locator('.flip-digit').first().screenshot({path:path.join(out,`assets/png/digit-${digit}.png`),omitBackground:true});const overlay=await p.addStyleTag({content:'.flip-digit::before,.flip-digit::after,.flip-digit>i{visibility:hidden!important}'});for(const half of ['top','bottom'])await p.locator('.flip-digit').first().locator('.flip-'+half).screenshot({path:path.join(out,`assets/png/digit-${digit}-${half}.png`),omitBackground:true});await overlay.evaluate(e=>e.remove())}
-// Rasterize supplied SVG weather artwork at the exact display box used by this saver.
-const weather=await b.newPage({viewport:{width:64,height:74},deviceScaleFactor:1});for(const icon of ['clear-day','clear-night']){const svg=fs.readFileSync('assets/weather/fill/'+icon+'.svg','utf8');fs.writeFileSync(path.join(out,'assets/svg',icon+'.svg'),svg);await weather.setContent('<style>html,body{margin:0;background:transparent}img{width:63.36px;height:73.44px;object-fit:contain;display:block}</style><img src="http://127.0.0.1:4173/assets/weather/fill/'+icon+'.svg">');await weather.locator('img').evaluate(img=>img.decode());await weather.screenshot({path:path.join(out,'assets/png/weather-'+icon+'.png'),omitBackground:true})}
-const assets=fs.readdirSync(path.join(out,'assets/png')).map(file=>{const buf=fs.readFileSync(path.join(out,'assets/png',file)),png=PNG.sync.read(buf);let alpha=false,visible=0;for(let i=3;i<png.data.length;i+=4){if(png.data[i]<255)alpha=true;if(png.data[i]>0)visible++}if(!visible)throw Error('Empty '+file);return{file:'assets/png/'+file,width:png.width,height:png.height,hasTransparency:alpha,bytes:buf.length,role:file.includes('reference')?'reference-only':file.startsWith('digit-')&&!file.includes('panel')?'optional-prebaked': 'runtime-asset'}});fs.writeFileSync(path.join(out,'assets.json'),JSON.stringify(assets,null,2));if(errors.length)throw Error(errors.join('\n'));fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify({canvas:[720,720],clockFontPx:geometry.styles.clock.size,clockHeightPx:geometry.clock.height,assetCount:assets.length,allPngsNonempty:true,pageErrors:errors,targetBoardCompiled:false},null,2));await b.close();console.log(JSON.stringify({assets:assets.length,font:geometry.styles.clock.size,clock:geometry.clock}));})();
+// Run from the repository root with the local preview on port 4173.
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),{PNG}=require('pngjs');
+const out=path.resolve('ui-guide/flip-handoff');
+const write=(name,data)=>fs.writeFileSync(path.join(out,name),typeof data==='string'?data:JSON.stringify(data,null,2));
+const png=(name)=>path.join(out,'assets/png',name+'.png');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+ try{
+  const p=await browser.newPage({viewport:{width:720,height:720},deviceScaleFactor:1,reducedMotion:'reduce'});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.clock.install({time:new Date(2026,11,19,10,9,36)});
+  await p.clock.pauseAt(new Date(2026,11,19,10,9,38));
+  const open=async(kind,h,m,s)=>{
+   await p.clock.setFixedTime(new Date(2026,11,19,h,m,s));
+   await p.goto('http://127.0.0.1:4173/device.html?embed=1&export='+h+m+'#'+kind);
+   await p.addStyleTag({content:'.flip-clock{top:194px}.flip-pair{padding-inline:6px}'});
+   await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll('.snow-clock img')].map(img=>img.decode()));await document.fonts.ready});
+  };
+  const capture=(selector,name)=>p.locator(selector).first().screenshot({path:png(name),omitBackground:true,timeout:3500});
+  await open('analog',22,9,36);
+  await capture('#analog-saver','analog-reference-night');
+  await open('analog',10,9,36);
+  await capture('#analog-saver','analog-reference-day');
+  await p.evaluate(()=>{for(let i=0;i<4;i++)window.turnAnalogDials()});
+  await capture('#analog-saver','analog-reference-second');
+  for(const layer of ['analog-dial','analog-hands']){
+   write('assets/svg/'+layer+'.svg',await p.locator('.'+layer).evaluate(e=>e.outerHTML));
+  }
+  await p.addStyleTag({content:'.subdial,.analog-info,.analog-hands{display:none}'});
+  await capture('#analog-saver','analog-dial');
+  await open('flip',21,30,0);
+  await capture('#flip-saver','flip-reference-night');
+  await open('flip',9,30,0);
+  await capture('#flip-saver','flip-reference-day');
+  await open('flip',12,34,0);
+  await capture('.flip-clock','clock-reference-1234');
+  const layout=await p.evaluate(()=>{
+   const rect=e=>{const {x,y,width,height}=e.getBoundingClientRect();return {x,y,width,height}};
+   return {canvas:[720,720],digitFont:'Oswald Medium',digitScale:[0.96,1.008],digitOffsetX:{"1":7},digitOffsetY:-12.84,clock:rect(document.querySelector('.flip-clock')),panels:[...document.querySelectorAll('.flip-pair')].map(rect),
+    digits:[...document.querySelectorAll('.flip-digit')].map(rect),indoor:rect(document.querySelector('.flip-indoor')),outdoor:rect(document.querySelector('.flip-outdoor-single')),cards:[...document.querySelectorAll('.flip-outdoor-single>div')].map(rect),
+    analog:{cornerDiameter:114,cornerInset:24,center:[360,360],radius:310,subdialRadius:78,temperature:[360,222],humidity:[498,360],co2:[360,498],pm25:[222,360],handLengths:[210,263,281]}};
+  });
+  write('layout.json',layout);
+  await p.addStyleTag({content:'html,body,.screen{background:transparent!important}.screen>*:not(#flip-saver),#flip-saver>*{visibility:hidden!important}'});
+  await capture('#flip-saver','background');
+  await p.addStyleTag({content:'#flip-saver{background:transparent!important}#flip-saver>.flip-clock{visibility:visible!important}.flip-half>span{visibility:hidden}'});
+  await capture('.flip-clock','clock-frame');
+  await p.addStyleTag({content:'.flip-clock{top:0;left:0}.flip-pair{background:none;box-shadow:none}.flip-pair>i{display:none}.flip-digit:first-child{width:149px;flex:none}'});
+  const bg=await p.addStyleTag({content:'.flip-digit{background:linear-gradient(var(--upper),var(--fold) 50%,var(--shadow) 50%,var(--lower))}'});
+  await capture('.flip-digit','digit-panel');await bg.evaluate(e=>e.remove());
+  await p.addStyleTag({content:'.flip-half>span{visibility:visible}'});
+  for(let n=0;n<10;n++){
+   await p.locator('.flip-digit').first().evaluate((el,n)=>el.querySelectorAll('.flip-half>span').forEach(span=>{span.textContent=n;span.dataset.digit=n}),n);
+   await capture('.flip-digit','digit-'+n);
+   for(const part of ['top','bottom'])await capture('.flip-'+part,'digit-'+n+'-'+part);
+  }
+  const weather=await browser.newPage({viewport:{width:116,height:116}});
+  const conditions=JSON.parse(fs.readFileSync(path.join(out,'weather.json'))).conditions;
+  const scenes=new Set(Object.values(conditions).flatMap(c=>[c.day,c.night,c.icon]).filter(Boolean));
+  for(const scene of scenes){
+   write('assets/svg/'+scene+'.svg',fs.readFileSync('assets/weather/fill/'+scene+'.svg','utf8'));
+   await weather.setContent('<style>body{margin:0}img{display:block;width:116px}</style><img src="http://127.0.0.1:4173/assets/weather/fill/'+scene+'.svg">');
+   await weather.locator('img').evaluate(el=>el.decode());await weather.screenshot({path:png('weather-'+scene),omitBackground:true});
+  }
+  const assets=fs.readdirSync(path.join(out,'assets/png')).filter(f=>f.endsWith('.png')).map(file=>{
+   const buf=fs.readFileSync(path.join(out,'assets/png',file)),im=PNG.sync.read(buf);
+   let alpha=false,visible=false;
+   for(let i=3;i<im.data.length;i+=4){if(im.data[i]<255)alpha=true;if(im.data[i])visible=true}
+   if(!visible)throw Error('Empty '+file);
+   return {file:'assets/png/'+file,width:im.width,height:im.height,hasTransparency:alpha,bytes:buf.length,role:file.includes('reference')?'reference-only':file.startsWith('digit-')?'optional-prebaked':'runtime-asset'};
+  });
+  if(errors.length)throw Error(errors.join('\n'));
+  write('assets.json',assets);write('verification.json',{canvas:[720,720],clockFontPx:257,clockHeightPx:332,assetCount:assets.length,allPngsNonempty:true,pageErrors:errors,targetBoardCompiled:false});
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
