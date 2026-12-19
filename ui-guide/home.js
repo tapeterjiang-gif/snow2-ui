@@ -38,7 +38,7 @@
  const title=label?.dataset.selected||label?.firstChild?.textContent||'';
  const id=metrics[scope].find(([,name])=>name===title)?.[0]||'co2';const value=container.querySelector('strong')?.textContent||'';const unit=container.querySelector('.unit')?.textContent||'';const grade=container.querySelector('.rating')?.textContent||'';const tone=getComputedStyle(container.querySelector(scope==='indoor'?'.hero-value':'.combined-current')||container).getPropertyValue('--tone').trim()||'#16a34a';
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.monitorScope===scope)));
- $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'室外气温按摄氏度分为 12 档。点击读数可查看当前等级和出行建议。':scope==='outdoor'&&id==='humidity'?'室外相对湿度分为干燥、适中和潮湿三档，分界为 50% 和 80%。':scope==='outdoor'&&['pm25','pm10'].includes(id)?'室外 '+title+' 按当前浓度独立评级。点击读数，可查看出行建议和时段评级。':scope==='indoor'&&sensors!=='both'&&['pm25','pm10'].includes(id)?title+' 单独显示读数、评级和历史趋势。点击另一张颗粒物卡片可切换主参数。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=20261218-pm&embed=1&sensors='+sensors+(scope==='outdoor'?'#outdoor':'');
+ $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'室外气温按摄氏度分为 12 档。点击读数可查看当前等级和出行建议。':scope==='outdoor'&&id==='humidity'?'室外相对湿度分为干燥、适中和潮湿三档，分界为 50% 和 80%。':scope==='outdoor'&&['pm25','pm10'].includes(id)?'室外 '+title+' 按当前浓度独立评级。点击读数，可查看出行建议和时段评级。':scope==='indoor'&&sensors!=='both'&&['pm25','pm10'].includes(id)?title+' 单独显示读数、评级和历史趋势。点击另一张颗粒物卡片可切换主参数。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=pager-62&charging=1&embed=1&sensors='+sensors+(scope==='outdoor'?'#outdoor':'');
  const picker=$('#monitor-metrics');const key=scope+'-'+sensors;
  if(picker.dataset.scope!==key){picker.dataset.scope=key;
  const available=metrics[scope].filter(([id])=>!['etvoc','hcho'].includes(id)||sensors==='both'||id===sensors);
@@ -104,7 +104,7 @@
     const count = index + 2;
     const [[ids]] = combinationsByCount(count);
     const title = count + ' 项参数';
-    const url = '../device.html?ui=20261218-pm&embed=1&outdoor-items=' + ids.join(',') + '#outdoor';
+    const url = '../device.html?ui=pager-62&charging=1&embed=1&outdoor-items=' + ids.join(',') + '#outdoor';
     const item = document.createElement('article');
     item.innerHTML = `
       <a class="layout-open" target="_blank" rel="noopener">

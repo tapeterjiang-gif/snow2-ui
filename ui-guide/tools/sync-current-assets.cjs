@@ -9,8 +9,8 @@ let home=fs.readFileSync(path.join(root,'home.html'),'utf8');
 const {handoff,packageSections}=require('./home-handoff.cjs');
 home=section(home,'resources',`<section id="resources" class="delivery-block"><h2>静态素材与实现资源</h2><p>图标与品牌素材按当前界面导出。数字、评级条、胶囊和图表由 LVGL 实时绘制。</p><div class="assets">${homeAssets.map(a=>assetCard(a,'lvgl-home/')).join('')}</div><div class="docs"><a href="lvgl-home/assets.json" download>图像清单 JSON</a><a href="lvgl-home/assets/c/snow_assets.h" download>C 图像声明</a><a href="lvgl-home/fonts/c/snow_fonts.h" download>C 字体声明</a><a href="lvgl-home/design-tokens.json" download>设计基础值</a><a href="lvgl-home/lvgl/snow_ui_data.h" download>数据结构</a><a href="lvgl-home/verification.json">验证结果</a></div></section>`);
 
-const components=['status','indoor-primary','indoor-card','indoor-trend','outdoor-primary','outdoor-card','outdoor-trend'];
-const componentNames={'status':'状态栏','indoor-primary':'室内主读数区','indoor-card':'室内卡片','indoor-trend':'室内趋势','outdoor-primary':'室外主读数区','outdoor-card':'室外卡片','outdoor-trend':'室外趋势'};
+const components=['status','status-charging','indoor-primary','indoor-card','indoor-trend','outdoor-primary','outdoor-card','outdoor-trend'];
+const componentNames={'status':'状态栏','status-charging':'充电状态栏','indoor-primary':'室内主读数区','indoor-card':'室内卡片','indoor-trend':'室内趋势','outdoor-primary':'室外主读数区','outdoor-card':'室外卡片','outdoor-trend':'室外趋势'};
 const componentRows=components.map(id=>({id,file:'components/'+id+'.png',title:componentNames[id]}));fs.writeFileSync(path.join(root,'lvgl-home/components.json'),JSON.stringify(componentRows,null,2));
 home=home.replace(/<!-- environment:start -->[\s\S]*?<!-- environment:end -->/,()=> '<!-- environment:start -->'+handoff(homePages,componentRows,card)+'<!-- environment:end -->');
 home=home.replace('交付包保留原有导出版本；新增读数解读的当前源文件在下方单独提供。目标板编译与显示效果尚待验证。','截图、布局 JSON、图标与字库已按当前原型同步更新，包含读数解读、历史与预报页面。目标板编译与显示效果尚待验证。').replace('读数解读 · 当前补充','读数解读 · 当前版本').replace('新增下级界面','下级界面');

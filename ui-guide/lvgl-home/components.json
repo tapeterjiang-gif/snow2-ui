@@ -5,6 +5,11 @@
     "title": "状态栏"
   },
   {
+    "id": "status-charging",
+    "file": "components/status-charging.png",
+    "title": "充电状态栏"
+  },
+  {
     "id": "indoor-primary",
     "file": "components/indoor-primary.png",
     "title": "室内主读数区"

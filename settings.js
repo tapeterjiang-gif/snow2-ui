@@ -588,9 +588,14 @@ function drawOffScreen(preview){
 }
 window.setChargingPreview=level=>{
  chargingLevel=Number.isFinite(level)?Math.max(0,Math.min(100,Math.round(level))):null;
+ const bolt=document.querySelector('.status .charge-bolt');
+ bolt.hidden=chargingLevel===null||chargingLevel===100;
+ const batteryLabel=chargingLevel===null?'电量充足':(chargingLevel===100?'已充满':'正在充电');
+ bolt.closest('.status').setAttribute('aria-label','Wi-Fi 已连接，10点30分，'+batteryLabel);
  const off=root.querySelector('.power-preview[data-off]');
  if(off)drawOffScreen(off);
 };
+if(new URLSearchParams(location.search).get('charging')==='1')window.setChargingPreview(75);
 function previewPower(restart,loop=false){
  const preview=document.createElement('dialog');
  preview.className='power-preview';
