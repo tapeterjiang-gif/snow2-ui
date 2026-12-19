@@ -9,9 +9,9 @@ const page=await browser.newPage({viewport:{width:720,height:720},deviceScaleFac
 await page.route('**/settings.js*',route=>route.fulfill({contentType:'application/javascript',body:source.replace(/\}\)\(\);\s*$/,injection+'})();')}));
 await page.clock.install({time:new Date('2026-11-14T10:30:00+08:00')});await page.goto('http://localhost:4173/device.html?embed=1#settings');await page.evaluate(()=>document.fonts.ready);await page.evaluate(()=>window.__ratingExport.open());
 await page.locator('.connection-entry-icon').evaluateAll(es=>Promise.all(es.map(e=>e.decode())));
-const mark=page.locator('.qingping-wordmark-icon');await mark.evaluate(e=>e.decode());
+const mark=page.locator('.qingping-brand-icon');await mark.evaluate(e=>e.decode());
 const rect=await mark.evaluate(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,r:e.naturalWidth/e.naturalHeight}));
-if(Math.abs(rect.w/rect.h-rect.r)>.03)throw Error('Wordmark proportions');
+if(Math.abs(rect.w/rect.h-rect.r)>.03)throw Error('Q logo proportions');
 for(const id of ['overview','overview-bottom']){
  if(id.endsWith('bottom'))await page.locator('.settings-content').evaluate(e=>e.scrollTop=e.scrollHeight);
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -23,6 +23,6 @@ fs.copyFileSync(root+'/screens/overview.png','ui-guide/lvgl-home/screens/setting
 fs.copyFileSync(root+'/screens/overview.png','ui-guide/images/setting.png');
 await page.locator('.simple-connection-entry[data-go="apps"]').click();
 if(!(await page.locator('.settings-heading h2').innerText()).includes('青萍'))throw Error('Pairing navigation');
-console.log('Updated quick settings artwork; wordmark proportions and pairing entry verified.');
+console.log('Updated quick settings artwork; Q logo proportions and pairing entry verified.');
 }finally{await browser.close()}
 })();

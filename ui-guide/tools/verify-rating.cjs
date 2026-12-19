@@ -67,6 +67,12 @@ const assert=require('node:assert/strict');
   },[id,minutes,endMinute]);
   for(const id of ['pm25','pm10'])assert.deepEqual(await pmPeriods(id,[]),['数据积累中','数据积累中']);
   assert.deepEqual(await pmPeriods('pm25',[...Array(1440).fill(10),...Array(60).fill(31)],60),['31 μg/m³ · 中等','10 μg/m³']);
+  await page.goto(base+'&settings-section=rating#settings');
+  assert.deepEqual(await page.locator('[data-go^="rating/"]').evaluateAll(els=>els.map(e=>e.dataset.go.split('/')[1])),
+    ['thermal','humidity','co2','pm','hcho','voc','noise']);
+  await page.locator('[data-go="rating/humidity"]').click();
+  assert.deepEqual(await page.locator('[data-choice="humidityStandard"]').evaluateAll(els=>els.map(e=>[e.dataset.value,e.getAttribute('aria-checked')])),
+    [['1','false'],['0','true']]);
   await select('pm','pmStandard',1);
   assert.deepEqual(await pmPeriods('pm10',Array(1200).fill(50.5)),['50 μg/m³ · 好','50 μg/m³ · 好']);
   assert.deepEqual(await indices('pm10',[50.5,120,120.5,121,250,251]),[0,1,1,2,2,3]);
@@ -83,8 +89,19 @@ const assert=require('node:assert/strict');
   await select('humidity','humidityStandard',1);
   await checkHumidity();
   assert.deepEqual(await indices('humidity',[29,30,50,51,59,60]),[0,1,1,2,2,3]);
-  await select('noise','noiseStandard',1);
+  await page.clock.install({time:new Date(2026,0,1,21,59,50)});
+  await page.goto(base+'&settings-section=rating&test=noise#settings');
+  await page.click('[data-go="rating/noise"]');
+  assert.equal(await page.locator('[role=radio][aria-checked=true]').count(),1);
+  assert.deepEqual(await indices('noise',[35,36,45,46,55,56]),[0,1,1,2,2,3]);
+  await page.clock.fastForward(11000);
+  assert.match(await page.locator('.settings-content').innerText(),/当前评级 · 睡眠/);
   assert.deepEqual(await indices('noise',[30,31,40,41,50,51]),[0,1,1,2,2,3]);
+  await page.evaluate(()=>openReadingInsight(metrics.find(m=>m.id==='noise')));
+  assert.match(await page.locator('.insight-recommend b').innerText(),/30 dB.*睡眠/);
+  await page.clock.fastForward(8*3600000);
+  assert.match(await page.locator('.insight-recommend b').innerText(),/35 dB.*住宅/);
+  assert.match(await page.locator('.settings-content').innerText(),/当前评级 · 住宅/);
   assert.deepEqual(errors,[]);
   console.log('Rating thresholds, coverage, missing data and settings synchronisation passed.');
  }finally{await browser.close()}

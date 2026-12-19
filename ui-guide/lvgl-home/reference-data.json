@@ -382,7 +382,7 @@
   },
   "grading": {
     "etvoc": {
-      "standard": "青萍 VOC 指数",
+      "standard": "Sensirion VOC Index",
       "names": [
         "正常",
         "偏高",

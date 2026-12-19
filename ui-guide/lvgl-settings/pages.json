@@ -48,6 +48,14 @@
     "layout": "layouts/rating-humidity.json"
   },
   {
+    "id": "rating-co2",
+    "route": "rating/co2",
+    "variant": "default",
+    "title": "CO₂ 评级",
+    "screenshot": "screens/rating-co2.png",
+    "layout": "layouts/rating-co2.json"
+  },
+  {
     "id": "rating-pm",
     "route": "rating/pm",
     "variant": "default",
@@ -62,14 +70,6 @@
     "title": "颗粒物评级",
     "screenshot": "screens/rating-pm-bottom.png",
     "layout": "layouts/rating-pm-bottom.json"
-  },
-  {
-    "id": "rating-co2",
-    "route": "rating/co2",
-    "variant": "default",
-    "title": "CO₂ 评级",
-    "screenshot": "screens/rating-co2.png",
-    "layout": "layouts/rating-co2.json"
   },
   {
     "id": "rating-hcho",
@@ -91,7 +91,7 @@
     "id": "rating-noise",
     "route": "rating/noise",
     "variant": "default",
-    "title": "噪音评级",
+    "title": "噪声评级",
     "screenshot": "screens/rating-noise.png",
     "layout": "layouts/rating-noise.json"
   },
@@ -152,18 +152,10 @@
     "layout": "layouts/matter.json"
   },
   {
-    "id": "matter-bottom",
-    "route": "matter",
-    "variant": "scrolled-bottom",
-    "title": "Matter",
-    "screenshot": "screens/matter-bottom.png",
-    "layout": "layouts/matter-bottom.json"
-  },
-  {
     "id": "matter-services",
     "route": "matter/services",
     "variant": "default",
-    "title": "已连接的平台",
+    "title": "已连接的服务",
     "screenshot": "screens/matter-services.png",
     "layout": "layouts/matter-services.json"
   },
@@ -440,6 +432,62 @@
     "layout": "layouts/system-update.json"
   },
   {
+    "id": "system-update-download",
+    "route": "system/update",
+    "variant": "downloading",
+    "title": "正在下载更新包",
+    "screenshot": "screens/system-update-download.png",
+    "layout": "layouts/system-update-download.json"
+  },
+  {
+    "id": "system-update-verify",
+    "route": "system/update",
+    "variant": "verifying",
+    "title": "正在校验更新包",
+    "screenshot": "screens/system-update-verify.png",
+    "layout": "layouts/system-update-verify.json"
+  },
+  {
+    "id": "system-update-ready",
+    "route": "system/update",
+    "variant": "ready",
+    "title": "已准备好安装",
+    "screenshot": "screens/system-update-ready.png",
+    "layout": "layouts/system-update-ready.json"
+  },
+  {
+    "id": "system-update-progress",
+    "route": "system/update",
+    "variant": "installing",
+    "title": "正在安装",
+    "screenshot": "screens/system-update-progress.png",
+    "layout": "layouts/system-update-progress.json"
+  },
+  {
+    "id": "system-update-restart",
+    "route": "system/update",
+    "variant": "restarting",
+    "title": "正在重启",
+    "screenshot": "screens/system-update-restart.png",
+    "layout": "layouts/system-update-restart.json"
+  },
+  {
+    "id": "system-update-complete",
+    "route": "system/update",
+    "variant": "complete",
+    "title": "安装完成",
+    "screenshot": "screens/system-update-complete.png",
+    "layout": "layouts/system-update-complete.json"
+  },
+  {
+    "id": "system-update-latest",
+    "route": "system/update",
+    "variant": "latest",
+    "title": "已是最新版本",
+    "screenshot": "screens/system-update-latest.png",
+    "layout": "layouts/system-update-latest.json"
+  },
+  {
     "id": "system-about",
     "route": "system/about",
     "variant": "default",
@@ -448,12 +496,12 @@
     "layout": "layouts/system-about.json"
   },
   {
-    "id": "system-power",
-    "route": "system/power",
-    "variant": "default",
-    "title": "重启与关机",
-    "screenshot": "screens/system-power.png",
-    "layout": "layouts/system-power.json"
+    "id": "system-about-bottom",
+    "route": "system/about",
+    "variant": "scrolled-bottom",
+    "title": "关于设备 · 下部",
+    "screenshot": "screens/system-about-bottom.png",
+    "layout": "layouts/system-about-bottom.json"
   },
   {
     "id": "choose-screenSaverStart",

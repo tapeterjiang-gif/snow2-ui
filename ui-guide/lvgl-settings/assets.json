@@ -333,6 +333,15 @@
     "bytes": 2704
   },
   {
+    "name": "speed",
+    "file": "assets/png/speed.png",
+    "svg": "assets/svg/speed.svg",
+    "symbol": "snow_settings_speed",
+    "width": 26,
+    "height": 26,
+    "bytes": 2704
+  },
+  {
     "name": "qingping_entry",
     "file": "assets/png/qingping_entry.png",
     "svg": "assets/svg/qingping_entry.svg",

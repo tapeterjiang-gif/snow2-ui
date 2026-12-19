@@ -1,8 +1,8 @@
 {
   "reference": "https://tapeterjiang-gif.github.io/environment_rating/design.html",
   "sourceRepository": "tapeterjiang-gif/environment_rating",
-  "sourceCommit": "ef328526c09fb75ed37c7ad69ae79b8d356be209",
-  "syncedOn": "2026-12-02",
+  "sourceCommit": "5204b562622f71dec0ddc50c31555f9568715db1",
+  "syncedOn": "2026-12-19",
   "scope": "Settings environmental indicators; general function icons and brand assets remain unchanged.",
   "icons": [
     {
@@ -10,7 +10,7 @@
       "file": "temperature.svg",
       "upstreamPath": "assets/icons/dany2/temperature.svg",
       "gitBlobSha": "d2b95b135649b4bc0160bc44677354c0dabc48f3",
-      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/ef328526c09fb75ed37c7ad69ae79b8d356be209/assets/icons/dany2/temperature.svg",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/dany2/temperature.svg",
       "license": "Custom SVG supplied by environment_rating"
     },
     {
@@ -18,7 +18,7 @@
       "file": "humidity.svg",
       "upstreamPath": "assets/icons/dany2/humidity.svg",
       "gitBlobSha": "ea4adb116de233bc788475dbdbf7d15e7f7a6ec3",
-      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/ef328526c09fb75ed37c7ad69ae79b8d356be209/assets/icons/dany2/humidity.svg",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/dany2/humidity.svg",
       "license": "Custom SVG supplied by environment_rating"
     },
     {
@@ -26,7 +26,7 @@
       "file": "co2.svg",
       "upstreamPath": "assets/icons/material/air.svg",
       "gitBlobSha": "a429637520bb10c5a90eb7b4a906722bd1b0b8f2",
-      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/ef328526c09fb75ed37c7ad69ae79b8d356be209/assets/icons/material/air.svg",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/material/air.svg",
       "license": "Apache-2.0"
     },
     {
@@ -34,7 +34,15 @@
       "file": "pm.svg",
       "upstreamPath": "assets/icons/material/blur_on.svg",
       "gitBlobSha": "9fbbea5edd95a00783ed86e4c7401af86474ec7f",
-      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/ef328526c09fb75ed37c7ad69ae79b8d356be209/assets/icons/material/blur_on.svg",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/material/blur_on.svg",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "speed",
+      "file": "speed.svg",
+      "upstreamPath": "assets/icons/material/speed.svg",
+      "gitBlobSha": "3fa820610e0b59e22da714979adf4a2b9f2ea940",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/material/speed.svg",
       "license": "Apache-2.0"
     },
     {
@@ -42,7 +50,7 @@
       "file": "hcho.svg",
       "upstreamPath": "assets/icons/material/science.svg",
       "gitBlobSha": "80b3b0076a7c2df1282d2e5a0af7fccc52d592b0",
-      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/ef328526c09fb75ed37c7ad69ae79b8d356be209/assets/icons/material/science.svg",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/material/science.svg",
       "license": "Apache-2.0"
     },
     {
@@ -50,7 +58,7 @@
       "file": "noise.svg",
       "upstreamPath": "assets/icons/custom/noise.svg",
       "gitBlobSha": "f77aac2c345bba166d34e0664c27ac9d675787ad",
-      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/ef328526c09fb75ed37c7ad69ae79b8d356be209/assets/icons/custom/noise.svg",
+      "sourceUrl": "https://github.com/tapeterjiang-gif/environment_rating/blob/5204b562622f71dec0ddc50c31555f9568715db1/assets/icons/custom/noise.svg",
       "license": "Custom SVG supplied by environment_rating"
     }
   ]

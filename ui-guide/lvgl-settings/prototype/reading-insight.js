@@ -3,7 +3,7 @@ const link=document.createElement('link');link.rel='stylesheet';link.href='readi
 const root=document.createElement('section');root.id='reading-insight';root.hidden=true;root.tabIndex=-1;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','insight-title');document.querySelector('.screen').append(root);
 let metric,scope,model,previousFocus;
 const fmt=v=>Number(v.toFixed(metric.id==='hcho'?5:metric.id==='temperature'||metric.id==='humidity'&&scope==='outdoor'||metric.id==='co'||metric.id==='pm25'&&model.g.period==='NowCast'?1:0)).toString();
-// Qingping environment_rating 3490b54, zh-Hans aqi_hj and hj_633_2026 (Apache-2.0).
+// Qingping environment_rating 5204b56, zh-Hans aqi_hj and hj_633_2026 (Apache-2.0).
 const chinaAqi={
   "name": "中国 AQI",
   "description": "中国的空气质量指数（HJ 633—2026）把室外空气质量分为六档，从“优”到“严重污染”。数值越高，空气污染越重。",
@@ -99,7 +99,7 @@ const outdoorParticleCopy={
 };
 function scheme(m,s){
  if(s==='outdoor'&&(m.level===-1||m.value==null||String(m.value).trim()===''||!Number.isFinite(Number(m.value))||outdoorGrades[m.id]?.index(Number(m.value))===-1))return {missing:true,g:{names:['未知'],colors:['#64748B'],index:()=>0},static:true,source:m.id==='aqi'?chinaAqi.standard:outdoorGrades[m.id]?.standard||'室外数据服务',detail:'暂时没有有效数据，请查看数据来源和更新时间。'};
- if(m.level===-1)return {g:{names:['未知'],colors:['#64748B'],index:()=>0},static:true,recommended:'—',source:m.id==='co2'?'德国 UBA 2008 CO₂ 指导值':'青萍 VOC 指数',detail:'数据积累中'};
+ if(m.level===-1)return {g:{names:['未知'],colors:['#64748B'],index:()=>0},static:true,recommended:'—',source:m.id==='co2'?'德国 UBA 2008 CO₂ 指导值':'Sensirion VOC Index',detail:'数据积累中'};
 
  if(s==='outdoor'&&outdoorClimateCopy[m.id]){
    const g=outdoorGrades[m.id],temp=m.id==='temperature',value=Number(m.value);
@@ -107,7 +107,7 @@ function scheme(m,s){
      start:temp?Math.min(-40,Math.floor(value)):0,end:temp?Math.max(50,Math.ceil(value)):100,
      recommended:temp?'气温 12 档':'湿度 3 档'};
  }
- if(m.id==='etvoc')return {g:grading.etvoc,edges:grading.etvoc.edges,start:1,end:500,recommended:'1–150 · 正常',source:'青萍 VOC 指数',detail:'指数以近期典型水平为基准，100 附近表示接近背景水平。烹饪、清洁或香氛可能使指数升高。它不能用于判断绝对浓度是否达标。'};
+ if(m.id==='etvoc')return {g:grading.etvoc,edges:grading.etvoc.edges,start:1,end:500,recommended:'1–150 · 正常',source:'Sensirion VOC Index',detail:'指数以近期典型水平为基准，100 附近表示接近背景水平。烹饪、清洁或香氛可能使指数升高。它不能用于判断绝对浓度是否达标。'};
  if(s==='outdoor'&&['o3','so2','co','no2','uv'].includes(m.id)){
    const g=outdoorGrades[m.id],uv=m.id==='uv';
    return {g,edges:g.edges,end:uv?13:g.edges.at(-1)*1.25,recommended:uv?'0–2 · 低':'首档 ≤ '+g.edges[0]+' '+m.unit,source:g.standard,
@@ -159,7 +159,7 @@ const focusReasons={
   "pm25": "做饭、点香或吸烟后读数升高，可以先减少烟雾来源、打开油烟机，或开启颗粒物净化设备。准备开窗前，先看看室外空气；外面污染较重时，开窗可能把颗粒物带进来。",
   "pm10": "打扫、走动或扬尘天气都可能让 PM10 升高。可以用湿擦代替干扫，减少室内扬尘，并检查过滤设备；室外沙尘较大时，先减少开窗。",
   "hcho": "新家具或装修材料可能持续释放甲醛。读数偏高时，先找来源，并在室外空气合适时通风；如果持续偏高，可以安排专业检测。只闻不到气味，不能说明甲醛已经降低。",
-  "noise": "如果声音影响了专注或休息，可以先关小音量、移动发声设备，或去更安静的位置。睡觉时更容易被声音打扰，可以切换到睡眠场景查看提示。",
+  "noise": "如果声音影响了专注或休息，可以先关小音量、移动发声设备，或去更安静的位置。睡眠时段会自动采用更严格的噪声分档。",
   "o3": "臭氧偏高时，可以把跑步、骑行等较费力的户外活动改到预报较低的时段，或缩短活动时间。开窗前也看看室外臭氧情况，不要仅靠“空气闻起来清新”来判断。",
   "no2": "当前 NO₂ 偏高时，可减少在繁忙道路附近停留，结合当地提示调整户外活动。通风前先确认室外空气情况。",
   "so2": "室外 SO₂ 偏高时，可以少在污染较重的地方停留，把户外活动改到空气较好的时段。是否通风也要结合室外读数，浓度高时不要盲目开窗。",
@@ -240,7 +240,7 @@ function outdoorAdvice(idx){
 const metricIconFiles={"temperature": "outdoor-temperature", "humidity": "outdoor-humidity", "pm25": "pm", "pm10": "pm", "o3": "o3", "so2": "so2", "co": "co", "no2": "no2", "uv": "uv-index", "etvoc": "speed"};
 function metricIcon(id){
  const file=metricIconFiles[id]||id;
- return `<span class="insight-icon" aria-hidden="true"><i style="--icon:url(assets/icons/environment-rating/${file}.svg?v=3490b54)"></i></span>`;
+ return `<span class="insight-icon" aria-hidden="true"><i style="--icon:url(assets/icons/environment-rating/${file}.svg?v=5204b56)"></i></span>`;
 }
 // Shared guide descriptions. Each scene keeps its own grading and advice.
 const climateDescriptions={
@@ -334,6 +334,14 @@ function outdoorParticlePeriods(m){
    return `<div class="insight-source-row" role="listitem"><span>${label}</span><b>${value}</b></div>`;
  }).join('');
 }
+window.addEventListener('snow-noise-change',()=>{
+ if(root.hidden||metric?.id!=='noise')return;
+ const offset=root.querySelector('.insight-scroll').scrollTop;
+ const focus=previousFocus;
+ window.openReadingInsight(metric,scope);
+ previousFocus=focus;
+ root.querySelector('.insight-scroll').scrollTop=offset;
+});
 window.openReadingInsight=(m,s='indoor')=>{
  previousFocus=document.activeElement;scope=s;model=scheme(m,s);
  if(model.missing)m={...m,level:-1,value:'—'};

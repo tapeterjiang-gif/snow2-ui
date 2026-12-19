@@ -5,7 +5,7 @@
   "width": 720,
   "height": 720,
   "title": "相对湿度评级",
-  "text": "相对湿度评级\n住宅通风与湿度指南\n德国 UBA · 适宜范围 40%–60%RH\n家庭霉菌与湿度简明指南\n美国 EPA · 控湿建议\n\n本设置为湿度提示的参考范围，不代表完整的建筑防霉判定。",
+  "text": "相对湿度评级\n美国 EPA 湿度指南\n适宜范围 30%–50%RH\n德国 UBA 湿度指南\n适宜范围 40%–60%RH · 默认\n\n本设置为湿度提示的参考范围，不代表完整的建筑防霉判定。",
   "scrollTop": 0,
   "elements": [
     {
@@ -149,7 +149,7 @@
       "background": "rgb(22, 22, 24)",
       "radius": "13.968px",
       "role": "radio",
-      "checked": "true",
+      "checked": "false",
       "value": null
     },
     {
@@ -173,7 +173,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "住宅通风与湿度指南",
+      "text": "美国 EPA 湿度指南",
       "x": 66.9375,
       "y": 165.796875,
       "width": 568.28125,
@@ -191,7 +191,7 @@
     {
       "tag": "SPAN",
       "class": "settings-subtitle",
-      "text": "德国 UBA · 适宜范围 40%–60%RH",
+      "text": "适宜范围 30%–50%RH",
       "x": 66.9375,
       "y": 208.15625,
       "width": 568.28125,
@@ -221,7 +221,7 @@
       "background": "rgb(22, 22, 24)",
       "radius": "13.968px",
       "role": "radio",
-      "checked": "false",
+      "checked": "true",
       "value": null
     },
     {
@@ -245,7 +245,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "家庭霉菌与湿度简明指南",
+      "text": "德国 UBA 湿度指南",
       "x": 66.9375,
       "y": 286.953125,
       "width": 568.28125,
@@ -263,7 +263,7 @@
     {
       "tag": "SPAN",
       "class": "settings-subtitle",
-      "text": "美国 EPA · 控湿建议",
+      "text": "适宜范围 40%–60%RH · 默认",
       "x": 66.9375,
       "y": 329.3125,
       "width": 568.28125,

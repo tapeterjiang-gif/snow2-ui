@@ -93,7 +93,6 @@
 .alarm-form{gap:3cqw}
 .alarm-form .time-picker-label{display:none}
 .alarm-form .time-picker{background:#111113}
-.alarm-options{padding:0 2.2cqw;background:#161618;border-radius:2.2cqw}
 .alarm-option{position:relative;display:flex;align-items:center;gap:1.7cqw;min-height:10.7cqw;border-bottom:1px solid #ffffff0c;cursor:pointer}
 .alarm-option:last-child{border:0}
 .alarm-option .alarm-option-title{font-size:3.2cqw;color:#eeeef2;white-space:nowrap}
@@ -108,17 +107,10 @@
 .alarm-snooze input:checked+.alarm-switch{background:#1FB6AE}
 .alarm-snooze input:checked+.alarm-switch:after{transform:translateX(3.5cqw)}
 .alarm-snooze input:focus-visible+.alarm-switch{outline:2px solid #1FB6AE;outline-offset:.5cqw}
-.alarm-options .settings-row{min-height:10.7cqw}.alarm-options .settings-row:last-child{border-bottom:0}.alarm-options .settings-value{font-size:2.8cqw}
-.alarm-delete .settings-row-title,.alarm-delete .settings-icon{color:#ff6961}
 .rule-form{gap:3.3cqw}.rule-direction{margin:0;padding:0;border:0;min-width:0}.rule-direction legend{font-size:2.5cqw;color:#92929e;margin-bottom:1.4cqw}.rule-segments{display:flex;padding:.6cqw;border-radius:1.6cqw;background:#17171b}.rule-segments label{position:relative;flex:1;text-align:center;cursor:pointer}.rule-segments input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}.rule-segments span{display:block;padding:1.6cqw;border-radius:1.1cqw;font-size:3.1cqw;color:#91919c}.rule-segments input:checked+span{background:#37373d;color:#fff;box-shadow:0 .2cqw .5cqw #0004}.rule-segments input:focus-visible+span{outline:2px solid #1FB6AE}.rule-threshold{display:block;padding:2.8cqw;border-radius:2.2cqw;background:#161618}.rule-threshold>span:first-child{font-size:2.5cqw;color:#92929e}.rule-threshold-entry{display:flex;align-items:baseline;gap:2cqw;margin-top:1.5cqw}.rule-threshold-entry input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;font:500 6.3cqw 'Roboto Condensed',Arial,sans-serif;padding:1cqw 0;border-bottom:1px solid #55555f;border-radius:0}.rule-threshold-entry input:focus{border-color:#1FB6AE}.rule-threshold-entry input::placeholder{font:400 3.7cqw Arial,'PingFang SC',sans-serif;color:#62626c}.rule-threshold-entry>[data-rule-unit]{flex-shrink:0;color:#aaaab4;font-size:3.1cqw}.rule-threshold-entry input::-webkit-inner-spin-button{appearance:none}
 .rule-threshold .settings-range-label{margin-top:0}.rule-threshold output{font:500 5cqw 'Roboto Condensed',Arial,sans-serif;color:#f0f1f2}.rule-threshold-limits{display:flex;justify-content:space-between;font-size:2.2cqw;color:#777782;font-variant-numeric:tabular-nums}.rule-threshold .settings-range{margin-bottom:.4cqw}
-.matter-pairing-code{text-align:center;padding:5cqw 0 6cqw}.matter-manual-code{display:flex;justify-content:center;gap:2.5cqw;font:500 9cqw/1.3 'Roboto Condensed',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.3cqw;margin:3cqw 0;color:#fff}
-.matter-pairing-code{padding:1.5cqw 0 2.5cqw}.matter-pairing-qr{display:block;width:36cqw;height:36cqw;max-width:100%;margin:0 auto 2cqw;border-radius:1.8cqw;background:#fff}.matter-manual-code{font-size:5.4cqw;gap:1.8cqw;letter-spacing:.25cqw;margin:1cqw 0}.matter-pairing-code .qingping-code-hint{font-size:2.2cqw;margin-top:1cqw}
-.matter-pairing-layout{display:grid;grid-template-columns:36cqw minmax(0,1fr);gap:4cqw;align-items:center;text-align:left}.matter-pairing-layout .matter-pairing-qr{margin:0}.matter-pairing-guide h3{font-size:3.2cqw;line-height:1.4;font-weight:500;margin:0 0 1.8cqw;color:#fff}.matter-pairing-guide p{font-size:2.6cqw;line-height:1.7;color:#a9a9b4;margin:0 0 1.4cqw}.matter-manual-details{width:36cqw;margin-top:2.5cqw}.matter-manual-details .matter-manual-code{font-size:4.5cqw;gap:1.4cqw}
 .qingping-pairing{padding:9cqw 0 5cqw}.qingping-code{font-size:18cqw;line-height:1.5;gap:2cqw}.qingping-code span{width:18cqw;border-radius:2.4cqw}
-.developer-status{display:flex;align-items:center;gap:2.22cqw;min-height:11.67cqw;border-bottom:1px solid #26262b;font-size:3.61cqw}.developer-status .settings-icon{display:flex;align-items:center;justify-content:center;width:6.11cqw;height:6.11cqw;background:#1b1b20;border-radius:1.6cqw;color:#c4c7cc}.developer-status .settings-icon svg{width:3.65cqw;height:3.65cqw}.developer-status-value{margin-left:auto;color:#868690;font-size:2.78cqw}.developer-tls{display:flex;align-items:center;justify-content:space-between;padding:1.5cqw 0}.developer-tls input{width:3.5cqw;height:3.5cqw;accent-color:#1FB6AE}
-.device-about{margin:0;padding:0}.device-about-row{display:grid;grid-template-columns:22cqw minmax(0,1fr);gap:2.5cqw;align-items:baseline;min-height:7.6cqw;padding:1.8cqw .4cqw;border-bottom:1px solid #26262b;line-height:1.4}.device-about-row:last-child{border-bottom:0}.device-about dt{font-size:2.8cqw;color:#85858f}.device-about dd{margin:0;font-size:3.05cqw;color:#e2e2e8;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.device-about-row{min-height:7.1cqw;padding-top:1.3cqw;padding-bottom:1.3cqw}
+.developer-status{display:flex;align-items:center;gap:2.22cqw;min-height:11.67cqw;border-bottom:1px solid #26262b;font-size:3.61cqw}.developer-status .settings-icon{display:flex;align-items:center;justify-content:center;width:6.11cqw;height:6.11cqw;background:#1b1b20;border-radius:1.6cqw;color:#c4c7cc}.developer-status .settings-icon svg{width:3.65cqw;height:3.65cqw}.developer-status-value{margin-left:auto;color:#868690;font-size:2.78cqw}
 
 /* Device-native confirmation surface. */
 .settings-reset-dialog{width:78cqw;max-width:none;padding:4.4cqw;border:1px solid #ffffff10;border-radius:3.2cqw;background:#141416;box-shadow:0 2cqw 10cqw #0009;text-align:left;box-sizing:border-box}
@@ -144,6 +136,8 @@
 .simple-connection-circle svg{width:6.67cqw;height:6.67cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .matter-brand-icon{display:block;object-fit:contain;filter:brightness(0) invert(.78)}
 .simple-connection-circle .connection-entry-icon,.simple-connection-circle .matter-brand-icon{width:6.67cqw;height:6.67cqw}
+.simple-connection-entry[data-go="wifi"] .connection-entry-icon{width:8.05556cqw;height:8.05556cqw}
+
 .settings-icon .matter-brand-icon{width:3.65cqw;height:3.65cqw}
 
 .simple-connection-entry:hover .simple-connection-circle{background:#25252b}
@@ -155,10 +149,9 @@
 /* Qingping brand treatment for every secondary confirmation action. */
 .settings-reset-dialog .reset-dialog-actions [data-confirm],.settings-reset-dialog[data-tone=standard] .reset-dialog-actions [data-confirm]{background:#1FB6AE;color:#073B53}
 
-/* Monochrome brand wordmark, preserving the official horizontal proportions. */
-.qingping-brand-icon{display:block;object-fit:contain;filter:brightness(0) invert(.78);border-radius:0;clip-path:none}
-.settings-icon .qingping-brand-icon{width:5.2cqw;height:auto}
-.simple-connection-circle .qingping-brand-icon{width:12cqw;height:auto;max-height:6cqw;object-fit:contain}
+.qingping-brand-icon{display:block;object-fit:contain}
+.settings-icon .qingping-brand-icon{width:3.61cqw;height:3.61cqw}
+.simple-connection-circle .qingping-brand-icon{width:6.67cqw;height:6.67cqw}
 
 /* Preserve the official filled SVG geometry and each original viewBox. */
 .settings-content svg.settings-metric-icon,.settings-heading svg.settings-metric-icon{fill:currentColor;stroke:none}
@@ -168,9 +161,9 @@
   --settings-inset: 2.22cqw;
   padding-left:calc(1.11cqw + var(--settings-inset));
 }
-.settings-content :is(.settings-note,.device-about-row) { padding-left:0; }
+.settings-content .settings-note { padding-left:0; }
 /* Keep full-width, centered visuals on the screen axis. */
-.settings-content > :is(.qingping-pairing,.matter-pairing-code,.calibration-running,.calibration-result),
+.settings-content > :is(.qingping-pairing,.calibration-running,.calibration-result),
 .settings-content .settings-form > :is(.time-picker-field,.date-picker-field) {
   margin-left:calc(-1 * var(--settings-inset));
 }
@@ -230,3 +223,112 @@
 }
 #settings-page .settings-section-label {font-size: 2.5cqw}
 #settings-page .settings-range-label {font-size: 3.333cqw}
+
+/* Firmware preview – keep the action within thumb reach on the square display. */
+.firmware-view{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:1.67cqw 0 2.22cqw}
+.firmware-header{display:flex;align-items:center;gap:4.17cqw;padding:0 1.11cqw}
+.firmware-mark{width:15.56cqw;height:15.56cqw;position:relative;color:#1FB6AE;display:grid;place-items:center}
+.firmware-mark svg{stroke-width:5;position:absolute;width:100%;height:100%;inset:0}
+.firmware-header h3{margin:0;color:#f5f5f7;font-size:5.28cqw;line-height:1.3;font-weight:600}
+.firmware-version{margin-top:1.11cqw;font-size:3.89cqw;line-height:1.2;color:#aaaab4;font-variant-numeric:tabular-nums}
+.firmware-version span{padding:0 .83cqw;color:#868690}
+.firmware-version b{color:#f5f5f7;font-weight:500}
+.firmware-notes{background:#161618;border-radius:2.22cqw;padding:3.06cqw 3.89cqw}
+.firmware-notes h4{font-size:3.89cqw;font-weight:500;line-height:1.35;margin:0 0 1.39cqw}
+.firmware-notes ul{list-style:none;padding:0;margin:0;color:#c4c4cd;font-size:3.47cqw;line-height:1.84}
+.firmware-notes li{display:flex;align-items:center;gap:1.94cqw}
+.firmware-notes li:before{content:"";width:.83cqw;height:.83cqw;border-radius:50%;background:#888891}
+.firmware-action{width:100%;min-height:11.67cqw;border-radius:1.94cqw;border:0;background:#1FB6AE;color:#062e32;font-family:inherit;line-height:1.2;cursor:pointer}
+#settings-page .firmware-action{font-size:4.17cqw;font-weight:600}
+.firmware-action:active{opacity:.75}
+.firmware-view.is-checking{justify-content:center;align-items:center;padding-bottom:8cqw}
+.firmware-view.is-checking .firmware-header{flex-direction:column;gap:3.33cqw;text-align:center}
+.firmware-view.is-checking .firmware-mark{width:23.33cqw;height:23.33cqw}
+.firmware-view.is-checking svg{animation:firmware-spin 1.2s linear infinite}
+.firmware-wait{color:#aaaab4;font-size:3.33cqw;margin:4.17cqw 0 0}
+@keyframes firmware-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.firmware-view.is-checking svg{animation:none}}
+
+.firmware-view + .settings-status-message:empty{display:none}
+.firmware-version span svg{width:4.17cqw;height:4.17cqw;vertical-align:middle}
+
+/* Firmware transfer stays in settings. Installation occupies the whole panel. */
+.firmware-download{justify-content:center;position:relative;padding-bottom:9cqw}
+.firmware-transfer h3,.firmware-full h3{margin:0;font-size:5.56cqw;font-weight:600;line-height:1.3}
+.transfer-meta{margin:2.22cqw 0 3.89cqw;display:flex;justify-content:space-between;font-size:3.89cqw;color:#aaaab4}
+.transfer-meta b{color:#1FB6AE;font-weight:500}
+.transfer-track{height:1.94cqw;background:#202529;border-radius:2cqw;overflow:hidden}
+.transfer-track i{height:100%;display:block;background:#1FB6AE;border-radius:inherit}
+.transfer-track.verifying i{animation:firmware-pulse 1s ease-in-out infinite alternate}
+@keyframes firmware-pulse{to{opacity:.35}}
+.firmware-transfer p,.firmware-full p{margin:3.33cqw 0 0;color:#aaaab4;font-size:3.47cqw;line-height:1.5}
+.firmware-download button{position:absolute;bottom:2.22cqw}
+.screen:has(.firmware-stage){position:relative}
+#settings-page .settings-content.firmware-stage{position:absolute;inset:0;z-index:20;padding:0;overflow:hidden;background:#000;animation:none}
+.firmware-full{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:2.5cqw}
+.install-ring{color:#1FB6AE;width:41.67cqw;height:41.67cqw;position:relative;display:grid;place-items:center;margin-bottom:6.11cqw}
+.install-ring svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:13}
+.install-ring path{stroke-width:15}
+.install-value{color:#f5f5f7;display:flex;align-items:baseline;gap:.56cqw}
+.install-value strong{font:500 14.99cqw/1 "Roboto Condensed",sans-serif}
+.install-value span{font-size:5.56cqw;font-weight:500}
+.firmware-full h3 span{font-weight:400;margin-left:.56cqw}
+.firmware-full p{margin-top:1.94cqw}
+.firmware-full.reboot{padding:10.28cqw 0 0;gap:5.56cqw}
+.firmware-full.reboot h3{font-size:3.89cqw;font-weight:400;color:#aaaab4}
+@media(prefers-reduced-motion:reduce){.transfer-track.verifying i{animation:none}}
+
+/* One 720 px screen. 25 QR modules plus four quiet modules per side at 8 px each. */
+#settings-page[data-other-settings] .settings-content > .matter-service.settings-row{cursor:default;padding-block:1.39cqw}
+.matter-disconnect{margin-left:auto;min-width:13.33cqw;min-height:8.33cqw;border:0;border-radius:1.94cqw;background:#312020;color:#ff817a;font:inherit;font-size:var(--list-detail);cursor:pointer}
+.matter-disconnect:active{background:#502725}
+.matter-pairing{padding:3.33cqw 0}
+.matter-pairing-layout{display:grid;grid-template-columns:36.66667cqw 1fr;gap:2.78cqw 6.67cqw;align-items:center}
+.matter-credentials,.matter-pairing-guide{display:contents}
+.matter-manual-code{grid-area:2/1}
+.matter-pairing-guide>div:last-child{grid-area:2/2;position:relative}
+.matter-pairing-guide>div:last-child::before{content:"";position:absolute;inset:-4.44cqw 0 auto;height:1px;background:#29292d}
+.matter-pairing-guide h3 svg{width:4.44cqw;height:4.44cqw;stroke:#1FB6AE;stroke-width:2.35}
+.matter-pairing-guide>div:last-child h3{margin-bottom:1.11cqw}
+.matter-pairing-qr{display:block;width:36.66667cqw;height:36.66667cqw;background:white;border-radius:2.5cqw}
+.matter-pairing-guide h3{display:flex;align-items:center;gap:1.39cqw;margin:0 0 2.22cqw;color:#f5f5f7;font-size:4.17cqw;line-height:1.3;font-weight:500}
+.matter-pairing-guide p{font-size:3.47cqw;line-height:1.68;color:#b4b4be;margin:0;text-wrap:pretty}
+.matter-manual-code{width:100%;color:#f5f5f7;font:500 5.42cqw/1.26 "Roboto Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.matter-manual-code>div{display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.matter-manual-code i{font-style:normal;color:#a6a6af}
+.matter-pairing ~ .settings-status-message:empty{display:none}
+
+/* Shared grouped lists and private MQTT */
+.settings-group{min-width:0;background:#161618;border-radius:1.94cqw;--group-height:11.39cqw;--group-divider:1px solid #2e2e32}
+.settings-row-group{overflow:hidden;--row-pad:1.388889cqw}
+.settings-content > .settings-row-group:first-child{margin-top:1.11cqw}
+#settings-page .settings-content .settings-row-group > .settings-row{position:relative;min-height:var(--group-height);padding-inline:var(--row-pad);border:0}
+.settings-row-group > .settings-row + .settings-row::before{content:"";position:absolute;inset:0 var(--row-pad) auto;border-top:var(--group-divider)}
+.settings-row-group > .settings-row:is(:active,:focus-visible){background:#262629;outline-offset:-2px}
+.settings-row-group .settings-icon{background:transparent}
+.settings-row-group .settings-row-copy{min-width:0}
+.settings-row-group .settings-row-title{flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-row-group .settings-subtitle{flex-shrink:0}
+
+#developer-mqtt-form{display:grid;gap:3.33cqw;padding-top:1.11cqw}
+#developer-mqtt-form + .settings-status-message:empty{display:none}
+.settings-form .settings-row-group{--row-pad:2.64cqw}
+.settings-form .removal-row{color:#ff6961}
+.device-about{margin:1.11cqw 0 0;padding-inline:2.64cqw}
+.device-about + .device-about{margin-top:3.33cqw}
+.device-about-row{display:flex;align-items:center;justify-content:space-between;gap:2.5cqw;min-height:var(--group-height);line-height:1.4}
+.device-about-row + .device-about-row{border-top:var(--group-divider)}
+.device-about dt{font-size:var(--list-title);flex:none}
+.device-about dd{margin:0;text-align:right;font-size:var(--list-detail);color:#aaaab4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mqtt-group{padding-inline:2.64cqw}
+.mqtt-field{display:flex;align-items:center;justify-content:space-between;gap:2.22cqw;height:var(--group-height);font-size:var(--list-title);white-space:nowrap;cursor:text}
+.mqtt-field + .mqtt-field{border-top:var(--group-divider)}
+.mqtt-field input:not(.settings-switch){flex:1;min-width:0;height:100%;margin:0;padding:0;border:none;background:none;outline:none;color:#f5f5f7;caret-color:#1FB6AE;font:inherit;font-size:3.47cqw;text-align:right;appearance:textfield}
+.mqtt-field input::placeholder{color:#93939e}
+.mqtt-field input::-webkit-inner-spin-button,.mqtt-field input::-webkit-outer-spin-button{appearance:none;margin:0}
+.mqtt-field:focus-within span{color:#1FB6AE}
+.mqtt-field:has(:user-invalid) span{color:#ff817a}
+.mqtt-field:has(.settings-switch){cursor:pointer}
+.mqtt-field .settings-switch{appearance:none;border:0;margin:0;cursor:pointer}
+.mqtt-field .settings-switch:checked{background:#1FB6AE}
+.mqtt-field .settings-switch:checked:before{transform:translateX(3.33cqw)}

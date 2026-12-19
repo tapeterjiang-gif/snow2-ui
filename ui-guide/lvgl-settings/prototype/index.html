@@ -368,7 +368,7 @@ html.embedded-preview,.embedded-preview body{width:100%;height:100%;overflow:cli
 <div class="status" aria-label="Wi-Fi 已连接，10点30分，电量充足">
 <span class="clock">10:30</span>
 <nav class="page-indicator" aria-label="环境页面"><button type="button" class="current" aria-label="室内环境" aria-pressed="true"></button><button type="button" aria-label="室外环境" aria-pressed="false"></button></nav>
-<svg class="wifi-icon" viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M.565 8.065a19 19 0 0 1 26.87 0l-2.475 2.475a15.5 15.5 0 0 0-21.92 0ZM4.808 12.308a13 13 0 0 1 18.384 0l-2.475 2.475a9.5 9.5 0 0 0-13.434 0ZM9.05 16.55a7 7 0 0 1 9.9 0L14 21.5Z"/></svg>
+<svg class="wifi-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1.551494 5.331306 52.910162 45.337395"><path stroke="none" fill="currentColor" d="M5.465 25.035c.445.445 1.101.422 1.523-.023c5.532-5.883 12.844-8.977 21.024-8.977c8.226 0 15.562 3.117 21.07 9c.398.399 1.032.399 1.453-.047l3.118-3.117c.374-.398.374-.914.07-1.289c-5.297-6.516-15.258-11.32-25.711-11.32S7.598 14.066 2.3 20.582c-.328.375-.305.89.07 1.29Zm9.375 9.399c.469.492 1.078.445 1.523-.07c2.719-3.024 7.125-5.204 11.649-5.157c4.57-.047 8.953 2.203 11.695 5.227c.445.468 1.031.468 1.477-.024l3.492-3.445c.375-.375.422-.867.07-1.266c-3.398-4.195-9.703-7.289-16.734-7.289s-13.336 3.117-16.735 7.29c-.351.398-.304.866.07 1.265Zm13.172 12.304c.492 0 .937-.258 1.804-1.101l5.485-5.274c.351-.328.422-.843.117-1.242c-1.477-1.898-4.242-3.539-7.406-3.539c-3.235 0-6.047 1.711-7.5 3.68c-.211.328-.14.773.21 1.101l5.485 5.274c.867.843 1.313 1.101 1.805 1.101"/></svg>
 <div class="battery" aria-hidden="true"></div>
 </div>
 <div id="outdoor" hidden aria-label="室外环境页"></div>
@@ -415,7 +415,7 @@ const aqNames=['好','尚可','中等','差','很差','极差'];
 const aqColors=['#16A34A','#65A30D','#A59408','#EA580C','#DC2626','#7E22CE'];
 function band(value,limits){const i=limits.findIndex(limit=>value<=limit);return i<0?limits.length:i}
 const grading={
-etvoc:{standard:'青萍 VOC 指数',names:['正常','偏高','高','很高'],colors:['#16A34A','#A59408','#EA580C','#DC2626'],edges:[150,250,400],index:v=>Number.isInteger(v)&&v>=1&&v<=500?band(v,[150,250,400]):-1},
+etvoc:{standard:'Sensirion VOC Index',names:['正常','偏高','高','很高'],colors:['#16A34A','#A59408','#EA580C','#DC2626'],edges:[150,250,400],index:v=>Number.isInteger(v)&&v>=1&&v<=500?band(v,[150,250,400]):-1},
 co2:{standard:'德国 UBA 2008',names:['好','中等','差'],colors:['#16A34A','#A59408','#EA580C'],index:v=>v<1000?0:v<=2000?1:2},
 temperature:{standard:'PMV 七点冷热感',names:['冷','凉','稍凉','中性','稍暖','暖','热'],colors:['#1D4ED8','#0284C7','#0891B2','#16A34A','#CA8A04','#EA580C','#DC2626'],index:()=>3},
 humidity:{standard:'德国 UBA 湿度指南',names:['偏干','适宜','偏湿'],colors:['#D97706','#16A34A','#1D4ED8'],index:v=>v<40?0:v<=60?1:2},
@@ -843,11 +843,11 @@ let swipeStart=null;const screen=document.querySelector('.screen');screen.addEve
 configureIndoorSensors(new URLSearchParams(location.search).get('sensors'));setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
-<script src="settings.js?v=0603"></script>
+<script src="settings.js?v=qingping-q"></script>
 <script src="screensaver.js?v=0602"></script>
 <script src="flip-saver.js?v=0580"></script>
 <script src="saver-navigation.js?v=133"></script>
 <script src="history.js?v=0602"></script>
 <script src="outdoor-updated.js?v=155"></script>
-<script src="reading-insight.js?v=3490b54"></script>
+<script src="reading-insight.js?v=noise-auto"></script>
 </html>

@@ -5,7 +5,7 @@
   "width": 720,
   "height": 720,
   "title": "VOC 指数评级",
-  "text": "VOC 指数评级\n青萍 VOC 指数\n正常\n1–150\n偏高\n151–250\n高\n251–400\n很高\n401–500\n\n指数反映相对近期背景的变化，单独评级，不计入整体空气质量。",
+  "text": "VOC 指数评级\nSensirion VOC Index\n正常\n1–150\n偏高\n151–250\n高\n251–400\n很高\n401–500\n\n100 代表过去约 24 小时的典型水平。青萍参考 Sensirion 技术资料划分四档，单独显示，不计入整体空气质量。",
   "scrollTop": 0,
   "elements": [
     {
@@ -173,7 +173,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "青萍 VOC 指数",
+      "text": "Sensirion VOC Index",
       "x": 66.9375,
       "y": 173.59375,
       "width": 568.28125,
@@ -497,11 +497,11 @@
     {
       "tag": "P",
       "class": "settings-note",
-      "text": "指数反映相对近期背景的变化，单独评级，不计入整体空气质量。",
+      "text": "100 代表过去约 24 小时的典型水平。青萍参考 Sensirion 技术资料划分四档，单独显示，不计入整体空气质量。",
       "x": 47.9375,
       "y": 470.984375,
       "width": 640.109375,
-      "height": 30.59375,
+      "height": 61.1875,
       "font": "Arial, \"PingFang SC\", sans-serif",
       "fontSize": "18px",
       "fontWeight": "400",
@@ -517,7 +517,7 @@
       "class": "settings-status-message",
       "text": "",
       "x": 47.9375,
-      "y": 517.546875,
+      "y": 548.140625,
       "width": 640.109375,
       "height": 28.796875,
       "font": "Arial, \"PingFang SC\", sans-serif",

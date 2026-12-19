@@ -37,6 +37,7 @@ LV_IMAGE_DECLARE(snow_settings_power);
 LV_IMAGE_DECLARE(snow_settings_home);
 LV_IMAGE_DECLARE(snow_settings_sliders);
 LV_IMAGE_DECLARE(snow_settings_noise);
+LV_IMAGE_DECLARE(snow_settings_speed);
 LV_IMAGE_DECLARE(snow_settings_qingping_entry);
 LV_IMAGE_DECLARE(snow_settings_wifi_entry);
 LV_IMAGE_DECLARE(snow_settings_mijia);

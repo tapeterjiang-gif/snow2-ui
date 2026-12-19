@@ -5,7 +5,7 @@
   "width": 720,
   "height": 720,
   "title": "甲醛评级",
-  "text": "甲醛评级\nWHO 室内空气质量指南\n特定污染物 · WHO 2010\n室内空气质量标准\nGB/T 18883—2022\n甲醛急性参考暴露水平\n加州 OEHHA 2008\n\nWHO 使用最近 30 分钟均值，GB/T 和加州 OEHHA 使用最近 60 分钟均值。时段内每分钟都需有效。六档为青萍产品提示。",
+  "text": "甲醛评级\nWHO 2010 室内空气质量指南\n30 分钟均值 · 默认\nGB/T 18883—2022\n室内空气质量标准 · 60 分钟均值\n加州 OEHHA 2008\n急性参考暴露水平 · 60 分钟均值\n\n时段内每分钟都需有效。六档为青萍产品提示。",
   "scrollTop": 0,
   "elements": [
     {
@@ -173,7 +173,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "WHO 室内空气质量指南",
+      "text": "WHO 2010 室内空气质量指南",
       "x": 66.9375,
       "y": 165.796875,
       "width": 568.28125,
@@ -191,7 +191,7 @@
     {
       "tag": "SPAN",
       "class": "settings-subtitle",
-      "text": "特定污染物 · WHO 2010",
+      "text": "30 分钟均值 · 默认",
       "x": 66.9375,
       "y": 208.15625,
       "width": 568.28125,
@@ -245,7 +245,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "室内空气质量标准",
+      "text": "GB/T 18883—2022",
       "x": 66.9375,
       "y": 286.953125,
       "width": 568.28125,
@@ -263,7 +263,7 @@
     {
       "tag": "SPAN",
       "class": "settings-subtitle",
-      "text": "GB/T 18883—2022",
+      "text": "室内空气质量标准 · 60 分钟均值",
       "x": 66.9375,
       "y": 329.3125,
       "width": 568.28125,
@@ -317,7 +317,7 @@
     {
       "tag": "SPAN",
       "class": "settings-row-title",
-      "text": "甲醛急性参考暴露水平",
+      "text": "加州 OEHHA 2008",
       "x": 66.9375,
       "y": 408.109375,
       "width": 568.28125,
@@ -335,7 +335,7 @@
     {
       "tag": "SPAN",
       "class": "settings-subtitle",
-      "text": "加州 OEHHA 2008",
+      "text": "急性参考暴露水平 · 60 分钟均值",
       "x": 66.9375,
       "y": 450.46875,
       "width": 568.28125,
@@ -353,11 +353,11 @@
     {
       "tag": "P",
       "class": "settings-note",
-      "text": "WHO 使用最近 30 分钟均值，GB/T 和加州 OEHHA 使用最近 60 分钟均值。时段内每分钟都需有效。六档为青萍产品提示。",
+      "text": "时段内每分钟都需有效。六档为青萍产品提示。",
       "x": 47.9375,
       "y": 510.265625,
       "width": 640.109375,
-      "height": 61.1875,
+      "height": 30.59375,
       "font": "Arial, \"PingFang SC\", sans-serif",
       "fontSize": "18px",
       "fontWeight": "400",
@@ -373,7 +373,7 @@
       "class": "settings-status-message",
       "text": "",
       "x": 47.9375,
-      "y": 587.421875,
+      "y": 556.828125,
       "width": 640.109375,
       "height": 28.796875,
       "font": "Arial, \"PingFang SC\", sans-serif",
