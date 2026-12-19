@@ -282,8 +282,9 @@
 #settings-page[data-other-settings] .settings-content > .matter-service.settings-row{cursor:default;padding-block:1.39cqw}
 .matter-disconnect{margin-left:auto;min-width:13.33cqw;min-height:8.33cqw;border:0;border-radius:1.94cqw;background:#312020;color:#ff817a;font:inherit;font-size:var(--list-detail);cursor:pointer}
 .matter-disconnect:active{background:#502725}
+#settings-page .settings-content:has(> .matter-pairing){padding-inline:2.22cqw}
 .matter-pairing{padding:3.33cqw 0}
-.matter-pairing-layout{display:grid;grid-template-columns:36.66667cqw 1fr;gap:2.78cqw 6.67cqw;align-items:center}
+.matter-pairing-layout{display:grid;grid-template-columns:36.66667cqw fit-content(45cqw);justify-content:center;gap:2.78cqw 6.67cqw;align-items:center}
 .matter-credentials,.matter-pairing-guide{display:contents}
 .matter-manual-code{grid-area:2/1}
 .matter-pairing-guide>div:last-child{grid-area:2/2;position:relative}

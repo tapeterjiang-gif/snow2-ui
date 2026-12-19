@@ -699,13 +699,13 @@
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 6199,
-      "sha256": "23ed6379a9e677ce5822edb01d6dd1ac7ff98a517dd3f7b2b6dfb737c5e44031"
+      "bytes": 6287,
+      "sha256": "27df2144c23ff47ba58aec3d9594db22e58a40e1522e8b901b94baa757eb0032"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 5208,
-      "sha256": "d8bb670027a8c5ea157e9fad773f9a966a02bdb2b0b3b68d40ba6157da309252"
+      "bytes": 5296,
+      "sha256": "5f3dda52d064909f5a595d2ee0e5605ac992e6f8816ba81d538b6b1a1d5b977d"
     },
     {
       "file": "docs/02-页面与交互.html",
@@ -879,8 +879,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 47717,
-      "sha256": "9b305f6421a811c74360231e74bae0ad73caddff65fded32b7af2f2fa62fe86a"
+      "bytes": 47715,
+      "sha256": "ea9df43806167e836d27c82d185bd1f04640ac738c435fb831e5bd4776110581"
     },
     {
       "file": "layouts/alarm-edit-confirm.json",
@@ -1124,8 +1124,8 @@
     },
     {
       "file": "layouts/matter.json",
-      "bytes": 18550,
-      "sha256": "1c9ca11b7ad226f9cddaf8adffe72ce3bf3d7708600f8269639ebfccb5a7559f"
+      "bytes": 18495,
+      "sha256": "f227052b641d869eb9caeadf1e37b75d5ceb1431384cfe5e30eb0462f5f8cdca"
     },
     {
       "file": "layouts/overview-bottom.json",
@@ -1674,8 +1674,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 96757,
-      "sha256": "a14b1dfdb0b71fac02572c2f00fe5f080b48df9b28a2acc2c493bee1222e4a02"
+      "bytes": 96760,
+      "sha256": "cbfb5692286ac59f5b385155422062110af725562b5065032f03771d8559ff7d"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1709,13 +1709,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 40719,
-      "sha256": "2cdd77fc4e8779fd74e689a711d0c9327bfab2f55a73618fd195865bfe0c3786"
+      "bytes": 40837,
+      "sha256": "b773ef1d5dac9024440dee1eb29ac68ef631d1583966bc1b7210f32d5d0e0169"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 75352,
-      "sha256": "790764f68443945bc969481be131a78b20141a482f87cbc46f072710c54a510a"
+      "bytes": 75355,
+      "sha256": "ac4704cd34b26df54cbb86b96b57e217f18ef3ae4b0e17864a743e395aebe5f7"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1984,8 +1984,8 @@
     },
     {
       "file": "screens/matter.png",
-      "bytes": 54019,
-      "sha256": "1ff864138a9d105d4fcc8aafec4eb71cf2ecd42641649c741cf22067dbab2822"
+      "bytes": 53938,
+      "sha256": "294051165b9c2e6bcea5eef560936d725a3809688dc2a85f06ce405e479d96b5"
     },
     {
       "file": "screens/overview-bottom.png",

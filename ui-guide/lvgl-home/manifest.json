@@ -1279,8 +1279,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 96757,
-      "sha256": "a14b1dfdb0b71fac02572c2f00fe5f080b48df9b28a2acc2c493bee1222e4a02"
+      "bytes": 96760,
+      "sha256": "cbfb5692286ac59f5b385155422062110af725562b5065032f03771d8559ff7d"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1314,13 +1314,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 40719,
-      "sha256": "2cdd77fc4e8779fd74e689a711d0c9327bfab2f55a73618fd195865bfe0c3786"
+      "bytes": 40837,
+      "sha256": "b773ef1d5dac9024440dee1eb29ac68ef631d1583966bc1b7210f32d5d0e0169"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 75352,
-      "sha256": "790764f68443945bc969481be131a78b20141a482f87cbc46f072710c54a510a"
+      "bytes": 75355,
+      "sha256": "ac4704cd34b26df54cbb86b96b57e217f18ef3ae4b0e17864a743e395aebe5f7"
     },
     {
       "file": "prototype/spectrum.css",
