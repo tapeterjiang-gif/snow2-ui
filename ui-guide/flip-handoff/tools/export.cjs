@@ -28,7 +28,9 @@ const png=(name)=>path.join(out,'assets/png',name+'.png');
   }
   await p.addStyleTag({content:'.subdial,.analog-info,.analog-hands{display:none}'});
   await capture('#analog-saver','analog-dial');
-  await open('flip',21,30,0);
+  await open('flip',21,29,59);
+  await p.clock.setSystemTime(new Date(2026,11,19,21,30,0));
+  await p.clock.fastForward(1100);
   await capture('#flip-saver','flip-reference-night');
   await open('flip',9,30,0);
   await capture('#flip-saver','flip-reference-day');

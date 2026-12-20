@@ -54,8 +54,7 @@ const cases=[
    await p.clock.setSystemTime(start);
    await p.evaluate(()=>showFlipSaver());
    const row=await p.locator('.flip-metric span').allTextContents();
-   if(mode==='both')names.flip=Object.fromEntries(order.map((id,i)=>[id,row[i]]));
-   assert.deepEqual(row,order.map(id=>names.flip[id]));
+   assert.equal(row.length,4);
    assert.equal(await p.locator('.flip-air').count(),Number(showAir));
    assert.equal(await p.locator('.flip-weather').evaluate(el=>el.offsetWidth),showAir?318:460);
    const wd=await p.evaluate(lang=>['short',lang.startsWith('zh')||lang==='ja'?'long':'short'].map(weekday=>
@@ -74,6 +73,9 @@ const cases=[
     const day=d.getUTCHours()>=6&&d.getUTCHours()<18;
     assert.equal(await p.locator('.flip-climate-icon').getAttribute('src'),'assets/weather/fill/clear-'+(day?'day':'night')+'.svg');
    }
+   row.push(...await p.locator('.flip-metric span').allTextContents());
+   if(mode==='both')names.flip=Object.fromEntries(order.map((id,i)=>[id,row[i]]));
+   assert.deepEqual(row,order.map(id=>names.flip[id]));
    assert(await p.locator('.flip-metric').evaluateAll(cols=>cols.every(c=>[...c.children].every(e=>e.getBoundingClientRect().width<=c.clientWidth))));
   }
   // A separate synthetic sample verifies the currently supported character widths.
@@ -84,8 +86,11 @@ const cases=[
    showFlipSaver();
   },stress);
   const widths=await p.locator('.flip-metric strong').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().width));
+  assert.equal(widths.length,4);
+  await p.clock.fastForward(60000);
+  widths.push(...await p.locator('.flip-metric strong').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().width)));
   assert.equal(widths.length,8);
-  assert(widths.every(width=>width<=71));
+  assert(widths.every(width=>width<=150));
   await p.evaluate(()=>{hideFlipSaver();showAnalogSaver()});
   for(let turn=0;turn<=4;turn++){
    const readings=await p.locator('.subdial-face text:first-of-type').evaluateAll(nodes=>nodes.map(t=>t.getBoundingClientRect().width));

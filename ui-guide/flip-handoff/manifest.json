@@ -204,13 +204,13 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 105227,
-      "sha256": "1ce07d8cd5a5600edeb1e98cc77115fc22f5914ec525775ca6657ebdfaa36e42"
+      "bytes": 106404,
+      "sha256": "874fb6a19c35473bec80ac4f9e4777cb8bac8927ba98007fb875bc188740646b"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 102505,
-      "sha256": "8a822c9e04279036fb056afecbe4d4f6008758f216139d238cbd1198315f4f68"
+      "bytes": 103611,
+      "sha256": "0b3bed4902654bda4a1c765a7fff96584dcc966f314e3b261e272e9328b3dd2c"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -475,7 +475,7 @@
     {
       "file": "assets.json",
       "bytes": 11039,
-      "sha256": "534153454d4807537d2fc6916ef5f7d840273ae17c2e1ce95ffeacb06d8075b7"
+      "sha256": "2a480027831618895a71cbb0d603f2d727cfecdc0f45f5a553da7c37c28ce4b4"
     },
     {
       "file": "clock-checks.json",
@@ -604,33 +604,33 @@
     },
     {
       "file": "layout.json",
-      "bytes": 1670,
-      "sha256": "f0eb7803eb72b5f9367388774fc7e2b1633a93a7a9de9e941545e4615d62b88b"
+      "bytes": 1681,
+      "sha256": "8c93ffff289300b2e88de818e9300c691dabd575a74785b5a95abc6ca158b3b1"
     },
     {
       "file": "locales.json",
       "bytes": 5016,
-      "sha256": "e1b92fd2c0703af3e12ac37754d0e97202298e872bec59e804497ef20120a6ed"
+      "sha256": "4d302eac02a42cba64b1373f4252686bedb132ad1891997bb39ed69ace3088ac"
     },
     {
       "file": "motion.json",
-      "bytes": 846,
-      "sha256": "ca3596142cc5f35f86d12b25790f1766b35f88a942bba5d233b56644ffde8f66"
+      "bytes": 967,
+      "sha256": "bc9b7743e1617679f0e85742c304fa44d5682571a2cd58f146d850507dd0c67d"
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 7088,
-      "sha256": "f8590fa620408ed703d5c0c799fbc9eda13047d09675007d43105b1b5711f671"
+      "bytes": 7222,
+      "sha256": "4410a23cd4dd5d2a22e1df3dda9cfb632417c83792fc4332e9b768e1ddeddcee"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 12840,
-      "sha256": "21970ee93c6950d8fbaee871751739275ba8f91e772235f619fe6d85b587d685"
+      "bytes": 13782,
+      "sha256": "152106bbb9146324df1c30fec1ef47283ffd71f31c753c4875b22af81daa8d3b"
     },
     {
       "file": "tools/check-clocks.cjs",
-      "bytes": 6182,
-      "sha256": "267e0e91060ca961004fd969a5e69be533bc7ffebfa2343bb0fc0bcc62cf1c11"
+      "bytes": 6481,
+      "sha256": "80c6379b4c523f592d858459ad64824506cdbd3471ed50e4db365c0c1c76b16d"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -639,8 +639,8 @@
     },
     {
       "file": "tools/export.cjs",
-      "bytes": 5923,
-      "sha256": "79ee7573b33e0839c242ebfd307e2bbd9d6f9ead02ab38090f715c4cfbf05604"
+      "bytes": 6020,
+      "sha256": "d4002ec1fd3f9343cba0650a844c37e7fd4474d23043013b7212ab0359db9029"
     },
     {
       "file": "verification.json",
@@ -664,8 +664,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 19205,
-      "sha256": "3a32c1f8fac2858d6735ce979e03973d368e6131cc40fce7ad5b1c09a1ca82f2"
+      "bytes": 19663,
+      "sha256": "f67785c188eb871829b7c363a848851b54f7525f1628d1b758b5a01119332bd1"
     }
   ]
 }

@@ -5,7 +5,7 @@
   const weather = document.getElementById('clock-weather');
   const minute = document.getElementById('saver-next-minute');
   const names = { analog: '指针时钟', flip: '翻页时钟' };
-  const descriptions = { analog: '每分钟顺时针翻转一个小表盘，按环境评级标准的顺序轮换室内读数。', flip: '室外信息在上、室内读数在下，时间按分钟翻页。' };
+  const descriptions = { analog: '每分钟顺时针翻转一个小表盘，按环境评级标准的顺序轮换室内读数。', flip: '每到整分，时钟翻页，室内读数同步换组。' };
   let selected = 'analog', scene = 'auto', previewClock, observer, generation = 0, minuteTimer, attachedDocument;
   function active() {
     const doc = frame.contentDocument;
@@ -81,7 +81,7 @@
     caption.textContent = names[value] + ' · 正在加载';
     document.getElementById('saver-current-description').textContent = descriptions[value];
     document.querySelectorAll('[data-saver]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.saver === value)));
-    frame.src = '../device.html?ui=duo1&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '#'+value;
+    frame.src = '../device.html?ui=minute4&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '#'+value;
   }
   document.querySelectorAll('[data-saver]').forEach(button => button.addEventListener('click', () => selectSaver(button.dataset.saver)));
   document.querySelectorAll('[data-scene]').forEach(button => button.addEventListener('click', () => {

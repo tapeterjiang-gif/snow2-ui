@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=weather1';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=minute4';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);
@@ -36,8 +36,31 @@ function flipFace(root){
  const dayName=new Intl.DateTimeFormat(lang,{weekday:lang.startsWith('zh')||lang==='ja'?'long':'short'});
  root.innerHTML=`<div class="flip-outdoor-single"></div><div class="flip-clock">${pair()}${pair()}</div><div class="flip-indoor"></div>`;
  const panels=root.querySelectorAll('.flip-pair');
- let old='';
- return (d,day,refresh)=>{
+ const strip=root.querySelector('.flip-indoor');
+ const ids=indoorOrder.filter(inside);
+ const groups=[ids.slice(0,4),ids.slice(4)].filter(g=>g.length);
+ let group=0,old='';
+ function renderGroup(animate){
+  const items=groups[group].map(inside);
+  const row=document.createElement('div');
+  row.className='flip-row';
+  row.innerHTML=items.map(m=>{
+   const name=({etvoc:'VOC',humidity:lang==='en'?'RH':labels.humidity,hcho:labels.hcho||'HCHO'})[m.id]||labels[m.id]||m.name;
+   return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,5.4/String(m.value).length)}">${m.value}</strong><i></i></div>`;
+  }).join('');
+  const previous=strip.lastElementChild;
+  if(!animate||!previous||matchMedia('(prefers-reduced-motion: reduce)').matches){
+   strip.replaceChildren(row);
+   return;
+  }
+  previous.setAttribute('aria-hidden','true');
+  strip.replaceChildren(previous,row);
+  const timing={duration:460,easing:'cubic-bezier(.3,0,.2,1)'};
+  const rest={transform:'translateY(0)',opacity:1};
+  previous.animate([rest,{transform:'translateY(-100%)',opacity:0}],{...timing,fill:'forwards'}).onfinish=()=>previous.remove();
+  row.animate([{transform:'translateY(100%)',opacity:0},rest],timing);
+ }
+ const update=(d,day,refresh)=>{
   const value=two(d.getHours())+two(d.getMinutes());
   if(value!==old){
    panels.forEach((panel,i)=>setPanel(panel,old.slice(i*2,i*2+2),value.slice(i*2,i*2+2)));
@@ -58,12 +81,11 @@ function flipFace(root){
   caption.textContent=labels.city+' · '+sky.label;
   if(caption.scrollWidth>caption.clientWidth)caption.textContent=sky.label;
   if(caption.scrollWidth>caption.clientWidth)caption.classList.add('compact-label');
-  const items=indoorOrder.map(inside).filter(Boolean);
-  root.querySelector('.flip-indoor').innerHTML=items.map(m=>{
-   const name=({etvoc:'VOC',humidity:lang==='en'?'RH':labels.humidity,hcho:labels.hcho||'HCHO'})[m.id]||labels[m.id]||m.name;
-   return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,3.55/String(m.value).length)}">${m.value}</strong><i></i></div>`;
-  }).join('');
+  const advance=strip.childElementCount>0&&groups.length>1;
+  if(advance)group=(group+1)%groups.length;
+  renderGroup(advance);
  };
+ return update;
 }
 function dial(){
  const ticks=Array.from({length:60},(_,i)=>{

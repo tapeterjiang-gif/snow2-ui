@@ -10,16 +10,6 @@
       "etvoc": "VOC 指数",
       "noise": "噪音"
     },
-    "flip": {
-      "temperature": "温度",
-      "humidity": "湿度",
-      "co2": "CO₂",
-      "pm25": "PM2.5",
-      "pm10": "PM10",
-      "hcho": "甲醛",
-      "etvoc": "VOC",
-      "noise": "噪音"
-    },
     "analogWeekSunFirst": [
       "周日",
       "周一",
@@ -40,6 +30,16 @@
     ],
     "dateOrder": "MM/DD",
     "weatherExample": "北京 · 晴",
+    "flip": {
+      "temperature": "温度",
+      "humidity": "湿度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "甲醛",
+      "etvoc": "VOC",
+      "noise": "噪音"
+    },
     "humidityFallback": "室外湿度"
   },
   "zh-TW": {
@@ -51,16 +51,6 @@
       "pm10": "PM10",
       "hcho": "甲醛",
       "etvoc": "VOC 指數",
-      "noise": "噪音"
-    },
-    "flip": {
-      "temperature": "溫度",
-      "humidity": "濕度",
-      "co2": "CO₂",
-      "pm25": "PM2.5",
-      "pm10": "PM10",
-      "hcho": "甲醛",
-      "etvoc": "VOC",
       "noise": "噪音"
     },
     "analogWeekSunFirst": [
@@ -83,22 +73,22 @@
     ],
     "dateOrder": "MM/DD",
     "weatherExample": "北京 · 晴",
+    "flip": {
+      "temperature": "溫度",
+      "humidity": "濕度",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "甲醛",
+      "etvoc": "VOC",
+      "noise": "噪音"
+    },
     "humidityFallback": "室外濕度"
   },
   "en": {
     "analog": {
       "temperature": "Temp",
       "humidity": "Humidity",
-      "co2": "CO₂",
-      "pm25": "PM2.5",
-      "pm10": "PM10",
-      "hcho": "HCHO",
-      "etvoc": "VOC",
-      "noise": "Noise"
-    },
-    "flip": {
-      "temperature": "Temp",
-      "humidity": "RH",
       "co2": "CO₂",
       "pm25": "PM2.5",
       "pm10": "PM10",
@@ -126,20 +116,20 @@
     ],
     "dateOrder": "MM/DD",
     "weatherExample": "Beijing · Clear",
-    "humidityFallback": "Outdoor RH"
-  },
-  "ja": {
-    "analog": {
-      "temperature": "温度",
-      "humidity": "湿度",
+    "flip": {
+      "temperature": "Temp",
+      "humidity": "RH",
       "co2": "CO₂",
       "pm25": "PM2.5",
       "pm10": "PM10",
       "hcho": "HCHO",
       "etvoc": "VOC",
-      "noise": "騒音"
+      "noise": "Noise"
     },
-    "flip": {
+    "humidityFallback": "Outdoor RH"
+  },
+  "ja": {
+    "analog": {
       "temperature": "温度",
       "humidity": "湿度",
       "co2": "CO₂",
@@ -169,20 +159,20 @@
     ],
     "dateOrder": "MM/DD",
     "weatherExample": "北京 · 晴れ",
-    "humidityFallback": "屋外湿度"
-  },
-  "de": {
-    "analog": {
-      "temperature": "Temp.",
-      "humidity": "Feuchte",
+    "flip": {
+      "temperature": "温度",
+      "humidity": "湿度",
       "co2": "CO₂",
       "pm25": "PM2.5",
       "pm10": "PM10",
       "hcho": "HCHO",
       "etvoc": "VOC",
-      "noise": "Lärm"
+      "noise": "騒音"
     },
-    "flip": {
+    "humidityFallback": "屋外湿度"
+  },
+  "de": {
+    "analog": {
       "temperature": "Temp.",
       "humidity": "Feuchte",
       "co2": "CO₂",
@@ -212,20 +202,20 @@
     ],
     "dateOrder": "DD/MM",
     "weatherExample": "Peking · Klar",
-    "humidityFallback": "Außen-RF"
-  },
-  "ru": {
-    "analog": {
-      "temperature": "Темп.",
-      "humidity": "Влажн.",
+    "flip": {
+      "temperature": "Temp.",
+      "humidity": "Feuchte",
       "co2": "CO₂",
       "pm25": "PM2.5",
       "pm10": "PM10",
       "hcho": "HCHO",
       "etvoc": "VOC",
-      "noise": "Шум"
+      "noise": "Lärm"
     },
-    "flip": {
+    "humidityFallback": "Außen-RF"
+  },
+  "ru": {
+    "analog": {
       "temperature": "Темп.",
       "humidity": "Влажн.",
       "co2": "CO₂",
@@ -255,6 +245,16 @@
     ],
     "dateOrder": "DD/MM",
     "weatherExample": "Пекин · Ясно",
+    "flip": {
+      "temperature": "Темп.",
+      "humidity": "Влажн.",
+      "co2": "CO₂",
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "hcho": "HCHO",
+      "etvoc": "VOC",
+      "noise": "Шум"
+    },
     "humidityFallback": "Влажн. вне"
   }
 }
