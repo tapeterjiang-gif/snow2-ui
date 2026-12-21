@@ -8,13 +8,13 @@ const keys=['overview','rating','rating/thermal','rating/humidity','rating/pm','
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const page=await browser.newPage({viewport:{width:720,height:720},deviceScaleFactor:1,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/settings.js*',route=>route.fulfill({contentType:'application/javascript',body:source.replace('const value=++firmware.progress;', 'if(window.freezeFirmware)return;const value=++firmware.progress;').replace(/\}\)\(\);\s*$/,injection+'})();')}));
-await page.clock.install({time:new Date('2026-11-14T10:30:00+08:00')});await page.goto('http://localhost:4173/index.html?embed=1#settings');await page.evaluate(()=>document.fonts.ready);
+await page.clock.install({time:new Date('2026-11-14T10:30:00+08:00')});await page.goto('http://127.0.0.1:4173/device.html?embed=1#settings');await page.evaluate(()=>document.fonts.ready);
 const pages=[];let chars='';
 async function capture(id,route,variant='default'){
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const data=await page.evaluate(()=>{const s=document.querySelector('.screen').getBoundingClientRect();return {title:document.querySelector('.settings-heading h2')?.textContent||document.querySelector('.power-options')?.getAttribute('aria-label')||'设置首页',text:document.querySelector('#settings-page').innerText,scrollTop:document.querySelector('.settings-content').scrollTop,elements:[...document.querySelectorAll('#settings-page *')].filter(e=>e.checkVisibility()&&e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return {tag:e.tagName,class:e.className?.baseVal??e.className,text:e.children.length?null:e.textContent,x:r.x-s.x,y:r.y-s.y,width:r.width,height:r.height,font:c.fontFamily,fontSize:c.fontSize,fontWeight:c.fontWeight,color:c.color,background:c.backgroundColor,radius:c.borderRadius,role:e.getAttribute('role'),checked:e.getAttribute('aria-checked'),value:e.matches('input,select')&&e.type!=='password'?e.value:null}})}});
  chars+=data.text;
- await page.evaluate(()=>document.activeElement?.blur());
+ if(route!=='wifi/join')await page.evaluate(()=>document.activeElement?.blur());
  await page.locator('.screen').screenshot({path:path.join(root,'screens',id+'.png')});fs.writeFileSync(path.join(root,'layouts',id+'.json'),JSON.stringify({id,route,variant,width:720,height:720,...data},null,2));pages.push({id,route,variant,title:data.title,screenshot:'screens/'+id+'.png',layout:'layouts/'+id+'.json'});
 }
 for(const key of keys){const id=key.replaceAll('/','-').replaceAll(':','-');await page.evaluate(key=>window.__settingsExport.open(key,{network:'Snow Studio',autoTime:false}),key);await capture(id,key);const scroll=await page.locator('.settings-content').evaluate(e=>e.scrollHeight-e.clientHeight);if(scroll>24){await page.locator('.settings-content').evaluate(e=>e.scrollTop=e.scrollHeight);await capture(id+'-bottom',key,'scrolled-bottom')}}

@@ -123,7 +123,7 @@
     "id": "wifi-join",
     "route": "wifi/join",
     "variant": "default",
-    "title": "加入网络",
+    "title": "加入网络 · Snow Studio",
     "screenshot": "screens/wifi-join.png",
     "layout": "layouts/wifi-join.json"
   },
