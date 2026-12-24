@@ -85,3 +85,10 @@
 .analog-info i,.flip-air i,.flip-metric i{width:6.11cqw;height:.7cqw;border-radius:1cqw;background:var(--tone)}
 
 .flip-metric i{width:10cqw;height:.833cqw}
+
+/* The first of four equal columns stays still on seven-sensor devices. */
+.flip-fixed,.flip-rolling{position:absolute;inset:0 1.111cqw;display:flex;align-items:center}
+.flip-fixed{right:auto;width:21.94444cqw}
+.flip-fixed::after{content:"";position:absolute;right:0;height:11.556cqw;width:.14cqw;background:var(--card-stroke)}
+.flip-rolling{left:23.05556cqw}
+.flip-rolling .flip-row{inset:0}

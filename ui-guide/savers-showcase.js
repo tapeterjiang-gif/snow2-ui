@@ -67,6 +67,8 @@
     document.getElementById('saver-showcase').scrollIntoView({block:'start'});
   }));
   frame.addEventListener('load', attachPreview);
+  const sensors=document.getElementById('clock-sensors');
+  sensors.addEventListener('change',()=>selectSaver(selected));
   const language = document.getElementById('dial-language');
   language.addEventListener('change', () => selectSaver(selected));
   function selectSaver(value) {
@@ -81,7 +83,7 @@
     caption.textContent = names[value] + ' · 正在加载';
     document.getElementById('saver-current-description').textContent = descriptions[value];
     document.querySelectorAll('[data-saver]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.saver === value)));
-    frame.src = '../device.html?ui=minute4&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '#'+value;
+    frame.src = '../device.html?ui=pin-temp&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '&sensors=' + sensors.value + '#'+value;
   }
   document.querySelectorAll('[data-saver]').forEach(button => button.addEventListener('click', () => selectSaver(button.dataset.saver)));
   document.querySelectorAll('[data-scene]').forEach(button => button.addEventListener('click', () => {

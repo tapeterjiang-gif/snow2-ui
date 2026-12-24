@@ -73,7 +73,10 @@ const cases=[
     const day=d.getUTCHours()>=6&&d.getUTCHours()<18;
     assert.equal(await p.locator('.flip-climate-icon').getAttribute('src'),'assets/weather/fill/clear-'+(day?'day':'night')+'.svg');
    }
-   row.push(...await p.locator('.flip-metric span').allTextContents());
+   const second=await p.locator('.flip-metric span').allTextContents();
+   assert.equal(second.length,4);
+   if(mode!=='both')assert.equal(second[0],row[0]);
+   row.push(...second.slice(mode==='both'?0:1));
    if(mode==='both')names.flip=Object.fromEntries(order.map((id,i)=>[id,row[i]]));
    assert.deepEqual(row,order.map(id=>names.flip[id]));
    assert(await p.locator('.flip-metric').evaluateAll(cols=>cols.every(c=>[...c.children].every(e=>e.getBoundingClientRect().width<=c.clientWidth))));
@@ -101,7 +104,7 @@ const cases=[
   write('locales.json',locales);
   write('clock-checks.json',{environment:'Chromium · 720 × 720 · UTC · reduced motion · sample readings',languages,
    fields:['sensors','outdoor-items','year','month','day','hour','minute'],cases,passedPerClock:cases.length*languages.length,
-   stress,checks:['sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order and width','flip date, weekday, HH:mm and clear weather at minute change','two/three top cards'],
+   stress,checks:['sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, HH:mm and clear weather at minute change','two/three top cards'],
    hardwareTested:false});
   console.log('Passed',cases.length*languages.length,'scenarios per clock');
  }finally{await browser.close()}

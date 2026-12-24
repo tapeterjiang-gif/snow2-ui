@@ -88,7 +88,7 @@
     "sample text widths at 8 sensors (ru)",
     "analog 8 or 28 minute rotation",
     "analog date and AQI fallback",
-    "flip metric order and width",
+    "flip metric order, width and fixed temperature with 7 sensors",
     "flip date, weekday, HH:mm and clear weather at minute change",
     "two/three top cards"
   ],

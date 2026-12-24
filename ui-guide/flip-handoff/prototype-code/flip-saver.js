@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=minute4';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=pin-temp';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);
@@ -36,18 +36,23 @@ function flipFace(root){
  const dayName=new Intl.DateTimeFormat(lang,{weekday:lang.startsWith('zh')||lang==='ja'?'long':'short'});
  root.innerHTML=`<div class="flip-outdoor-single"></div><div class="flip-clock">${pair()}${pair()}</div><div class="flip-indoor"></div>`;
  const panels=root.querySelectorAll('.flip-pair');
- const strip=root.querySelector('.flip-indoor');
+ const card=root.querySelector('.flip-indoor');
  const ids=indoorOrder.filter(inside);
- const groups=[ids.slice(0,4),ids.slice(4)].filter(g=>g.length);
+ const fixed=ids.length===7?ids.shift():null;
+ if(fixed)card.innerHTML='<div class="flip-fixed"></div><div class="flip-rolling"></div>';
+ const strip=fixed?card.lastElementChild:card;
+ const size=fixed?3:4;
+ const groups=[ids.slice(0,size),ids.slice(size)].filter(g=>g.length);
  let group=0,old='';
- function renderGroup(animate){
-  const items=groups[group].map(inside);
-  const row=document.createElement('div');
-  row.className='flip-row';
-  row.innerHTML=items.map(m=>{
+ function metric(m){
    const name=({etvoc:'VOC',humidity:lang==='en'?'RH':labels.humidity,hcho:labels.hcho||'HCHO'})[m.id]||labels[m.id]||m.name;
    return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,5.4/String(m.value).length)}">${m.value}</strong><i></i></div>`;
-  }).join('');
+ }
+ function renderGroup(animate){
+  if(fixed)card.firstElementChild.innerHTML=metric(inside(fixed));
+  const row=document.createElement('div');
+  row.className='flip-row';
+  row.innerHTML=groups[group].map(id=>metric(inside(id))).join('');
   const previous=strip.lastElementChild;
   if(!animate||!previous||matchMedia('(prefers-reduced-motion: reduce)').matches){
    strip.replaceChildren(row);
