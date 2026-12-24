@@ -19,18 +19,18 @@
     },
     {
       "file": "assets/png/analog-reference-day.png",
-      "bytes": 276642,
-      "sha256": "a49e48cd666ba6062aa606751d2090b3c7dd587eb00bf36dda6ea8e494e6a5fb"
+      "bytes": 271051,
+      "sha256": "28884f097e47b4572d4237540a81d668e1813bb6f1d941736197af7c6fdcf8c6"
     },
     {
       "file": "assets/png/analog-reference-night.png",
-      "bytes": 277261,
-      "sha256": "44aa8f7e446d3ea3a067bd84202e000576d59842e851320dd5dae488a45c7b52"
+      "bytes": 271691,
+      "sha256": "788ae73b9da5559f5dba0787979cfc68b7358696be62c52473d8f9ba1a8f77d4"
     },
     {
       "file": "assets/png/analog-reference-second.png",
-      "bytes": 276712,
-      "sha256": "61740b9e3efe1f1746b9387da5d5ffe45eb25d9586c9c6f9040675f604b32b1d"
+      "bytes": 270767,
+      "sha256": "f9bbb2ef8d0d32170796323f23bcb7e9610345f9da89c7d6cfc99ae2aa655c66"
     },
     {
       "file": "assets/png/background.png",
@@ -475,7 +475,7 @@
     {
       "file": "assets.json",
       "bytes": 11039,
-      "sha256": "2a480027831618895a71cbb0d603f2d727cfecdc0f45f5a553da7c37c28ce4b4"
+      "sha256": "4ebf30b323e35cd375046186f6695ef057b4695ff9b7cc2b5af6c46bbf56e3b7"
     },
     {
       "file": "clock-checks.json",
@@ -624,8 +624,8 @@
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 14067,
-      "sha256": "7149312734180467f7f4c3117301d9fd0cb1e25073bb87945700a1122b61a073"
+      "bytes": 14303,
+      "sha256": "fd9226e5df82197c45e2ae9a00f99729f0294a5042f407f8a50cebec4123fed5"
     },
     {
       "file": "tools/check-clocks.cjs",
@@ -664,8 +664,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 19769,
-      "sha256": "5f3e4e45d2c7cac47a6c162413cd83c17feb543bb5ca5b74077625228f011b2e"
+      "bytes": 20139,
+      "sha256": "b5c6c063df456fb52ed1c5715b0fe6b533f8171f7f7219b17f64577c4f7907d6"
     }
   ]
 }

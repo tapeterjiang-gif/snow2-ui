@@ -119,7 +119,11 @@ function clockLanguage(){
  }catch{return 'zh-CN'}
 }
 const slots=[[360,222],[498,360],[360,498],[222,360]];
-const marks=Array.from({length:37},(_,i)=>`<path transform="rotate(${i*7.5-135})" d="M0 -63v${i%6?6:10}"/>`).join('');
+// A fixed 270° scale shows the grade, independent of the reading's magnitude.
+const marks=Array.from({length:31},(_,i)=>{
+ const major=i%5===0;
+ return `<path transform="rotate(${i*9-135})" d="M0 -60v${major?6:2.5}" stroke-width="${major?2.4:1.6}" opacity="${major?1:.65}"/>`;
+}).join('');
 function instrument([x,y]){
  return `<div class="subdial" style="left:${x/7.2}%;top:${y/7.2}%"></div>`;
 }
@@ -129,7 +133,9 @@ function readout(m,labels){
  const size=[46,39,35][Math.min(2,Math.max(0,String(m.value).length-3))];
  return `<svg class="subdial-face" viewBox="-74 -74 148 148" text-anchor="middle" fill="#f5f6f7" font-family="Roboto Condensed, sans-serif">
  <circle r="71" fill="#080b0f" stroke="#2b3036" stroke-width="2"/>
- <g stroke="${m.color}" stroke-width="3.5" stroke-linecap="round">${marks}</g>
+ <g fill="none" stroke="${m.color}" stroke-linecap="round">
+ <path d="M-45.96 45.96A65 65 0 1 1 45.96 45.96" stroke-width="3"/>
+ ${marks}</g>
  <circle r="51" fill="#10151b"/>
  <text y="12" font-size="${size}" font-weight="500">${m.value}</text>
  <text y="${compact?37:41}" fill="#b9c1cb" font-family="Arial,PingFang SC,sans-serif" font-size="${compact?15:18}">${label}</text></svg>`;
