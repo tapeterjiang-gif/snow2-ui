@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=pin-temp';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=inset-dial';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);
@@ -98,9 +98,30 @@ function dial(){
   return `<path d="M360 69v${major?21:9}" transform="rotate(${i*6} 360 360)" stroke="${major?'#e4e6e9':'#616972'}" stroke-width="${major?5:3}" stroke-linecap="round"/>`;
  }).join('');
  return `<svg class="analog-dial" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" font-family="Roboto Condensed, sans-serif">
- <defs><radialGradient id="face"><stop stop-color="#1b2025"/><stop offset="1" stop-color="#0d1014"/></radialGradient></defs>
- <circle cx="360" cy="360" r="310" stroke="#333940" stroke-width="2" fill="url(#face)"/>
- <circle cx="360" cy="360" r="303" stroke="#21272e" fill="none"/>${ticks}</svg>`;
+ <defs>
+  <radialGradient id="subdial-seat">
+   <stop offset=".90" stop-color="#020305"/>
+   <stop offset=".943" stop-color="#05080b"/>
+   <stop offset=".979" stop-color="#242b33"/>
+   <stop offset=".991" stop-color="#3b434b"/>
+   <stop offset="1" stop-color="#1b2128"/>
+  </radialGradient>
+  <radialGradient id="dial-rim" gradientUnits="userSpaceOnUse" cx="360" cy="360" r="310">
+   <stop offset=".9871" stop-color="#222830"/>
+   <stop offset=".9952" stop-color="#444d56"/>
+   <stop offset="1" stop-color="#2c333b"/>
+  </radialGradient>
+  <radialGradient id="face" cx=".5" cy=".5" r=".5">
+   <stop stop-color="#212830"/><stop offset=".64" stop-color="#161c22"/>
+   <stop offset=".88" stop-color="#11161c"/><stop offset="1" stop-color="#0a0d11"/>
+  </radialGradient>
+ </defs>
+ <circle cx="360" cy="360" r="312" fill="#06080b"/>
+ <circle cx="360" cy="360" r="308" fill="#14191f" stroke="url(#dial-rim)" stroke-width="4"/>
+ <circle cx="360" cy="360" r="303" fill="url(#face)" stroke="#222931" stroke-width="2"/>
+ <circle cx="360" cy="360" r="265" fill="none" stroke="#8597a9" stroke-opacity=".10"/>
+ ${ticks}
+ ${slots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="85" fill="url(#subdial-seat)"/>`).join('')}</svg>`;
 }
 const clockLabels={
  'zh-CN':{temperature:'温度',humidity:'湿度',noise:'噪音',hcho:'甲醛',etvoc:'VOC 指数',city:'北京',rh:'室外湿度',sun:'晴天',moon:'晴夜'},
@@ -127,16 +148,28 @@ const marks=Array.from({length:31},(_,i)=>{
 function instrument([x,y]){
  return `<div class="subdial" style="left:${x/7.2}%;top:${y/7.2}%"></div>`;
 }
+// Keep the shaded blank separate from the live scale and text for LVGL.
+function subdialBlank(id){
+ return `<g class="subdial-blank">
+ <defs>
+  <radialGradient id="${id}-face" cx=".5" cy=".5" r=".5">
+   <stop stop-color="#171f27"/><stop offset=".68" stop-color="#121920"/><stop offset="1" stop-color="#0c1117"/>
+  </radialGradient>
+ </defs>
+ <circle r="70.5" fill="#06090d" stroke="#202730" stroke-width="1"/>
+ <circle r="50.8" fill="url(#${id}-face)" stroke="#171d24" stroke-width="1.3"/>
+ <circle r="49.4" fill="none" stroke="#000" stroke-opacity=".13"/>
+ </g>`;
+}
 function readout(m,labels){
  const label=labels[m.id]||({etvoc:'VOC',hcho:'HCHO'}[m.id]||m.name);
  const compact=label.length>5;
  const size=[46,39,35][Math.min(2,Math.max(0,String(m.value).length-3))];
  return `<svg class="subdial-face" viewBox="-74 -74 148 148" text-anchor="middle" fill="#f5f6f7" font-family="Roboto Condensed, sans-serif">
- <circle r="71" fill="#080b0f" stroke="#2b3036" stroke-width="2"/>
+ ${subdialBlank("subdial-"+m.id)}
  <g fill="none" stroke="${m.color}" stroke-linecap="round">
  <path d="M-45.96 45.96A65 65 0 1 1 45.96 45.96" stroke-width="3"/>
  ${marks}</g>
- <circle r="51" fill="#10151b"/>
  <text y="12" font-size="${size}" font-weight="500">${m.value}</text>
  <text y="${compact?37:41}" fill="#b9c1cb" font-family="Arial,PingFang SC,sans-serif" font-size="${compact?15:18}">${label}</text></svg>`;
 }
@@ -156,8 +189,8 @@ function setInstrument(el,m,labels,animate=false){
   return;
  }
  const pose=(angle,light,lift=0)=>({
-  transform:`translateZ(${lift}cqw) rotateX(${angle}deg)`,
-  filter:`brightness(${light}) drop-shadow(0 ${lift*.55}cqw ${lift*.6}cqw #000b)`
+  transform:`translateZ(${lift*.25}cqw) rotateX(${angle}deg)`,
+  filter:`brightness(${light})`
  });
  const flat=pose(0,1);
  old.animate([flat,{...pose(-32,1.14,2),offset:.42},pose(-90,.25,1)],{

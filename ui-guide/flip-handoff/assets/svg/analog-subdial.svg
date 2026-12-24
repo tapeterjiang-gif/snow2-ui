@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="162" viewBox="-74 -74 148 148"><g class="subdial-blank">
+ <defs>
+  <radialGradient id="subdial-pm10-face" cx=".5" cy=".5" r=".5">
+   <stop stop-color="#171f27"></stop><stop offset=".68" stop-color="#121920"></stop><stop offset="1" stop-color="#0c1117"></stop>
+  </radialGradient>
+ </defs>
+ <circle r="70.5" fill="#06090d" stroke="#202730" stroke-width="1"></circle>
+ <circle r="50.8" fill="url(#subdial-pm10-face)" stroke="#171d24" stroke-width="1.3"></circle>
+ <circle r="49.4" fill="none" stroke="#000" stroke-opacity=".13"></circle>
+ </g></svg>

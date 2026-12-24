@@ -5,8 +5,7 @@
 #analog-saver{background:radial-gradient(circle,#11151b 50%,#06080b)}
 .analog-info,.analog-dial,.analog-hands{position:absolute;inset:0;width:100%;height:100%}
 .subdial{position:absolute;width:22.5cqw;height:22.5cqw;transform:translate(-50%,-50%);perspective:32cqw}
-.subdial::before,.subdial::after{content:"";position:absolute;inset:1.6%;border-radius:50%;background:#030507;box-shadow:inset 0 0 1.4cqw #000}
-.subdial::after{inset:47% 2%;border-radius:1cqw;background:linear-gradient(#727b86,#222931);box-shadow:none}
+.subdial::after{content:"";position:absolute;inset:48% 2%;border-radius:1cqw;background:linear-gradient(#454e58,#171d24)}
 .subdial svg{position:absolute;inset:0;width:100%;height:100%}
 .subdial-face{z-index:1;transform-origin:center}
 .analog-hands{filter:drop-shadow(0 .4cqw .38cqw #0009)}

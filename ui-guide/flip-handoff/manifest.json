@@ -14,23 +14,28 @@
     },
     {
       "file": "assets/png/analog-dial.png",
-      "bytes": 186270,
-      "sha256": "5f9cbf2fc90737aafe8a032393c8c95ed47530f69e59b1bd9dddc3acf3b5b7a4"
+      "bytes": 227949,
+      "sha256": "5e98201afc549a726b0457b70835262ca795f471e301d538eae7f2250568af63"
     },
     {
       "file": "assets/png/analog-reference-day.png",
-      "bytes": 271051,
-      "sha256": "28884f097e47b4572d4237540a81d668e1813bb6f1d941736197af7c6fdcf8c6"
+      "bytes": 333337,
+      "sha256": "b6824dc6b73b2aab27a3c3b05cb9ee0fdfa148f4190693a759ef574f901bd0df"
     },
     {
       "file": "assets/png/analog-reference-night.png",
-      "bytes": 271691,
-      "sha256": "788ae73b9da5559f5dba0787979cfc68b7358696be62c52473d8f9ba1a8f77d4"
+      "bytes": 333841,
+      "sha256": "b83562d3d066dca6661d0cad714f5f770c3aa3e96d5dd1605b9e47aac4ca2c7e"
     },
     {
       "file": "assets/png/analog-reference-second.png",
-      "bytes": 270767,
-      "sha256": "f9bbb2ef8d0d32170796323f23bcb7e9610345f9da89c7d6cfc99ae2aa655c66"
+      "bytes": 333935,
+      "sha256": "aa956fef0e7daa2394bd6d0361f34578b326f53864ec0507e179e0449f3be902"
+    },
+    {
+      "file": "assets/png/analog-subdial.png",
+      "bytes": 13721,
+      "sha256": "6bc6e9812c80315f76d6cdc83b2078e2a5666b54f77bdee97a990086adf14cdb"
     },
     {
       "file": "assets/png/background.png",
@@ -339,13 +344,18 @@
     },
     {
       "file": "assets/svg/analog-dial.svg",
-      "bytes": 7392,
-      "sha256": "211aff454dce915b4b39ccd8f38899724f41fe8ad4d5f95c9de3d7844caad056"
+      "bytes": 8561,
+      "sha256": "e9dca8fd09ef6661500a96d94636cb106427c3816b9ed6c50346897b277dcd77"
     },
     {
       "file": "assets/svg/analog-hands.svg",
       "bytes": 669,
       "sha256": "67600aa4dca27da8e6a948bf28318b45f7793c4195550c4bd003a87e6903af56"
+    },
+    {
+      "file": "assets/svg/analog-subdial.svg",
+      "bytes": 607,
+      "sha256": "137de0e46a94b3171c72b3018e0ab0a79cbc91ba91c362fccac82fb4a04d8889"
     },
     {
       "file": "assets/svg/clear-day.svg",
@@ -474,8 +484,8 @@
     },
     {
       "file": "assets.json",
-      "bytes": 11039,
-      "sha256": "4ebf30b323e35cd375046186f6695ef057b4695ff9b7cc2b5af6c46bbf56e3b7"
+      "bytes": 11207,
+      "sha256": "9584cf57cb6442e6c710fe16f52cdd8a4164a99c486eac1b95bd40549b775b6d"
     },
     {
       "file": "clock-checks.json",
@@ -484,8 +494,8 @@
     },
     {
       "file": "colors.json",
-      "bytes": 534,
-      "sha256": "a8224c354887b5c64890040964db6521875c67e17f6df5aed537bbbf15cccdf5"
+      "bytes": 775,
+      "sha256": "4a2cf52258b49c0e8ae8a05e0d3f4fe051bebbfc513378a5f31c728c11e4b8bb"
     },
     {
       "file": "fonts/c/snow_flip_digits_257.c",
@@ -614,18 +624,18 @@
     },
     {
       "file": "motion.json",
-      "bytes": 999,
-      "sha256": "2489e128402f45bf0dd0178f2999412d6975a8b6cba625553e16513e0547b028"
+      "bytes": 998,
+      "sha256": "f405f727a6b46eccc9b7ed54e9d0c380a4c83bf5c1b56096afd44a8c37b235b0"
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 7616,
-      "sha256": "44f604c96fb358c74fd8e893e68a0294a14efe7c02fd05bb13ff00f0b370821e"
+      "bytes": 7485,
+      "sha256": "956ecf59b5c5c671896ef8032660f2367cb6ecd0b590ac177dfc7b50d8f1b7d9"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 14303,
-      "sha256": "fd9226e5df82197c45e2ae9a00f99729f0294a5042f407f8a50cebec4123fed5"
+      "bytes": 15678,
+      "sha256": "579dd62c7c8e22f96995eff634682e73ba743bcf1ea6138f1d328bcc69d37e64"
     },
     {
       "file": "tools/check-clocks.cjs",
@@ -639,13 +649,13 @@
     },
     {
       "file": "tools/export.cjs",
-      "bytes": 6020,
-      "sha256": "d4002ec1fd3f9343cba0650a844c37e7fd4474d23043013b7212ab0359db9029"
+      "bytes": 6513,
+      "sha256": "d8f2df548635c64ab3dbf8bb292a9f837e3fd1fa11af4249ca566af3a762602d"
     },
     {
       "file": "verification.json",
       "bytes": 183,
-      "sha256": "63e1953f648c67dd11fafc2a76808af261482222ff6124c5a0494ace498875f6"
+      "sha256": "beebb9d4a09d5b02ee781fb6d8f9972896c9f118b93a76c8b4b14575ef469906"
     },
     {
       "file": "weather-board.png",
@@ -664,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 20139,
-      "sha256": "b5c6c063df456fb52ed1c5715b0fe6b533f8171f7f7219b17f64577c4f7907d6"
+      "bytes": 20662,
+      "sha256": "8b69419c4137ca2c4fdab43539a8db9de20ed756278458473221755d227f84db"
     }
   ]
 }

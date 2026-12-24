@@ -4,7 +4,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 186270,
+    "bytes": 227949,
     "role": "runtime-asset"
   },
   {
@@ -12,7 +12,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 271051,
+    "bytes": 333337,
     "role": "reference-only"
   },
   {
@@ -20,7 +20,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 271691,
+    "bytes": 333841,
     "role": "reference-only"
   },
   {
@@ -28,8 +28,16 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 270767,
+    "bytes": 333935,
     "role": "reference-only"
+  },
+  {
+    "file": "assets/png/analog-subdial.png",
+    "width": 162,
+    "height": 162,
+    "hasTransparency": true,
+    "bytes": 13721,
+    "role": "runtime-asset"
   },
   {
     "file": "assets/png/background.png",

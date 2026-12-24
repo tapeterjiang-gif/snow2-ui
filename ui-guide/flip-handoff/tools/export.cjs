@@ -23,6 +23,13 @@ const png=(name)=>path.join(out,'assets/png',name+'.png');
   await capture('#analog-saver','analog-reference-day');
   await p.evaluate(()=>{for(let i=0;i<4;i++)window.turnAnalogDials()});
   await capture('#analog-saver','analog-reference-second');
+  const blank=await p.locator('.subdial-blank').first().evaluate(el=>el.outerHTML);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="162" height="162" viewBox="-74 -74 148 148">${blank}</svg>`;
+  write('assets/svg/analog-subdial.svg',svg);
+  const surface=await browser.newPage({viewport:{width:162,height:162}});
+  await surface.setContent('<style>body{margin:0}</style>'+svg);
+  await surface.screenshot({path:png('analog-subdial'),omitBackground:true});
+  await surface.close();
   for(const layer of ['analog-dial','analog-hands']){
    write('assets/svg/'+layer+'.svg',await p.locator('.'+layer).evaluate(e=>e.outerHTML));
   }
