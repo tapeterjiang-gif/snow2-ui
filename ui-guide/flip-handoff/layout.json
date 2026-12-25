@@ -10,6 +10,7 @@
   ],
   "readingFontPx": 52,
   "readingScaleX": 0.87,
+  "weatherIconScale": 1.15,
   "digitOffsetX": {
     "1": 7
   },

@@ -83,7 +83,7 @@
     caption.textContent = names[value] + ' · 正在加载';
     document.getElementById('saver-current-description').textContent = descriptions[value];
     document.querySelectorAll('[data-saver]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.saver === value)));
-    frame.src = '../device.html?ui=flip-width87&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '&sensors=' + sensors.value + '#'+value;
+    frame.src = '../device.html?ui=flip-weather115&embed=1&website=savers&seq=' + generation + '&clockLang=' + language.value + '&sensors=' + sensors.value + '#'+value;
   }
   document.querySelectorAll('[data-saver]').forEach(button => button.addEventListener('click', () => selectSaver(button.dataset.saver)));
   document.querySelectorAll('[data-scene]').forEach(button => button.addEventListener('click', () => {

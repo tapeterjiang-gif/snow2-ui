@@ -63,7 +63,7 @@
 .flip-weather>div{max-width:calc(100% - 17cqw)}
 .flip-weather span{display:block;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .flip-weather .compact-label{font-size:2.22cqw}
-.flip-weather .flip-climate-icon{flex-shrink:0}
+.flip-weather .flip-climate-icon{flex-shrink:0;transform:scale(1.15)}
 /* Keep the height and baseline fixed while allowing extra fitting for long values. */
 .flip-outdoor-single strong,.flip-metric strong{scale:.87 1}
 .flip-outdoor-single strong{display:block;margin-top:var(--caption-gap);height:var(--reading-size);line-height:var(--reading-size);font-size:var(--reading-size)}

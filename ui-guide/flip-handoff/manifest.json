@@ -209,13 +209,13 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 109597,
-      "sha256": "d289d9be99ae8b6513ea835be97c072c266af7c87bbe4a7214dea239f9db026a"
+      "bytes": 110793,
+      "sha256": "4a22dd654bb4073eedda40942c3b5cca8e9af65f4caf7231a1b32fa648c3b274"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 106585,
-      "sha256": "4268a6fa92ef802921aa6a076e42e568ee6d5996c36120813f1b4146dead161d"
+      "bytes": 107653,
+      "sha256": "5d2927d0515147c4cfb990d3c2042cf78351db8035956898e04a880011f18fd8"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -485,7 +485,7 @@
     {
       "file": "assets.json",
       "bytes": 11208,
-      "sha256": "de77635aaddafcaaec2056af2fb778de6dfbd994f401969dca39a6056720b946"
+      "sha256": "ffe3124bd18ba3a5a2ea3ef392fdf06a0d7c14be41c6d915f0f22d848d866043"
     },
     {
       "file": "clock-checks.json",
@@ -614,8 +614,8 @@
     },
     {
       "file": "layout.json",
-      "bytes": 1686,
-      "sha256": "11045c514d1c5ab2acce15dafd31ddba42dc064ddc4c193d45d818237eba23d8"
+      "bytes": 1714,
+      "sha256": "2161e87618738f38edbb1be1ea34fd163e165160122a5138ef57fb40d412f0c7"
     },
     {
       "file": "locales.json",
@@ -629,18 +629,18 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 8355,
-      "sha256": "553e583e83904cca105e8795057ff63d866b83458da99b499a39c5d2faabca4c"
+      "bytes": 8377,
+      "sha256": "4236ad58670f67721e6e3f05a93bd135a23a52cf8cd1970d472c688547b37474"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 16657,
-      "sha256": "60f6264547e7f9c3963611eaceba7dbb19ab3fd43b906e6f1d140b23e4660d6d"
+      "bytes": 16660,
+      "sha256": "40c796b5b29ecb21b687bd2aed92e082e869d3512670344b734a7b68e033bcb3"
     },
     {
       "file": "tools/check-clocks.cjs",
-      "bytes": 8314,
-      "sha256": "58cce4d91b35b0e6d06dc0bc8a5448ec5feb8cd949a1735c837d81c4395675ee"
+      "bytes": 8738,
+      "sha256": "4d1ea15a3461d199b71a0cee69dee35b335c0c4b64bf190eb28def449baf68c3"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -649,8 +649,8 @@
     },
     {
       "file": "tools/export.cjs",
-      "bytes": 6526,
-      "sha256": "3e440885957a353863c7ec279f00c46b6b620f1f0875a51c6f33042c312a450f"
+      "bytes": 6548,
+      "sha256": "fdc09bb00c8e23ad0eaeed40feffbb27fc22a6b358dde9d9f980924a3ebe04d4"
     },
     {
       "file": "verification.json",
@@ -674,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 21418,
-      "sha256": "98eae1ff240322e93d7f58029660f4225497e9c0df9fbfb2807b95e2829a1c79"
+      "bytes": 21523,
+      "sha256": "9f5e8e65b82f28e0c0e425c98bd42a5df1f465132f7486f14c9afb295e5f3194"
     }
   ]
 }

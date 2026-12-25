@@ -67,6 +67,12 @@ const cases=[
     return getComputedStyle(title).fontSize==='22px'&&Math.abs(a.top-42)<1&&Math.abs(b.top-78)<1&&
      Math.abs(a.left+a.width/2-b.left-b.width/2)<1&&title.scrollWidth<=title.clientWidth;
    })));
+   assert(await p.locator('.flip-climate-icon').evaluate(icon=>{
+    const r=icon.getBoundingClientRect(),col=icon.parentElement.getBoundingClientRect();
+    return Math.abs(r.width-parseFloat(getComputedStyle(icon).width)*1.15)<.1&&
+     Math.abs(r.top+r.height/2-col.top-col.height/2)<.1&&r.top>=col.top&&r.bottom<=col.bottom&&
+     r.left>=col.left&&r.right<=icon.nextElementSibling.getBoundingClientRect().left;
+   }));
    const wd=await p.evaluate(lang=>['short',lang.startsWith('zh')||lang==='ja'?'long':'short'].map(weekday=>
     Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(lang,{weekday}).format(new Date(2026,0,4+i)))),lang);
    [names.analogWeekSunFirst,names.flipWeekSunFirst]=wd;
