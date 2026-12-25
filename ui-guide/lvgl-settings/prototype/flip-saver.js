@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=card-contrast2';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=unified-outdoor';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);

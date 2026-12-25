@@ -48,13 +48,14 @@
 .flip-leaf-new{border-radius:0 0 3.333cqw 3.333cqw;background:linear-gradient(var(--shadow),var(--lower));animation:turn-in .46s .36s ease-out both}
 @keyframes turn-out{to{transform:rotateX(-90deg);filter:brightness(.45)}}
 @keyframes turn-in{from{transform:rotateX(90deg);filter:brightness(.45)}75%{transform:rotateX(0);filter:brightness(1.05)}87%{transform:rotateX(5deg)}to{transform:rotateX(0);filter:brightness(1)}}
-.flip-outdoor-single,.flip-indoor{position:absolute;left:5cqw;right:5cqw;display:flex;align-items:center;justify-content:space-between}
-.flip-outdoor-single{top:3.056cqw;height:19.444cqw;gap:1.94444cqw}
-.flip-outdoor-single>div,.flip-indoor{
- height:19.444cqw;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+.flip-outdoor-single,.flip-indoor{position:absolute;left:5cqw;right:5cqw;display:flex;align-items:center;justify-content:center;
+ height:19.444cqw;white-space:nowrap;
  border-radius:3.89cqw;background:radial-gradient(ellipse at 50% 12%,#2B323B,#1c222a 80%);
  box-shadow:inset 0 0 0 .14cqw var(--card-stroke),0 .28cqw .8cqw #0004;
 }
+.flip-outdoor-single{top:3.056cqw;--column-gap:1.94444cqw;gap:var(--column-gap)}
+.flip-outdoor-single>div{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.flip-outdoor-single>div+div::before{content:"";position:absolute;left:calc(var(--column-gap) / -2 - .07cqw);top:20%;height:60%;width:.14cqw;background:var(--card-stroke)}
 .flip-weather{flex:1;min-width:0;gap:1.25cqw}
 .flip-weather.night{--glow:#7facff44}
 .flip-climate-icon{filter:drop-shadow(0 0 2cqw var(--glow,#ffb53b44));width:14cqw;height:14cqw;margin-left:-1.1cqw}
@@ -67,7 +68,7 @@
 .flip-outdoor-single em{line-height:1;font-style:normal;color:#737b86;font-size:4.45cqw;margin:0 .9cqw}
 .flip-outdoor-single small{line-height:1;font-size:4cqw;color:inherit}
 .flip-air,.flip-date{flex-direction:column}
-.flip-air{position:relative;width:17.77778cqw}
+.flip-air{width:17.77778cqw}
 .flip-air strong,.flip-metric strong{position:relative}
 .flip-air i,.flip-metric i{position:absolute;left:0;right:0}
 .flip-air i{top:calc(100% + 1.25cqw)}
