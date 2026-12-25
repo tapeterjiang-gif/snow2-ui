@@ -23,6 +23,13 @@
    }
    syncMonitor();
  };
+ const warmupButton=$('#preview-warmup');
+ warmupButton.onclick=()=>{
+   if(!ready(monitor))return;
+   const win=monitor.contentWindow;
+   win.setPage('indoor');
+   win.startSensorPreview();
+ };
  function initIndoor(frame){
    frame.contentWindow.configureIndoorSensors(sensors);
    if(new URLSearchParams(location.search).get('pmDigits')==='3')frame.contentWindow.previewThreeDigitPM();
@@ -39,13 +46,17 @@
  const id=metrics[scope].find(([,name])=>name===title)?.[0]||'co2';const value=container.querySelector('strong')?.textContent||'';const unit=container.querySelector('.unit')?.textContent||'';const grade=container.querySelector('.rating')?.textContent||'';const tone=getComputedStyle(container.querySelector(scope==='indoor'?'.hero-value':'.combined-current')||container).getPropertyValue('--tone').trim()||'#16a34a';
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.monitorScope===scope)));
  $('#monitor-context').textContent=scope==='indoor'?'INDOOR / 室内环境':'OUTDOOR / 北京市 · 朝阳区';$('#monitor-name').textContent=title;$('#monitor-description').textContent=scope==='outdoor'&&id==='temperature'?'室外气温按摄氏度分为 12 档。点击读数可查看当前等级和出行建议。':scope==='outdoor'&&id==='humidity'?'室外相对湿度分为干燥、适中和潮湿三档，分界为 50% 和 80%。':scope==='outdoor'&&['pm25','pm10'].includes(id)?'室外 '+title+' 按当前浓度独立评级。点击读数，可查看出行建议和时段评级。':scope==='indoor'&&sensors!=='both'&&['pm25','pm10'].includes(id)?title+' 单独显示读数、评级和历史趋势。点击另一张颗粒物卡片可切换主参数。':descriptions[id];$('#monitor-reading').textContent=value;$('#monitor-unit').textContent=unit;$('#monitor-grade').textContent=grade;$('#monitor-grade').hidden=!grade;$('#monitor-grade').style.setProperty('--grade',tone);$('#monitor-trend-description').parentElement.style.display=scope==='outdoor'&&!container.querySelector('.weather-trend-panel')?'none':'';$('#monitor-trend-description').textContent=scope==='indoor'?'查看过去 24 小时 / 30 天':'查看未来 24 小时 / 7 天';$('#monitor-open-link').href='../device.html?ui=pager-62&charging=1&embed=1&sensors='+sensors+(scope==='outdoor'?'#outdoor':'');
+ if(container.querySelector('.warming')){
+   $('#monitor-description').textContent='倒计时期间照常显示读数，胶囊仅显示剩余时间。传感器就绪后恢复评级。';
+   $('#monitor-grade').style.setProperty('--grade','#1fb6ae');
+ }
  const picker=$('#monitor-metrics');const key=scope+'-'+sensors;
  if(picker.dataset.scope!==key){picker.dataset.scope=key;
  const available=metrics[scope].filter(([id])=>!['etvoc','hcho'].includes(id)||sensors==='both'||id===sensors);
  picker.replaceChildren(...available.map(([key,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.metric=key;b.onclick=()=>{selectMetric(monitor,scope,key);syncMonitor()};return b}))}picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metric===id)));
  }
  document.querySelectorAll('[data-monitor-scope]').forEach(b=>b.addEventListener('click',()=>{state.scope=b.dataset.monitorScope;if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);syncMonitor()}));
- function attachMonitor(){if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);initIndoor(monitor);const obs=new MutationObserver(syncMonitor);for(const selector of ['#hero','#outdoor','#settings-page']){const el=monitor.contentDocument.querySelector(selector);if(el)obs.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']})}syncMonitor()}
+ function attachMonitor(){if(!ready(monitor))return;monitor.contentWindow.setPage(state.scope);initIndoor(monitor);const obs=new MutationObserver(syncMonitor);for(const selector of ['#hero','#outdoor','#settings-page']){const el=monitor.contentDocument.querySelector(selector);if(el)obs.observe(el,{childList:true,subtree:selector==='#hero',attributes:true,attributeFilter:['hidden']})}syncMonitor()}
  monitor.addEventListener('load',attachMonitor);if(ready(monitor))attachMonitor();
  const notes={insight:{eyebrow:'READING INSIGHT',title:'这个读数意味着什么？',text:'顶部显示当前读数和评级。评级下方显示当前建议，上滑可查看指标含义、关注原因和参考标准。',quiet:'上下滚动阅读，从顶部下拉收起。',caption:'下拉收起 · 支持内容滚动'},history:{eyebrow:'INDOOR HISTORY',title:'回看过去，观察环境变化。',text:'切换过去 24 小时和过去 30 天。点击或拖动柱形图，查看所选条目的平均、最大和最小读数。',quiet:'右上角显示所选柱对应的时间。',caption:'过去 24 小时 / 过去 30 天'},forecast:{eyebrow:'OUTDOOR FORECAST',title:'看向未来，提前了解天气。',text:'切换未来 24 小时和未来 7 天。温度、相对湿度和 AQI 提供预报，温湿度还会显示天气图标。',quiet:'预报数据与天气状态均为演示样例。',caption:'未来 24 小时 / 未来 7 天'}};
  function renderDetailNotes(){document.querySelectorAll('[data-detail]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.detail===state.detail)));const n=notes[state.detail];$('#detail-notes').replaceChildren();for(const [tag,text,className]of [['span',n.eyebrow,'note-eyebrow'],['h3',n.title,''],['p',n.text,''],['p',n.quiet,'quiet-note']]){const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;$('#detail-notes').append(el)}$('#detail-caption').textContent=n.caption;$('#detail-long').hidden=state.detail!=='insight';$('#detail-reset').innerHTML='重新打开 <span>↻</span>'}

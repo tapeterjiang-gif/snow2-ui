@@ -367,6 +367,15 @@ button.pollutant{transition:background-color .14s ease-out}
 #hero.pm-primary .name{white-space:nowrap}
 #hero .pm-switch span{transform-origin:left center;display:block;flex:none;pointer-events:none}
 #grid .voc-tile .unit,#hero.voc-primary .unit{display:none}
+
+/* While a sensor starts, its timer occupies the grade slot. */
+#hero .rating.warming,#grid .rating.warming{
+ background:#0d3433;color:#53d9cf;font-variant-numeric:tabular-nums;
+}
+.rating.warming time{font-family:Arial,sans-serif;font-weight:500}
+#hero.is-warming .hero-value{cursor:default}
+#grid .is-warming-value .unit{font-size:3.06cqw}
+
 </style>
 <script>
 window.snowInitialHash = location.hash;
@@ -454,7 +463,52 @@ const labelColors={
 '偏干':['#FEF3C7','#78350F'],'适宜':['#DCFCE7','#14532D'],'偏湿':['#DBEAFE','#1E3A8A'],
 '安静':['#DCFCE7','#14532D'],'偏吵':['#FEF9C3','#713F12'],'嘈杂':['#FFEDD5','#7C2D12'],'很吵':['#FEE2E2','#7F1D1D']
 };
-function badge(m){const [bg,fg]=labelColors[m.rating];return `<span class="rating" style="--label-bg:${bg};--label-fg:${fg}">${m.rating}</span>`}
+// Demo durations in seconds. Hardware supplies independent readiness for each sensor.
+const sensorStarts=new Map();
+let sensorTimer;
+function startSensorPreview(durations={hcho:180,etvoc:60}){
+ clearTimeout(sensorTimer);
+ sensorStarts.clear();
+ const now=Date.now();
+ for(const id of ['hcho','etvoc']){
+  const duration=durations[id]*1000;
+  if(Number.isFinite(duration)&&duration>0)sensorStarts.set(id,{end:now+duration});
+ }
+ render();
+ updateSensorTimers();
+}
+function updateSensorTimers(){
+ const now=Date.now();
+ let changed=false;
+ for(const [id,state] of sensorStarts){
+  if(state.end<=now){sensorStarts.delete(id);changed=true}
+ }
+ if(changed)render();
+ else paintSensorTimers(now);
+ if(sensorStarts.size){
+  const next=Math.min(...Array.from(sensorStarts.values(),s=>(s.end-now)%1000||1000));
+  sensorTimer=setTimeout(updateSensorTimers,next);
+ }
+}
+function paintSensorTimers(now){
+ for(const badge of document.querySelectorAll('.rating[data-warmup]')){
+  const state=sensorStarts.get(badge.dataset.warmup);
+  if(!state)continue;
+  const seconds=Math.max(0,Math.ceil((state.end-now)/1000));
+  const clock=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  badge.querySelector('time').textContent=clock;
+  const tile=badge.closest('.tile');
+  if(tile)tile.setAttribute('aria-label',tile.querySelector('.name').textContent+'，'+tile.querySelector('.readout').textContent+'，剩余 '+clock+'，设为主参数');
+ }
+}
+function indoorDisplay(m){
+ if(!m||!sensorStarts.has(m.id))return m;
+ return {...m,warming:true,color:'#616972'};
+}
+function initializationBadge(m){
+ return `<span class="rating warming" role="timer" data-warmup="${m.id}"><time></time></span>`;
+}
+function badge(m){if(m.warming)return initializationBadge(m);const [bg,fg]=labelColors[m.rating];return `<span class="rating" style="--label-bg:${bg};--label-fg:${fg}">${m.rating}</span>`}
 function bar(m){return `<span class="grade-bar" aria-hidden="true"></span>`}
 const indoorHistory={
 etvoc:{identity:'#89941A',domain:[0,50],trend:[14,21,29,34,26,18,23,20]},
@@ -538,7 +592,10 @@ function particleTile(first){
  <div class="tile-value">${bar(worse)}<div class="readout"><strong>${first.value}</strong><span class="pm-slash" aria-hidden="true"></span><strong>${second.value}</strong><span class="unit">${first.unit}</span></div></div>`;
  return tile;
 }
-function render(){hero.style.setProperty('--tone',primary.color);hero.classList.toggle('long-reading',primary.value.replace(/[^0-9]/g,'').length>=4);hero.innerHTML=`<div class="hero-top"><span class="name">${primary.name}</span><button type="button" class="history-entry history-preview" aria-label="查看${primary.name}历史数据">${indoorTrend(primary)}</button></div><div class="hero-value">${bar(primary)}<div class="readout"><strong>${primary.value}</strong><span class="primary-unit-group"><span class="indoor-rating-line">${badge(primary)}</span><span class="unit">${primary.unit}</span></span></div></div>`;
+function render(){
+ const main=indoorDisplay(primary);
+ hero.classList.toggle('is-warming',!!main.warming);
+ hero.style.setProperty('--tone',main.color);hero.classList.toggle('long-reading',main.value.replace(/[^0-9]/g,'').length>=4);hero.innerHTML=`<div class="hero-top"><span class="name">${primary.name}</span><button type="button" class="history-entry history-preview" aria-label="查看${primary.name}历史数据">${indoorTrend(primary)}</button></div><div class="hero-value${main.warming?' is-warming-value':''}">${bar(primary)}<div class="readout"><strong>${main.value}</strong><span class="primary-unit-group"><span class="indoor-rating-line">${badge(main)}</span><span class="unit">${primary.unit}</span></span></div></div>`;
  hero.classList.toggle('voc-primary',primary.id==='etvoc');
  hero.classList.toggle('pm-primary',combinePM&&isPM(primary));
  if(combinePM&&isPM(primary)){
@@ -556,13 +613,15 @@ function render(){hero.style.setProperty('--tone',primary.color);hero.classList.
   hero.append(swap);
  }
  grid.replaceChildren();
- secondary.forEach(m=>{
+ secondary.forEach(sensor=>{
+ const m=indoorDisplay(sensor);
  if(combinePM&&isPM(m)){grid.append(particleTile(m));return}
- const b=document.createElement('button');b.type='button';b.className='tile'+(m.value.replace(/[^0-9]/g,'').length>=4?' long-reading':'');b.style.setProperty('--tone',m.color);b.setAttribute('aria-label',`${m.name}，${m.value} ${m.unit}，${m.rating}，设为主参数`);b.innerHTML=`<div class="tile-top"><span class="name">${m.name}</span>${badge(m)}</div><div class="tile-value">${bar(m)}<div class="readout"><strong>${m.value}</strong><span class="unit">${m.unit}</span></div></div>`;b.dataset.indoorId=m.id;
+ const b=document.createElement('button');b.type='button';b.className='tile'+(m.value.replace(/[^0-9]/g,'').length>=4?' long-reading':'');b.style.setProperty('--tone',m.color);b.setAttribute('aria-label',`${m.name}，${m.value} ${m.unit}，${m.rating}，设为主参数`);b.innerHTML=`<div class="tile-top"><span class="name">${m.name}</span>${badge(m)}</div><div class="tile-value${m.warming?' is-warming-value':''}">${bar(m)}<div class="readout"><strong>${m.value}</strong><span class="unit">${m.unit}</span></div></div>`;b.dataset.indoorId=m.id;
  b.classList.toggle('voc-tile',m.id==='etvoc');
  b.onclick=()=>selectIndoor(m.id);
  grid.appendChild(b)
  });
+ if(sensorStarts.size)paintSensorTimers(Date.now());
  requestAnimationFrame(alignBars)
 }
 // Match bars to rendered numeral ink, including the smaller long readings.
@@ -861,14 +920,20 @@ const pageButtons=document.querySelectorAll('.page-indicator button');
 function setPage(page){currentPage=page;const isOutdoor=page==='outdoor';outdoor.hidden=!isOutdoor;hero.hidden=isOutdoor;grid.hidden=isOutdoor;document.querySelector('.screen').setAttribute('aria-label',isOutdoor?'Snow 2 室外环境':'Snow 2 室内环境');pageButtons.forEach((b,i)=>{const active=i===(isOutdoor?1:0);b.classList.toggle('current',active);b.setAttribute('aria-pressed',String(active))});document.querySelector('.foot').innerHTML=isOutdoor?'左右滑动或点击顶部指示器切换环境页面。<span>北京演示天气与空气质量数据</span>':'点击任意小卡片，将其与主参数交换。<span>演示读数 · 评级仅为界面示意</span>';requestAnimationFrame(()=>{alignBars();if(isOutdoor)alignWeather()})}
 pageButtons[0].onclick=()=>setPage('indoor');pageButtons[1].onclick=()=>setPage('outdoor');
 let swipeStart=null;const screen=document.querySelector('.screen');screen.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;swipeStart={x:e.clientX,y:e.clientY}});screen.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)setPage(dx<0?'outdoor':'indoor')});screen.addEventListener('pointercancel',()=>swipeStart=null);
-configureIndoorSensors(new URLSearchParams(location.search).get('sensors'));setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
+const previewParams=new URLSearchParams(location.search);
+configureIndoorSensors(previewParams.get('sensors'));
+if(previewParams.get('warmup')==='1'){
+ startSensorPreview();
+ if(['hcho','etvoc'].includes(previewParams.get('metric')))selectIndoor(previewParams.get('metric'));
+}
+setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
 <script src="settings.js?v=update-compact"></script>
 <link rel="stylesheet" href="screensaver.css?v=132">
-<script src="flip-saver.js?v=flip52"></script>
+<script src="flip-saver.js?v=sensor-start"></script>
 <script src="saver-navigation.js?v=clock-only"></script>
 <script src="history.js?v=axes20"></script>
 <script src="outdoor-updated.js?v=155"></script>
-<script src="reading-insight.js?v=noise-auto"></script>
+<script src="reading-insight.js?v=warmup"></script>
 </html>

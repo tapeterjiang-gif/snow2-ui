@@ -343,6 +343,7 @@ window.addEventListener('snow-noise-change',()=>{
  root.querySelector('.insight-scroll').scrollTop=offset;
 });
 window.openReadingInsight=(m,s='indoor')=>{
+ if(s==='indoor'&&sensorStarts.has(m.id))return;
  previousFocus=document.activeElement;scope=s;model=scheme(m,s);
  if(model.missing)m={...m,level:-1,value:'—'};
  metric=m;
@@ -425,7 +426,7 @@ root.addEventListener('lostpointercapture',e=>{
  if(e.target.closest('.insight-track')&&root.classList.contains('is-exploring'))update(Number(metric.value));
 });
 root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}const t=e.target.closest('.insight-track');if(t&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const step=metric.id==='hcho'?.001:metric.id==='pm25'&&model.g.period==='NowCast'?.1:metric.id==='temperature'||metric.id==='humidity'&&scope==='outdoor'?.1:1;update(Math.max(model.start??0,Math.min(model.end,Number(t.getAttribute('aria-valuenow'))+(e.key==='ArrowRight'?step:-step))),true)}});root.addEventListener('keyup',e=>{if(e.target.closest('.insight-track')&&['ArrowLeft','ArrowRight'].includes(e.key))update(Number(metric.value))});
-function bind(){[[hero,'.hero-value','indoor'],[outdoor,'.combined-current','outdoor']].forEach(([container,selector,s])=>{const target=container.querySelector(selector);if(!target)return;target.tabIndex=0;target.setAttribute('role','button');target.setAttribute('aria-label',`查看${(s==='indoor'?primary:outdoorPrimary).name}读数解读`);target.onclick=()=>openReadingInsight(s==='indoor'?primary:outdoorPrimary,s);target.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();target.click()}}})}
+function bind(){[[hero,'.hero-value','indoor'],[outdoor,'.combined-current','outdoor']].forEach(([container,selector,s])=>{const target=container.querySelector(selector);if(!target||target.classList.contains('is-warming-value'))return;target.tabIndex=0;target.setAttribute('role','button');target.setAttribute('aria-label',`查看${(s==='indoor'?primary:outdoorPrimary).name}读数解读`);target.onclick=()=>openReadingInsight(s==='indoor'?primary:outdoorPrimary,s);target.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();target.click()}}})}
 new MutationObserver(bind).observe(hero,{childList:true});new MutationObserver(bind).observe(outdoor,{childList:true});bind();
 const requested=new URLSearchParams(location.search).get('insight');if(requested){const m=metrics.find(m=>m.id===requested);if(m)openReadingInsight(m)}
 const oldSetPage=setPage;setPage=function(page){close();oldSetPage(page)};

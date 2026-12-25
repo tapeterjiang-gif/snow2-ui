@@ -3,7 +3,7 @@ const css=document.createElement('link');
 css.rel='stylesheet';css.href='flip-saver.css?v=flip52';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
-const inside=id=>indoorMetrics.find(m=>m.id===id);
+const inside=id=>indoorDisplay(indoorMetrics.find(m=>m.id===id));
 const outside=id=>[outdoorPrimary,...outdoorSecondary].find(m=>m.id===id);
 function weather(day,lang){
  const selection=window.snowClockWeather;
@@ -64,7 +64,7 @@ function flipFace(root){
  let group=0,old='';
  function metric(m){
    const name=({etvoc:'VOC',humidity:lang==='en'?'RH':labels.humidity,hcho:labels.hcho||'HCHO'})[m.id]||labels[m.id]||m.name;
-   return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,5.4/String(m.value).length)}">${m.value}<i></i></strong></div>`;
+   return `<div class="flip-metric" style="--tone:${m.warming?'transparent':m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,5.4/String(m.value).length)}">${m.value}<i></i></strong></div>`;
  }
  function renderGroup(animate){
   if(fixed)card.firstElementChild.innerHTML=metric(inside(fixed));

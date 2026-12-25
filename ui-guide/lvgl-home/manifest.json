@@ -429,13 +429,13 @@
     },
     {
       "file": "docs/02-交互与数据.html",
-      "bytes": 13140,
-      "sha256": "2dbf262801b7d93783f9c6a6b76849daba138554048885d04d17e7c683f3e569"
+      "bytes": 13715,
+      "sha256": "f2a8c12566f20ece907344793bc75dbf34a53c082b9bdc80ce76c3be29c27c92"
     },
     {
       "file": "docs/02-交互与数据.md",
-      "bytes": 12371,
-      "sha256": "73e145603c3306bdb57f5a525086052842ccdea8661a83378c0e9220704e77a7"
+      "bytes": 12925,
+      "sha256": "ac7140eadba011388bccef61e518658054ba65504e6fcecc6e54d778075bf027"
     },
     {
       "file": "docs/03-LVGL实现说明.html",
@@ -496,6 +496,16 @@
       "file": "docs/outdoor-temperature-redlines.svg",
       "bytes": 103792,
       "sha256": "d7056161b29d0bb63fc1e845ab0f787295527ead6c050b920efb70015d3cc40b"
+    },
+    {
+      "file": "docs/warm-co2.png",
+      "bytes": 68354,
+      "sha256": "76aad44c9fc5b8ded058b513cd30b60657f35612dc7f9d6235aa2b687069ba8e"
+    },
+    {
+      "file": "docs/warm-hcho.png",
+      "bytes": 68938,
+      "sha256": "e634358e4ad5634877d9680ceeb3236dfa9f562aaf44fef26d569b6a44cd6efc"
     },
     {
       "file": "environment-copy-lvgl.zip",
@@ -1374,8 +1384,8 @@
     },
     {
       "file": "prototype/flip-saver.js",
-      "bytes": 16749,
-      "sha256": "c55df84136d106ea1d1a40e6a38003babd2606607a575a514ce210329f4a32b8"
+      "bytes": 16788,
+      "sha256": "210b37dc717eead662232c6ca59ccc3d9c2be1951e2554779c354f89001b15fb"
     },
     {
       "file": "prototype/history.css",
@@ -1389,8 +1399,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 97373,
-      "sha256": "efbda6e0a54a22ea13a7f1a40eb07f854915785af36b10c7a8cb270f18c67219"
+      "bytes": 99911,
+      "sha256": "5edcee63381fab315307b1d113d856b3df3eb36348d17ee3dab00a6ee954993f"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1404,8 +1414,8 @@
     },
     {
       "file": "prototype/reading-insight.js",
-      "bytes": 37118,
-      "sha256": "fb58519839257fa83da8723ba2f7836de8b166c760c4de475588a6c3bc8fd992"
+      "bytes": 37214,
+      "sha256": "1a953230bd24c71549b8e6c3892cc6cb7075f2e9608997764ad4efa2a23c6c6c"
     },
     {
       "file": "prototype/saver-navigation.js",
