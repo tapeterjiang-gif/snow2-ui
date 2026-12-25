@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=inset-dial';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=card-contrast2';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);
@@ -35,6 +35,19 @@ function flipFace(root){
  const lang=root.lang=clockLanguage(),labels=clockLabels[lang];
  const dayName=new Intl.DateTimeFormat(lang,{weekday:lang.startsWith('zh')||lang==='ja'?'long':'short'});
  root.innerHTML=`<div class="flip-outdoor-single"></div><div class="flip-clock">${pair()}${pair()}</div><div class="flip-indoor"></div>`;
+ // Match the painted digits, excluding the font's side bearings.
+ const ctx=document.createElement('canvas').getContext('2d');
+ function alignRatings(){
+  for(const bar of root.querySelectorAll('.flip-air i,.flip-metric i')){
+   const number=bar.parentElement;
+   const style=getComputedStyle(number);
+   ctx.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+   const m=ctx.measureText(number.textContent);
+   const size=parseFloat(style.fontSize);
+   bar.style.left=-m.actualBoundingBoxLeft/size+'em';
+   bar.style.right=(m.width-m.actualBoundingBoxRight)/size+'em';
+  }
+ }
  const panels=root.querySelectorAll('.flip-pair');
  const card=root.querySelector('.flip-indoor');
  const ids=indoorOrder.filter(inside);
@@ -46,7 +59,7 @@ function flipFace(root){
  let group=0,old='';
  function metric(m){
    const name=({etvoc:'VOC',humidity:lang==='en'?'RH':labels.humidity,hcho:labels.hcho||'HCHO'})[m.id]||labels[m.id]||m.name;
-   return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,5.4/String(m.value).length)}">${m.value}</strong><i></i></div>`;
+   return `<div class="flip-metric" style="--tone:${m.color}"><span>${name}</span><strong style="--sx:${Math.min(1,5.4/String(m.value).length)}">${m.value}<i></i></strong></div>`;
  }
  function renderGroup(animate){
   if(fixed)card.firstElementChild.innerHTML=metric(inside(fixed));
@@ -80,7 +93,7 @@ function flipFace(root){
   root.querySelector('.flip-outdoor-single').innerHTML=`
    <div class="flip-weather ${String(temp.value).length+String(rh.value).length>5?'compact':''} ${day?'day':'night'}"><img alt="" class="flip-climate-icon" src="${sky.src}">
    <div><span></span><strong>${temp.value}°<em>/</em>${rh.value}<small>%</small></strong></div></div>
-   ${aqi?`<div class="flip-air"><span>AQI</span><strong>${aqi.value}</strong><i style="--tone:${aqi.color}"></i></div>`:''}
+   ${aqi?`<div class="flip-air"><span>AQI</span><strong>${aqi.value}<i style="--tone:${aqi.color}"></i></strong></div>`:''}
    <div class="flip-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
   const caption=root.querySelector('.flip-weather span');
   caption.textContent=labels.city+' · '+sky.label;
@@ -89,6 +102,8 @@ function flipFace(root){
   const advance=strip.childElementCount>0&&groups.length>1;
   if(advance)group=(group+1)%groups.length;
   renderGroup(advance);
+  alignRatings();
+  if(document.fonts.status==='loading')document.fonts.ready.then(alignRatings);
  };
  return update;
 }

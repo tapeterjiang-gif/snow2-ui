@@ -30,7 +30,7 @@
 .analog-info .a-date b{font-size:6.94cqw}
 .a-temp,.a-air{bottom:3.3333cqw;padding-bottom:1.55cqw}
 .analog-info i{position:absolute;bottom:2.22cqw}
-#flip-saver{background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#242a31}
+#flip-saver{background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
 .flip-clock{position:absolute;left:5cqw;top:26.94444cqw;width:90cqw;height:46.11111cqw;display:flex;justify-content:space-between}
 .flip-pair{display:flex;position:relative;width:43.05556cqw;padding:0 .83333cqw;perspective:320cqw;border-radius:3.333cqw;background:linear-gradient(var(--upper),var(--fold) 50%,var(--shadow) 50%,var(--lower));box-shadow:inset 0 .22cqw #ffffff29,inset 0 -.4cqw #24282e,inset 0 -.7cqw #07090c,inset 0 -.9cqw #ffffff0f,0 1.6cqw 2cqw #0009}
 .flip-digit{position:relative;width:50%;height:100%;transform-style:preserve-3d}
@@ -52,7 +52,7 @@
 .flip-outdoor-single{top:3.056cqw;height:19.444cqw;gap:1.94444cqw}
 .flip-outdoor-single>div,.flip-indoor{
  height:19.444cqw;display:flex;align-items:center;justify-content:center;white-space:nowrap;
- border-radius:3.89cqw;background:radial-gradient(ellipse at 50% 12%,#161b20,#0e1116 80%);
+ border-radius:3.89cqw;background:radial-gradient(ellipse at 50% 12%,#2B323B,#1c222a 80%);
  box-shadow:inset 0 0 0 .14cqw var(--card-stroke),0 .28cqw .8cqw #0004;
 }
 .flip-weather{flex:1;min-width:0;gap:1.25cqw}
@@ -68,7 +68,9 @@
 .flip-outdoor-single small{line-height:1;font-size:4cqw;color:inherit}
 .flip-air,.flip-date{flex-direction:column}
 .flip-air{position:relative;width:17.77778cqw}
-.flip-air i{position:absolute;bottom:1.945cqw;left:50%;transform:translateX(-50%)}
+.flip-air strong,.flip-metric strong{position:relative}
+.flip-air i,.flip-metric i{position:absolute;left:0;right:0}
+.flip-air i{top:calc(100% + 1.25cqw)}
 .flip-date{width:24.16667cqw}
 .flip-date span{color:var(--accent);gap:.9cqw}
 .flip-date svg{width:3.75cqw;height:3.75cqw}
@@ -81,9 +83,11 @@
 .flip-metric span{font-size:2.78cqw;white-space:nowrap;color:#b9c1cb}
 .flip-metric:lang(de) span,.flip-metric:lang(ru) span{font-size:2.5cqw}
 .flip-metric strong{display:flex;align-items:center;font-size:8.056cqw;transform:scaleX(var(--sx));height:8.056cqw;color:#e2e7e3}
-.analog-info i,.flip-air i,.flip-metric i{width:6.11cqw;height:.7cqw;border-radius:1cqw;background:var(--tone)}
+.analog-info i{width:6.11cqw}
+.analog-info i,.flip-air i,.flip-metric i{height:.7cqw;border-radius:1cqw;background:var(--tone)}
 
-.flip-metric i{width:10cqw;height:.833cqw}
+.flip-metric strong{margin-bottom:2.222cqw}
+.flip-metric i{top:calc(100% + 1.389cqw);height:.833cqw}
 
 /* The first of four equal columns stays still on seven-sensor devices. */
 .flip-fixed,.flip-rolling{position:absolute;inset:0 1.111cqw;display:flex;align-items:center}

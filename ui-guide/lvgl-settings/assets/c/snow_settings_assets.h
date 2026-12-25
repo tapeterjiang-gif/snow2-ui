@@ -41,3 +41,4 @@ LV_IMAGE_DECLARE(snow_settings_speed);
 LV_IMAGE_DECLARE(snow_settings_qingping_entry);
 LV_IMAGE_DECLARE(snow_settings_wifi_entry);
 LV_IMAGE_DECLARE(snow_settings_mijia);
+LV_IMAGE_DECLARE(snow_settings_mijia_app);

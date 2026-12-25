@@ -1,8 +1,8 @@
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const {PNG}=require('pngjs');
 (async()=>{const root=path.resolve('ui-guide/lvgl-settings');const icons=JSON.parse(fs.readFileSync(root+'/icons.json'));const metricIcons=JSON.parse(fs.readFileSync(root+'/metric-icons.json'));Object.keys(metricIcons).forEach(key=>{icons[key]=''});const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});const p=await b.newPage({viewport:{width:160,height:160}});const assets=[];const declarations=[];
-for(const [originalName,d]of [...Object.entries(icons),['qingping_entry',''],['wifi_entry',''],['mijia','']]){
+for(const [originalName,d]of [...Object.entries(icons),['qingping_entry',''],['wifi_entry',''],['mijia',''],['mijia_app','']]){
  const name=originalName.replaceAll('/','_').replaceAll('-','_');
- const size=originalName==='qingping_entry'?137:['wifi_entry','mijia'].includes(originalName)?58:26;
+ const size=originalName==='mijia_app'?48:originalName==='qingping_entry'?137:['wifi_entry','mijia'].includes(originalName)?58:26;
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c4c7cc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
  if(metricIcons[originalName])svg=metricIcons[originalName].replace('<svg ','<svg style="color:#c4c7cc;fill:#c4c7cc;stroke:none" ');
  if(name==='apps'||name==='qingping_entry'){
@@ -11,6 +11,7 @@ for(const [originalName,d]of [...Object.entries(icons),['qingping_entry',''],['w
   const offset=(size-width)/2;
   svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><g transform="translate(${offset} ${offset}) scale(${width/834}) translate(-210 -210)">${q.slice(q.indexOf('<g '),q.indexOf('</svg>'))}</g></svg>`;
  }
+ if(name==='mijia_app')svg=fs.readFileSync('assets/branding/mijia-app.svg','utf8');
  if(name==='mijia')svg=fs.readFileSync('assets/icons/mijia.svg','utf8');
  if(name==='wifi_entry'||name==='wifi')svg=fs.readFileSync('assets/icons/wifi-high.svg','utf8');
  if(name==='matter'){const data=fs.readFileSync('assets/icons/matter.png').toString('base64');svg=`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><image href="data:image/png;base64,${data}" width="26" height="26" style="filter:brightness(0) invert(.78)"/></svg>`}

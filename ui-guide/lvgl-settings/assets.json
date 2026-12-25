@@ -367,5 +367,14 @@
     "width": 58,
     "height": 58,
     "bytes": 13456
+  },
+  {
+    "name": "mijia_app",
+    "file": "assets/png/mijia_app.png",
+    "svg": "assets/svg/mijia_app.svg",
+    "symbol": "snow_settings_mijia_app",
+    "width": 48,
+    "height": 48,
+    "bytes": 9216
   }
 ]

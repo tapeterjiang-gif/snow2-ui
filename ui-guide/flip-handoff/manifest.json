@@ -209,13 +209,13 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 106404,
-      "sha256": "874fb6a19c35473bec80ac4f9e4777cb8bac8927ba98007fb875bc188740646b"
+      "bytes": 121922,
+      "sha256": "9bcd65b73c190eedd591f042c8d21ef9a03d4c3d7a1ad2039c0a1c280f1ba60f"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 103611,
-      "sha256": "0b3bed4902654bda4a1c765a7fff96584dcc966f314e3b261e272e9328b3dd2c"
+      "bytes": 118988,
+      "sha256": "78d2fc2d11683606307e2c73f9d6b215d029620a79d2f5c8c40a7d1a59bb7991"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -485,7 +485,7 @@
     {
       "file": "assets.json",
       "bytes": 11207,
-      "sha256": "9584cf57cb6442e6c710fe16f52cdd8a4164a99c486eac1b95bd40549b775b6d"
+      "sha256": "5ef5d7fbb0b4fdb283b3838cc402bfb88ccdbe9e48e4ae62329b3e299444ab4e"
     },
     {
       "file": "clock-checks.json",
@@ -495,7 +495,7 @@
     {
       "file": "colors.json",
       "bytes": 775,
-      "sha256": "4a2cf52258b49c0e8ae8a05e0d3f4fe051bebbfc513378a5f31c728c11e4b8bb"
+      "sha256": "7c86e978dba8080ab726bbfdea2921cc9f8e582502ee9044aaaae7eec4513ce8"
     },
     {
       "file": "fonts/c/snow_flip_digits_257.c",
@@ -629,13 +629,13 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 7485,
-      "sha256": "956ecf59b5c5c671896ef8032660f2367cb6ecd0b590ac177dfc7b50d8f1b7d9"
+      "bytes": 7631,
+      "sha256": "21e15f46f7966352fda5bd7bb13b1083e95359c069e60080386ddcd2b07b057a"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 15678,
-      "sha256": "579dd62c7c8e22f96995eff634682e73ba743bcf1ea6138f1d328bcc69d37e64"
+      "bytes": 16369,
+      "sha256": "3eca928feda82ae60e88782b062ba42a5899ae3bd3db6ad4d7256ef6ec06da7e"
     },
     {
       "file": "tools/check-clocks.cjs",
@@ -674,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 20662,
-      "sha256": "8b69419c4137ca2c4fdab43539a8db9de20ed756278458473221755d227f84db"
+      "bytes": 20757,
+      "sha256": "2bd52cf31ee557f1c8492f7b6392a6642c0bfc9a5a224843a384bc1f96156a98"
     }
   ]
 }

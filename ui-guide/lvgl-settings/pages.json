@@ -171,7 +171,7 @@
     "id": "apps-code",
     "route": "apps/code",
     "variant": "default",
-    "title": "连接设备",
+    "title": "扫码说明",
     "screenshot": "screens/apps-code.png",
     "layout": "layouts/apps-code.json"
   },
