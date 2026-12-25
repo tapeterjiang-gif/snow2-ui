@@ -209,13 +209,13 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 108805,
-      "sha256": "e6035136fc2e796b3056dd1ac6f795faa00d1e6f4d7bc0f9f0ff6964b113840c"
+      "bytes": 108418,
+      "sha256": "8290072d9568d58d23222e01d2297c8b814117143808b5c959e83be1de81298b"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 106831,
-      "sha256": "53130002def117ab7cbfe3f2bd33d187ac5d397478f7c30adf4b6d4195682419"
+      "bytes": 106330,
+      "sha256": "4e6881db846b92e9993d5706a38d584b8750e374a46f052ba137c78f550fc4a4"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -485,7 +485,7 @@
     {
       "file": "assets.json",
       "bytes": 11208,
-      "sha256": "c2ba5fc6af18b7b310e788dbfa3b9b75b16d7c67e366309a67fb8e23e8be05e2"
+      "sha256": "13b1a1f58e198562a8cf6a124802a0f23c14a1ebc50b7cadb25b0b82c08a3a39"
     },
     {
       "file": "clock-checks.json",
@@ -629,13 +629,13 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 8243,
-      "sha256": "fc13d6ce189c630415517d91702131ee7a5309a7f83a88bbbfd6ed8a61d2bd83"
+      "bytes": 8188,
+      "sha256": "67e83fbbf52809f0f2db4db3392936cd4bebf39766ed4a8f1f0f9d570ead2a0c"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 16803,
-      "sha256": "207b5edd30a215472928522e30d6fc611e2cb2ac14446b1b69aaece68bcb5f38"
+      "bytes": 16585,
+      "sha256": "b8bab780dbdaefaad98997df254f1751a179b7181d7bb0f699f69d6ce3855d1a"
     },
     {
       "file": "tools/check-clocks.cjs",
@@ -674,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 21125,
-      "sha256": "719ffd3acd6d076b720f5923125d146a7a694a3b6fbf81a8a8f19f6dfc0a0663"
+      "bytes": 21116,
+      "sha256": "ac42fcd9745c57a9d6ef13cc4ab697079ca079020b4c5984493ba4fea9c9b3ff"
     }
   ]
 }

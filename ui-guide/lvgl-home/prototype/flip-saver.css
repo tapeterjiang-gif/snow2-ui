@@ -74,8 +74,7 @@
 .flip-metric i{position:absolute;left:0;right:0}
 .flip-air span::before{content:"";width:1.8cqw;height:1.8cqw;margin-right:1.1cqw;border-radius:50%;background:var(--tone)}
 .flip-date{width:24.16667cqw}
-.flip-date span{color:var(--accent);gap:.9cqw}
-.flip-date svg{width:3.75cqw;height:3.75cqw}
+.flip-date span{color:var(--accent)}
 .flip-weather strong{width:max-content;position:relative;left:50%;translate:-50% 0;transform-origin:center}
 .flip-weather.compact .flip-climate-icon{width:11.5cqw;height:11.5cqw}
 .flip-indoor{bottom:3.056cqw;overflow:hidden}
