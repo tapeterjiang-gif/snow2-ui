@@ -714,23 +714,23 @@
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 6495,
-      "sha256": "64a51a5f17e1a0852d378a60446657fdd835ee940bda4e9ee0a6df4a005fba53"
+      "bytes": 6649,
+      "sha256": "84590c993a9bb47c0cd45dac17d09b325ba44a81c750bc23e34b43e6dbfa210d"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 5504,
-      "sha256": "328658a202216a1c791c9d0dd9f7cb29bbfddeeaa5102f02a27d9f448b65973b"
+      "bytes": 5658,
+      "sha256": "002d125cd71c8db25f8d60a71d0b20351da46b53cbf9f3044c3b74235f3232ac"
     },
     {
       "file": "docs/02-页面与交互.html",
-      "bytes": 9158,
-      "sha256": "9ffb2ba89a6bab9716970815eef9235df6627640bf12dbe971ff8de3dd18608a"
+      "bytes": 10048,
+      "sha256": "db3698b9fbdcc68776c7438d18e84c2c1296f9083ff3fdc7685a9165b27d3776"
     },
     {
       "file": "docs/02-页面与交互.md",
-      "bytes": 8545,
-      "sha256": "1eb71e7a52964fe53c56a872aaddfa7639a18b81d27b63d8bcc2e5724193c195"
+      "bytes": 9435,
+      "sha256": "8bb92f58ba4cc73e0986d882513a4f4ac7d096635b6df47a29487ccaeafd1c90"
     },
     {
       "file": "docs/03-LVGL开发说明.html",
@@ -894,8 +894,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 47724,
-      "sha256": "93464437dc85b8b72cf2fbc15d254737f9843562e547203912e4ab45fd2b2c4c"
+      "bytes": 47738,
+      "sha256": "9e162e10590b21a94fa695e7bebd96d0b9c207be486f80889a8c318a6e364d32"
     },
     {
       "file": "layouts/alarm-edit-confirm.json",
@@ -1144,13 +1144,13 @@
     },
     {
       "file": "layouts/overview-bottom.json",
-      "bytes": 38321,
-      "sha256": "04b090619859ca52b106bed40443ce7ca991b3eef8599b35b5d12df167ff4add"
+      "bytes": 41498,
+      "sha256": "8eb1c637f0f1917853a971c5f48aab5a954af8aa54fa9eb7515804206ef5f30f"
     },
     {
       "file": "layouts/overview.json",
-      "bytes": 38298,
-      "sha256": "693524bd2f03a41db87f221387c01eae7c90a7473a3ddf54448de6f871e038c2"
+      "bytes": 41459,
+      "sha256": "6d7fbe968fc3eb6d58bc41b37ecd6e762ee149648e0df814abba6e1aa54d72ba"
     },
     {
       "file": "layouts/rating-bottom.json",
@@ -1389,8 +1389,8 @@
     },
     {
       "file": "layouts/system.json",
-      "bytes": 11112,
-      "sha256": "5e57fdcd8d47751e6652d7673322af0a0b693eb8d61d8b914f50293f05ad5ae7"
+      "bytes": 11556,
+      "sha256": "4814438f5e8f5599c0eb49a0d805351a26e65cd4869e32aa93f5971103e6cc6c"
     },
     {
       "file": "layouts/wifi-bottom.json",
@@ -1794,8 +1794,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 97371,
-      "sha256": "da805bfa811efe61b2524be075b0a86db594c4b39c563678c28775cd1b3beca5"
+      "bytes": 97374,
+      "sha256": "b27d34a4e3d67d63309505603ac1836a7800c4e366fcffecbcb1001919ee90bf"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1829,13 +1829,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 44346,
-      "sha256": "7c1504100967e85537289a64725e183a8a9cbc0951704cb52ce01e8efe79ef59"
+      "bytes": 46165,
+      "sha256": "4254750749852c77e3145e5486e1546a5097a9002907b37154b4dd8ccb73dd6d"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 80357,
-      "sha256": "f4cce3f0be56acd3e5a14b18fadee32c905089fc04a55416169d351cc602a7a6"
+      "bytes": 81582,
+      "sha256": "1e6107fa7cea98339f938077d09bfb563e4d663df970831643d2280b19425c86"
     },
     {
       "file": "prototype/spectrum.css",
@@ -2109,13 +2109,13 @@
     },
     {
       "file": "screens/overview-bottom.png",
-      "bytes": 55415,
-      "sha256": "87a136f1fe59df3504741ec58a344491069288181cdac922a37da56be22cbe7c"
+      "bytes": 55578,
+      "sha256": "a175c12e38da55bb4d77b22ffa26fc20113c7db6a7704e9848eeaaeca78d9d8a"
     },
     {
       "file": "screens/overview.png",
-      "bytes": 52554,
-      "sha256": "d27b3766ba8f966dddba98d1093f051e0c9793a9906080a5849528a97377b2f3"
+      "bytes": 57737,
+      "sha256": "4ed8e2ee765fe50e1a0cd6e73336418ef7698c36d129ebf7deb7a802cf22f952"
     },
     {
       "file": "screens/rating-bottom.png",
@@ -2354,8 +2354,8 @@
     },
     {
       "file": "screens/system.png",
-      "bytes": 43901,
-      "sha256": "7d6c466f615ca86784baa18daeb2b3b00264395434ed41b58398e1b9775a4f8a"
+      "bytes": 36292,
+      "sha256": "c307e3564d99d46b2351275e41347ca37dd72dbb4e1daf0960714a029aa29e71"
     },
     {
       "file": "screens/wifi-bottom.png",

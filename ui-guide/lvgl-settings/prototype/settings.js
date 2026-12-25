@@ -1,7 +1,7 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=mijia-split';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=update-compact';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;setPage=function(page){oldSetPage(page==='settings'?'indoor':page);const isSettings=page==='settings';if(!isSettings&&['downloading','verifying'].includes(firmware.phase))firmware.deferred=true;root.hidden=!isSettings;navButton.classList.toggle('current',isSettings);navButton.setAttribute('aria-pressed',String(isSettings));if(isSettings){currentPage='settings';hero.hidden=true;grid.hidden=true;outdoor.hidden=true;pageButtons.forEach(b=>{b.classList.remove('current');b.setAttribute('aria-pressed','false')});document.querySelector('.screen').setAttribute('aria-label','Snow 2 设置');document.querySelector('.foot').innerHTML='设置交互原型 · 可上下滑动查看全部分组。<span>修改仅作用于本地演示，不会操作真实设备</span>';renderSettings()}};navButton.onclick=()=>{path=[];setPage('settings')};
 const paths={rating:'M12 5v16 M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z',wifi:'M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M9 16a4.5 4.5 0 0 1 6 0M12 20h.01',apps:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M10 5h4M11 19h2M9 11h6m-3-3v6',display:'M4 4h16v12H4zM8 21h8m-4-5v5',sound:'M9 5v14M9 5l10-2v14M9 9l10-2M9 16c-8-3-8 8 0 3m10-5c-8-3-8 8 0 3',sensor:'M4 12h3l3-8 4 16 3-8h3',alert:'M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9m4 12h4',region:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18',system:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v6m0 4h.01',back:'m15 5-7 7 7 7',chevron:'m9 5 7 7-7 7',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
@@ -270,8 +270,28 @@ function calibrationPage(){
 // Firmware preview only. No device writes, network request or persistent version change.
 const firmware={current:'1.2.0',release:'1.2.1',phase:'available',progress:0};
 const firmwareLabels={available:'有新版本',downloading:'正在下载',verifying:'正在校验',ready:'等待安装',installing:'正在安装',restarting:'正在重启',complete:'更新完成',latest:'已是最新',checking:'正在检查'};
-function firmwareSummary(){
- return 'v'+firmware.current+' · '+firmwareLabels[firmware.phase];
+function syncFirmwareNotice(){
+ const {phase,current}=firmware;
+ const pending=phase==='available'||phase==='ready';
+ const label=firmwareLabels[phase];
+ const entry=root.querySelector('.settings-home-content [data-go="system"]');
+ if(entry){
+   const shortcut=root.querySelector('.firmware-shortcut');
+   shortcut.hidden=!pending;
+   shortcut.querySelector('span').textContent=phase==='ready'?'系统更新等待安装':'系统有新版本';
+   entry.classList.toggle('has-update',pending);
+   if(pending)entry.setAttribute('aria-label','系统与设备，'+label);
+   else entry.removeAttribute('aria-label');
+ }
+ const value=root.querySelector('[data-go="system/update"] .settings-value');
+ if(!value)return;
+ value.textContent='v'+current;
+ if(pending){
+   const badge=document.createElement('span');
+   badge.className='firmware-notice';
+   badge.textContent=label;
+   value.append(badge);
+ }else value.append(' · '+label);
 }
 function firmwareProcess(){
  const {phase,release,progress}=firmware;
@@ -331,7 +351,8 @@ function runFirmwarePreview(install){
  if(!['available','latest','ready'].includes(firmware.phase))return;
  const here=()=>path.at(-1)==='system/update'&&!root.hidden;
  const refresh=()=>{
-   if((here()||path.at(-1)==='system')&&!root.querySelector('dialog[open]'))renderSettings();
+   if(here())renderSettings();
+   else syncFirmwareNotice();
  };
  const stage=(phase,progress=0)=>{
    Object.assign(firmware,{phase,progress});
@@ -404,7 +425,13 @@ case 'overview': {
   return `<button type="button" class="simple-connection-entry" data-go="${target}"><span class="simple-connection-circle">${mark}</span><span>${name}</span></button>`;
  }).join('');
  const entries=groups.filter(([key])=>!connections.some(([target])=>target===key));
- body=`<div class="simple-connection-menu">${buttons}</div>`+entries.map(([id,name,sub])=>row(name,'',id,sub).replace(/<svg class="settings-chevron"[\s\S]*?<\/svg>/,'')).join('');
+ body=`<div class="simple-connection-menu">${buttons}
+   <button type="button" class="firmware-shortcut" data-go="system/update" hidden>
+    <svg class="update-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 17V7m-4 4 4-4 4 4"/></svg>
+    <span></span>
+    <svg class="update-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+   </button>
+ </div>`+entries.map(([id,name,sub])=>row(name,'',id,sub).replace(/<svg class="settings-chevron"[\s\S]*?<\/svg>/,'')).join('');
  break;
 }
 case 'rating':
@@ -535,7 +562,7 @@ case 'region/auto-city':title='网络定位';body='<div class="settings-detail-c
 case 'region/manual-city':title='手动指定所在地';body=`<form class="settings-form" data-form="city">${input('搜索城市或区县','cityQuery','text','北京')}<button type="submit" class="settings-action">搜索</button></form>`;break;
 case 'developer':title='开发者配置';body='<div class="developer-status"><span class="settings-icon">'+icon('wifi')+'</span><span>连接状态</span><span class="developer-status-value">不可用</span></div>'+row('刷新状态','','developer/refresh','','update')+'<button type="button" class="settings-row" data-action="developer-upload"><span class="settings-icon">'+icon('upload')+'</span><span class="settings-row-copy"><span class="settings-row-title">上报数据</span></span>'+icon('chevron').replace('<svg ','<svg class="settings-chevron" ')+'</button>'+row('私有 MQTT 配置',developerMqtt.host?'已配置':'未配置','developer/mqtt','','developer');break;
 case 'developer/mqtt':title='私有 MQTT 配置';body=mqttForm();break;
-case 'system':title='系统与设备';body=row('系统更新',firmwareSummary(),'system/update')+row('关于设备','','system/about')+row('恢复出厂设置','','system/reset','清除设置、绑定信息与设备数据');break;
+case 'system':title='系统与设备';body=row('系统更新','v'+firmware.current,'system/update')+row('关于设备','','system/about')+row('恢复出厂设置','','system/reset','清除设置、绑定信息与设备数据');break;
 case 'system/power':body=`<div class="power-options" role="group" aria-label="重启与关机">
  <button type="button" data-power="restart"><span>${icon('restart')}</span>重启</button>
  <button type="button" data-power="off"><span>${icon('power')}</span>关机</button>
@@ -621,6 +648,7 @@ if(key==='system/update'&&['installing','restarting','complete'].includes(firmwa
  return;
 }
 root.innerHTML=`${key==='overview'||key==='system/power'?'':`<div class="settings-heading"><button type="button" class="settings-back" aria-label="返回上一级" data-back>${icon('back')}</button><h2>${title}</h2>${key==='developer/mqtt'?'<button type="submit" form="developer-mqtt-form" class="settings-header-preview">保存</button>':''}${['apps','apps/home','apps/iot'].includes(key)?'<button type="button" class="settings-header-add" data-action="qingping-refresh" aria-label="刷新配对码">'+icon('update')+'</button>':''}${key==='sensor/compensation'?'<button type="button" class="settings-header-add" data-action="new-compensation" aria-label="添加读数补偿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${(key.startsWith('comp:')||key==='sensor/compensation-edit')?'<button type="submit" form="settings-comp-form" class="settings-header-preview">保存</button>':''}${key==='alert/new-rule'?'<button type="submit" form="settings-rule-form" class="settings-header-preview">保存</button>':''}${key==='sound/edit-alarm'?'<button type="submit" form="settings-alarm-form" class="settings-header-preview">保存</button>':''}${key.startsWith('edit:')?'<button type="submit" form="settings-edit-form" class="settings-header-preview">保存</button>':''}${key==='display/saver'?'<button type="button" class="settings-header-preview" data-action="preview-saver">预览</button>':''}${key==='sound' || key==='sound/alarms'?'<button type="button" class="settings-header-add" data-action="new-alarm" aria-label="添加闹钟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${key==='alert'?'<button type="button" class="settings-header-add" data-action="new-rule" aria-label="添加超限规则"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>`}<div class="settings-content ${key==='overview'?'settings-home-content':''}">${body}<div class="settings-status-message" role="status">${toast}</div></div>`;if(key==='overview')root.querySelector('.settings-home-content').scrollTop=overviewScroll;toast='';
+if(key==='overview'||key==='system')syncFirmwareNotice();
 if(key==='wifi/join')mountWifiKeys(root.querySelector('.wifi-entry'));
 if(key==='wifi/other'){
  const form=root.querySelector('[data-form="other-wifi"]');

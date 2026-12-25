@@ -1009,8 +1009,8 @@
     },
     {
       "file": "layouts/settings-overview.json",
-      "bytes": 8649,
-      "sha256": "bbb346e8199f14d92b618d56f7f87022255b15392c8c1e2432d8722e4f0a9212"
+      "bytes": 9694,
+      "sha256": "3e784225f5ba6e24857e82fd001aea9e8620299ffded9ac536ef40f169423b89"
     },
     {
       "file": "lvgl/snow_components.c",
@@ -1389,8 +1389,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 97371,
-      "sha256": "da805bfa811efe61b2524be075b0a86db594c4b39c563678c28775cd1b3beca5"
+      "bytes": 97374,
+      "sha256": "b27d34a4e3d67d63309505603ac1836a7800c4e366fcffecbcb1001919ee90bf"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1424,13 +1424,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 44346,
-      "sha256": "7c1504100967e85537289a64725e183a8a9cbc0951704cb52ce01e8efe79ef59"
+      "bytes": 46165,
+      "sha256": "4254750749852c77e3145e5486e1546a5097a9002907b37154b4dd8ccb73dd6d"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 80357,
-      "sha256": "f4cce3f0be56acd3e5a14b18fadee32c905089fc04a55416169d351cc602a7a6"
+      "bytes": 81582,
+      "sha256": "1e6107fa7cea98339f938077d09bfb563e4d663df970831643d2280b19425c86"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1774,8 +1774,8 @@
     },
     {
       "file": "screens/settings-overview.png",
-      "bytes": 52554,
-      "sha256": "d27b3766ba8f966dddba98d1093f051e0c9793a9906080a5849528a97377b2f3"
+      "bytes": 57737,
+      "sha256": "4ed8e2ee765fe50e1a0cd6e73336418ef7698c36d129ebf7deb7a802cf22f952"
     },
     {
       "file": "tools/build-spec.cjs",
@@ -1794,8 +1794,8 @@
     },
     {
       "file": "tools/export-reference.cjs",
-      "bytes": 9537,
-      "sha256": "dfa7ab3e9c16bceb6f77979bad788c48bd0ed2e51819efb4cdf91ca0ccf945dc"
+      "bytes": 9580,
+      "sha256": "e00109edc291db18844a4a6823046eea058888d33aa62f95d29b202165933a56"
     },
     {
       "file": "tools/package.json",
