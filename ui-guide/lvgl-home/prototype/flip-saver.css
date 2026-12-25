@@ -69,9 +69,9 @@
 .flip-outdoor-single small{line-height:1;font-size:4cqw;color:inherit}
 .flip-air,.flip-date{flex-direction:column}
 .flip-air{width:17.77778cqw}
-.flip-air strong,.flip-metric strong{position:relative}
-.flip-air i,.flip-metric i{position:absolute;left:0;right:0}
-.flip-air i{top:calc(100% + 1.25cqw)}
+.flip-metric strong{position:relative}
+.flip-metric i{position:absolute;left:0;right:0}
+.flip-air span::before{content:"";width:1.8cqw;height:1.8cqw;margin-right:1.1cqw;border-radius:50%;background:var(--tone)}
 .flip-date{width:24.16667cqw}
 .flip-date span{color:var(--accent);gap:.9cqw}
 .flip-date svg{width:3.75cqw;height:3.75cqw}
@@ -85,7 +85,7 @@
 .flip-metric:lang(de) span,.flip-metric:lang(ru) span{font-size:2.5cqw}
 .flip-metric strong{display:flex;align-items:center;font-size:8.056cqw;transform:scaleX(var(--sx));height:8.056cqw;color:#e2e7e3}
 .analog-info i{width:6.11cqw}
-.analog-info i,.flip-air i,.flip-metric i{height:.7cqw;border-radius:1cqw;background:var(--tone)}
+.analog-info i,.flip-metric i{height:.7cqw;border-radius:1cqw;background:var(--tone)}
 
 .flip-metric strong{margin-bottom:2.222cqw}
 .flip-metric i{top:calc(100% + 1.389cqw);height:.833cqw}

@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=unified-outdoor';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=aqi-dot';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);
@@ -38,7 +38,7 @@ function flipFace(root){
  // Match the painted digits, excluding the font's side bearings.
  const ctx=document.createElement('canvas').getContext('2d');
  function alignRatings(){
-  for(const bar of root.querySelectorAll('.flip-air i,.flip-metric i')){
+  for(const bar of root.querySelectorAll('.flip-metric i')){
    const number=bar.parentElement;
    const style=getComputedStyle(number);
    ctx.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
@@ -87,13 +87,14 @@ function flipFace(root){
   }
   if(!refresh)return;
   const temp=outside('temperature'),rh=outside('humidity'),aqi=outside('aqi');
+  const hasAQI=aqi&&String(aqi.value??'').trim()!==''&&Number.isFinite(Number(aqi.value))&&Number(aqi.value)>=0;
   const sky=weather(day,lang);
   const date=[two(d.getMonth()+1),two(d.getDate())];
   if(lang==='de'||lang==='ru')date.reverse();
   root.querySelector('.flip-outdoor-single').innerHTML=`
    <div class="flip-weather ${String(temp.value).length+String(rh.value).length>5?'compact':''} ${day?'day':'night'}"><img alt="" class="flip-climate-icon" src="${sky.src}">
    <div><span></span><strong>${temp.value}°<em>/</em>${rh.value}<small>%</small></strong></div></div>
-   ${aqi?`<div class="flip-air"><span>AQI</span><strong>${aqi.value}<i style="--tone:${aqi.color}"></i></strong></div>`:''}
+   ${aqi?`<div class="flip-air"><span style="--tone:${hasAQI&&aqi.color?aqi.color:'transparent'}">AQI</span><strong>${hasAQI?aqi.value:'--'}</strong></div>`:''}
    <div class="flip-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
   const caption=root.querySelector('.flip-weather span');
   caption.textContent=labels.city+' · '+sky.label;
