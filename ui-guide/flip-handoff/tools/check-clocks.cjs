@@ -5,6 +5,8 @@ const write=(file,data)=>fs.writeFileSync(out+file,JSON.stringify(data,null,2)+'
 const ids=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const languages=['zh-CN','zh-TW','en','ja','de','ru'];
 const cases=[
+ ['both','aqi',2026,12,18,23,59], // Friday to Saturday
+ ['both','',2026,12,20,23,59], // Sunday to Monday
  ['both','aqi',2028,2,28,23,59], // leap day
  ['hcho','',2026,12,31,23,59], // new year, no AQI
  ['etvoc','aqi,pm25,pm10,uv',2026,6,30,5,59],
@@ -72,11 +74,21 @@ const cases=[
    names.weatherExample=await p.locator('.flip-weather span').textContent();
    for(const time of [start,start+1000]){
     if(time>start)await p.clock.fastForward(1010);
+    assert(await p.locator('.flip-metric span').evaluateAll(labels=>labels.every(label=>{
+     const value=label.nextElementSibling;
+     const y=value.getBoundingClientRect().top;
+     return getComputedStyle(label).fontSize==='22px'&&label.offsetWidth<=label.parentElement.clientWidth&&
+      Math.abs(y-label.getBoundingClientRect().bottom-8)<.1&&Math.abs(y-615)<.1&&
+      Math.abs(value.querySelector('i').getBoundingClientRect().top-677)<.1;
+    })));
     const d=new Date(time);
     const parts=d.toISOString().slice(5,10).split('-');
     if(names.dateOrder==='DD/MM')parts.reverse();
     assert.equal(await p.locator('.flip-date strong').textContent(),parts.join('/'));
     assert.equal(await p.locator('.flip-date span').textContent(),wd[1][d.getUTCDay()]);
+    const weekend=[0,6].includes(d.getUTCDay());
+    assert.equal(await p.locator('.flip-date span').evaluate(el=>getComputedStyle(el).color),
+     weekend?'rgb(255, 137, 104)':'rgb(185, 193, 203)');
     assert.equal(await p.locator('.flip-clock').getAttribute('aria-label'),d.toISOString().slice(11,16));
     const day=d.getUTCHours()>=6&&d.getUTCHours()<18;
     assert.equal(await p.locator('.flip-climate-icon').getAttribute('src'),'assets/weather/fill/clear-'+(day?'day':'night')+'.svg');
@@ -112,7 +124,7 @@ const cases=[
   write('locales.json',locales);
   write('clock-checks.json',{environment:'Chromium · 720 × 720 · UTC · reduced motion · sample readings',languages,
    fields:['sensors','outdoor-items','year','month','day','hour','minute'],cases,passedPerClock:cases.length*languages.length,
-   stress,checks:['sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, HH:mm and clear weather at minute change','two/three top cards'],
+   stress,checks:['sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
    hardwareTested:false});
   console.log('Passed',cases.length*languages.length,'scenarios per clock');
  }finally{await browser.close()}

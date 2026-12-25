@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=flip-weekday';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=flip-captions22';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorDisplay(indoorMetrics.find(m=>m.id===id));
@@ -94,13 +94,14 @@ function flipFace(root){
   const temp=outside('temperature'),rh=outside('humidity'),aqi=outside('aqi');
   const hasAQI=aqi&&String(aqi.value??'').trim()!==''&&Number.isFinite(Number(aqi.value))&&Number(aqi.value)>=0;
   const sky=weather(day,lang);
+  const weekend=d.getDay()===0||d.getDay()===6;
   const date=[two(d.getMonth()+1),two(d.getDate())];
   if(lang==='de'||lang==='ru')date.reverse();
   root.querySelector('.flip-outdoor-single').innerHTML=`
    <div class="flip-weather ${String(temp.value).length+String(rh.value).length>5?'compact':''} ${day?'day':'night'}"><img alt="" class="flip-climate-icon" src="${sky.src}">
    <div><span></span><strong>${temp.value}<sup>°</sup><em>/</em>${rh.value}<small>%</small></strong></div></div>
    ${aqi?`<div class="flip-air"><span style="--tone:${hasAQI&&aqi.color?aqi.color:'transparent'}">AQI</span><strong>${hasAQI?aqi.value:'--'}</strong></div>`:''}
-   <div class="flip-date"><span>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
+   <div class="flip-date${weekend?' weekend':''}"><span>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
   const caption=root.querySelector('.flip-weather span');
   caption.textContent=labels.city+' · '+sky.label;
   if(caption.scrollWidth>caption.clientWidth)caption.textContent=sky.label;

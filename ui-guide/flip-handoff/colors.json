@@ -1,5 +1,5 @@
 {
-  "flip":{"background":"#090B0D","panelStops":["#393E45","#24282E","#191D22","#2B3036"],"upperDigits":"#EEECE3","lowerDigits":"#FDFBF4","seam":"#090A0D","label":"#B9C1CB","indoorLabel":"#B9C1CB","cardStops":["#2B323B","#1C222A"],"cardBorder":"#414953","value":"#E2E7E3","weekday":"#FF8968"},
+  "flip":{"background":"#090B0D","panelStops":["#393E45","#24282E","#191D22","#2B3036"],"upperDigits":"#EEECE3","lowerDigits":"#FDFBF4","seam":"#090A0D","label":"#B9C1CB","indoorLabel":"#B9C1CB","cardStops":["#2B323B","#1C222A"],"cardBorder":"#414953","value":"#E2E7E3","weekday":"#B9C1CB","weekend":"#FF8968"},
   "analog":{"dialStops":["#212830","#161C22","#11161C","#0A0D11"],"dialRim":["#222830","#444D56","#2C333B"],"dialLip":"#222931","ticks":["#E4E6E9","#616972"],"hands":"#F3F4F4","second":"#FF704B","subdial":"#06090D","subdialSeat":["#020305","#05080B","#242B33","#3B434B","#1B2128"],"subdialRim":"#202730","subdialLip":"#171D24","subdialStops":["#171F27","#121920","#0C1117"],"value":"#F5F6F7","label":"#B9C1CB"},
   "status":"Use each metric's active grade color from the device."
 }

@@ -30,7 +30,7 @@
 .analog-info .a-date b{font-size:6.94cqw}
 .a-temp,.a-air{bottom:3.3333cqw;padding-bottom:1.55cqw}
 .analog-info i{position:absolute;bottom:2.22cqw}
-#flip-saver{--reading-size:calc(100cqw * 52 / 720);background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
+#flip-saver{--caption-size:calc(100cqw * 22 / 720);--caption-gap:calc(100cqw * 8 / 720);--reading-size:calc(100cqw * 52 / 720);background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
 .flip-clock{position:absolute;left:5cqw;top:calc(100cqw * 182 / 720);width:90cqw;height:calc(100cqw * 356 / 720);display:flex;justify-content:space-between}
 .flip-pair{display:flex;position:relative;width:43.05556cqw;padding:0 .83333cqw;perspective:320cqw;border-radius:3.333cqw;background:linear-gradient(var(--upper),var(--fold) 50%,var(--shadow) 50%,var(--lower));box-shadow:inset 0 .22cqw #ffffff29,inset 0 -.4cqw #24282e,inset 0 -.7cqw #07090c,inset 0 -.9cqw #ffffff0f,0 1.6cqw 2cqw #0009}
 .flip-digit{position:relative;width:50%;height:100%;transform-style:preserve-3d}
@@ -53,7 +53,7 @@
  border-radius:3.89cqw;background:radial-gradient(ellipse at 50% 12%,#2B323B,#1c222a 80%);
  box-shadow:inset 0 0 0 .14cqw var(--card-stroke),0 .28cqw .8cqw #0004;
 }
-.flip-outdoor-single{top:3.056cqw;--caption-size:calc(100cqw * 22 / 720);--symbol-size:calc(100cqw * 32 / 720);--column-gap:1.94444cqw;gap:var(--column-gap)}
+.flip-outdoor-single{top:3.056cqw;--symbol-size:calc(100cqw * 32 / 720);--column-gap:1.94444cqw;gap:var(--column-gap)}
 .flip-outdoor-single>div{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
 .flip-outdoor-single>div+div::before{content:"";position:absolute;left:calc(var(--column-gap) / -2 - .07cqw);top:20%;height:60%;width:.14cqw;background:var(--card-stroke)}
 .flip-weather{flex:1;min-width:0;gap:1.25cqw}
@@ -64,7 +64,7 @@
 .flip-weather span{display:block;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .flip-weather .compact-label{font-size:2.22cqw}
 .flip-weather .flip-climate-icon{flex-shrink:0}
-.flip-outdoor-single strong{display:block;margin-top:1.111cqw;height:var(--reading-size);line-height:var(--reading-size);font-size:var(--reading-size)}
+.flip-outdoor-single strong{display:block;margin-top:var(--caption-gap);height:var(--reading-size);line-height:var(--reading-size);font-size:var(--reading-size)}
 .flip-outdoor-single em{line-height:1;font-style:normal;color:#9099a5;font-size:var(--symbol-size);margin:0 .9cqw;vertical-align:.2em}
 .flip-weather :is(small,sup){line-height:0;font-size:var(--symbol-size);color:inherit}
 .flip-weather sup{vertical-align:.45em}
@@ -74,15 +74,14 @@
 .flip-metric i{position:absolute;left:0;right:0}
 .flip-air span::before{content:"";width:1.8cqw;height:1.8cqw;margin-right:1.1cqw;border-radius:50%;background:var(--tone)}
 .flip-date{width:24.16667cqw}
-.flip-date span{color:var(--accent)}
+.flip-date.weekend span{color:var(--accent)}
 .flip-weather strong{width:max-content;position:relative;left:50%;translate:-50% 0;transform-origin:center}
 .flip-weather.compact .flip-climate-icon{width:11.5cqw;height:11.5cqw}
 .flip-indoor{bottom:3.056cqw;overflow:hidden}
 .flip-row{position:absolute;inset:0 1.111cqw;display:flex;align-items:center}
-.flip-metric{position:relative;min-width:0;display:flex;flex:1;align-items:center;flex-direction:column;gap:1.389cqw}
+.flip-metric{position:relative;min-width:0;display:flex;flex:1;align-items:center;flex-direction:column;gap:var(--caption-gap)}
 .flip-metric+.flip-metric:before{content:"";position:absolute;left:0;top:10%;height:80%;width:.14cqw;background:var(--card-stroke)}
-.flip-metric span{font-size:2.78cqw;white-space:nowrap;color:#b9c1cb}
-.flip-metric:lang(de) span,.flip-metric:lang(ru) span{font-size:2.5cqw}
+.flip-metric span{font-size:var(--caption-size);line-height:1;white-space:nowrap;color:#b9c1cb}
 .flip-metric strong{display:flex;align-items:center;font-size:var(--reading-size);transform:scaleX(var(--sx));height:var(--reading-size);color:#e2e7e3}
 .analog-info i{width:6.11cqw}
 .analog-info i,.flip-metric i{height:.7cqw;border-radius:1cqw;background:var(--tone)}

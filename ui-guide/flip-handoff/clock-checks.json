@@ -21,6 +21,24 @@
     [
       "both",
       "aqi",
+      2026,
+      12,
+      18,
+      23,
+      59
+    ],
+    [
+      "both",
+      "",
+      2026,
+      12,
+      20,
+      23,
+      59
+    ],
+    [
+      "both",
+      "aqi",
       2028,
       2,
       28,
@@ -73,7 +91,7 @@
       9
     ]
   ],
-  "passedPerClock": 36,
+  "passedPerClock": 48,
   "stress": {
     "temperature": "-12.5",
     "humidity": "100",
@@ -89,7 +107,7 @@
     "analog 8 or 28 minute rotation",
     "analog date and AQI fallback",
     "flip metric order, width and fixed temperature with 7 sensors",
-    "flip date, weekday, HH:mm and clear weather at minute change",
+    "flip date, weekday, weekend color, HH:mm and clear weather at minute change",
     "two/three top cards"
   ],
   "hardwareTested": false
