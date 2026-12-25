@@ -45,7 +45,7 @@ const png=(name)=>path.join(out,'assets/png',name+'.png');
   await capture('.flip-clock','clock-reference-1234');
   const layout=await p.evaluate(()=>{
    const rect=e=>{const {x,y,width,height}=e.getBoundingClientRect();return {x,y,width,height}};
-   return {canvas:[720,720],digitFont:'Oswald Medium',digitScale:[1.02,1.08],readingFontPx:52,digitOffsetX:{"1":7},digitOffsetY:-13.76,clock:rect(document.querySelector('.flip-clock')),panels:[...document.querySelectorAll('.flip-pair')].map(rect),
+   return {canvas:[720,720],digitFont:'Oswald Medium',digitScale:[1.02,1.08],readingFontPx:52,readingScaleX:0.87,digitOffsetX:{"1":7},digitOffsetY:-13.76,clock:rect(document.querySelector('.flip-clock')),panels:[...document.querySelectorAll('.flip-pair')].map(rect),
     digits:[...document.querySelectorAll('.flip-digit')].map(rect),indoor:rect(document.querySelector('.flip-indoor')),outdoor:rect(document.querySelector('.flip-outdoor-single')),cards:[...document.querySelectorAll('.flip-outdoor-single>div')].map(rect),
     analog:{cornerDiameter:114,cornerInset:24,center:[360,360],radius:310,subdialRadius:78,temperature:[360,222],humidity:[498,360],co2:[360,498],pm25:[222,360],handLengths:[210,263,281]}};
   });

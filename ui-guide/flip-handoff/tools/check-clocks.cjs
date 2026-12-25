@@ -59,7 +59,7 @@ const cases=[
    assert.equal(row.length,4);
    assert.equal(await p.locator('.flip-air').count(),Number(showAir));
    assert.equal(await p.locator('.flip-weather').evaluate(el=>el.offsetWidth),showAir?318:460);
-   assert(await p.locator('.flip-outdoor-single strong,.flip-metric strong').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fontSize==='52px')));
+   assert(await p.locator('.flip-outdoor-single strong,.flip-metric strong').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fontSize==='52px'&&getComputedStyle(n).scale==='0.87 1')));
    assert.deepEqual(await p.locator('.flip-outdoor-single,.flip-clock,.flip-indoor').evaluateAll(nodes=>nodes.map(n=>[n.offsetTop,n.offsetHeight])),[[22,128],[182,356],[570,128]]);
    assert(await p.locator('.flip-outdoor-single>div').evaluateAll(cols=>cols.every(c=>{
     const title=c.querySelector('span'),value=c.querySelector('strong');
@@ -77,7 +77,8 @@ const cases=[
     assert(await p.locator('.flip-metric span').evaluateAll(labels=>labels.every(label=>{
      const value=label.nextElementSibling;
      const y=value.getBoundingClientRect().top;
-     return getComputedStyle(label).fontSize==='22px'&&label.offsetWidth<=label.parentElement.clientWidth&&
+     return Math.abs(value.getBoundingClientRect().width-value.offsetWidth*.87)<1&&
+      getComputedStyle(label).fontSize==='22px'&&label.offsetWidth<=label.parentElement.clientWidth&&
       Math.abs(y-label.getBoundingClientRect().bottom-8)<.1&&Math.abs(y-615)<.1&&
       Math.abs(value.querySelector('i').getBoundingClientRect().top-677)<.1;
     })));
