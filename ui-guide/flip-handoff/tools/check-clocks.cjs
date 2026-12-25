@@ -59,6 +59,12 @@ const cases=[
    assert.equal(await p.locator('.flip-weather').evaluate(el=>el.offsetWidth),showAir?318:460);
    assert(await p.locator('.flip-outdoor-single strong,.flip-metric strong').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fontSize==='52px')));
    assert.deepEqual(await p.locator('.flip-outdoor-single,.flip-clock,.flip-indoor').evaluateAll(nodes=>nodes.map(n=>[n.offsetTop,n.offsetHeight])),[[22,128],[182,356],[570,128]]);
+   assert(await p.locator('.flip-outdoor-single>div').evaluateAll(cols=>cols.every(c=>{
+    const title=c.querySelector('span'),value=c.querySelector('strong');
+    const a=title.getBoundingClientRect(),b=value.getBoundingClientRect();
+    return getComputedStyle(title).fontSize==='22px'&&Math.abs(a.top-42)<1&&Math.abs(b.top-78)<1&&
+     Math.abs(a.left+a.width/2-b.left-b.width/2)<1&&title.scrollWidth<=title.clientWidth;
+   })));
    const wd=await p.evaluate(lang=>['short',lang.startsWith('zh')||lang==='ja'?'long':'short'].map(weekday=>
     Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(lang,{weekday}).format(new Date(2026,0,4+i)))),lang);
    [names.analogWeekSunFirst,names.flipWeekSunFirst]=wd;

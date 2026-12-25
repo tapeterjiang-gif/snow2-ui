@@ -209,13 +209,13 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 108736,
-      "sha256": "c53453cd8751a57698e02ddaa3118674c7b09fccf9e31c6f73736aab05f89ec1"
+      "bytes": 108805,
+      "sha256": "e6035136fc2e796b3056dd1ac6f795faa00d1e6f4d7bc0f9f0ff6964b113840c"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 106954,
-      "sha256": "b2ff4cfd88f4758899fbbab164a46d8038ffb9df8714b7fc1874514f74b8c4e4"
+      "bytes": 106831,
+      "sha256": "53130002def117ab7cbfe3f2bd33d187ac5d397478f7c30adf4b6d4195682419"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -485,7 +485,7 @@
     {
       "file": "assets.json",
       "bytes": 11208,
-      "sha256": "c6b46fc5afc11b0de3e53b04cb36967cf7a5ff487742c33f1bec556554ce6498"
+      "sha256": "c2ba5fc6af18b7b310e788dbfa3b9b75b16d7c67e366309a67fb8e23e8be05e2"
     },
     {
       "file": "clock-checks.json",
@@ -629,18 +629,18 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 8009,
-      "sha256": "3cbdd5519a1c5f39fb7562034bb88a891910f49d449f0ca91574f66713832895"
+      "bytes": 8243,
+      "sha256": "fc13d6ce189c630415517d91702131ee7a5309a7f83a88bbbfd6ed8a61d2bd83"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 16788,
-      "sha256": "210b37dc717eead662232c6ca59ccc3d9c2be1951e2554779c354f89001b15fb"
+      "bytes": 16803,
+      "sha256": "207b5edd30a215472928522e30d6fc611e2cb2ac14446b1b69aaece68bcb5f38"
     },
     {
       "file": "tools/check-clocks.cjs",
-      "bytes": 6984,
-      "sha256": "ac61c430d8e70aa3dae706cb35f7e23cc616e5a3d44d9f7c10fbf6504c14b948"
+      "bytes": 7418,
+      "sha256": "84d9bc1fee8a48f40cb5a008db1701647ab7c0e068e70faec2b1610bab627d43"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -674,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 20998,
-      "sha256": "b00e63200c1fe1f908d62d199b4b3fa6999db5619f177e98c107a66bf646630d"
+      "bytes": 21125,
+      "sha256": "719ffd3acd6d076b720f5923125d146a7a694a3b6fbf81a8a8f19f6dfc0a0663"
     }
   ]
 }
