@@ -57,6 +57,8 @@ const cases=[
    assert.equal(row.length,4);
    assert.equal(await p.locator('.flip-air').count(),Number(showAir));
    assert.equal(await p.locator('.flip-weather').evaluate(el=>el.offsetWidth),showAir?318:460);
+   assert(await p.locator('.flip-outdoor-single strong,.flip-metric strong').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fontSize==='52px')));
+   assert.deepEqual(await p.locator('.flip-outdoor-single,.flip-clock,.flip-indoor').evaluateAll(nodes=>nodes.map(n=>[n.offsetTop,n.offsetHeight])),[[22,128],[182,356],[570,128]]);
    const wd=await p.evaluate(lang=>['short',lang.startsWith('zh')||lang==='ja'?'long':'short'].map(weekday=>
     Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(lang,{weekday}).format(new Date(2026,0,4+i)))),lang);
    [names.analogWeekSunFirst,names.flipWeekSunFirst]=wd;

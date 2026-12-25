@@ -4,12 +4,12 @@
     {
       "file": "snow2-lvgl-home.zip",
       "files": 363,
-      "bytes": 10527591
+      "bytes": 10527703
     },
     {
       "file": "snow2-lvgl-settings.zip",
       "files": 486,
-      "bytes": 8036816
+      "bytes": 8036927
     },
     {
       "file": "snow2-orbit-handoff.zip",
@@ -19,7 +19,7 @@
     {
       "file": "snow2-flip-handoff.zip",
       "files": 136,
-      "bytes": 3742335
+      "bytes": 3736204
     },
     {
       "file": "snow2-weather.zip",
@@ -39,7 +39,7 @@
     {
       "file": "savers.zip",
       "files": 116,
-      "bytes": 3541172
+      "bytes": 3534813
     },
     {
       "file": "co2-calibration.zip",
@@ -49,7 +49,7 @@
     {
       "file": "snow2-ui.zip",
       "files": 448,
-      "bytes": 12084326
+      "bytes": 12077967
     }
   ],
   "allArchivesIntegrityChecked": true,

@@ -1,6 +1,6 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=aqi-dot';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=flip52';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorMetrics.find(m=>m.id===id);
@@ -37,7 +37,12 @@ function flipFace(root){
  root.innerHTML=`<div class="flip-outdoor-single"></div><div class="flip-clock">${pair()}${pair()}</div><div class="flip-indoor"></div>`;
  // Match the painted digits, excluding the font's side bearings.
  const ctx=document.createElement('canvas').getContext('2d');
- function alignRatings(){
+ function alignReadings(){
+  const weatherValue=root.querySelector('.flip-weather strong');
+  if(weatherValue?.offsetWidth){
+   const scale=Math.min(1,weatherValue.parentElement.clientWidth/weatherValue.offsetWidth);
+   weatherValue.style.transform='scaleX('+scale+')';
+  }
   for(const bar of root.querySelectorAll('.flip-metric i')){
    const number=bar.parentElement;
    const style=getComputedStyle(number);
@@ -103,8 +108,8 @@ function flipFace(root){
   const advance=strip.childElementCount>0&&groups.length>1;
   if(advance)group=(group+1)%groups.length;
   renderGroup(advance);
-  alignRatings();
-  if(document.fonts.status==='loading')document.fonts.ready.then(alignRatings);
+  alignReadings();
+  if(document.fonts.status==='loading')document.fonts.ready.then(alignReadings);
  };
  return update;
 }

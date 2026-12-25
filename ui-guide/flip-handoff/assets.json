@@ -50,265 +50,265 @@
   {
     "file": "assets/png/clock-frame.png",
     "width": 648,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 11365,
+    "bytes": 11809,
     "role": "runtime-asset"
   },
   {
     "file": "assets/png/clock-reference-1234.png",
     "width": 648,
-    "height": 332,
+    "height": 356,
     "hasTransparency": false,
-    "bytes": 18740,
+    "bytes": 19694,
     "role": "reference-only"
   },
   {
     "file": "assets/png/digit-0-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1206,
+    "bytes": 1282,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-0-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1163,
+    "bytes": 1226,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-0.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 2251,
+    "bytes": 2380,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-1-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 543,
+    "bytes": 580,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-1-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 761,
+    "bytes": 805,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-1.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 1194,
+    "bytes": 1276,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-2-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1041,
+    "bytes": 1089,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-2-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1460,
+    "bytes": 1521,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-2.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 2403,
+    "bytes": 2513,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-3-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1472,
+    "bytes": 1570,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-3-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1463,
+    "bytes": 1508,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-3.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 2832,
+    "bytes": 2978,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-4-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 766,
+    "bytes": 812,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-4-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1076,
+    "bytes": 1105,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-4.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 1751,
+    "bytes": 1822,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-5-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1406,
+    "bytes": 1499,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-5-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1069,
+    "bytes": 1088,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-5.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 2389,
+    "bytes": 2493,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-6-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1496,
+    "bytes": 1568,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-6-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1398,
+    "bytes": 1500,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-6.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 2786,
+    "bytes": 2961,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-7-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1025,
+    "bytes": 1077,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-7-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 971,
+    "bytes": 1024,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-7.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 1886,
+    "bytes": 2000,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-8-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1590,
+    "bytes": 1688,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-8-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1533,
+    "bytes": 1659,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-8.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 3007,
+    "bytes": 3232,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-9-bottom.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1477,
+    "bytes": 1528,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-9-top.png",
     "width": 149,
-    "height": 166,
+    "height": 178,
     "hasTransparency": true,
-    "bytes": 1426,
+    "bytes": 1500,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-9.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": true,
-    "bytes": 2787,
+    "bytes": 2911,
     "role": "optional-prebaked"
   },
   {
     "file": "assets/png/digit-panel.png",
     "width": 149,
-    "height": 332,
+    "height": 356,
     "hasTransparency": false,
-    "bytes": 2954,
+    "bytes": 3175,
     "role": "optional-prebaked"
   },
   {
@@ -316,7 +316,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 114050,
+    "bytes": 108736,
     "role": "reference-only"
   },
   {
@@ -324,7 +324,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 111435,
+    "bytes": 106954,
     "role": "reference-only"
   },
   {

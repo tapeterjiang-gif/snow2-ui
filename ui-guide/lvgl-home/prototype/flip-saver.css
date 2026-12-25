@@ -30,12 +30,12 @@
 .analog-info .a-date b{font-size:6.94cqw}
 .a-temp,.a-air{bottom:3.3333cqw;padding-bottom:1.55cqw}
 .analog-info i{position:absolute;bottom:2.22cqw}
-#flip-saver{background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
-.flip-clock{position:absolute;left:5cqw;top:26.94444cqw;width:90cqw;height:46.11111cqw;display:flex;justify-content:space-between}
+#flip-saver{--reading-size:calc(100cqw * 52 / 720);background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
+.flip-clock{position:absolute;left:5cqw;top:calc(100cqw * 182 / 720);width:90cqw;height:calc(100cqw * 356 / 720);display:flex;justify-content:space-between}
 .flip-pair{display:flex;position:relative;width:43.05556cqw;padding:0 .83333cqw;perspective:320cqw;border-radius:3.333cqw;background:linear-gradient(var(--upper),var(--fold) 50%,var(--shadow) 50%,var(--lower));box-shadow:inset 0 .22cqw #ffffff29,inset 0 -.4cqw #24282e,inset 0 -.7cqw #07090c,inset 0 -.9cqw #ffffff0f,0 1.6cqw 2cqw #0009}
 .flip-digit{position:relative;width:50%;height:100%;transform-style:preserve-3d}
 .flip-half{position:absolute;inset:0 0 50%;overflow:hidden;backface-visibility:hidden;transform-origin:bottom}
-.flip-half>span{display:flex;align-items:center;justify-content:center;position:absolute;inset:0 0 auto;height:200%;font:500 35.69444cqw/1 'Oswald','Roboto Condensed',sans-serif;transform:translate(var(--digit-x,0),-1.78333cqw) scale(.96,1.008);font-variant-numeric:tabular-nums}
+.flip-half>span{display:flex;align-items:center;justify-content:center;position:absolute;inset:0 0 auto;height:200%;font:500 35.69444cqw/1 'Oswald','Roboto Condensed',sans-serif;transform:translate(var(--digit-x,0),-1.91111cqw) scale(1.02,1.08);font-variant-numeric:tabular-nums}
 .flip-half>span[data-digit="1"]{--digit-x:.97222cqw}
 .flip-bottom,.flip-leaf-new{inset:50% 0 0;transform-origin:top;color:#fdfbf4}
 .flip-bottom>span,.flip-leaf-new>span{top:-100%}
@@ -49,7 +49,7 @@
 @keyframes turn-out{to{transform:rotateX(-90deg);filter:brightness(.45)}}
 @keyframes turn-in{from{transform:rotateX(90deg);filter:brightness(.45)}75%{transform:rotateX(0);filter:brightness(1.05)}87%{transform:rotateX(5deg)}to{transform:rotateX(0);filter:brightness(1)}}
 .flip-outdoor-single,.flip-indoor{position:absolute;left:5cqw;right:5cqw;display:flex;align-items:center;justify-content:center;
- height:19.444cqw;white-space:nowrap;
+ height:calc(100cqw * 128 / 720);white-space:nowrap;
  border-radius:3.89cqw;background:radial-gradient(ellipse at 50% 12%,#2B323B,#1c222a 80%);
  box-shadow:inset 0 0 0 .14cqw var(--card-stroke),0 .28cqw .8cqw #0004;
 }
@@ -64,7 +64,7 @@
 .flip-weather span{display:block;line-height:3.333cqw;overflow:hidden;text-overflow:ellipsis}
 .flip-weather .compact-label{font-size:2.22cqw}
 .flip-weather .flip-climate-icon{flex-shrink:0}
-.flip-outdoor-single strong{display:block;margin-top:1.39cqw;height:6.944cqw;line-height:6.944cqw;font-size:6.944cqw}
+.flip-outdoor-single strong{display:block;margin-top:1.39cqw;height:var(--reading-size);line-height:var(--reading-size);font-size:var(--reading-size)}
 .flip-outdoor-single em{line-height:1;font-style:normal;color:#737b86;font-size:4.45cqw;margin:0 .9cqw}
 .flip-outdoor-single small{line-height:1;font-size:4cqw;color:inherit}
 .flip-air,.flip-date{flex-direction:column}
@@ -75,7 +75,7 @@
 .flip-date{width:24.16667cqw}
 .flip-date span{color:var(--accent);gap:.9cqw}
 .flip-date svg{width:3.75cqw;height:3.75cqw}
-.flip-weather.compact strong{font-size:5.25cqw}
+.flip-weather strong{width:max-content;transform-origin:left center}
 .flip-weather.compact .flip-climate-icon{width:11.5cqw;height:11.5cqw}
 .flip-indoor{bottom:3.056cqw;overflow:hidden}
 .flip-row{position:absolute;inset:0 1.111cqw;display:flex;align-items:center}
@@ -83,7 +83,7 @@
 .flip-metric+.flip-metric:before{content:"";position:absolute;left:0;top:10%;height:80%;width:.14cqw;background:var(--card-stroke)}
 .flip-metric span{font-size:2.78cqw;white-space:nowrap;color:#b9c1cb}
 .flip-metric:lang(de) span,.flip-metric:lang(ru) span{font-size:2.5cqw}
-.flip-metric strong{display:flex;align-items:center;font-size:8.056cqw;transform:scaleX(var(--sx));height:8.056cqw;color:#e2e7e3}
+.flip-metric strong{display:flex;align-items:center;font-size:var(--reading-size);transform:scaleX(var(--sx));height:var(--reading-size);color:#e2e7e3}
 .analog-info i{width:6.11cqw}
 .analog-info i,.flip-metric i{height:.7cqw;border-radius:1cqw;background:var(--tone)}
 
@@ -93,6 +93,6 @@
 /* The first of four equal columns stays still on seven-sensor devices. */
 .flip-fixed,.flip-rolling{position:absolute;inset:0 1.111cqw;display:flex;align-items:center}
 .flip-fixed{right:auto;width:21.94444cqw}
-.flip-fixed::after{content:"";position:absolute;right:0;height:11.556cqw;width:.14cqw;background:var(--card-stroke)}
+.flip-fixed::after{content:"";position:absolute;right:0;height:10.889cqw;width:.14cqw;background:var(--card-stroke)}
 .flip-rolling{left:23.05556cqw}
 .flip-rolling .flip-row{inset:0}

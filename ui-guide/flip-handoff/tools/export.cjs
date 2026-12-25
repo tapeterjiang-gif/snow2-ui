@@ -13,7 +13,7 @@ const png=(name)=>path.join(out,'assets/png',name+'.png');
   const open=async(kind,h,m,s)=>{
    await p.clock.setFixedTime(new Date(2026,11,19,h,m,s));
    await p.goto('http://127.0.0.1:4173/device.html?embed=1&export='+h+m+'#'+kind);
-   await p.addStyleTag({content:'.flip-clock{top:194px}.flip-pair{padding-inline:6px}'});
+   await p.addStyleTag({content:'.flip-pair{padding-inline:6px}'});
    await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll('.snow-clock img')].map(img=>img.decode()));await document.fonts.ready});
   };
   const capture=(selector,name)=>p.locator(selector).first().screenshot({path:png(name),omitBackground:true,timeout:3500});
@@ -45,7 +45,7 @@ const png=(name)=>path.join(out,'assets/png',name+'.png');
   await capture('.flip-clock','clock-reference-1234');
   const layout=await p.evaluate(()=>{
    const rect=e=>{const {x,y,width,height}=e.getBoundingClientRect();return {x,y,width,height}};
-   return {canvas:[720,720],digitFont:'Oswald Medium',digitScale:[0.96,1.008],digitOffsetX:{"1":7},digitOffsetY:-12.84,clock:rect(document.querySelector('.flip-clock')),panels:[...document.querySelectorAll('.flip-pair')].map(rect),
+   return {canvas:[720,720],digitFont:'Oswald Medium',digitScale:[1.02,1.08],readingFontPx:52,digitOffsetX:{"1":7},digitOffsetY:-13.76,clock:rect(document.querySelector('.flip-clock')),panels:[...document.querySelectorAll('.flip-pair')].map(rect),
     digits:[...document.querySelectorAll('.flip-digit')].map(rect),indoor:rect(document.querySelector('.flip-indoor')),outdoor:rect(document.querySelector('.flip-outdoor-single')),cards:[...document.querySelectorAll('.flip-outdoor-single>div')].map(rect),
     analog:{cornerDiameter:114,cornerInset:24,center:[360,360],radius:310,subdialRadius:78,temperature:[360,222],humidity:[498,360],co2:[360,498],pm25:[222,360],handLengths:[210,263,281]}};
   });
@@ -79,6 +79,6 @@ const png=(name)=>path.join(out,'assets/png',name+'.png');
    return {file:'assets/png/'+file,width:im.width,height:im.height,hasTransparency:alpha,bytes:buf.length,role:file.includes('reference')?'reference-only':file.startsWith('digit-')?'optional-prebaked':'runtime-asset'};
   });
   if(errors.length)throw Error(errors.join('\n'));
-  write('assets.json',assets);write('verification.json',{canvas:[720,720],clockFontPx:257,clockHeightPx:332,assetCount:assets.length,allPngsNonempty:true,pageErrors:errors,targetBoardCompiled:false});
+  write('assets.json',assets);write('verification.json',{canvas:[720,720],clockFontPx:257,clockHeightPx:356,assetCount:assets.length,allPngsNonempty:true,pageErrors:errors,targetBoardCompiled:false});
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

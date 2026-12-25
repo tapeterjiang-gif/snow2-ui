@@ -5,89 +5,90 @@
   ],
   "digitFont": "Oswald Medium",
   "digitScale": [
-    0.96,
-    1.008
+    1.02,
+    1.08
   ],
+  "readingFontPx": 52,
   "digitOffsetX": {
     "1": 7
   },
-  "digitOffsetY": -12.84,
+  "digitOffsetY": -13.76,
   "clock": {
     "x": 36,
-    "y": 194,
+    "y": 182,
     "width": 648,
-    "height": 332
+    "height": 356
   },
   "panels": [
     {
       "x": 36,
-      "y": 194,
+      "y": 182,
       "width": 310,
-      "height": 332
+      "height": 356
     },
     {
       "x": 374,
-      "y": 194,
+      "y": 182,
       "width": 310,
-      "height": 332
+      "height": 356
     }
   ],
   "digits": [
     {
       "x": 42,
-      "y": 194,
+      "y": 182,
       "width": 149,
-      "height": 332
+      "height": 356
     },
     {
       "x": 191,
-      "y": 194,
+      "y": 182,
       "width": 149,
-      "height": 332
+      "height": 356
     },
     {
       "x": 380,
-      "y": 194,
+      "y": 182,
       "width": 149,
-      "height": 332
+      "height": 356
     },
     {
       "x": 529,
-      "y": 194,
+      "y": 182,
       "width": 149,
-      "height": 332
+      "height": 356
     }
   ],
   "indoor": {
     "x": 36,
-    "y": 558.015625,
+    "y": 570,
     "width": 648,
-    "height": 139.984375
+    "height": 128
   },
   "outdoor": {
     "x": 36,
     "y": 22,
     "width": 648,
-    "height": 139.984375
+    "height": 128
   },
   "cards": [
     {
       "x": 36,
       "y": 22,
       "width": 318.03125,
-      "height": 139.984375
+      "height": 128
     },
     {
       "x": 368.015625,
       "y": 22,
       "width": 128,
-      "height": 139.984375
+      "height": 128
     },
     {
       "x": 510,
       "y": 22,
       "width": 174,
-      "height": 139.984375
+      "height": 128
     }
   ],
   "analog": {
