@@ -489,8 +489,8 @@
     },
     {
       "file": "clock-checks.json",
-      "bytes": 1589,
-      "sha256": "d04dabab220d9c26546427cb9b0df53560dbae74945452d9e6e6f6fe7e573f13"
+      "bytes": 1640,
+      "sha256": "2bbf866c6d1f24a357121cdec6465d888daa53a38ed732e99777cb715fc32c54"
     },
     {
       "file": "colors.json",
@@ -634,13 +634,13 @@
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 16660,
-      "sha256": "40c796b5b29ecb21b687bd2aed92e082e869d3512670344b734a7b68e033bcb3"
+      "bytes": 17008,
+      "sha256": "1f23f58f69cef3415b5d76c327bbd4157e48f5c0ec85ef10e818d42cb289a3d5"
     },
     {
       "file": "tools/check-clocks.cjs",
-      "bytes": 8738,
-      "sha256": "4d1ea15a3461d199b71a0cee69dee35b335c0c4b64bf190eb28def449baf68c3"
+      "bytes": 9494,
+      "sha256": "5c234db98e4d021ded38d12505d960159d81e5c1fd681543d9ed817dc619e859"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -674,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 21523,
-      "sha256": "9f5e8e65b82f28e0c0e425c98bd42a5df1f465132f7486f14c9afb295e5f3194"
+      "bytes": 21621,
+      "sha256": "7c4a5cc3f6025f2271a34a1e4b1442ced7dd415f90bf165e2e3955a1d9fb655a"
     }
   ]
 }

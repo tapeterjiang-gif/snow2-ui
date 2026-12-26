@@ -103,6 +103,7 @@
     "noise": "105"
   },
   "checks": [
+    "flip minimum rating bar width and centering",
     "sample text widths at 8 sensors (ru)",
     "analog 8 or 28 minute rotation",
     "analog date and AQI fallback",

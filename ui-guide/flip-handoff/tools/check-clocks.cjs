@@ -108,6 +108,21 @@ const cases=[
    assert.deepEqual(row,order.map(id=>names.flip[id]));
    assert(await p.locator('.flip-metric').evaluateAll(cols=>cols.every(c=>[...c.children].every(e=>e.getBoundingClientRect().width<=c.clientWidth))));
   }
+  // Single-digit bars match the two-digit reference and stay centered in the column.
+  await p.evaluate(()=>{
+   hideFlipSaver();
+   for(const [i,value] of ['1','88','856','0'].entries())indoorMetrics.find(m=>m.id===['temperature','humidity','co2','pm25'][i]).value=value;
+   showFlipSaver();
+  });
+  const bars=await p.locator('.flip-metric i').evaluateAll(nodes=>nodes.map(el=>{
+   const r=el.getBoundingClientRect(),col=el.closest('.flip-metric').getBoundingClientRect();
+   return {width:r.width,offset:r.x+r.width/2-col.x-col.width/2};
+  }));
+  for(const i of [0,3]){
+   assert(Math.abs(bars[i].width-bars[1].width)<.1);
+   assert(Math.abs(bars[i].offset)<.1);
+  }
+  assert(bars[2].width>bars[1].width);
   // A separate synthetic sample verifies the currently supported character widths.
   const stress={temperature:'-12.5',humidity:'100',co2:'10000',pm25:'125',pm10:'210',hcho:'1.000',etvoc:'350',noise:'105'};
   await p.evaluate(sample=>{
@@ -131,7 +146,7 @@ const cases=[
   write('locales.json',locales);
   write('clock-checks.json',{environment:'Chromium · 720 × 720 · UTC · reduced motion · sample readings',languages,
    fields:['sensors','outdoor-items','year','month','day','hour','minute'],cases,passedPerClock:cases.length*languages.length,
-   stress,checks:['sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
+   stress,checks:['flip minimum rating bar width and centering','sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
    hardwareTested:false});
   console.log('Passed',cases.length*languages.length,'scenarios per clock');
  }finally{await browser.close()}
