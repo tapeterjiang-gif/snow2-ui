@@ -1779,8 +1779,8 @@
     },
     {
       "file": "prototype/flip-saver.js",
-      "bytes": 17070,
-      "sha256": "f0a031b79d17899817474988e064f98bfc23c798bf0081b194f762bda66c7b66"
+      "bytes": 17078,
+      "sha256": "00929c5558c90b4cb02034be8cc7d0639dc9db39108c9870a9678e76974529bb"
     },
     {
       "file": "prototype/history.css",
@@ -1794,8 +1794,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 99913,
-      "sha256": "91c8e0a0babbf233da4be3ed37e2bad9f6f5eb5aa9af7faf41d3d378dcebaf57"
+      "bytes": 99909,
+      "sha256": "efd915ef619dfe80eeb2f707018e54d8b11373e90ff8c38cfce68ef71059bc3d"
     },
     {
       "file": "prototype/outdoor-updated.js",

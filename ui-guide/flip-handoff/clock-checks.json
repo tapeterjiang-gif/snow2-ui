@@ -104,7 +104,7 @@
   },
   "checks": [
     "flip AQI title colors and missing readings",
-    "flip minimum rating bar width and centering",
+    "flip 2.5-digit minimum rating bar width and centering",
     "sample text widths at 8 sensors (ru)",
     "analog 8 or 28 minute rotation",
     "analog date and AQI fallback",

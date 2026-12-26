@@ -51,7 +51,7 @@ function flipFace(root){
    const m=ctx.measureText(number.textContent);
    const size=parseFloat(style.fontSize);
    const pair=ctx.measureText('88');
-   const minWidth=pair.actualBoundingBoxLeft+pair.actualBoundingBoxRight;
+   const minWidth=(pair.actualBoundingBoxLeft+pair.actualBoundingBoxRight)*2.5/2;
    if(m.actualBoundingBoxLeft+m.actualBoundingBoxRight<minWidth){
     // Equal insets keep short readings centered, including a narrow digit like 1.
     bar.style.left=bar.style.right=(m.width-minWidth)/(2*size)+'em';

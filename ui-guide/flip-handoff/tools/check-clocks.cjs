@@ -127,7 +127,7 @@ const cases=[
   samples.forEach((value,i)=>assert.deepEqual(actual[i],[
    palette.aqiTitle[Math.floor(i/2)]||palette.label,i<12?String(value):'--','rgb(238, 236, 227)','none'
   ]));
-  // Single-digit bars match the two-digit reference and stay centered in the column.
+  // One- and two-digit readings share a centered 2.5-digit bar.
   await p.evaluate(()=>{
    hideFlipSaver();
    for(const [i,value] of ['1','88','856','0'].entries())indoorMetrics.find(m=>m.id===['temperature','humidity','co2','pm25'][i]).value=value;
@@ -137,7 +137,8 @@ const cases=[
    const r=el.getBoundingClientRect(),col=el.closest('.flip-metric').getBoundingClientRect();
    return {width:r.width,offset:r.x+r.width/2-col.x-col.width/2};
   }));
-  for(const i of [0,3]){
+  assert(Math.abs(bars[1].width-50.6)<1); // 720px canvas, 52px digits at 87% width
+  for(const i of [0,1,3]){
    assert(Math.abs(bars[i].width-bars[1].width)<.1);
    assert(Math.abs(bars[i].offset)<.1);
   }
@@ -165,7 +166,7 @@ const cases=[
   write('locales.json',locales);
   write('clock-checks.json',{environment:'Chromium · 720 × 720 · UTC · reduced motion · sample readings',languages,
    fields:['sensors','outdoor-items','year','month','day','hour','minute'],cases,passedPerClock:cases.length*languages.length,
-   stress,checks:['flip AQI title colors and missing readings','flip minimum rating bar width and centering','sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
+   stress,checks:['flip AQI title colors and missing readings','flip 2.5-digit minimum rating bar width and centering','sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
    hardwareTested:false});
   console.log('Passed',cases.length*languages.length,'scenarios per clock');
  }finally{await browser.close()}
