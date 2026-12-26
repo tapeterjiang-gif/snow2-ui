@@ -1,9 +1,10 @@
 (()=>{
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='flip-saver.css?v=flip-weather115';document.head.append(css);
+css.rel='stylesheet';css.href='flip-saver.css?v=flip-aqi-title';document.head.append(css);
 const two=v=>String(v).padStart(2,'0');
 const indoorOrder=['temperature','humidity','co2','pm25','pm10','hcho','etvoc','noise'];
 const inside=id=>indoorDisplay(indoorMetrics.find(m=>m.id===id));
+const flipAqiColors=['#43D47A', '#E9B530', '#FF914D', '#FF6868', '#C18AFF', '#EF5885'];
 const outside=id=>[outdoorPrimary,...outdoorSecondary].find(m=>m.id===id);
 function weather(day,lang){
  const selection=window.snowClockWeather;
@@ -99,7 +100,8 @@ function flipFace(root){
   }
   if(!refresh)return;
   const temp=outside('temperature'),rh=outside('humidity'),aqi=outside('aqi');
-  const hasAQI=aqi&&String(aqi.value??'').trim()!==''&&Number.isFinite(Number(aqi.value))&&Number(aqi.value)>=0;
+  const aqiText=String(aqi?.value??'').trim();
+  const aqiTone=aqiText&&flipAqiColors[aqiGrade.index(Number(aqiText))];
   const sky=weather(day,lang);
   const weekend=d.getDay()===0||d.getDay()===6;
   const date=[two(d.getMonth()+1),two(d.getDate())];
@@ -107,7 +109,7 @@ function flipFace(root){
   root.querySelector('.flip-outdoor-single').innerHTML=`
    <div class="flip-weather ${String(temp.value).length+String(rh.value).length>5?'compact':''} ${day?'day':'night'}"><img alt="" class="flip-climate-icon" src="${sky.src}">
    <div><span></span><strong>${temp.value}<sup>°</sup><em>/</em>${rh.value}<small>%</small></strong></div></div>
-   ${aqi?`<div class="flip-air"><span style="--tone:${hasAQI&&aqi.color?aqi.color:'transparent'}">AQI</span><strong>${hasAQI?aqi.value:'--'}</strong></div>`:''}
+   ${aqi?`<div class="flip-air"><span style="color:${aqiTone||''}">AQI</span><strong>${aqiTone?aqiText:'--'}</strong></div>`:''}
    <div class="flip-date${weekend?' weekend':''}"><span>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
   const caption=root.querySelector('.flip-weather span');
   caption.textContent=labels.city+' · '+sky.label;

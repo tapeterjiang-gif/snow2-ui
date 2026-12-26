@@ -108,6 +108,25 @@ const cases=[
    assert.deepEqual(row,order.map(id=>names.flip[id]));
    assert(await p.locator('.flip-metric').evaluateAll(cols=>cols.every(c=>[...c.children].every(e=>e.getBoundingClientRect().width<=c.clientWidth))));
   }
+  const palette=require('../colors.json').flip;
+  const samples=[0,50,51,100,101,150,151,200,201,300,301,500,'',null,'--',-1,501];
+  const actual=await p.evaluate(samples=>{
+   const aqi=[outdoorPrimary,...outdoorSecondary].find(m=>m.id==='aqi');
+   const saved=aqi.value,ctx=document.createElement('canvas').getContext('2d');
+   const results=samples.map(value=>{
+    hideFlipSaver();
+    aqi.value=value;
+    showFlipSaver();
+    const title=document.querySelector('.flip-air span'),number=title.nextElementSibling;
+    ctx.fillStyle=getComputedStyle(title).color;
+    return [ctx.fillStyle.toUpperCase(),number.textContent,getComputedStyle(number).color,getComputedStyle(title,'::before').content];
+   });
+   aqi.value=saved;
+   return results;
+  },samples);
+  samples.forEach((value,i)=>assert.deepEqual(actual[i],[
+   palette.aqiTitle[Math.floor(i/2)]||palette.label,i<12?String(value):'--','rgb(238, 236, 227)','none'
+  ]));
   // Single-digit bars match the two-digit reference and stay centered in the column.
   await p.evaluate(()=>{
    hideFlipSaver();
@@ -146,7 +165,7 @@ const cases=[
   write('locales.json',locales);
   write('clock-checks.json',{environment:'Chromium · 720 × 720 · UTC · reduced motion · sample readings',languages,
    fields:['sensors','outdoor-items','year','month','day','hour','minute'],cases,passedPerClock:cases.length*languages.length,
-   stress,checks:['flip minimum rating bar width and centering','sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
+   stress,checks:['flip AQI title colors and missing readings','flip minimum rating bar width and centering','sample text widths at 8 sensors (ru)','analog 8 or 28 minute rotation','analog date and AQI fallback','flip metric order, width and fixed temperature with 7 sensors','flip date, weekday, weekend color, HH:mm and clear weather at minute change','two/three top cards'],
    hardwareTested:false});
   console.log('Passed',cases.length*languages.length,'scenarios per clock');
  }finally{await browser.close()}

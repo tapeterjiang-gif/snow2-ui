@@ -209,13 +209,13 @@
     },
     {
       "file": "assets/png/flip-reference-day.png",
-      "bytes": 110793,
-      "sha256": "4a22dd654bb4073eedda40942c3b5cca8e9af65f4caf7231a1b32fa648c3b274"
+      "bytes": 110553,
+      "sha256": "57dceb98972946cf0a68b996c66413d273cc0be3b8a082ef9cfb234185dc994d"
     },
     {
       "file": "assets/png/flip-reference-night.png",
-      "bytes": 107653,
-      "sha256": "5d2927d0515147c4cfb990d3c2042cf78351db8035956898e04a880011f18fd8"
+      "bytes": 107452,
+      "sha256": "8c116e3d8bee78c3834cb3092410318bbcac5428646532664e05a50f38991779"
     },
     {
       "file": "assets/png/weather-clear-day.png",
@@ -485,17 +485,17 @@
     {
       "file": "assets.json",
       "bytes": 11208,
-      "sha256": "ffe3124bd18ba3a5a2ea3ef392fdf06a0d7c14be41c6d915f0f22d848d866043"
+      "sha256": "3c045512ff786f5618006cd221ff428b798bd15f1ec62f78d48dc62d61d7ebb4"
     },
     {
       "file": "clock-checks.json",
-      "bytes": 1640,
-      "sha256": "2bbf866c6d1f24a357121cdec6465d888daa53a38ed732e99777cb715fc32c54"
+      "bytes": 1690,
+      "sha256": "e1a68600a221d28eb9d92f418fd84231c1707f1385a654b8dc87ee2c4b38e970"
     },
     {
       "file": "colors.json",
-      "bytes": 795,
-      "sha256": "97a46151f44039557cc7e01e293e554036b222848ac2fbfa3f525e8cfd869978"
+      "bytes": 868,
+      "sha256": "8bcaf157ca72671576116a7b01186bf11ba4a78d931b3acbe2b55f16a0708c88"
     },
     {
       "file": "fonts/c/snow_flip_digits_257.c",
@@ -629,18 +629,18 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 8377,
-      "sha256": "4236ad58670f67721e6e3f05a93bd135a23a52cf8cd1970d472c688547b37474"
+      "bytes": 8254,
+      "sha256": "028ac4021f07821d2bcdffc8eda28a49fc83e92689defd9389cb01038988c8a8"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 17008,
-      "sha256": "1f23f58f69cef3415b5d76c327bbd4157e48f5c0ec85ef10e818d42cb289a3d5"
+      "bytes": 17070,
+      "sha256": "f0a031b79d17899817474988e064f98bfc23c798bf0081b194f762bda66c7b66"
     },
     {
       "file": "tools/check-clocks.cjs",
-      "bytes": 9494,
-      "sha256": "5c234db98e4d021ded38d12505d960159d81e5c1fd681543d9ed817dc619e859"
+      "bytes": 10470,
+      "sha256": "0f264c08f7ee79e859e540dc9656b78b19e9bd94b7c2dec00957fbbf3c9295b1"
     },
     {
       "file": "tools/export-fonts.cjs",
@@ -674,8 +674,8 @@
     },
     {
       "file": "开发指南.md",
-      "bytes": 21621,
-      "sha256": "7c4a5cc3f6025f2271a34a1e4b1442ced7dd415f90bf165e2e3955a1d9fb655a"
+      "bytes": 21650,
+      "sha256": "b411bebb4f169c31a9ac3fadc9a4ddb5e6519c81056b8d5799a82dafea641384"
     }
   ]
 }
