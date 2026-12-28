@@ -378,7 +378,24 @@
 .mijia-help p{text-wrap:balance;margin:0 0 1cqw;font-size:3.47cqw;line-height:1.45;color:#b4b4be}
 
 /* Keep the update cue on the existing navigation rows. */
-#settings-page{--update-accent:#1FB6AE}
+.screen{--update-accent:#1FB6AE}
+/* 38px pill inside a full-height status-bar target on the 720px canvas. */
+.status-update:not([hidden]){
+ position:absolute;right:13.3333cqw;top:0;height:100%;display:flex;align-items:center;
+ gap:.8333cqw;padding:0 1.667cqw 0 1.389cqw;border:0;isolation:isolate;cursor:pointer;
+ background:none;color:var(--update-accent);font:500 2.778cqw/1 Arial,'PingFang SC',sans-serif;
+ white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.status-update::before{
+ position:absolute;content:"";inset:1.80556cqw 0;z-index:-1;border-radius:4cqw;
+ background:#0c2a29;box-shadow:inset 0 0 0 .14cqw #164440;
+}
+.status-update .update-symbol{width:3.05556cqw;height:3.05556cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.status-update[data-phase="downloading"] .update-symbol{transform:rotate(180deg)}
+.status-update[data-phase="downloading"] span{min-width:3em;text-align:center}
+.status-update:active::before{background:#15443f}
+.status-update:focus-visible::before{outline:2px solid currentColor}
+.screen:has(> :is(.snow-clock,#history-page,#reading-insight):not([hidden])) .status-update{display:none}
 .settings-home-content .has-update .settings-icon{position:relative}
 .has-update .settings-icon::after{
  content:"";position:absolute;right:-.42cqw;top:-.42cqw;

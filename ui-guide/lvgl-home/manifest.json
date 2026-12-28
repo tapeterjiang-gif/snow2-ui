@@ -429,13 +429,13 @@
     },
     {
       "file": "docs/02-交互与数据.html",
-      "bytes": 13715,
-      "sha256": "f2a8c12566f20ece907344793bc75dbf34a53c082b9bdc80ce76c3be29c27c92"
+      "bytes": 14715,
+      "sha256": "a55ee4ea3551b5bc42a8b0a94ba6676428f6ae402e8c25872882c1dd5b270ba6"
     },
     {
       "file": "docs/02-交互与数据.md",
-      "bytes": 12925,
-      "sha256": "ac7140eadba011388bccef61e518658054ba65504e6fcecc6e54d778075bf027"
+      "bytes": 13852,
+      "sha256": "f7ced6ff7ab34b201840762cb5ea4a507669f282faf1a5bd972dee5e63bb205b"
     },
     {
       "file": "docs/03-LVGL实现说明.html",
@@ -496,6 +496,36 @@
       "file": "docs/outdoor-temperature-redlines.svg",
       "bytes": 103792,
       "sha256": "d7056161b29d0bb63fc1e845ab0f787295527ead6c050b920efb70015d3cc40b"
+    },
+    {
+      "file": "docs/status-charging.png",
+      "bytes": 6648,
+      "sha256": "c47cb0cffbc3cf50d2ac59afdfaa2ae5a1513bba2a40f0a6bd178aa6af3690d8"
+    },
+    {
+      "file": "docs/status-download.png",
+      "bytes": 6454,
+      "sha256": "b6547e8f14cbd3cd2c9b659f03e1daa3aa4545a1d0a910f7e64d3be2f41ad1be"
+    },
+    {
+      "file": "docs/status-indoor.png",
+      "bytes": 70582,
+      "sha256": "30fc56534994e9f5cc1e3fdad7e60f4a021ee7a9622643e07ceb6a9988e97739"
+    },
+    {
+      "file": "docs/status-outdoor.png",
+      "bytes": 62372,
+      "sha256": "4be23b033fed167d2c89eca36894303ad58238775b34babca8071b1d9606adea"
+    },
+    {
+      "file": "docs/status-ready.png",
+      "bytes": 6985,
+      "sha256": "07c0e9c07a355a774e2d791878f518f5626d42b640932aca26d80da5f6b77ebe"
+    },
+    {
+      "file": "docs/status-verify.png",
+      "bytes": 6891,
+      "sha256": "f803d995f5b7089d2f03494d5b4ac4a4b974f9fdcc987e17f19076a853adaa69"
     },
     {
       "file": "docs/warm-co2.png",
@@ -1399,8 +1429,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 99909,
-      "sha256": "efd915ef619dfe80eeb2f707018e54d8b11373e90ff8c38cfce68ef71059bc3d"
+      "bytes": 99908,
+      "sha256": "c5fc68907646982f84cd3538d6e8620d66b233faa29b3142e3103bbbcd5a6fb2"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1434,13 +1464,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 46165,
-      "sha256": "4254750749852c77e3145e5486e1546a5097a9002907b37154b4dd8ccb73dd6d"
+      "bytes": 47296,
+      "sha256": "d257b89c233e0d2d6e33ca15c5eebbc5329c7baba9092184e75df04d69a3a90c"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 81582,
-      "sha256": "1e6107fa7cea98339f938077d09bfb563e4d663df970831643d2280b19425c86"
+      "bytes": 82894,
+      "sha256": "cebdc5fd46533fad51f8413e34676a47f973f365760a4d76a8e67c82e42ec43d"
     },
     {
       "file": "prototype/spectrum.css",

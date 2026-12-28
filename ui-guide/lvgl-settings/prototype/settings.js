@@ -1,9 +1,29 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=update-compact';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=status-update';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
-const oldSetPage=setPage;setPage=function(page){oldSetPage(page==='settings'?'indoor':page);const isSettings=page==='settings';if(!isSettings&&['downloading','verifying'].includes(firmware.phase))firmware.deferred=true;root.hidden=!isSettings;navButton.classList.toggle('current',isSettings);navButton.setAttribute('aria-pressed',String(isSettings));if(isSettings){currentPage='settings';hero.hidden=true;grid.hidden=true;outdoor.hidden=true;pageButtons.forEach(b=>{b.classList.remove('current');b.setAttribute('aria-pressed','false')});document.querySelector('.screen').setAttribute('aria-label','Snow 2 设置');document.querySelector('.foot').innerHTML='设置交互原型 · 可上下滑动查看全部分组。<span>修改仅作用于本地演示，不会操作真实设备</span>';renderSettings()}};navButton.onclick=()=>{path=[];setPage('settings')};
+const oldSetPage=setPage;
+setPage=function(page){
+ const isSettings=page==='settings';
+ oldSetPage(isSettings?'indoor':page);
+ if(!isSettings){
+   updateOrigin=null;
+   if(['downloading','verifying'].includes(firmware.phase))firmware.deferred=true;
+ }
+ root.hidden=!isSettings;
+ syncStatusUpdate();
+ navButton.classList.toggle('current',isSettings);
+ navButton.setAttribute('aria-pressed',String(isSettings));
+ if(!isSettings)return;
+ currentPage='settings';
+ hero.hidden=grid.hidden=outdoor.hidden=true;
+ pageButtons.forEach(b=>{b.classList.remove('current');b.setAttribute('aria-pressed','false')});
+ document.querySelector('.screen').setAttribute('aria-label','Snow 2 设置');
+ document.querySelector('.foot').innerHTML='设置交互原型 · 可上下滑动查看全部分组。<span>修改仅作用于本地演示，不会操作真实设备</span>';
+ renderSettings();
+};
+navButton.onclick=()=>{updateOrigin=null;path=[];setPage('settings')};
 const paths={rating:'M12 5v16 M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z',wifi:'M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M9 16a4.5 4.5 0 0 1 6 0M12 20h.01',apps:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M10 5h4M11 19h2M9 11h6m-3-3v6',display:'M4 4h16v12H4zM8 21h8m-4-5v5',sound:'M9 5v14M9 5l10-2v14M9 9l10-2M9 16c-8-3-8 8 0 3m10-5c-8-3-8 8 0 3',sensor:'M4 12h3l3-8 4 16 3-8h3',alert:'M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9m4 12h4',region:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18',system:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v6m0 4h.01',back:'m15 5-7 7 7 7',chevron:'m9 5 7 7-7 7',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3'};
 paths.matter='M12 3v18M12 3 4 8l8 5 8-5-8-5M4 8v8l8 5 8-5V8M4 16l8-5 8 5';
 paths['language-units']='M3 5h12M9 3v2M5 8c2 4 5 7 9 9M13 5c-1 6-5 10-10 13M14 21l4-11 4 11m-6-4h4';
@@ -270,7 +290,32 @@ function calibrationPage(){
 // Firmware preview only. No device writes, network request or persistent version change.
 const firmware={current:'1.2.0',release:'1.2.1',phase:'available',progress:0};
 const firmwareLabels={available:'有新版本',downloading:'正在下载',verifying:'正在校验',ready:'等待安装',installing:'正在安装',restarting:'正在重启',complete:'更新完成',latest:'已是最新',checking:'正在检查'};
+const updateSymbol='<svg class="update-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 17V7m-4 4 4-4 4 4"/></svg>';
+const statusUpdate=document.createElement('button');
+statusUpdate.type='button';
+statusUpdate.className='status-update';
+statusUpdate.hidden=true;
+statusUpdate.innerHTML=updateSymbol+'<span></span>';
+document.querySelector('.status').append(statusUpdate);
+let updateOrigin=null;
+statusUpdate.onclick=()=>{
+ updateOrigin=currentPage;
+ path=['system/update'];
+ setPage('settings');
+ root.querySelector('[data-back]')?.focus({preventScroll:true});
+};
+function syncStatusUpdate(){
+ const {phase,progress}=firmware;
+ const label={available:'有更新',downloading:progress+'%',verifying:'校验中',ready:'待安装'}[phase];
+ statusUpdate.hidden=!root.hidden||!label;
+ if(statusUpdate.hidden)return;
+ statusUpdate.dataset.phase=phase;
+ statusUpdate.querySelector('span').textContent=label;
+ statusUpdate.setAttribute('aria-label','系统更新，'+firmwareLabels[phase]+(phase==='downloading'?' '+label:''));
+}
+syncStatusUpdate();
 function syncFirmwareNotice(){
+ syncStatusUpdate();
  const {phase,current}=firmware;
  const pending=phase==='available'||phase==='ready';
  const label=firmwareLabels[phase];
@@ -362,6 +407,7 @@ function runFirmwarePreview(install){
    stage(phase);
    const timer=setInterval(()=>{
      const value=++firmware.progress;
+     if(phase==='downloading'&&root.hidden)syncStatusUpdate();
      const track=root.querySelector('.transfer-track,.install-ring');
      if(track){
        track.setAttribute('aria-valuenow',value);
@@ -427,7 +473,7 @@ case 'overview': {
  const entries=groups.filter(([key])=>!connections.some(([target])=>target===key));
  body=`<div class="simple-connection-menu">${buttons}
    <button type="button" class="firmware-shortcut" data-go="system/update" hidden>
-    <svg class="update-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 17V7m-4 4 4-4 4 4"/></svg>
+    ${updateSymbol}
     <span></span>
     <svg class="update-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
    </button>
@@ -741,7 +787,15 @@ function confirmFactoryReset(){
  }});
 }
 function go(key){if(key==='developer/refresh'){toast='未连接私有 MQTT 服务，连接状态不可用。';renderSettings();return}if(path.at(-1)?.startsWith('comp:')||path.at(-1)==='sensor/compensation-edit'){const form=root.querySelector('#settings-comp-form');compensationDrafts[form.dataset.key]={direction:form.elements.sign.value,amount:form.elements.amount.value,unit:form.elements.unit.value}}else if(key.startsWith('comp:')||key==='sensor/compensation-edit'){compensationDrafts={}}if(path.at(-1)==='alert/new-rule'){const form=root.querySelector('#settings-rule-form');ruleDraft.threshold=form.elements.threshold.value;ruleDraft.direction=form.elements.direction.value}if(path.at(-1)==='sound/edit-alarm'){alarmDraft.time=root.querySelector('[name=alarmTime]').value}if(key==='system/reset'){confirmFactoryReset();return}path.push(key);renderSettings()}
-root.addEventListener('click',e=>{if(e.target.matches('.power-options')){path.pop();renderSettings();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.disconnect){confirmDisconnect(b.dataset.disconnect);return}if(b.dataset.power){previewPower(b.dataset.power==='restart');return}if(b.dataset.compMetric){compensationMetric=b.dataset.compMetric;path.pop();if(path.at(-1)!=='sensor/compensation-edit')path[path.length-1]='comp:'+compensationMetric;renderSettings();return}if(b.dataset.ruleMetric){if(ruleDraft.metric!==b.dataset.ruleMetric)ruleDraft.threshold='';ruleDraft.metric=b.dataset.ruleMetric;renderSettings();return}if(b.dataset.alarmChoice){alarmDraft[b.dataset.alarmChoice]=b.dataset.value;renderSettings();return}if(b.hasAttribute('data-alarm-toggle')){alarmDraft.time=root.querySelector('[name=alarmTime]').value;alarmDraft.snooze=!alarmDraft.snooze;renderSettings();return}if(b.hasAttribute('data-back')){path.pop();renderSettings();return}if(b.dataset.go){let key=b.dataset.go;if(key==='wifi/other')manualNetwork={ssid:'',security:'WPA2/WPA3'};if(key.startsWith('network:')){selectedNetwork=key.slice(8);if(selectedNetwork==='Qingping Guest'){state.network=selectedNetwork;save();toast='已连接演示网络';renderSettings()}else go('wifi/join')}else if(key.startsWith('alarm:')){const i=Number(key.slice(6));if(state.alarms[i]){editingAlarm=i;alarmDraft={...state.alarms[i]};go('sound/edit-alarm')}}else if(key.startsWith('rule:')){const i=Number(key.slice(5));if(state.rules[i]){editingRule=i;ruleDraft=readRule(state.rules[i]);go('alert/new-rule')}}else go(key);return}if(b.dataset.toggle){state[b.dataset.toggle]=!state[b.dataset.toggle];if(b.dataset.toggle==='autoTime'){state.timeSetAt=Date.now();refreshNoise()}save();renderSettings();return}if(b.dataset.choice){const k=b.dataset.choice;state[k]=typeof defaults[k]==='number'?Number(b.dataset.value):b.dataset.value;save();if(['pmStandard','hchoStandard','humidityStandard'].includes(k))syncRatings();renderSettings();return}const a=b.dataset.action;if(a==='developer-upload'){toast='未连接私有 MQTT 服务，暂时无法上报数据。';renderSettings()}else if(a==='new-compensation'){compensationMetric=(metrics.find(m=>m.id!=='etvoc'&&state.compensations[m.id]===undefined)||metrics[0]).id;compensationDrafts={};go('sensor/compensation-edit')}else if(a==='delete-rule'&&editingRule!==null){confirmDestructive({title:'删除超限规则？',message:'删除后，该规则将停止生效。',button:'删除规则',onConfirm:()=>{state.rules.splice(editingRule,1);editingRule=null;save();path.pop();renderSettings()}})}else if(a==='delete-alarm'&&editingAlarm!==null){confirmDestructive({title:'删除闹钟？',message:'删除后，该闹钟将停止提醒。',button:'删除闹钟',onConfirm:()=>{state.alarms.splice(editingAlarm,1);editingAlarm=null;save();path.pop();renderSettings()}})}else if(a==='toggle-temp-unit'){state.tempUnit=state.tempUnit==='°C'?'°F':'°C';save();renderSettings()}else if(a==='qingping-refresh'){newQingpingCode();renderSettings()}else if(a==='matter-refresh'){toast='配对信息需由真实设备生成，当前尚未获取。';renderSettings()}else if(a==='forget'){if(confirm('删除已保存的演示网络？')){state.network='';save();path.pop();renderSettings()}}else if(a==='app-download'){toast='下载二维码将在连接真实服务后提供。';renderSettings()}else if(a==='new-alarm'){editingAlarm=null;alarmDraft={time:'07:00',repeat:'不重复',ring:'活泼钢琴',snooze:true};go('sound/edit-alarm')}else if(a==='new-rule'){editingRule=null;ruleDraft={metric:metrics[0].id,direction:'高于',threshold:''};go('alert/new-rule')}else if(a==='use-city'){state.city='北京市 · 朝阳区';save();path.pop();renderSettings()}else if(a==='check-update'||a==='install-update'){runFirmwarePreview(a==='install-update')}else if(a==='calibrate'){confirmDestructive({title:'校准 CO₂ 传感器？',message:'请确认设备已放在通风的窗边或户外，并避免面向设备呼吸。校准预计需要 5 分钟。',button:'开始校准',symbol:'sensor',tone:'standard',onConfirm:startCalibration})}else if(a==='clear-comp'){confirmDestructive({title:'清除读数补偿？',message:'清除后，该指标将恢复为未补偿的读数。',button:'清除补偿',onConfirm:()=>{delete state.compensations[compensationMetric];compensationDrafts={};save();path.pop();renderSettings()}})}else if(a==='reset-demo'){if(confirm('重置本地演示设置？')){state={...defaults,alarms:[],rules:[],compensations:{}};save();syncRatings();path=[];renderSettings()}}else if(a==='preview-saver'){if(state.screenSaver==='翻页时钟')window.showFlipSaver();else window.showAnalogSaver()}});
+root.addEventListener('click',e=>{if(e.target.matches('.power-options')){path.pop();renderSettings();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.disconnect){confirmDisconnect(b.dataset.disconnect);return}if(b.dataset.power){previewPower(b.dataset.power==='restart');return}if(b.dataset.compMetric){compensationMetric=b.dataset.compMetric;path.pop();if(path.at(-1)!=='sensor/compensation-edit')path[path.length-1]='comp:'+compensationMetric;renderSettings();return}if(b.dataset.ruleMetric){if(ruleDraft.metric!==b.dataset.ruleMetric)ruleDraft.threshold='';ruleDraft.metric=b.dataset.ruleMetric;renderSettings();return}if(b.dataset.alarmChoice){alarmDraft[b.dataset.alarmChoice]=b.dataset.value;renderSettings();return}if(b.hasAttribute('data-alarm-toggle')){alarmDraft.time=root.querySelector('[name=alarmTime]').value;alarmDraft.snooze=!alarmDraft.snooze;renderSettings();return}if(b.hasAttribute('data-back')){
+ if(updateOrigin&&path.at(-1)==='system/update'){
+   path=[];
+   setPage(updateOrigin);
+   if(!statusUpdate.hidden)statusUpdate.focus({preventScroll:true});
+   return;
+ }
+ path.pop();renderSettings();return
+}if(b.dataset.go){let key=b.dataset.go;if(key==='wifi/other')manualNetwork={ssid:'',security:'WPA2/WPA3'};if(key.startsWith('network:')){selectedNetwork=key.slice(8);if(selectedNetwork==='Qingping Guest'){state.network=selectedNetwork;save();toast='已连接演示网络';renderSettings()}else go('wifi/join')}else if(key.startsWith('alarm:')){const i=Number(key.slice(6));if(state.alarms[i]){editingAlarm=i;alarmDraft={...state.alarms[i]};go('sound/edit-alarm')}}else if(key.startsWith('rule:')){const i=Number(key.slice(5));if(state.rules[i]){editingRule=i;ruleDraft=readRule(state.rules[i]);go('alert/new-rule')}}else go(key);return}if(b.dataset.toggle){state[b.dataset.toggle]=!state[b.dataset.toggle];if(b.dataset.toggle==='autoTime'){state.timeSetAt=Date.now();refreshNoise()}save();renderSettings();return}if(b.dataset.choice){const k=b.dataset.choice;state[k]=typeof defaults[k]==='number'?Number(b.dataset.value):b.dataset.value;save();if(['pmStandard','hchoStandard','humidityStandard'].includes(k))syncRatings();renderSettings();return}const a=b.dataset.action;if(a==='developer-upload'){toast='未连接私有 MQTT 服务，暂时无法上报数据。';renderSettings()}else if(a==='new-compensation'){compensationMetric=(metrics.find(m=>m.id!=='etvoc'&&state.compensations[m.id]===undefined)||metrics[0]).id;compensationDrafts={};go('sensor/compensation-edit')}else if(a==='delete-rule'&&editingRule!==null){confirmDestructive({title:'删除超限规则？',message:'删除后，该规则将停止生效。',button:'删除规则',onConfirm:()=>{state.rules.splice(editingRule,1);editingRule=null;save();path.pop();renderSettings()}})}else if(a==='delete-alarm'&&editingAlarm!==null){confirmDestructive({title:'删除闹钟？',message:'删除后，该闹钟将停止提醒。',button:'删除闹钟',onConfirm:()=>{state.alarms.splice(editingAlarm,1);editingAlarm=null;save();path.pop();renderSettings()}})}else if(a==='toggle-temp-unit'){state.tempUnit=state.tempUnit==='°C'?'°F':'°C';save();renderSettings()}else if(a==='qingping-refresh'){newQingpingCode();renderSettings()}else if(a==='matter-refresh'){toast='配对信息需由真实设备生成，当前尚未获取。';renderSettings()}else if(a==='forget'){if(confirm('删除已保存的演示网络？')){state.network='';save();path.pop();renderSettings()}}else if(a==='app-download'){toast='下载二维码将在连接真实服务后提供。';renderSettings()}else if(a==='new-alarm'){editingAlarm=null;alarmDraft={time:'07:00',repeat:'不重复',ring:'活泼钢琴',snooze:true};go('sound/edit-alarm')}else if(a==='new-rule'){editingRule=null;ruleDraft={metric:metrics[0].id,direction:'高于',threshold:''};go('alert/new-rule')}else if(a==='use-city'){state.city='北京市 · 朝阳区';save();path.pop();renderSettings()}else if(a==='check-update'||a==='install-update'){runFirmwarePreview(a==='install-update')}else if(a==='calibrate'){confirmDestructive({title:'校准 CO₂ 传感器？',message:'请确认设备已放在通风的窗边或户外，并避免面向设备呼吸。校准预计需要 5 分钟。',button:'开始校准',symbol:'sensor',tone:'standard',onConfirm:startCalibration})}else if(a==='clear-comp'){confirmDestructive({title:'清除读数补偿？',message:'清除后，该指标将恢复为未补偿的读数。',button:'清除补偿',onConfirm:()=>{delete state.compensations[compensationMetric];compensationDrafts={};save();path.pop();renderSettings()}})}else if(a==='reset-demo'){if(confirm('重置本地演示设置？')){state={...defaults,alarms:[],rules:[],compensations:{}};save();syncRatings();path=[];renderSettings()}}else if(a==='preview-saver'){if(state.screenSaver==='翻页时钟')window.showFlipSaver();else window.showAnalogSaver()}});
 root.addEventListener('input',e=>{if(e.target.hasAttribute('data-comp-slider')){
  const slider=e.target;
  root.querySelector('[data-comp-value]').textContent=slider.value;
