@@ -1,7 +1,7 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=ring-waves';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=reminder-grade';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;
 setPage=function(page){
@@ -868,6 +868,18 @@ const reminderPaths={
 };
 const reminderWave='<span class="reminder-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 const reminderIcon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${reminderPaths[name]}"/></svg>`;
+function updateReminderGrade({detail:metric}){
+ const rgb=metric.color.slice(1).match(/../g).map(hex=>parseInt(hex,16));
+ const [r,g,b]=rgb.map(channel=>{
+  const c=channel/255;
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+ });
+ const luminance=.2126*r+.7152*g+.0722*b;
+ reminderScreen.style.setProperty('--grade-rgb',rgb.join(' '));
+ reminderScreen.style.setProperty('--grade-ink',luminance<.18?'white':'#050607');
+ reminderScreen.querySelector('#reminder-value strong').textContent=metric.value;
+ reminderScreen.toggleAttribute('data-long-value',String(metric.value).length>4);
+}
 function showReminder(event){
  if(!reminderScreen.hidden)return;
  const alarm=event.type==='alarm';
@@ -881,7 +893,7 @@ function showReminder(event){
  const actions=alarm?(event.snooze?button('snooze',snoozeMinutes+' 分钟后提醒'):'')+button('stop','停止响铃'):
   button('confirm','知道了')+button('trend','查看趋势');
  reminderScreen.dataset.kind=event.type;
- reminderScreen.toggleAttribute('data-long-value',!alarm&&String(value).length>4);
+ reminderScreen.removeAttribute('data-long-value');
  reminderScreen.innerHTML=`
   <h2 id="reminder-title">${reminderWave}<span>${esc(title)}</span>${reminderWave}</h2>
   <div class="reminder-body">
@@ -892,6 +904,11 @@ function showReminder(event){
    </div>
   </div>
   <div class="reminder-actions">${actions}</div>`;
+ const onGradeChange=e=>{if(e.detail===metric)updateReminderGrade(e)};
+ if(metric){
+  window.addEventListener('snow-grade-change',onGradeChange);
+  applyGrade(metric,grading[metric.id]);
+ }
  const previous=document.activeElement;
  const behind=[...root.parentElement.children].filter(el=>el!==reminderScreen&&!el.inert);
  behind.forEach(el=>el.inert=true);
@@ -905,6 +922,7 @@ function showReminder(event){
   const action=target.dataset.reminderAction;
   reminderScreen.hidden=true;
   reminderScreen.onclick=null;
+  window.removeEventListener('snow-grade-change',onGradeChange);
   behind.forEach(el=>el.inert=false);
   previous?.focus({preventScroll:true});
   if(action==='trend')window.openMetricHistory(metric);

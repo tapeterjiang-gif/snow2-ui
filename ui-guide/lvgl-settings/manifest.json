@@ -724,13 +724,13 @@
     },
     {
       "file": "docs/02-页面与交互.html",
-      "bytes": 12740,
-      "sha256": "08ebcf315058cdb18da37b9fdb3f2795787877eff01850320264c7e85d6033b5"
+      "bytes": 12827,
+      "sha256": "07786ffbc0e924bf20d7e43e48158ed33de2d7b7d0da21148b6343c344e5c569"
     },
     {
       "file": "docs/02-页面与交互.md",
-      "bytes": 12051,
-      "sha256": "f4335afd7d194672d966a374816b5a68eb2b5e6960efc4dd15814ea2d61323c8"
+      "bytes": 12138,
+      "sha256": "2bcfe34cf633903da0314f020f03f043e43d73b688a5ac7061903b666f51e37b"
     },
     {
       "file": "docs/03-LVGL开发说明.html",
@@ -759,8 +759,8 @@
     },
     {
       "file": "docs/ring-alert.png",
-      "bytes": 171308,
-      "sha256": "a446107e7aabcfdda98d0b323cc604553b6c0f30095ceeecc3ffd2673c0d0b52"
+      "bytes": 149037,
+      "sha256": "08ed304c81c86131f9b355df8350827f40867cfacee6a60e2061007356e54ce2"
     },
     {
       "file": "fonts/c/snow_digits_108.c",
@@ -1804,8 +1804,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 99905,
-      "sha256": "cfc64c9a0d02828e9f3b6f488c2c4ead8bba04df2194d1b0337bb0a7d881e7c5"
+      "bytes": 99981,
+      "sha256": "0990c0b45028a189dbaa88014338cda3200551f567aaae9376b6bd80e279a387"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1839,13 +1839,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 52288,
-      "sha256": "6270914da2a0965ad5ea96405796d4ad18030ede07b4dc8a401350481a9361ac"
+      "bytes": 52423,
+      "sha256": "5e2f5a02fdce29fbdb8a691267e7f3c6cf899d6ebcea2d6b5490d11d93f234af"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 88858,
-      "sha256": "b88746f7a4ebba68de99d1bc9c199a0f0eefb44662ac1d299a4cc8ba10a054d0"
+      "bytes": 89673,
+      "sha256": "346ff668a4def634e57959211cd1c026d68a168de9cad96effac8cef47ba5e93"
     },
     {
       "file": "prototype/spectrum.css",

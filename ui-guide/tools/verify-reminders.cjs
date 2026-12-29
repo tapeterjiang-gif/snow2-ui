@@ -29,6 +29,16 @@ const assert=require('node:assert/strict');
   await p.goto(demo+'alert');
   assert.equal(await ring.locator('h2').innerText(),'CO₂ 超限提醒');
   assert.match(await ring.innerText(),/800 ppm/);
+  for(const [value,color] of [['856','rgb(22, 163, 74)'],['1200','rgb(165, 148, 8)'],['2280','rgb(234, 88, 12)']]){
+   await p.evaluate(value=>{
+    const metric=metrics.find(m=>m.id==='co2');
+    metric.value=value;
+    applyGrade(metric,grading.co2);
+   },value);
+   assert.equal(await ring.locator('strong').textContent(),value);
+   assert.equal(await ring.locator('.reminder-signal').evaluate(el=>getComputedStyle(el).color),color);
+   assert.equal(await ring.locator('[data-reminder-action="confirm"] span').evaluate(el=>getComputedStyle(el).backgroundColor),color);
+  }
   await action('trend');
   assert(await p.locator('#history-page').isVisible());
   assert.match(await p.locator('.hist-heading').innerText(),/CO₂/);

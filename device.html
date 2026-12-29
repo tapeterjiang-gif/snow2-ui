@@ -789,6 +789,7 @@ function applyGrade(m,g){
  if(!g)return;
  const level=m.value==null||String(m.value).trim()===''?-1:g.index(Number(m.value));
  Object.assign(m,{level,rating:g.names[level]??'未知',color:g.colors[level]??'#64748B'});
+ window.dispatchEvent(new CustomEvent('snow-grade-change',{detail:m}));
 }
 const currentAqi=48;
 const outdoorMetrics=[
@@ -929,7 +930,7 @@ if(previewParams.get('warmup')==='1'){
 setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
-<script src="settings.js?v=ring-waves"></script>
+<script src="settings.js?v=reminder-grade"></script>
 <link rel="stylesheet" href="screensaver.css?v=132">
 <script src="flip-saver.js?v=flip-bar25"></script>
 <script src="saver-navigation.js?v=clock-only"></script>

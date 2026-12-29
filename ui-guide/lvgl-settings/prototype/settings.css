@@ -441,7 +441,8 @@
  background:radial-gradient(ellipse 57% 60% at 27.64% 46.5%,rgb(var(--signal)/.14),transparent 100%),#050607;
  color:#f7f8f9;text-align:center;white-space:nowrap;touch-action:manipulation;
 }
-.snow-reminder[data-kind="alert"]{--signal:255 158 78;--action:#ff9d50}
+.snow-reminder[data-kind="alert"]{--signal:var(--grade-rgb);--action:rgb(var(--signal));--action-ink:var(--grade-ink)}
+.snow-reminder[data-kind="alert"] .reminder-wave{--signal:255 158 78}
 .snow-reminder svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .reminder-body{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.78cqw;align-items:center;padding:0 6.67cqw}
 .reminder-copy{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.67cqw;min-width:0}
@@ -494,7 +495,7 @@
  display:flex;align-items:center;justify-content:center;gap:1.39cqw;
  width:100%;height:100%;border-radius:inherit;background:#212327;pointer-events:none;
 }
-.reminder-actions button:first-child span{background:var(--action);color:#091210}
+.reminder-actions button:first-child span{background:var(--action);color:var(--action-ink,#091210)}
 .reminder-actions button:is(.pressed,:focus-visible:active) span{background:#3c4046}
 .reminder-actions button:first-child:is(.pressed,:focus-visible:active) span{background:color-mix(in srgb,var(--action) 80%,black)}
 @media(prefers-reduced-motion:no-preference){
