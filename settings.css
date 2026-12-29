@@ -378,6 +378,8 @@
 .mijia-help p{text-wrap:balance;margin:0 0 1cqw;font-size:3.47cqw;line-height:1.45;color:#b4b4be}
 
 /* Keep the update cue on the existing navigation rows. */
+.status-alarm{flex:none;width:3.889cqw;height:3.889cqw;margin-left:.556cqw}
+.status-alarm svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .screen{--update-accent:#1FB6AE}
 /* 38px pill inside a full-height status-bar target on the 720px canvas. */
 .status-update:not([hidden]){
@@ -431,3 +433,74 @@
 .firmware-shortcut .update-chevron{width:1.945cqw;height:1.945cqw;stroke-width:2;opacity:.85}
 .firmware-shortcut:active::before{background:#15443f}
 .firmware-shortcut:focus-visible::before{outline:2px solid currentColor}
+
+/* Alarm and threshold notification surfaces, 720 × 720. */
+.snow-reminder{
+ --signal:51 220 202;--action:#27cbb9;
+ position:absolute;inset:0;z-index:100;outline:none;overflow:hidden;display:grid;align-items:center;grid-template-rows:24% 45% 31%;
+ background:radial-gradient(ellipse 57% 60% at 27.64% 46.5%,rgb(var(--signal)/.14),transparent 100%),#050607;
+ color:#f7f8f9;text-align:center;white-space:nowrap;touch-action:manipulation;
+}
+.snow-reminder[data-kind="alert"]{--signal:255 158 78;--action:#ff9d50}
+.snow-reminder svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.reminder-body{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.78cqw;align-items:center;padding:0 6.67cqw}
+.reminder-copy{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.67cqw;min-width:0}
+.reminder-signal{
+ position:relative;isolation:isolate;justify-self:center;width:27.22cqw;height:27.22cqw;
+ border-radius:50%;display:grid;place-items:center;color:rgb(var(--signal));
+ background:linear-gradient(155deg,rgb(var(--signal)/.29),rgb(var(--signal)/.12));
+ box-shadow:inset 0 0 0 .24cqw rgb(var(--signal)/.52),0 0 6cqw rgb(var(--signal)/.09);
+}
+.reminder-signal svg{width:16.67cqw;height:16.67cqw;stroke-width:1.8}
+.reminder-signal .settings-metric-icon{fill:currentColor;stroke:none}
+.reminder-signal::before,.reminder-signal::after{
+ content:"";position:absolute;inset:-3.33cqw;border-radius:50%;z-index:-1;
+ border:.28cqw solid rgb(var(--signal)/.36);
+}
+.reminder-signal::after{inset:-6.67cqw;opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+ .reminder-signal::before,.reminder-signal::after{animation:reminder-pulse 2s ease-in-out infinite alternate}
+ .reminder-signal::after{animation-delay:-.6s}
+}
+@keyframes reminder-pulse{from{transform:scale(.96)}to{transform:scale(1.07)}}
+.snow-reminder h2{
+ margin:0;translate:0 4.167cqw;display:flex;align-items:center;justify-content:center;gap:3.056cqw;
+ font:500 5.556cqw/1.25 'PingFang SC',sans-serif;letter-spacing:.208cqw;color:#f4f5f6;
+}
+.reminder-wave{display:flex;align-items:center;gap:.694cqw}
+.reminder-wave:last-child{transform:scaleX(-1)}
+.reminder-wave i{width:.556cqw;height:1.389cqw;border-radius:1cqw;background:rgb(var(--signal));opacity:.48}
+.reminder-wave i:nth-child(2){height:3.056cqw;opacity:.8;animation-delay:-.18s}
+.reminder-wave i:nth-child(3){height:5cqw;opacity:1;animation-delay:-.36s}
+.reminder-wave i:nth-child(4){height:2.5cqw;opacity:.8;animation-delay:-.54s}
+@media(prefers-reduced-motion:no-preference){
+ .reminder-wave i{animation-name:reminder-wave;animation-duration:1s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+}
+@keyframes reminder-wave{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1.05)}}
+#reminder-value{display:flex;align-items:baseline;justify-content:center;gap:1.5cqw;line-height:1}
+#reminder-value strong{font:500 17.78cqw/1 'Roboto Condensed',sans-serif;letter-spacing:-.55cqw}
+.snow-reminder[data-long-value] #reminder-value strong{font-size:13.89cqw}
+#reminder-value span{font-size:4.44cqw;color:#c4c7cc}
+#reminder-detail{margin:0;font:400 3.61cqw/1.25 Arial,'PingFang SC',sans-serif;color:#b6bbc2}
+.reminder-actions{margin:0 6.67cqw .88cqw;display:flex;justify-content:center;gap:2.78cqw}
+.reminder-actions button{
+ width:42cqw;height:13.33cqw;border:none;border-radius:7cqw;padding:0;background:none;
+ font:500 4.44cqw/1 Arial,'PingFang SC',sans-serif;cursor:pointer;color:#f4f5f6;
+ -webkit-tap-highlight-color:transparent;user-select:none;
+}
+.reminder-actions button:only-child{width:60cqw}
+/* Only the face moves. Keep the whole touch target stable during a press. */
+.reminder-actions button span{
+ display:flex;align-items:center;justify-content:center;gap:1.39cqw;
+ width:100%;height:100%;border-radius:inherit;background:#212327;pointer-events:none;
+}
+.reminder-actions button:first-child span{background:var(--action);color:#091210}
+.reminder-actions button:is(.pressed,:focus-visible:active) span{background:#3c4046}
+.reminder-actions button:first-child:is(.pressed,:focus-visible:active) span{background:color-mix(in srgb,var(--action) 80%,black)}
+@media(prefers-reduced-motion:no-preference){
+ .reminder-actions button span{transition:transform 140ms ease-out}
+ .reminder-actions button:is(.pressed,:focus-visible:active) span{transform:translateY(.28cqw) scale(.96);transition-duration:75ms}
+}
+.reminder-actions button:focus-visible{outline:.35cqw solid white;outline-offset:.5cqw}
+.reminder-actions svg{width:4.86cqw;height:4.86cqw}
+.reminder-feedback{position:absolute;bottom:8cqw;left:50%;transform:translateX(-50%);padding:2cqw 4cqw;border-radius:5cqw;font-size:4cqw;background:#242729;color:white;z-index:100;pointer-events:none}

@@ -714,23 +714,23 @@
     },
     {
       "file": "docs/01-设计规范.html",
-      "bytes": 6649,
-      "sha256": "84590c993a9bb47c0cd45dac17d09b325ba44a81c750bc23e34b43e6dbfa210d"
+      "bytes": 6646,
+      "sha256": "4dcfe47be18b8f2f385b0d837fd3c897e7fcf3a87a77de59432e4175eabff2af"
     },
     {
       "file": "docs/01-设计规范.md",
-      "bytes": 5658,
-      "sha256": "002d125cd71c8db25f8d60a71d0b20351da46b53cbf9f3044c3b74235f3232ac"
+      "bytes": 5655,
+      "sha256": "f3424541e47f5e4164ca11bcad7807146f88e04c1069ef7a2630d8915fc34312"
     },
     {
       "file": "docs/02-页面与交互.html",
-      "bytes": 10467,
-      "sha256": "434ef23184fa9646b0801efebcdde3e883ba858b3d1d8ec9604b06f5aec67ae6"
+      "bytes": 12740,
+      "sha256": "08ebcf315058cdb18da37b9fdb3f2795787877eff01850320264c7e85d6033b5"
     },
     {
       "file": "docs/02-页面与交互.md",
-      "bytes": 9848,
-      "sha256": "435761a2013250781ed4cbdb03e90637ddcec2f295f92b6d11ef36da99836a59"
+      "bytes": 12051,
+      "sha256": "f4335afd7d194672d966a374816b5a68eb2b5e6960efc4dd15814ea2d61323c8"
     },
     {
       "file": "docs/03-LVGL开发说明.html",
@@ -751,6 +751,16 @@
       "file": "docs/04-资源与验收.md",
       "bytes": 3538,
       "sha256": "f79eaea69f664c39e1bb31fbb7f23a3494e569aced6ddfaebec76463cd914f24"
+    },
+    {
+      "file": "docs/ring-alarm.png",
+      "bytes": 164564,
+      "sha256": "79d226e1c6776e6abdab005c0c04ba0fdaf55168a73794cf21e193b667b2bfd0"
+    },
+    {
+      "file": "docs/ring-alert.png",
+      "bytes": 171308,
+      "sha256": "a446107e7aabcfdda98d0b323cc604553b6c0f30095ceeecc3ffd2673c0d0b52"
     },
     {
       "file": "fonts/c/snow_digits_108.c",
@@ -894,8 +904,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 47738,
-      "sha256": "9e162e10590b21a94fa695e7bebd96d0b9c207be486f80889a8c318a6e364d32"
+      "bytes": 47761,
+      "sha256": "ec0b3cc114104ada182553adab1520879c1a88d69bc8325f8afc2cb2c082d790"
     },
     {
       "file": "layouts/alarm-edit-confirm.json",
@@ -909,8 +919,8 @@
     },
     {
       "file": "layouts/alert-dnd.json",
-      "bytes": 14603,
-      "sha256": "594a23b0cf4b3cb67b51f85f1fcad7db90a7305e72835504b088e612d731be7f"
+      "bytes": 14596,
+      "sha256": "cbfaa5bc21109498f039e27384347bd065d419347379ca28bd367b25df9c5385"
     },
     {
       "file": "layouts/alert-new-rule.json",
@@ -919,8 +929,8 @@
     },
     {
       "file": "layouts/alert-populated.json",
-      "bytes": 10931,
-      "sha256": "c4da49afd9d95b5eb9bc0b707a8d68f2034fe10f835c9db492ce40b60bf6e03e"
+      "bytes": 10924,
+      "sha256": "5e9f9019b95255223935cc7eab7960af70f290600e916059f36af737ae4fc38a"
     },
     {
       "file": "layouts/alert-rule-metric-bottom.json",
@@ -934,8 +944,8 @@
     },
     {
       "file": "layouts/alert.json",
-      "bytes": 9128,
-      "sha256": "af2d421626d1ecb7cfceaa75ab05ff7ffcf7a49e0f6686dd64dbf529ac21f4c3"
+      "bytes": 9121,
+      "sha256": "b69faf5bcd135c192a009aee6c91a4f19b0da91afe09569f29e6143a4fc5f9a6"
     },
     {
       "file": "layouts/apps-code.json",
@@ -1144,13 +1154,13 @@
     },
     {
       "file": "layouts/overview-bottom.json",
-      "bytes": 41498,
-      "sha256": "8eb1c637f0f1917853a971c5f48aab5a954af8aa54fa9eb7515804206ef5f30f"
+      "bytes": 41492,
+      "sha256": "fbef1de137897d53173c8a385069c2b3c0c136d9b94357dc8aa70ebd83616351"
     },
     {
       "file": "layouts/overview.json",
-      "bytes": 41459,
-      "sha256": "6d7fbe968fc3eb6d58bc41b37ecd6e762ee149648e0df814abba6e1aa54d72ba"
+      "bytes": 41453,
+      "sha256": "bbac0818d9d41465b2b1635e7557f0c6dbbb4fc88f483f3924779d77317effbb"
     },
     {
       "file": "layouts/rating-bottom.json",
@@ -1434,8 +1444,8 @@
     },
     {
       "file": "pages.json",
-      "bytes": 22631,
-      "sha256": "994f06c96caef0be950af7d157720b13d0077d8cda9a36b7b395a8d4d0748296"
+      "bytes": 22622,
+      "sha256": "87c28af022656b2c5c27516feecc50e376c0633eb40167d0faf199a2ec57def7"
     },
     {
       "file": "prototype/assets/branding/mijia-app.svg",
@@ -1794,8 +1804,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 99908,
-      "sha256": "c5fc68907646982f84cd3538d6e8620d66b233faa29b3142e3103bbbcd5a6fb2"
+      "bytes": 99905,
+      "sha256": "cfc64c9a0d02828e9f3b6f488c2c4ead8bba04df2194d1b0337bb0a7d881e7c5"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1829,13 +1839,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 47296,
-      "sha256": "d257b89c233e0d2d6e33ca15c5eebbc5329c7baba9092184e75df04d69a3a90c"
+      "bytes": 52288,
+      "sha256": "6270914da2a0965ad5ea96405796d4ad18030ede07b4dc8a401350481a9361ac"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 82894,
-      "sha256": "cebdc5fd46533fad51f8413e34676a47f973f365760a4d76a8e67c82e42ec43d"
+      "bytes": 88858,
+      "sha256": "b88746f7a4ebba68de99d1bc9c199a0f0eefb44662ac1d299a4cc8ba10a054d0"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1874,8 +1884,8 @@
     },
     {
       "file": "screens/alert-dnd.png",
-      "bytes": 47373,
-      "sha256": "9a4ece27c2046ea79b17f1851f565399297f159c7e2040f196eb888eba131719"
+      "bytes": 37896,
+      "sha256": "6b64f218955fb424df2eac9321b5c78e1215abb40f2a66ba1e5c040ff4d65ef2"
     },
     {
       "file": "screens/alert-new-rule.png",
@@ -1884,8 +1894,8 @@
     },
     {
       "file": "screens/alert-populated.png",
-      "bytes": 39422,
-      "sha256": "e526302895bbc667eb0947153f24264101533ec886f729f2e4d37386f16b03c5"
+      "bytes": 30952,
+      "sha256": "a2e48be48eb76d80d2f5ed2007a4cd05b606023c8327cd7e706b10eb3ecc2268"
     },
     {
       "file": "screens/alert-rule-metric-bottom.png",
@@ -1899,8 +1909,8 @@
     },
     {
       "file": "screens/alert.png",
-      "bytes": 36716,
-      "sha256": "1674595555fb844027f77c86560929014d7c72e4a9d8abbc2f7ecc75025c6cef"
+      "bytes": 29001,
+      "sha256": "da9a0489f944d13a900cf6a134291d9bec5ebb619a07e6257194a99f77e5ab47"
     },
     {
       "file": "screens/apps-code.png",
@@ -2109,8 +2119,8 @@
     },
     {
       "file": "screens/overview-bottom.png",
-      "bytes": 55578,
-      "sha256": "a175c12e38da55bb4d77b22ffa26fc20113c7db6a7704e9848eeaaeca78d9d8a"
+      "bytes": 55192,
+      "sha256": "f0a45b0ac230f4acbbd3218cf8d19de28a501a5f03376b31482967572c5f5f2b"
     },
     {
       "file": "screens/overview.png",

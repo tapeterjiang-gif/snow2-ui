@@ -1,7 +1,7 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=status-update';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=ring-waves';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;
 setPage=function(page){
@@ -121,11 +121,24 @@ function matterPairing(){
  </section>`;
 }
 function qingpingPairing(){if(!qingpingPairCode)newQingpingCode();return note('在青萍 App 中添加设备，输入以下配对码。')+`<div class="qingping-pairing"><div class="qingping-code" aria-label="配对码 ${qingpingPairCode.split('').join(' ')}">${qingpingPairCode.split('').map(d=>`<span>${d}</span>`).join('')}</div></div>`}
-const groups=[['rating','环境评级标准','CO₂、PM2.5、甲醛等'],['wifi','Wi-Fi','网络连接与管理'],['apps','青萍','配对码连接'],['matter','Matter','连接智能家居平台'],['apps/mijia','米家','米家设备绑定'],['sensor','传感器与读数','校准与读数补偿'],['display','显示与屏幕','亮度、屏保与自动息屏'],['sound','声音与闹钟','音量与闹钟管理'],['alert','提醒与警报','超限规则与免打扰'],['language-units','语言与单位','语言、温度与甲醛单位'],['region','时间与地区','日期时间与所在地'],['developer','开发者配置','私有 MQTT 与数据上报'],['system','系统与设备','更新、设备信息与重置']];
+const groups=[['rating','环境评级标准','CO₂、PM2.5、甲醛等'],['wifi','Wi-Fi','网络连接与管理'],['apps','青萍','配对码连接'],['matter','Matter','连接智能家居平台'],['apps/mijia','米家','米家设备绑定'],['sensor','传感器与读数','校准与读数补偿'],['display','显示与屏幕','亮度、屏保与自动息屏'],['sound','声音与闹钟','音量与闹钟管理'],['alert','超限提醒','超限规则与免打扰'],['language-units','语言与单位','语言、温度与甲醛单位'],['region','时间与地区','日期时间与所在地'],['developer','开发者配置','私有 MQTT 与数据上报'],['system','系统与设备','更新、设备信息与重置']];
 const defaults={wifi:true,network:'',autoBrightness:true,brightness:70,batteryPercent:false,clock24:true,autoTime:true,co2Auto:true,pmOff:false,night:false,dnd:false,alarmVolume:60,alertVolume:40,tempUnit:'°C',hchoUnit:'mg/m³',language:'简体中文',city:'北京市 · 朝阳区',timezone:'中国标准时间（北京）',date:'2026-11-13',time:'10:30',screenSaver:'指针时钟',screenSaverStart:'5 分钟',powerOff:'30 分钟',batteryOff:'5 分钟',nightFrom:'23:00',nightTo:'07:00',dndFrom:'23:00',dndTo:'07:00',pmFrom:'00:00',pmTo:'06:00',humidityStandard:0,pmStandard:0,hchoStandard:0,alarms:[],rules:[],compensations:{}};
 let state;try{state={...defaults,...JSON.parse(localStorage.getItem('snow2-settings-demo')||'{}')}}catch{state={...defaults}}let path=[];let selectedNetwork='';let manualNetwork={ssid:'',security:'WPA2/WPA3'};let toast='';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('snow2-settings-demo',JSON.stringify(state))}
+const alarmIndicator=document.createElement('span');
+alarmIndicator.className='status-alarm';
+alarmIndicator.setAttribute('role','img');
+alarmIndicator.setAttribute('aria-label','已设置闹钟');
+alarmIndicator.innerHTML=icon('alarm');
+document.querySelector('.status .clock').after(alarmIndicator);
+function syncAlarmIndicator(){
+ alarmIndicator.hidden=!state.alarms.some(alarm=>alarm.enabled!==false);
+}
+syncAlarmIndicator();
+function save(){
+ localStorage.setItem('snow2-settings-demo',JSON.stringify(state));
+ syncAlarmIndicator();
+}
 if(state.language==='中文（简体）'){state.language='简体中文';save()}
 if(state.language==='中文（繁體）'){state.language='繁體中文';save()}
 if(state.hchoUnit==='ppm'){state.hchoUnit='mg/m³';save()}
@@ -581,7 +594,7 @@ case 'sensor/compensation-metric':title='选择指标';body=`<div role="radiogro
 case 'sensor/compensation':title='读数补偿';body=metrics.filter(m=>state.compensations[m.id]!==undefined).map(m=>row(m.name,state.compensations[m.id],'comp:'+m.id)).join('')||'<div class="settings-empty">暂无读数补偿</div>';break;
 case 'sensor/compensation-edit':title='添加读数补偿';body=compensationEditor(metrics.find(m=>m.id===compensationMetric));break;
 case 'sensor/pm':title='PM 传感器定时关闭';body=toggle('定时关闭','pmOff')+(state.pmOff?row('开始时间',state.pmFrom,'edit:pmFrom')+row('结束时间',state.pmTo,'edit:pmTo'):'')+note('关闭时段内暂停颗粒物测量。');break;
-case 'alert':title='提醒与警报';body=toggle('免打扰时段','dnd')+(state.dnd?row('开始时间',state.dndFrom,'edit:dndFrom')+row('结束时间',state.dndTo,'edit:dndTo'):'')+range('超限警报音量','alertVolume')+section('超限规则')+(state.rules.length?state.rules.map((r,i)=>row(esc(ruleSummary(r)),'','rule:'+i)).join(''):'<div class="settings-empty">暂无超限规则</div>');break;
+case 'alert':title='超限提醒';body=toggle('免打扰时段','dnd')+(state.dnd?row('开始时间',state.dndFrom,'edit:dndFrom')+row('结束时间',state.dndTo,'edit:dndTo'):'')+range('超限提醒音量','alertVolume')+section('超限规则')+(state.rules.length?state.rules.map((r,i)=>row(esc(ruleSummary(r)),'','rule:'+i)).join(''):'<div class="settings-empty">暂无超限规则</div>');break;
 case 'alert/new-rule':{
  const metric=metrics.find(m=>m.id===ruleDraft.metric);
  const limits=thresholdRanges[metric.id];
@@ -821,4 +834,107 @@ syncRatings();if(initialSection==='wifi/join'){selectedNetwork='Snow Studio';pat
   window.setChargingPreview(Number.isFinite(level)?level:75);
   previewPower(false);
  }}else if(initialSection==='system/update'){path=['system','system/update'];setPage('settings')}else if(groups.some(([id])=>id===initialSection)||initialSection==='sensor/manual'){path=initialSection==='sensor/manual'?['sensor','sensor/co2','sensor/manual']:[initialSection];setPage('settings')}else if(window.snowInitialHash==='#settings-full'){path=[];setPage('settings')}else if(window.snowInitialHash==='#settings'){setPage('settings')}else if(window.snowInitialHash==='#rating'){path=['rating'];setPage('settings')}else if(window.snowInitialHash==='#language-units'){path=['language-units'];setPage('settings')}
+// Full-screen visual previews. Production firmware supplies the actual trigger and audio.
+const reminderScreen=document.createElement('section');
+reminderScreen.className='snow-reminder';
+reminderScreen.hidden=true;
+reminderScreen.tabIndex=-1;
+reminderScreen.setAttribute('role','alertdialog');
+reminderScreen.setAttribute('aria-modal','true');
+reminderScreen.setAttribute('aria-labelledby','reminder-title');
+reminderScreen.setAttribute('aria-describedby','reminder-value reminder-detail');
+root.parentElement.append(reminderScreen);
+for(const type of ['pointerdown','pointerup','pointercancel'])reminderScreen.addEventListener(type,e=>e.stopPropagation());
+// Touch browsers can defer :active until release. Paint on contact without firing the action.
+reminderScreen.addEventListener('pointerdown',e=>{
+ const button=e.target.closest('[data-reminder-action]');
+ if(!button||!e.isPrimary||e.button!==0)return;
+ button.classList.add('pressed');
+ button.setPointerCapture(e.pointerId);
+});
+reminderScreen.addEventListener('pointermove',e=>{
+ const button=e.target.closest('[data-reminder-action]');
+ if(!button||!button.hasPointerCapture(e.pointerId))return;
+ const r=button.getBoundingClientRect();
+ button.classList.toggle('pressed',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);
+});
+reminderScreen.addEventListener('lostpointercapture',e=>e.target.classList.remove('pressed'));
+const snoozeMinutes=5;
+const reminderPaths={
+ snooze:'M12 3a9 9 0 1 0 9 9M12 7v5l3 2M16 3h5l-5 5h5',
+ stop:'M7 5h10q2 0 2 2v10q0 2-2 2H7q-2 0-2-2V7q0-2 2-2Z',
+ confirm:'m5 12 4.5 4.5L19 7',
+ trend:'M3 4v16h18M6 15l5-6 4 3 6-7'
+};
+const reminderWave='<span class="reminder-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+const reminderIcon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${reminderPaths[name]}"/></svg>`;
+function showReminder(event){
+ if(!reminderScreen.hidden)return;
+ const alarm=event.type==='alarm';
+ const metric=alarm?null:metrics.find(m=>m.id===event.metric);
+ if(!alarm&&(!metric||!thresholdRanges[metric.id]||!Number.isFinite(Number(event.threshold))))return;
+ const value=alarm?event.time:metric.value;
+ const title=alarm?'闹钟':metric.name+' 超限提醒';
+ const detail=alarm?event.date.toLocaleDateString('zh-CN',{month:'long',day:'numeric'})+'　'+event.date.toLocaleDateString('zh-CN',{weekday:'long'}):
+  (event.direction==='低于'?'低于设定下限 ':'高于设定上限 ')+event.threshold+' '+metric.unit;
+ const button=(action,label)=>`<button type="button" data-reminder-action="${action}"><span>${reminderIcon(action)}${label}</span></button>`;
+ const actions=alarm?(event.snooze?button('snooze',snoozeMinutes+' 分钟后提醒'):'')+button('stop','停止响铃'):
+  button('confirm','知道了')+button('trend','查看趋势');
+ reminderScreen.dataset.kind=event.type;
+ reminderScreen.toggleAttribute('data-long-value',!alarm&&String(value).length>4);
+ reminderScreen.innerHTML=`
+  <h2 id="reminder-title">${reminderWave}<span>${esc(title)}</span>${reminderWave}</h2>
+  <div class="reminder-body">
+   <div class="reminder-signal" aria-hidden="true">${icon(alarm?'alarm':settingIcon(metric.name))}</div>
+   <div class="reminder-copy">
+    <div id="reminder-value"><strong>${esc(value)}</strong>${alarm?'':'<span>'+esc(metric.unit)+'</span>'}</div>
+    <p id="reminder-detail">${esc(detail)}</p>
+   </div>
+  </div>
+  <div class="reminder-actions">${actions}</div>`;
+ const previous=document.activeElement;
+ const behind=[...root.parentElement.children].filter(el=>el!==reminderScreen&&!el.inert);
+ behind.forEach(el=>el.inert=true);
+ reminderScreen.hidden=false;
+ reminderScreen.focus({preventScroll:true});
+ reminderScreen.onclick=e=>{
+  const target=e.target.closest('[data-reminder-action]');
+  if(!target)return;
+  const r=target.getBoundingClientRect();
+  if(e.detail&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))return;
+  const action=target.dataset.reminderAction;
+  reminderScreen.hidden=true;
+  reminderScreen.onclick=null;
+  behind.forEach(el=>el.inert=false);
+  previous?.focus({preventScroll:true});
+  if(action==='trend')window.openMetricHistory(metric);
+  if(action==='snooze'){
+   const delay=snoozeMinutes*60000;
+   const next=new Date(event.date.getTime()+delay);
+   const time=[next.getHours(),next.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':');
+   const message=document.createElement('div');
+   message.className='reminder-feedback';
+   message.setAttribute('role','status');
+   message.textContent=time+' 再次提醒';
+   root.parentElement.append(message);
+   setTimeout(()=>message.remove(),2200);
+   setTimeout(()=>showReminder({...event,time,date:next}),delay);
+  }
+ };
+}
+function previewReminder(kind){
+ if(kind==='alarm'){
+  const alarm=state.alarms.find(a=>a.enabled!==false)||{time:'07:00',snooze:true};
+  const date=new Date(state.date+'T'+alarm.time);
+  showReminder({type:'alarm',date,time:alarm.time,snooze:alarm.snooze});
+ }else if(kind==='alert'){
+  const match=state.rules.map(readRule).find(r=>{
+   const m=metrics.find(m=>m.id===r.metric);
+   return m&&thresholdRanges[r.metric]&&(r.direction==='低于'?Number(m.value)<Number(r.threshold):Number(m.value)>Number(r.threshold));
+  });
+  showReminder({type:'alert',...(match||{metric:'co2',direction:'高于',threshold:800})});
+ }
+}
+window.previewReminder=previewReminder;
+window.addEventListener('DOMContentLoaded',()=>previewReminder(new URLSearchParams(location.search).get('reminder')),{once:true});
 })();

@@ -10,3 +10,27 @@
 @media(max-width:1000px){.settings-explorer-layout{gap:34px;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr)}.snow-settings .settings-hero{gap:34px}}
 @media(max-width:760px){.snow-settings .settings-hero{display:flex;flex-direction:column;align-items:stretch;gap:23px;padding:26px 0 25px;min-height:0}.settings-hero-copy{padding:0}.settings-hero-copy .home-product-name{display:none}.settings-hero-copy h1{font-size:30px;line-height:1.4;margin:13px 0}.settings-hero-copy h1 br{display:none}.settings-hero-description{font-size:11px;line-height:1.85;margin-bottom:16px!important}.settings-hero-description br{display:none}.settings-quick-controls{margin-top:15px;max-width:none}.settings-quick-controls button{font-size:10px;padding:7px 4px}.settings-hero-links{display:none}.settings-hero-screen{max-width:500px;margin:auto}.settings-explorer-layout{grid-template-columns:1fr;gap:24px}.settings-function-index{display:flex;flex-wrap:wrap;gap:6px;max-width:none}.settings-index-label{flex-basis:100%;padding:8px 0 3px}.settings-index-label:not(:first-child){margin-top:8px;padding-top:12px}.settings-function-index>button{min-height:0;padding:7px 9px;font-size:10px;border-color:#d9e0d0;gap:6px}.settings-function-index img{width:15px;height:15px}.settings-function-index i{display:none}.settings-preview-heading{min-height:0;margin-bottom:16px}.settings-preview-heading h3{font-size:22px}.settings-preview-heading p{font-size:11px}.settings-flow-intro h3{font-size:21px}.calibration-layout,.editor-layout{grid-template-columns:1fr;gap:25px}.calibration-preview,.editor-preview{grid-row:1}.calibration-step-list>button{padding:16px 0}.calibration-step-list b{font-size:14px}.calibration-step-list small{font-size:10px}.settings-controls-grid{grid-template-columns:1fr;gap:28px}.control-image{height:180px;padding:18px}.control-image img{max-height:145px}.control-image.confirmation img{max-height:148px}.snow-settings .delivery-inline .assets{grid-template-columns:repeat(2,minmax(0,1fr))}.snow-settings .delivery-inline .asset{font-size:10px;gap:7px}.snow-settings .delivery-inline .asset img{width:28px;height:28px}.snow-settings .settings-flow-block{padding-top:25px}}
 .settings-function-index>button:not([data-setting-group="apps"]) img{filter:brightness(.48) sepia(.2);opacity:.8}
+
+/* Interactive alarm and threshold examples. */
+.reminder-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.reminder-tools,.reminder-links{display:flex;align-items:center;justify-content:space-between}
+.reminder-tools{margin-bottom:16px}
+.reminder-tools h3{font-size:22px;font-weight:500}
+.reminder-tools h3::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:#1fb6ae;vertical-align:3px}
+.reminder-pair article+article h3::before{background:#ff9d50}
+.reminder-links{margin:12px 0 24px;font-size:12px}
+.reminder-links a,.reminder-spec a{color:#08746d;text-decoration:none}
+.reminder-links a:hover,.reminder-spec a:hover{text-decoration:underline}
+.reminder-pair dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:13px 20px;font-size:14px;line-height:1.8}
+.reminder-pair dt,.reminder-pending b{font-weight:500;color:var(--home-ink)}
+.reminder-pair dd,.reminder-pending p,.reminder-spec p{margin:0;color:var(--home-muted)}
+.reminder-pending{margin:32px 0 20px;padding:20px 24px;border-radius:12px;background:#e9eee4}
+.reminder-pending h3{font-size:16px;font-weight:500;margin:0 0 8px}
+.reminder-spec{border-top:1px solid var(--home-line);padding-top:18px}
+.reminder-spec summary{cursor:pointer;font-size:15px;font-weight:500}
+.reminder-pending p,.reminder-spec p{font-size:13px;line-height:1.85;margin-top:6px}
+@media(max-width:760px){
+ .reminder-pair{grid-template-columns:1fr;gap:36px}
+ .reminder-pair dl{font-size:13px;gap:10px 14px}
+ .reminder-pending{padding:16px}
+}

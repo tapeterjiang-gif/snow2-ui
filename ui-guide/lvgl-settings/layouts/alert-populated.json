@@ -4,8 +4,8 @@
   "variant": "state",
   "width": 720,
   "height": 720,
-  "title": "提醒与警报",
-  "text": "提醒与警报\n免打扰时段\n超限警报音量\n40%\n超限规则\nCO₂ > 1200 ppm",
+  "title": "超限提醒",
+  "text": "超限提醒\n免打扰时段\n超限提醒音量\n40%\n超限规则\nCO₂ > 1200 ppm",
   "scrollTop": 0,
   "elements": [
     {
@@ -83,10 +83,10 @@
     {
       "tag": "H2",
       "class": "",
-      "text": "提醒与警报",
+      "text": "超限提醒",
       "x": 101.5625,
       "y": 78.796875,
-      "width": 175.6875,
+      "width": 140.546875,
       "height": 43.1875,
       "font": "Arial, \"PingFang SC\", sans-serif",
       "fontSize": "36px",
@@ -263,7 +263,7 @@
     {
       "tag": "SPAN",
       "class": "",
-      "text": "超限警报音量",
+      "text": "超限提醒音量",
       "x": 47.9375,
       "y": 254.796875,
       "width": 143.953125,

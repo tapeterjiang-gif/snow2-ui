@@ -315,7 +315,7 @@
     "id": "alert",
     "route": "alert",
     "variant": "default",
-    "title": "提醒与警报",
+    "title": "超限提醒",
     "screenshot": "screens/alert.png",
     "layout": "layouts/alert.json"
   },
@@ -707,7 +707,7 @@
     "id": "alert-dnd",
     "route": "alert",
     "variant": "state",
-    "title": "提醒与警报",
+    "title": "超限提醒",
     "screenshot": "screens/alert-dnd.png",
     "layout": "layouts/alert-dnd.json"
   },
@@ -747,7 +747,7 @@
     "id": "alert-populated",
     "route": "alert",
     "variant": "state",
-    "title": "提醒与警报",
+    "title": "超限提醒",
     "screenshot": "screens/alert-populated.png",
     "layout": "layouts/alert-populated.json"
   },
