@@ -1,7 +1,7 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=reminder-grade';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=reminder-grade2';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;
 setPage=function(page){

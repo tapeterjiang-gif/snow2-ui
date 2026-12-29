@@ -442,7 +442,6 @@
  color:#f7f8f9;text-align:center;white-space:nowrap;touch-action:manipulation;
 }
 .snow-reminder[data-kind="alert"]{--signal:var(--grade-rgb);--action:rgb(var(--signal));--action-ink:var(--grade-ink)}
-.snow-reminder[data-kind="alert"] .reminder-wave{--signal:255 158 78}
 .snow-reminder svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .reminder-body{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.78cqw;align-items:center;padding:0 6.67cqw}
 .reminder-copy{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.67cqw;min-width:0}

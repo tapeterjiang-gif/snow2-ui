@@ -36,6 +36,8 @@ const assert=require('node:assert/strict');
     applyGrade(metric,grading.co2);
    },value);
    assert.equal(await ring.locator('strong').textContent(),value);
+   const waves=await ring.locator('.reminder-wave i').evaluateAll(bars=>bars.map(bar=>getComputedStyle(bar).backgroundColor));
+   assert.deepEqual(waves,Array(8).fill(color));
    assert.equal(await ring.locator('.reminder-signal').evaluate(el=>getComputedStyle(el).color),color);
    assert.equal(await ring.locator('[data-reminder-action="confirm"] span').evaluate(el=>getComputedStyle(el).backgroundColor),color);
   }
