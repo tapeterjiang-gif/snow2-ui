@@ -59,12 +59,12 @@ const cases=[
    assert.equal(row.length,4);
    assert.equal(await p.locator('.flip-air').count(),Number(showAir));
    assert.equal(await p.locator('.flip-weather').evaluate(el=>el.offsetWidth),showAir?318:460);
-   assert(await p.locator('.flip-outdoor-single strong,.flip-metric strong').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fontSize==='52px'&&getComputedStyle(n).scale==='0.87 1')));
+   assert(await p.locator('.flip-outdoor-single strong,.flip-metric strong').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fontSize==='40px'&&getComputedStyle(n).scale==='0.87 1')));
    assert.deepEqual(await p.locator('.flip-outdoor-single,.flip-clock,.flip-indoor').evaluateAll(nodes=>nodes.map(n=>[n.offsetTop,n.offsetHeight])),[[22,128],[182,356],[570,128]]);
    assert(await p.locator('.flip-outdoor-single>div').evaluateAll(cols=>cols.every(c=>{
     const title=c.querySelector('span'),value=c.querySelector('strong');
     const a=title.getBoundingClientRect(),b=value.getBoundingClientRect();
-    return getComputedStyle(title).fontSize==='22px'&&Math.abs(a.top-42)<1&&Math.abs(b.top-78)<1&&
+    return getComputedStyle(title).fontSize==='22px'&&Math.abs(a.top-48)<1&&Math.abs(b.top-84)<1&&
      Math.abs(a.left+a.width/2-b.left-b.width/2)<1&&title.scrollWidth<=title.clientWidth;
    })));
    assert(await p.locator('.flip-climate-icon').evaluate(icon=>{
@@ -85,8 +85,8 @@ const cases=[
      const y=value.getBoundingClientRect().top;
      return Math.abs(value.getBoundingClientRect().width-value.offsetWidth*.87)<1&&
       getComputedStyle(label).fontSize==='22px'&&label.offsetWidth<=label.parentElement.clientWidth&&
-      Math.abs(y-label.getBoundingClientRect().bottom-8)<.1&&Math.abs(y-615)<.1&&
-      Math.abs(value.querySelector('i').getBoundingClientRect().top-677)<.1;
+      Math.abs(y-label.getBoundingClientRect().bottom-8)<.1&&Math.abs(y-621)<.1&&
+      Math.abs(value.querySelector('i').getBoundingClientRect().top-671)<.1;
     })));
     const d=new Date(time);
     const parts=d.toISOString().slice(5,10).split('-');
@@ -137,7 +137,7 @@ const cases=[
    const r=el.getBoundingClientRect(),col=el.closest('.flip-metric').getBoundingClientRect();
    return {width:r.width,offset:r.x+r.width/2-col.x-col.width/2};
   }));
-  assert(Math.abs(bars[1].width-50.6)<1); // 720px canvas, 52px digits at 87% width
+  assert(Math.abs(bars[1].width-39)<1); // 720px canvas, 40px digits at 87% width
   for(const i of [0,1,3]){
    assert(Math.abs(bars[i].width-bars[1].width)<.1);
    assert(Math.abs(bars[i].offset)<.1);

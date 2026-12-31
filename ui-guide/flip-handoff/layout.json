@@ -6,9 +6,9 @@
   "digitFont": "Oswald Medium",
   "digitScale": [
     1.02,
-    1.08
+    1.25
   ],
-  "readingFontPx": 52,
+  "readingFontPx": 40,
   "readingScaleX": 0.87,
   "weatherIconScale": 1.15,
   "digitOffsetX": {
@@ -37,25 +37,25 @@
   ],
   "digits": [
     {
-      "x": 42,
+      "x": 48,
       "y": 182,
       "width": 149,
       "height": 356
     },
     {
-      "x": 191,
+      "x": 185,
       "y": 182,
       "width": 149,
       "height": 356
     },
     {
-      "x": 380,
+      "x": 386,
       "y": 182,
       "width": 149,
       "height": 356
     },
     {
-      "x": 529,
+      "x": 523,
       "y": 182,
       "width": 149,
       "height": 356
