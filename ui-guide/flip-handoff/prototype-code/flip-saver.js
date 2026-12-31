@@ -108,7 +108,7 @@ function flipFace(root){
   if(lang==='de'||lang==='ru')date.reverse();
   root.querySelector('.flip-outdoor-single').innerHTML=`
    <div class="flip-weather ${String(temp.value).length+String(rh.value).length>5?'compact':''} ${day?'day':'night'}"><img alt="" class="flip-climate-icon" src="${sky.src}">
-   <div><span></span><strong>${temp.value}<sup>°</sup><em>/</em>${rh.value}<small>%</small></strong></div></div>
+   <div><span></span><strong>${temp.value}°<em>/</em>${rh.value}%</strong></div></div>
    ${aqi?`<div class="flip-air"><span style="color:${aqiTone||''}">AQI</span><strong>${aqiTone?aqiText:'--'}</strong></div>`:''}
    <div class="flip-date${weekend?' weekend':''}"><span>${dayName.format(d)}</span><strong>${date[0]}<em>/</em>${date[1]}</strong></div>`;
   const caption=root.querySelector('.flip-weather span');

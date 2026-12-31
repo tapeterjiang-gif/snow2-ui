@@ -1784,13 +1784,13 @@
     },
     {
       "file": "prototype/flip-saver.css",
-      "bytes": 8697,
-      "sha256": "5916ea3c0fc170eaa55187d3ccac3045c3bac108144d14293ad9860b31a382db"
+      "bytes": 8570,
+      "sha256": "3c6fa20371374e85103f8a17c5f9f325c3c2a69d568303fd565bfdcfcb5f9201"
     },
     {
       "file": "prototype/flip-saver.js",
-      "bytes": 17089,
-      "sha256": "d45602de43169cc55e022df677d170629f0c593fc1f01b50dccb145b067bc25a"
+      "bytes": 17063,
+      "sha256": "aa5361c1883555635fa7136eca6d60f83098339d044dc6b6366daca0f221901f"
     },
     {
       "file": "prototype/history.css",
