@@ -9,15 +9,15 @@
     "centers": [
       [
         328,
-        360
+        468
       ],
       [
         360,
-        360
+        468
       ],
       [
         392,
-        360
+        468
       ]
     ],
     "diameter": 14,
@@ -45,6 +45,26 @@
         1200,
         0.28
       ]
+    ]
+  },
+  "wordmark": {
+    "file": "qingping-wordmark-white.svg",
+    "width": 360,
+    "center": [
+      360,
+      360
+    ],
+    "preserveAspectRatio": true
+  },
+  "bootPreviewMs": 1800,
+  "shutdown": {
+    "dots": false,
+    "holdMs": 280,
+    "fadeMs": 520,
+    "easing": "ease-in",
+    "next": [
+      "black",
+      "charging"
     ]
   }
 }

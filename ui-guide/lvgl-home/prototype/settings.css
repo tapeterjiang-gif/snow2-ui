@@ -194,7 +194,11 @@
 .power-preview {position:fixed;inset:0;margin:auto;width:100cqw;height:100cqw;max-width:100vw;max-height:100vh;background:black;border:0;padding:0}
 .power-preview[open] {display:grid;place-items:center;outline:0}
 .power-preview::backdrop {background:#000}
-.boot-dots{display:flex;gap:2.5cqw}
+.power-wordmark{display:block;position:absolute;width:50cqw;height:auto;top:50%;left:50%;transform:translate(-50%,-50%)}
+.power-preview[data-phase="shutdown"] .power-wordmark{animation:power-fade .8s ease-in forwards}
+@keyframes power-fade{0%,35%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.power-preview[data-phase="shutdown"] .power-wordmark{animation:none}}
+.boot-dots{position:absolute;left:50%;top:calc(50% + 15cqw);transform:translate(-50%,-50%);display:flex;gap:2.5cqw}
 .boot-dots i{width:1.94445cqw;height:1.94445cqw;background:#1FB6AE;border-radius:50%;animation:boot-pulse 1.2s ease-in-out infinite}
 .boot-dots i:nth-child(2){animation-delay:-1.04s}
 .boot-dots i:nth-child(3){animation-delay:-.88s}
@@ -274,8 +278,7 @@
 .install-value span{font-size:5.56cqw;font-weight:500}
 .firmware-full h3 span{font-weight:400;margin-left:.56cqw}
 .firmware-full p{margin-top:1.94cqw}
-.firmware-full.reboot{padding:10.28cqw 0 0;gap:5.56cqw}
-.firmware-full.reboot h3{font-size:3.89cqw;font-weight:400;color:#aaaab4}
+.firmware-full.reboot{position:relative;padding:0}
 @media(prefers-reduced-motion:reduce){.transfer-track.verifying i{animation:none}}
 
 /* One 720 px screen. 25 QR modules plus four quiet modules per side at 8 px each. */

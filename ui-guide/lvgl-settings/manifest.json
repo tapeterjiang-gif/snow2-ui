@@ -20,7 +20,7 @@
     {
       "file": "assets/c/snow_settings_apps.c",
       "bytes": 16499,
-      "sha256": "e94695073b73341c4c8362f76c0aaf411aecc6607bfbdc2a573c9e531a9f2f79"
+      "sha256": "ab6c3a35b3f1cea2d8a3d2b3e3572c22c9753a66bc0c51ff0513b05d366ee89c"
     },
     {
       "file": "assets/c/snow_settings_assets.h",
@@ -140,7 +140,7 @@
     {
       "file": "assets/c/snow_settings_qingping_entry.c",
       "bytes": 450743,
-      "sha256": "31c1104834bc637efc7321d68aefc09f3374b66916c533f50533715e749ac4c9"
+      "sha256": "a4f959c4fe6845f9dac1148e8599993f73fa6b6bdc0784cb5b881a945d93439c"
     },
     {
       "file": "assets/c/snow_settings_rating.c",
@@ -274,8 +274,8 @@
     },
     {
       "file": "assets/png/apps.png",
-      "bytes": 466,
-      "sha256": "1c19b6e889b3818bdec90cb71bc32f2c907b82c7d7e8d0080fb106d42ca1631f"
+      "bytes": 468,
+      "sha256": "f420cf55e6dd69fdd4808b146f751359b872cc4a1f02a04bb4b6addfe75c7b47"
     },
     {
       "file": "assets/png/back.png",
@@ -389,8 +389,8 @@
     },
     {
       "file": "assets/png/qingping_entry.png",
-      "bytes": 1262,
-      "sha256": "bc93f91999f813b8ad2c142973b90d172f334b0c2f252ba930ff7674cd010b1a"
+      "bytes": 1266,
+      "sha256": "f3fe2f339c37c805ca9b68844d497f01f2ee942a0cced1ff095e2fa54a51733c"
     },
     {
       "file": "assets/png/rating.png",
@@ -484,8 +484,8 @@
     },
     {
       "file": "assets/svg/apps.svg",
-      "bytes": 1636,
-      "sha256": "a41720c06d47536c206e91d37d5f497f170701733967afb2120b63b9f542b422"
+      "bytes": 1924,
+      "sha256": "250a97bf1899cd6ae09fff79d7e625f885a944f837e8227446d236dbac676e8a"
     },
     {
       "file": "assets/svg/back.svg",
@@ -599,8 +599,8 @@
     },
     {
       "file": "assets/svg/qingping_entry.svg",
-      "bytes": 1672,
-      "sha256": "5d73bc1d0205ebd5e09438e5cdf0e0ff2af19680c51b3ecad09913c2cc8a0904"
+      "bytes": 1960,
+      "sha256": "b4036dc8c8cb1d2876219f4e70259c39968da2cf2e70eabd78c0e2011e9d5f2d"
     },
     {
       "file": "assets/svg/rating.svg",
@@ -724,13 +724,13 @@
     },
     {
       "file": "docs/02-页面与交互.html",
-      "bytes": 12857,
-      "sha256": "a9437e7ed9eaa86aec27c295233e33ac42429dea115f8c07d9a834f5718303dd"
+      "bytes": 13017,
+      "sha256": "ac60b9cb4d6a1d9413acd8fb694fef36449caebf53007502dca1a984bca764d9"
     },
     {
       "file": "docs/02-页面与交互.md",
-      "bytes": 12168,
-      "sha256": "450d26a36e17d0bdcc4d9f1ad4529d772eee7f77342da8ed7fa89daec9066e9c"
+      "bytes": 12328,
+      "sha256": "d87f725e22d9d52b23a78e080e458c2a3c04c4dbfc4e7254f935c7c88f81fc9d"
     },
     {
       "file": "docs/03-LVGL开发说明.html",
@@ -1384,8 +1384,8 @@
     },
     {
       "file": "layouts/system-update-restart.json",
-      "bytes": 3191,
-      "sha256": "2d9287e5963f5bb993cc02db72b355a0d4255f9aa2fc2a21b1b9ad872205a228"
+      "bytes": 3156,
+      "sha256": "d57970754dd1b07975d99dcbf8d9fe0d04dab404fb1037130c37b672fc1573c1"
     },
     {
       "file": "layouts/system-update-verify.json",
@@ -1454,28 +1454,28 @@
     },
     {
       "file": "prototype/assets/branding/qingping-favicon.svg",
-      "bytes": 1987,
-      "sha256": "af0b7907231f20848f646b0e60dc871a4e4985af921992348ed22c3f431fb400"
+      "bytes": 2275,
+      "sha256": "982236561b3c8157f2b520158d0de04e79cbfb84166bbf9b5300cc223aeafca1"
     },
     {
       "file": "prototype/assets/branding/qingping-icon-192.png",
-      "bytes": 6505,
-      "sha256": "4b68c02761cb4c8b3640ec1d3d984d6bdca1a435b8d17710bc1565b0686ba96e"
+      "bytes": 23005,
+      "sha256": "c0b9e35c217c0fcdfa1aceb3043b2d428eea5fa2a94fad3f328ce7ff53b880f0"
     },
     {
       "file": "prototype/assets/branding/qingping-logo.svg",
-      "bytes": 11710,
-      "sha256": "4fe29cb713af33b34c1e30c706ad49d45d86766f88adef529167ac1fb0536375"
+      "bytes": 8601,
+      "sha256": "8d461b3420ff34f60053b3979049f37376baa4c7d9b52f9cebe8c3ccba6fe02f"
     },
     {
       "file": "prototype/assets/branding/qingping-q.svg",
-      "bytes": 1585,
-      "sha256": "3f1beb3a33f19a13ff4abea96e8f1c2e8a0a29d961105fa995226e88e1e03404"
+      "bytes": 1873,
+      "sha256": "4679f107d192bed772073751c5fccfeeae306db978271b89279731dcb6ba4e16"
     },
     {
       "file": "prototype/assets/branding/qingping-wordmark-white.svg",
-      "bytes": 11742,
-      "sha256": "f32333dcc1dace4f4b6426fe556b2364f2d79d6701cf980d33e8860cd3196cdf"
+      "bytes": 8632,
+      "sha256": "fdc2d487005370b57739588e5f4a9313aefe132adaa77bf4b536baeea68a3878"
     },
     {
       "file": "prototype/assets/environment-copy-LICENSE.txt",
@@ -1804,8 +1804,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 99982,
-      "sha256": "08bd41088a401d7ad6700d0ed0f026e502bd0647cc3cecfb34a2dd7e710e74e7"
+      "bytes": 99979,
+      "sha256": "d8452f6d82e353ae6e1d811a139ee0de212654c8d80f10cc2fc392c189e2d2ed"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1839,13 +1839,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 52353,
-      "sha256": "70194a9c8f4bcac139ba73453adc3c5bfdd27965d608f53da813dcfd556cc6d4"
+      "bytes": 52737,
+      "sha256": "3539e34b19d9ae1a6d1d5e60460c480a5c7e87c452bf6671d9194971247db817"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 89674,
-      "sha256": "297b857f78341fd20b3b1fdde285442ddc93ced5b0dc07a0712bf4713ab1c122"
+      "bytes": 90158,
+      "sha256": "0387ae85be51d7db2214cec4b266dab9b99999315a046344b8dc4e7316d59d0c"
     },
     {
       "file": "prototype/spectrum.css",
@@ -2124,8 +2124,8 @@
     },
     {
       "file": "screens/overview.png",
-      "bytes": 57737,
-      "sha256": "4ed8e2ee765fe50e1a0cd6e73336418ef7698c36d129ebf7deb7a802cf22f952"
+      "bytes": 57677,
+      "sha256": "67577110dd8053ba8aa011571648630ff04291cbaa577f9d3bd534de9f716b01"
     },
     {
       "file": "screens/rating-bottom.png",
@@ -2349,8 +2349,8 @@
     },
     {
       "file": "screens/system-update-restart.png",
-      "bytes": 5536,
-      "sha256": "e57e0bbbc3b19f763c229459d32851e6248803f5d6e6749403a5520277bfe49d"
+      "bytes": 7146,
+      "sha256": "914acfb020d5e8c15f40e2a349f2d9fe171462d21f2ccf23777f207927c17f43"
     },
     {
       "file": "screens/system-update-verify.png",

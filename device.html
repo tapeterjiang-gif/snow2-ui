@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="assets/branding/qingping-favicon.svg"><link rel="apple-touch-icon" href="assets/branding/qingping-icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Snow 2 · 主页面</title>
+<title>青萍空气检测仪 · 主页面</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e9eae6;color:#20261f;font-family:Arial,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}main{max-width:1000px;margin:auto;padding:36px 24px}header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}h1{font-size:22px;font-weight:500;margin:0}header span{font-size:12px;color:#6c7369;letter-spacing:1px}.stage{display:flex;justify-content:center}.shell{width:min(720px,100%);aspect-ratio:1;container-type:inline-size}.screen{width:100%;height:100%;background:#000;color:#fff;padding:0 3.89cqw 3.89cqw;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{--snow-ui-font:Arial,"PingFang SC",sans-serif;margin:0;background:#e9eae6;color:#20261f;font-family:var(--snow-ui-font);-webkit-font-smoothing:antialiased}main{max-width:1000px;margin:auto;padding:36px 24px}header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}h1{font-size:22px;font-weight:500;margin:0}header span{font-size:12px;color:#6c7369;letter-spacing:1px}.stage{display:flex;justify-content:center}.shell{width:min(720px,100%);aspect-ratio:1;container-type:inline-size}.screen{width:100%;height:100%;background:#000;color:#fff;padding:0 3.89cqw 3.89cqw;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .hero{height:28.89cqw;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 1.67cqw 2.22cqw}.hero-top{order:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1.39cqw;max-width:30cqw}.name{font-weight:400;color:#d4d4d8}.hero .name{font-size:3.89cqw}.hero-meta{display:flex;flex-direction:column;align-items:flex-end;gap:1.39cqw}.rating{color:var(--tone);font-weight:400}.hero .rating{font-size:3.06cqw}.standard{color:#94949c;font-size:2.22cqw;line-height:1.5}.hero-value{display:flex;align-items:center;gap:2.5cqw;min-width:0}.readout{display:flex;flex-direction:column;align-items:flex-start;gap:1.11cqw}.hero strong{font-size:14.44cqw;font-weight:500;letter-spacing:-.55cqw;line-height:.95}.unit{color:#96969f;font-weight:400;white-space:nowrap}.hero .unit{font-size:2.78cqw;line-height:1.2;padding-left:.55cqw}.grade-bar{display:block;flex-shrink:0;background:var(--tone);width:.83cqw;height:8.33cqw;border-radius:2cqw}.hero .grade-bar{width:1.39cqw;height:14.44cqw}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1.67cqw;flex:1;min-height:0}.tile{appearance:none;text-align:left;position:relative;border:0;border-radius:2.22cqw;background:#161618;color:#fff;padding:2.78cqw;font:inherit;display:flex;align-items:center;justify-content:space-between;gap:1.39cqw;cursor:pointer;-webkit-tap-highlight-color:transparent}.tile:hover{background:#202023}.tile:active{background:#29292d}.tile:focus-visible{outline:.4cqw solid #fff;outline-offset:-.5cqw}.tile-top{order:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1.39cqw;flex-shrink:0}.tile .name{font-size:2.78cqw;line-height:1.3}.tile .rating{font-size:2.5cqw;line-height:1.3}.tile-value{display:flex;align-items:center;gap:1.67cqw;min-width:0}.tile strong{font-size:6.11cqw;font-weight:500;letter-spacing:-.2cqw;line-height:1}.tile .unit{font-size:2.22cqw;line-height:1.3}.tile .readout{gap:1.11cqw}.foot{max-width:720px;margin:20px auto 0;color:#6b7168;font-size:13px;line-height:1.8}.foot span{float:right}@media(max-width:500px){main{padding:20px 12px}header span{font-size:10px}.foot span{float:none;display:block}}@media(prefers-reduced-motion:no-preference){.hero .readout{animation:appear .16s ease-out}@keyframes appear{from{transform:translateY(4px);opacity:.5}to{transform:translateY(0);opacity:1}}}
 
@@ -393,8 +393,8 @@ html.embedded-preview,.embedded-preview body{width:100%;height:100%;overflow:cli
 .embedded-preview .screen{border-radius:0}
 </style>
 <main>
-<header><h1>Snow 2</h1><span>主页面 / 720 × 720</span></header>
-<div class="stage"><div class="shell"><section class="screen" aria-label="Snow 2 设备主屏幕">
+<header><h1>青萍空气检测仪</h1><span>主页面 / 720 × 720</span></header>
+<div class="stage"><div class="shell"><section class="screen" aria-label="青萍空气检测仪 设备主屏幕">
 <div class="status" aria-label="Wi-Fi 已连接，10点30分，电量充足">
 <svg class="wifi-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1.551494 5.331306 52.910162 45.337395"><path stroke="none" fill="currentColor" d="M5.465 25.035c.445.445 1.101.422 1.523-.023c5.532-5.883 12.844-8.977 21.024-8.977c8.226 0 15.562 3.117 21.07 9c.398.399 1.032.399 1.453-.047l3.118-3.117c.374-.398.374-.914.07-1.289c-5.297-6.516-15.258-11.32-25.711-11.32S7.598 14.066 2.3 20.582c-.328.375-.305.89.07 1.29Zm9.375 9.399c.469.492 1.078.445 1.523-.07c2.719-3.024 7.125-5.204 11.649-5.157c4.57-.047 8.953 2.203 11.695 5.227c.445.468 1.031.468 1.477-.024l3.492-3.445c.375-.375.422-.867.07-1.266c-3.398-4.195-9.703-7.289-16.734-7.289s-13.336 3.117-16.735 7.29c-.351.398-.304.866.07 1.265Zm13.172 12.304c.492 0 .937-.258 1.804-1.101l5.485-5.274c.351-.328.422-.843.117-1.242c-1.477-1.898-4.242-3.539-7.406-3.539c-3.235 0-6.047 1.711-7.5 3.68c-.211.328-.14.773.21 1.101l5.485 5.274c.867.843 1.313 1.101 1.805 1.101"/></svg>
 <span class="clock">10:30</span>
@@ -454,6 +454,17 @@ pm10:{standard:'欧洲 EEA',names:aqNames,colors:aqColors,index:v=>band(v,[15,45
 hcho:{standard:'WHO 2010',names:aqNames,colors:aqColors,index:v=>band(v,[.025,.05,.1,.2,.5])},
 noise:{standard:'WHO《社区噪声指南》',names:['安静','偏吵','嘈杂','很吵'],colors:['#16A34A','#CA8A04','#EA580C','#DC2626'],index:v=>band(v,[35,45,55])}
 };
+// Scenario readings are isolated to the assistant preview iframe.
+const aiPreview=new URLSearchParams(location.search);
+const aiCase=aiPreview.has('assistant')?aiPreview.get('case'):null;
+const aiSamples={
+ dust:{co2:'740',pm25:'58',pm10:'92'},
+ wet:{co2:'720',humidity:'68'},
+ cool:{co2:'730',temperature:'22.8'},
+ loud:{co2:'740',noise:'62'},
+ calm:{co2:'730',noise:'26'}
+};
+for(const m of metrics)if(aiSamples[aiCase]?.[m.id]!=null)m.value=aiSamples[aiCase][m.id];
 metrics.forEach(m=>applyGrade(m,grading[m.id]));
 const labelColors={
 '未知':['#F1F5F9','#334155'],
@@ -483,7 +494,7 @@ function updateSensorTimers(){
  for(const [id,state] of sensorStarts){
   if(state.end<=now){sensorStarts.delete(id);changed=true}
  }
- if(changed)render();
+ if(changed){render();window.dispatchEvent(new Event('snow-sensor-ready'))}
  else paintSensorTimers(now);
  if(sensorStarts.size){
   const next=Math.min(...Array.from(sensorStarts.values(),s=>(s.end-now)%1000||1000));
@@ -791,7 +802,7 @@ function applyGrade(m,g){
  Object.assign(m,{level,rating:g.names[level]??'未知',color:g.colors[level]??'#64748B'});
  window.dispatchEvent(new CustomEvent('snow-grade-change',{detail:m}));
 }
-const currentAqi=48;
+const currentAqi=aiCase==='smog'?136:48;
 const outdoorMetrics=[
 {id:'temperature',name:'温度',value:'12',unit:'°C',identity:'#F97316',domain:[8,22],trend:[12,13,15,17,19,20,18,16,14]},
 {id:'aqi',name:'AQI',value:String(currentAqi),unit:'',rating:aqiGrade.names[aqiGrade.index(currentAqi)],color:aqiGrade.colors[aqiGrade.index(currentAqi)],identity:'#16A34A',domain:[30,80],trend:[46,43,48,54,63,68,59,52,47,44,41,38,36,40,43,47,53,58,60,55,52,49,47,46]},
@@ -806,6 +817,11 @@ const outdoorMetrics=[
 ];
 function hasOutdoorForecast(metric){
  return ['temperature','humidity','aqi'].includes(metric.id) && Array.isArray(metric.trend) && metric.trend.length>=8;
+}
+if(aiCase==='smog'){
+ outdoorMetrics.find(m=>m.id==='pm25').value='105';
+ outdoorMetrics.find(m=>m.id==='pm10').value='148';
+ outdoorMetrics.find(m=>m.id==='aqi').trend=[136,132,128,124,118,106,98,95,92,86,82,80,76,74,71,69,65,61,60,58,55,53,52,50];
 }
 outdoorMetrics.forEach(m=>applyGrade(m,outdoorGrades[m.id]));
 let outdoorPM=null;
@@ -918,7 +934,7 @@ function alignWeather(){
 renderOutdoor();
 let currentPage='indoor';
 const pageButtons=document.querySelectorAll('.page-indicator button');
-function setPage(page){currentPage=page;const isOutdoor=page==='outdoor';outdoor.hidden=!isOutdoor;hero.hidden=isOutdoor;grid.hidden=isOutdoor;document.querySelector('.screen').setAttribute('aria-label',isOutdoor?'Snow 2 室外环境':'Snow 2 室内环境');pageButtons.forEach((b,i)=>{const active=i===(isOutdoor?1:0);b.classList.toggle('current',active);b.setAttribute('aria-pressed',String(active))});document.querySelector('.foot').innerHTML=isOutdoor?'左右滑动或点击顶部指示器切换环境页面。<span>北京演示天气与空气质量数据</span>':'点击任意小卡片，将其与主参数交换。<span>演示读数 · 评级仅为界面示意</span>';requestAnimationFrame(()=>{alignBars();if(isOutdoor)alignWeather()})}
+function setPage(page){currentPage=page;const isOutdoor=page==='outdoor';outdoor.hidden=!isOutdoor;hero.hidden=isOutdoor;grid.hidden=isOutdoor;document.querySelector('.screen').setAttribute('aria-label',isOutdoor?'青萍空气检测仪 室外环境':'青萍空气检测仪 室内环境');pageButtons.forEach((b,i)=>{const active=i===(isOutdoor?1:0);b.classList.toggle('current',active);b.setAttribute('aria-pressed',String(active))});document.querySelector('.foot').innerHTML=isOutdoor?'左右滑动或点击顶部指示器切换环境页面。<span>北京演示天气与空气质量数据</span>':'点击任意小卡片，将其与主参数交换。<span>演示读数 · 评级仅为界面示意</span>';requestAnimationFrame(()=>{alignBars();if(isOutdoor)alignWeather()})}
 pageButtons[0].onclick=()=>setPage('indoor');pageButtons[1].onclick=()=>setPage('outdoor');
 let swipeStart=null;const screen=document.querySelector('.screen');screen.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;swipeStart={x:e.clientX,y:e.clientY}});screen.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)setPage(dx<0?'outdoor':'indoor')});screen.addEventListener('pointercancel',()=>swipeStart=null);
 const previewParams=new URLSearchParams(location.search);
@@ -930,11 +946,21 @@ if(previewParams.get('warmup')==='1'){
 setPage(window.snowInitialHash==='#outdoor'?'outdoor':'indoor');
 </script>
 <script src="time-picker.js?v=63"></script>
-<script src="settings.js?v=reminder-grade2"></script>
+<script src="settings.js?v=automation-layout"></script>
 <link rel="stylesheet" href="screensaver.css?v=132">
 <script src="flip-saver.js?v=flip-bar25"></script>
 <script src="saver-navigation.js?v=clock-only"></script>
-<script src="history.js?v=axes20"></script>
+<script src="history.js?v=ai-samples1"></script>
 <script src="outdoor-updated.js?v=155"></script>
 <script src="reading-insight.js?v=warmup"></script>
+<script src="ai-analysis.js?v=3"></script>
+<script>
+if(previewParams.has('assistant')||window.snowInitialHash==='#ai'){
+ const sheet=document.createElement('link');
+ sheet.rel='stylesheet';sheet.href='ai-assistant.css?v=15';
+ const assistantScript=document.createElement('script');
+ assistantScript.src='ai-assistant.js?v=17';
+ document.head.append(sheet,assistantScript);
+}
+</script>
 </html>

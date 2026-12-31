@@ -144,7 +144,7 @@
 .simple-connection-entry:focus-visible{outline:2px solid #1FB6AE;outline-offset:1cqw;border-radius:2cqw}
 
 /* Qingping brand accent, scoped to settings UI. */
-#settings-page{--settings-accent:#1FB6AE;--settings-accent-ink:#073B53}.rule-segments input:checked+span{background:#1FB6AE26;color:#1FB6AE}.settings-tags button[aria-pressed=true]{background:#1FB6AE26;color:#1FB6AE}
+:is(#settings-page,#assistant){--settings-accent:#1FB6AE;--settings-accent-ink:#073B53}.rule-segments input:checked+span{background:#1FB6AE26;color:#1FB6AE}.settings-tags button[aria-pressed=true]{background:#1FB6AE26;color:#1FB6AE}
 
 /* Qingping brand treatment for every secondary confirmation action. */
 .settings-reset-dialog .reset-dialog-actions [data-confirm],.settings-reset-dialog[data-tone=standard] .reset-dialog-actions [data-confirm]{background:#1FB6AE;color:#073B53}
@@ -194,7 +194,11 @@
 .power-preview {position:fixed;inset:0;margin:auto;width:100cqw;height:100cqw;max-width:100vw;max-height:100vh;background:black;border:0;padding:0}
 .power-preview[open] {display:grid;place-items:center;outline:0}
 .power-preview::backdrop {background:#000}
-.boot-dots{display:flex;gap:2.5cqw}
+.power-wordmark{display:block;position:absolute;width:50cqw;height:auto;top:50%;left:50%;transform:translate(-50%,-50%)}
+.power-preview[data-phase="shutdown"] .power-wordmark{animation:power-fade .8s ease-in forwards}
+@keyframes power-fade{0%,35%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.power-preview[data-phase="shutdown"] .power-wordmark{animation:none}}
+.boot-dots{position:absolute;left:50%;top:calc(50% + 15cqw);transform:translate(-50%,-50%);display:flex;gap:2.5cqw}
 .boot-dots i{width:1.94445cqw;height:1.94445cqw;background:#1FB6AE;border-radius:50%;animation:boot-pulse 1.2s ease-in-out infinite}
 .boot-dots i:nth-child(2){animation-delay:-1.04s}
 .boot-dots i:nth-child(3){animation-delay:-.88s}
@@ -274,8 +278,7 @@
 .install-value span{font-size:5.56cqw;font-weight:500}
 .firmware-full h3 span{font-weight:400;margin-left:.56cqw}
 .firmware-full p{margin-top:1.94cqw}
-.firmware-full.reboot{padding:10.28cqw 0 0;gap:5.56cqw}
-.firmware-full.reboot h3{font-size:3.89cqw;font-weight:400;color:#aaaab4}
+.firmware-full.reboot{position:relative;padding:0}
 @media(prefers-reduced-motion:reduce){.transfer-track.verifying i{animation:none}}
 
 /* One 720 px screen. 25 QR modules plus four quiet modules per side at 8 px each. */
@@ -504,3 +507,52 @@
 .reminder-actions button:focus-visible{outline:.35cqw solid white;outline-offset:.5cqw}
 .reminder-actions svg{width:4.86cqw;height:4.86cqw}
 .reminder-feedback{position:absolute;bottom:8cqw;left:50%;transform:translateX(-50%);padding:2cqw 4cqw;border-radius:5cqw;font-size:4cqw;background:#242729;color:white;z-index:100;pointer-events:none}
+
+/* AI service preview uses the same grouped rows and switch as device settings. */
+.ai-config{display:grid;gap:1.39cqw;padding-top:.55cqw;color:#f5f5f7;font-size:var(--list-title)}
+.ai-config .settings-group{margin:0;--row-pad:2.64cqw}
+.ai-config .settings-switch{margin-left:auto}
+.ai-allowance>div,.ai-step{display:flex;align-items:center;justify-content:space-between}
+.ai-service-head .ai-link-state{margin-left:auto}
+.ai-config:has([role=radiogroup]){gap:0;padding-top:0}
+.ai-config .settings-choice:active{background:#262629}
+.ai-link-state{display:flex;align-items:center;gap:1.11cqw;font-size:var(--list-detail);color:#aaaab3}
+.ai-link-state:before{content:'';width:1.39cqw;height:1.39cqw;background:currentColor;border-radius:50%}
+.ai-config .ready{color:var(--settings-accent)}
+.ai-config .warning{color:#fb923c}
+.ai-config p,.ai-config small{margin:0;padding:0 2.64cqw;font-size:var(--list-detail);color:#a6a6af;line-height:1.45}
+.ai-config small{font-size:2.778cqw;color:#92929e}
+.ai-allowance{padding:1.8cqw 2.64cqw}
+.ai-allowance span{color:#aaaab3;font-size:3.33cqw}
+.ai-allowance strong{font:500 5.42cqw/1 'Roboto Condensed',sans-serif;color:white}
+.ai-allowance progress{display:block;appearance:none;width:100%;height:.83cqw;margin:1.39cqw 0;border:0;border-radius:1cqw;background:#343438;overflow:hidden;accent-color:var(--settings-accent)}
+.ai-allowance progress::-webkit-progress-bar{background:#343438}
+.ai-allowance progress::-webkit-progress-value{background:var(--settings-accent);border-radius:1cqw}
+.ai-allowance progress::-moz-progress-bar{background:var(--settings-accent)}
+.ai-allowance small{display:block;padding:0}
+.ai-config .settings-action{font-size:3.61cqw;min-height:9.44cqw;margin:0}
+.ai-config .settings-action:active{filter:brightness(.8)}
+.ai-config .settings-action:disabled{opacity:.6}
+.ai-info h3{margin:0;padding:0 2.64cqw;font-size:var(--list-title);font-weight:400}
+.ai-info p{color:#c4c7cc;margin-bottom:1.1cqw}
+.ai-step{min-height:var(--list-height);margin:0 2.64cqw;color:#aaaab3;font-size:3.33cqw}
+.ai-step span:first-child{font-size:var(--list-title);color:#f5f5f7}
+.ai-step+.ai-step{border-top:1px solid #303034}
+
+.ai-config + .settings-status-message:empty{display:none}
+.ai-info{gap:1.39cqw}
+.ai-info p{margin:0 0 .65cqw}
+
+.automation-code .qingping-code{gap:1.39cqw;font-size:12.5cqw}
+.automation-code .qingping-code span{width:12.5cqw}
+.qingping-pairing .qingping-code-hint{font-size:var(--list-detail);font-variant-numeric:tabular-nums;margin:3cqw 0 1.4cqw}
+.qingping-pairing .qingping-code[hidden]{display:none}
+
+.automation-layout{display:grid;gap:3cqw;padding:1.4cqw 0}
+.automation-intro,.automation-contact{margin:0;line-height:1.5}
+.automation-intro{font-size:var(--list-title);color:#dedee5}
+.qingping-pairing.automation-code{padding:3cqw 2cqw;background:#151517;border-radius:2.8cqw}
+.automation-code .qingping-code span{background:#28282d}
+.automation-code .qingping-code-hint{margin:2cqw 0 0}
+.automation-contact{font-size:3.61cqw;color:#a9a9b4}
+.automation-contact a{color:var(--settings-accent);text-decoration:none;white-space:nowrap}

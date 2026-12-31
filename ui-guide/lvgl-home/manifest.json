@@ -20,7 +20,7 @@
     {
       "file": "assets/c/snow_icon_apps.c",
       "bytes": 465893,
-      "sha256": "d2c3f2434b75edd102924ed70102f384b7a712eb9f76a9982ff0724836dcadda"
+      "sha256": "07275e5d2a23502fa8aaf24db3f8c5ef7060b6c5e183a7adea4e2a1944ceb773"
     },
     {
       "file": "assets/c/snow_icon_back.c",
@@ -139,13 +139,13 @@
     },
     {
       "file": "assets/png/icon_apps.png",
-      "bytes": 9759,
-      "sha256": "47bff96a759ff9ab3a7f909604f58512825d147f7696284be17e3d84536947ec"
+      "bytes": 9841,
+      "sha256": "916c655d425d2094ceec0d1f6d6eab293c18cd36991c0345684e0e9375cc5685"
     },
     {
       "file": "assets/png/icon_apps_2x.png",
-      "bytes": 27074,
-      "sha256": "e5ca26c2778d5dbc92dc0f19345e73726ba4f9d94edac4112504daef93018761"
+      "bytes": 28138,
+      "sha256": "13a7d5b81ab4de7beecfd503a3f73e8e831dfad03a86d2820204959eed60d019"
     },
     {
       "file": "assets/png/icon_back.png",
@@ -289,8 +289,8 @@
     },
     {
       "file": "assets/svg/apps.svg",
-      "bytes": 15901,
-      "sha256": "96d0e2bb8361d19e8fab1ef3a1be4f56210282003e451904d3a8cd13d6679f25"
+      "bytes": 11753,
+      "sha256": "76d56f4ba6feb98bcfe9b5025a213384f5022d94795be3a6795635312118368e"
     },
     {
       "file": "assets/svg/back.svg",
@@ -1094,28 +1094,28 @@
     },
     {
       "file": "prototype/assets/branding/qingping-favicon.svg",
-      "bytes": 1987,
-      "sha256": "af0b7907231f20848f646b0e60dc871a4e4985af921992348ed22c3f431fb400"
+      "bytes": 2275,
+      "sha256": "982236561b3c8157f2b520158d0de04e79cbfb84166bbf9b5300cc223aeafca1"
     },
     {
       "file": "prototype/assets/branding/qingping-icon-192.png",
-      "bytes": 6505,
-      "sha256": "4b68c02761cb4c8b3640ec1d3d984d6bdca1a435b8d17710bc1565b0686ba96e"
+      "bytes": 23005,
+      "sha256": "c0b9e35c217c0fcdfa1aceb3043b2d428eea5fa2a94fad3f328ce7ff53b880f0"
     },
     {
       "file": "prototype/assets/branding/qingping-logo.svg",
-      "bytes": 11710,
-      "sha256": "4fe29cb713af33b34c1e30c706ad49d45d86766f88adef529167ac1fb0536375"
+      "bytes": 8601,
+      "sha256": "8d461b3420ff34f60053b3979049f37376baa4c7d9b52f9cebe8c3ccba6fe02f"
     },
     {
       "file": "prototype/assets/branding/qingping-q.svg",
-      "bytes": 1585,
-      "sha256": "3f1beb3a33f19a13ff4abea96e8f1c2e8a0a29d961105fa995226e88e1e03404"
+      "bytes": 1873,
+      "sha256": "4679f107d192bed772073751c5fccfeeae306db978271b89279731dcb6ba4e16"
     },
     {
       "file": "prototype/assets/branding/qingping-wordmark-white.svg",
-      "bytes": 11742,
-      "sha256": "f32333dcc1dace4f4b6426fe556b2364f2d79d6701cf980d33e8860cd3196cdf"
+      "bytes": 8632,
+      "sha256": "fdc2d487005370b57739588e5f4a9313aefe132adaa77bf4b536baeea68a3878"
     },
     {
       "file": "prototype/assets/environment-copy-LICENSE.txt",
@@ -1444,8 +1444,8 @@
     },
     {
       "file": "prototype/index.html",
-      "bytes": 99982,
-      "sha256": "08bd41088a401d7ad6700d0ed0f026e502bd0647cc3cecfb34a2dd7e710e74e7"
+      "bytes": 99979,
+      "sha256": "d8452f6d82e353ae6e1d811a139ee0de212654c8d80f10cc2fc392c189e2d2ed"
     },
     {
       "file": "prototype/outdoor-updated.js",
@@ -1479,13 +1479,13 @@
     },
     {
       "file": "prototype/settings.css",
-      "bytes": 52353,
-      "sha256": "70194a9c8f4bcac139ba73453adc3c5bfdd27965d608f53da813dcfd556cc6d4"
+      "bytes": 52737,
+      "sha256": "3539e34b19d9ae1a6d1d5e60460c480a5c7e87c452bf6671d9194971247db817"
     },
     {
       "file": "prototype/settings.js",
-      "bytes": 89674,
-      "sha256": "297b857f78341fd20b3b1fdde285442ddc93ced5b0dc07a0712bf4713ab1c122"
+      "bytes": 90158,
+      "sha256": "0387ae85be51d7db2214cec4b266dab9b99999315a046344b8dc4e7316d59d0c"
     },
     {
       "file": "prototype/spectrum.css",
@@ -1829,8 +1829,8 @@
     },
     {
       "file": "screens/settings-overview.png",
-      "bytes": 57737,
-      "sha256": "4ed8e2ee765fe50e1a0cd6e73336418ef7698c36d129ebf7deb7a802cf22f952"
+      "bytes": 57677,
+      "sha256": "67577110dd8053ba8aa011571648630ff04291cbaa577f9d3bd534de9f716b01"
     },
     {
       "file": "tools/build-spec.cjs",

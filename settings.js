@@ -1,11 +1,13 @@
 (()=>{
+const productName='青萍空气检测仪';
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=reminder-grade2';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=automation-layout';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;
 setPage=function(page){
  const isSettings=page==='settings';
+ if(!isSettings)aiReturn=false;
  oldSetPage(isSettings?'indoor':page);
  if(!isSettings){
    updateOrigin=null;
@@ -19,7 +21,7 @@ setPage=function(page){
  currentPage='settings';
  hero.hidden=grid.hidden=outdoor.hidden=true;
  pageButtons.forEach(b=>{b.classList.remove('current');b.setAttribute('aria-pressed','false')});
- document.querySelector('.screen').setAttribute('aria-label','Snow 2 设置');
+ document.querySelector('.screen').setAttribute('aria-label',productName+'设置');
  document.querySelector('.foot').innerHTML='设置交互原型 · 可上下滑动查看全部分组。<span>修改仅作用于本地演示，不会操作真实设备</span>';
  renderSettings();
 };
@@ -66,6 +68,7 @@ const metricIcons = {
 Object.keys(metricIcons).forEach(name=>{paths[name]=''});
 // ENVIRONMENT_RATING_ICONS_END
 function settingIcon(title, target='') {
+ if(target==='automation')return 'automation';
  if(target==='matter/services')return '';
  if(title==='Wi-Fi')return 'wifi';
  const exact = {
@@ -97,8 +100,9 @@ function settingIcon(title, target='') {
  return 'sliders';
 }
 const icon=n=>n==='wifi'?'<img style="width:3.61cqw;height:3.61cqw" alt="" src="assets/icons/wifi-high.svg?v=f7">':metricIcons[n]?metricIcons[n].replace('<svg ','<svg class="settings-metric-icon" aria-hidden="true" focusable="false" '):n==='apps'?'<img class="qingping-brand-icon" src="assets/branding/qingping-q.svg" alt="" aria-hidden="true">':n==='matter'?'<img class="matter-brand-icon" src="assets/icons/matter.png" alt="" aria-hidden="true">':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]||paths.system}"/></svg>`;
-let qingpingPairCode='';
-function newQingpingCode(){const value=new Uint32Array(1);crypto.getRandomValues(value);qingpingPairCode=String(value[0]%10000).padStart(4,'0')}
+const pairingLifetimeMs=5*60*1000;
+let qingpingPairCode='',qingpingExpires=0;
+function newQingpingCode(){const value=new Uint32Array(1);crypto.getRandomValues(value);qingpingPairCode=String(value[0]%10000).padStart(4,'0');qingpingExpires=Date.now()+pairingLifetimeMs}
 // Demo only. Both forms use the same test payload (user-intent flow).
 const matterDemoServices=['Apple 家庭','Google Home','Amazon Alexa','Home Assistant'];
 const matterDemoCode='749701123365521327694';
@@ -120,9 +124,56 @@ function matterPairing(){
   </div>
  </section>`;
 }
-function qingpingPairing(){if(!qingpingPairCode)newQingpingCode();return note('在青萍 App 中添加设备，输入以下配对码。')+`<div class="qingping-pairing"><div class="qingping-code" aria-label="配对码 ${qingpingPairCode.split('').join(' ')}">${qingpingPairCode.split('').map(d=>`<span>${d}</span>`).join('')}</div></div>`}
-const groups=[['rating','环境评级标准','CO₂、PM2.5、甲醛等'],['wifi','Wi-Fi','网络连接与管理'],['apps','青萍','配对码连接'],['matter','Matter','连接智能家居平台'],['apps/mijia','米家','米家设备绑定'],['sensor','传感器与读数','校准与读数补偿'],['display','显示与屏幕','亮度、屏保与自动息屏'],['sound','声音与闹钟','音量与闹钟管理'],['alert','超限提醒','超限规则与免打扰'],['language-units','语言与单位','语言、温度与甲醛单位'],['region','时间与地区','日期时间与所在地'],['developer','开发者配置','私有 MQTT 与数据上报'],['system','系统与设备','更新、设备信息与重置']];
+const automationCopy = {
+ '简体中文': {
+  lang: 'zh-Hans',
+  instruction: '在设备品牌或平台的 App 中输入以下验证码。',
+  intro: '青萍空气检测仪可与兼容设备联动：PM2.5 偏高时自动开启空气净化器，空气干燥时自动开启加湿器。',
+  contact: '想让你的设备或平台也支持联动？欢迎来信聊聊开放 API 的接入方式。'
+ },
+ '繁體中文': {
+  lang: 'zh-Hant',
+  instruction: '在裝置品牌或平台的 App 中輸入以下驗證碼。',
+  intro: '青萍空氣檢測儀可與相容裝置連動：PM2.5 偏高時自動開啟空氣清淨機，空氣乾燥時自動開啟加濕器。',
+  contact: '想讓你的裝置或平台也支援連動嗎？歡迎來信聊聊如何串接開放 API。'
+ },
+ 'English': {
+  lang: 'en',
+  instruction: 'Enter the code below in the app for your device or platform.',
+  intro: 'Connect compatible devices to your Qingping Air Monitor. Your purifier can turn on when PM2.5 is high, and your humidifier when the air is dry.',
+  contact: 'Want to connect your device or platform? Email us about our open API.'
+ },
+ '日本語': {
+  lang: 'ja',
+  instruction: '機器メーカーまたはプラットフォームのアプリで、以下の認証コードを入力してください。',
+  intro: '青萍の空気モニターと対応機器を連携すると、PM2.5の濃度が高いときは空気清浄機を、空気が乾燥したときは加湿器を自動で運転できます。',
+  contact: '製品やサービスを連携させたい方は、公開 API の利用についてお気軽にメールでご相談ください。'
+ },
+ 'Deutsch': {
+  lang: 'de',
+  instruction: 'Geben Sie den folgenden Code in der App Ihres Geräteherstellers oder Ihrer Plattform ein.',
+  intro: 'Verbinden Sie kompatible Geräte mit Ihrem Qingping Air Monitor. Bei hohen PM2,5-Werten kann der Luftreiniger automatisch starten, bei trockener Luft der Luftbefeuchter.',
+  contact: 'Sie möchten Ihr Gerät oder Ihre Plattform anbinden? Schreiben Sie uns zur offenen API.'
+ },
+ 'Русский': {
+  lang: 'ru',
+  instruction: 'Введите код ниже в приложении производителя устройства или платформы.',
+  intro: 'Подключите совместимые устройства к монитору воздуха Qingping. При высоком уровне PM2.5 может автоматически включаться очиститель воздуха, а при сухом воздухе — увлажнитель.',
+  contact: 'Хотите подключить своё устройство или платформу? Напишите нам о подключении через открытый API.'
+ }
+};
+function pairingDigits(code,label){
+ return `<div class="qingping-code" aria-label="${label} ${code.split('').join(' ')}">${code.split('').map(d=>`<span>${d}</span>`).join('')}</div>`;
+}
+function qingpingPairing(){
+ if(!qingpingPairCode)newQingpingCode();
+ return note('在青萍 App 中添加设备，输入以下配对码。')+`<div class="qingping-pairing" data-expires="${qingpingExpires}" data-code-label="配对码">${pairingDigits(qingpingPairCode,'配对码')}<p class="qingping-code-hint" data-code-time></p></div>`;
+}
+paths.automation='M2 11 11.5 3l4.2 3.6M4.5 9.2v10.3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4M10 20v-6h3.5v6M19 3.5c.4 3.6 1.4 4.6 4 5-2.6.5-3.6 1.5-4 5-.4-3.5-1.4-4.5-4-5 2.6-.4 3.6-1.4 4-5z';
+paths.ai='M10 5C11.2 10.7 12.3 11.8 18 13C12.3 14.2 11.2 15.3 10 21C8.8 15.3 7.7 14.2 2 13C7.7 11.8 8.8 10.7 10 5ZM19 2v6M16 5h6';
+const groups=[['rating','环境评级标准','CO₂、PM2.5、甲醛等'],['wifi','Wi-Fi','网络连接与管理'],['apps','青萍','配对码连接'],['matter','Matter','连接智能家居平台'],['apps/mijia','米家','米家设备绑定'],['sensor','传感器与读数','校准与读数补偿'],['ai','AI 洞察','AI 引擎与服务'],['automation','智能联动','联动净化器、新风机等设备'],['display','显示与屏幕','亮度、屏保与自动息屏'],['sound','声音与闹钟','音量与闹钟管理'],['alert','超限提醒','超限规则与免打扰'],['language-units','语言与单位','语言、温度与甲醛单位'],['region','时间与地区','日期时间与所在地'],['developer','开发者配置','私有 MQTT 与数据上报'],['system','系统与设备','更新、设备信息与重置']];
 const defaults={wifi:true,network:'',autoBrightness:true,brightness:70,batteryPercent:false,clock24:true,autoTime:true,co2Auto:true,pmOff:false,night:false,dnd:false,alarmVolume:60,alertVolume:40,tempUnit:'°C',hchoUnit:'mg/m³',language:'简体中文',city:'北京市 · 朝阳区',timezone:'中国标准时间（北京）',date:'2026-11-13',time:'10:30',screenSaver:'指针时钟',screenSaverStart:'5 分钟',powerOff:'30 分钟',batteryOff:'5 分钟',nightFrom:'23:00',nightTo:'07:00',dndFrom:'23:00',dndTo:'07:00',pmFrom:'00:00',pmTo:'06:00',humidityStandard:0,pmStandard:0,hchoStandard:0,alarms:[],rules:[],compensations:{}};
+let aiReturn=false;
 let state;try{state={...defaults,...JSON.parse(localStorage.getItem('snow2-settings-demo')||'{}')}}catch{state={...defaults}}let path=[];let selectedNetwork='';let manualNetwork={ssid:'',security:'WPA2/WPA3'};let toast='';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const alarmIndicator=document.createElement('span');
@@ -353,7 +404,7 @@ function syncFirmwareNotice(){
 }
 function firmwareProcess(){
  const {phase,release,progress}=firmware;
- if(phase==='restarting')return '<section class="firmware-full reboot" role="status"><div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div><h3>正在重启</h3></section>';
+ if(phase==='restarting')return `<section class="firmware-full reboot" role="status" aria-label="正在重启">${powerArtwork(true)}</section>`;
  if(phase==='installing'||phase==='complete'){
    const done=phase==='complete';
    return `<section class="firmware-full ${done?'done':''}">
@@ -474,6 +525,132 @@ function mqttForm(){
   </div>
  </form>`;
 }
+// Connection states are local simulations. No token, key or measurement leaves the preview.
+const aiScenario=new URLSearchParams(location.search).get('ai-demo');
+const aiEngines=[
+ {name:'ChatGPT',provider:'OpenAI'},
+ {name:'Gemini',provider:'Google'},
+ {name:'Claude',provider:'Anthropic'},
+ {name:'DeepSeek',provider:'深度求索'},
+ {name:'豆包',provider:'字节跳动'}
+];
+const aiService={
+ engine:aiEngines[0],pending:null,
+ enabled:aiScenario!=='off'&&new URLSearchParams(location.search).get('settings-section')!=='ai/consent',
+ fault:aiScenario==='offline'||aiScenario==='denied'?aiScenario:'',
+ remaining:aiScenario==='limit'?0:28,
+ limit:30,checking:false,checked:false
+};
+function aiStatus(){
+ if(!aiService.enabled)return '未开启';
+ if(aiService.checking)return '检测中';
+ if(!state.wifi||aiService.fault==='offline')return '网络未连接';
+ if(aiService.fault==='denied')return '授权失败';
+ return '已连接';
+}
+function aiEngineList(){
+ const options=aiEngines.map((engine,i)=>`
+  <button type="button" class="settings-choice rating-choice" role="radio" aria-checked="${engine===aiService.engine}" data-ai="engine-${i}">
+   <span class="settings-row-copy"><span class="settings-row-title">${engine.name}</span></span>
+   <span class="settings-value">${engine.provider}</span>
+  </button>`);
+ return `<div class="ai-config"><div role="radiogroup" aria-label="选择 AI 引擎">${options.join('')}</div>
+ <small>切换仅影响新报告，今日剩余额度不变。</small></div>`;
+}
+function aiSettingsBody(){
+ const engine=aiService.engine;
+ const status=aiStatus(),ready=status==='已连接';
+ const tone=ready?'ready':aiService.enabled&&!aiService.checking?'warning':'';
+ const remaining=aiService.remaining;
+ const hint=!aiService.enabled?'开启后可根据室内外读数生成环境报告。':
+  !ready?'请在连接诊断中查看网络和设备授权状态。':
+  !remaining?'今日额度已用完，明天可继续分析。':`${productName}通过验证后直连 ${engine.provider}。`;
+ return `<div class="ai-config">
+  <div class="settings-group settings-row-group">
+  <button type="button" class="settings-row ai-service-head" data-go="ai/engines">
+   <span class="settings-row-title">AI 引擎</span><span class="settings-value">${engine.name}</span>
+   <span class="ai-link-state ${tone}" role="status">${status} · 演示</span>
+   ${icon('chevron').replace('<svg ','<svg class="settings-chevron" ')}
+  </button>
+   <button type="button" class="settings-row" role="switch" data-ai="toggle" aria-checked="${aiService.enabled}">
+    <span class="settings-row-title">启用 AI 洞察</span><span class="settings-switch" aria-hidden="true"></span>
+   </button>
+  </div>
+  <p>${hint}</p>
+  ${aiService.enabled?`<div class="settings-group ai-allowance">
+    <div>今日剩余次数<span><strong>${remaining}</strong> / ${aiService.limit} 次</span></div>
+    <progress aria-label="今日剩余次数" value="${remaining}" max="${aiService.limit}"></progress>
+    <small>每天 00:00 重置</small>
+  </div>`:''}
+  ${rowGroup('',aiService.enabled?row('连接诊断','','ai/check'):'',row('数据与隐私','','ai/privacy'))}
+
+ </div>`;
+}
+function aiPrivacy(consent,switching=false){
+ const engine=switching?aiService.pending:aiService.engine;
+ return `<div class="ai-config ai-info">
+  <h3>${switching?`切换到 ${engine.name}？`:`${engine.name} 会收到哪些数据？`}</h3>
+  <p>${productName}将向 ${engine.provider} 发送温湿度、空气指标、噪音分贝、趋势和提醒线，不含录音。</p>
+  <h3>如何连接？</h3>
+  <p>青萍核验设备和额度后发放临时凭证。检测仪直连所选服务，青萍不转发读数。</p>
+  <h3>如何停止？</h3>
+  <p>关闭 AI 洞察后停止发送新的分析请求。本地监测、历史趋势和超限提醒仍可使用。</p>
+  ${consent?'<button class="settings-action" data-ai="allow">'+(switching?'同意并切换':'同意并开启')+'</button>':''}
+  <small>仅演示授权流程，不会实际发送数据</small>
+ </div>`;
+}
+function aiDiagnostics(){
+ const offline=!state.wifi||aiService.fault==='offline';
+ const denied=aiService.fault==='denied';
+ const message=aiService.checking?'正在检查连接…':offline?'网络未连接，请检查 Wi-Fi 后重试。':denied?'未取得临时凭证，请重新申请设备授权。':aiService.checked?'检测完成，连接正常。':'检测连接不会消耗分析次数。';
+ const step=(name,ok,skip=false)=>`<div class="ai-step"><span>${name}</span><span class="${aiService.checking||skip?'':ok?'ready':'warning'}">${aiService.checking?'检测中':skip?'未检测':ok?'正常':'失败'}</span></div>`;
+ return `<div class="ai-config">
+  <div class="settings-group">${step('网络连接',!offline)}${step('青萍设备授权',!denied,offline)}${step(aiService.engine.name+' 直连',true,offline||denied)}</div>
+  <p role="status">${message}</p>
+  ${!state.wifi?rowGroup('',row('Wi-Fi 设置','','wifi')):`<button class="settings-action" data-ai="test" ${aiService.checking?'disabled':''}>${aiService.checking?'检测中…':offline?'重新连接':denied?'重新授权':'测试连接'}</button>`}
+  <small>模拟检测 · 不会发送环境数据</small>
+ </div>`;
+}
+function aiCommand(command){
+ if(command.startsWith('engine-')){
+  const next=aiEngines[Number(command.slice(7))];
+  if(next!==aiService.engine&&aiService.enabled){
+   aiService.pending=next;
+   go('ai/switch');return;
+  }
+  aiService.engine=next;
+  path.pop();renderSettings();return;
+ }
+ if(command==='allow'&&path.at(-1)==='ai/switch'){
+  aiService.engine=aiService.pending;
+  aiService.pending=null;
+  aiService.checked=false;
+  path.splice(-2);renderSettings();return;
+ }
+ if(command==='toggle'&&!aiService.enabled){go('ai/consent');return}
+ if(command==='test'){
+  if(aiService.checking)return;
+  aiService.checking=true;
+  renderSettings();
+  setTimeout(()=>{
+   aiService.checking=false;aiService.checked=true;aiService.fault='';
+   if(!root.hidden&&['ai','ai/check'].includes(path.at(-1)))renderSettings();
+  },1200);
+  return;
+ }
+ if(command==='allow')path.pop();
+ aiService.enabled=command==='allow';
+ renderSettings();
+}
+window.snowAISettings={
+ get enabled(){return aiService.enabled},
+ get engine(){return aiService.engine.name},
+ get co2Limit(){
+  const limits=state.rules.map(readRule).filter(r=>r.metric==='co2'&&r.direction==='高于').map(r=>Number(r.threshold)).filter(n=>Number.isFinite(n)&&n>0);
+  return limits.length?Math.min(...limits):800;
+ },
+ open(){aiReturn=currentPage==='ai';path=['ai'];setPage('settings')}
+};
 function getContent(key){let title='',body='';switch(key){
 case 'overview': {
  title='设置';
@@ -493,6 +670,22 @@ case 'overview': {
  </div>`+entries.map(([id,name,sub])=>row(name,'',id,sub).replace(/<svg class="settings-chevron"[\s\S]*?<\/svg>/,'')).join('');
  break;
 }
+case 'automation': {
+ const copy=automationCopy[state.language] || automationCopy['简体中文'];
+ title='智能联动';
+ if(!linkExpires)issueLinkCode();
+ body=`<div class="automation-layout"><p class="automation-intro" lang="${copy.lang}">${copy.intro}<br>${copy.instruction}</p><div class="qingping-pairing automation-code" data-expires="${linkExpires}" data-code-label="验证码">
+  ${pairingDigits(linkCode,'验证码')}
+  <p class="qingping-code-hint" data-code-time></p>
+ </div><p class="automation-contact" lang="${copy.lang}">${copy.contact} <a href="mailto:business@qingping.ai">business@qingping.ai</a></p></div>`;
+ break;
+}
+case 'ai':title='AI 洞察';body=aiSettingsBody();break;
+case 'ai/engines':title='选择 AI 引擎';body=aiEngineList();break;
+case 'ai/switch':title='确认数据共享';body=aiPrivacy(true,true);break;
+case 'ai/check':title='连接诊断';body=aiDiagnostics();break;
+case 'ai/privacy':case 'ai/consent':
+ title=key==='ai/consent'?'开启 AI 洞察':'数据与隐私';body=aiPrivacy(key==='ai/consent');break;
 case 'rating':
  title='环境评级标准';
  body=rowGroup('热舒适度',
@@ -629,7 +822,7 @@ case 'system/power':body=`<div class="power-options" role="group" aria-label="�
 case 'system/update':title='系统更新';body=firmwarePage();break;
 case 'system/about':
  title='关于设备';
- body=aboutGroup([['品名','Snow 2'],['型号','—'],['序列号','—'],['系统版本','v'+firmware.current]])+
+ body=aboutGroup([['品名',productName],['型号','—'],['序列号','—'],['系统版本','v'+firmware.current]])+
   aboutGroup([['PM 传感器','—'],['Wi-Fi MAC','—']])+
   aboutGroup([['制造商','青萍科技（北京）有限公司'],['电子邮件','support@qingping.co'],['网址','qingping.co']]);
  break;
@@ -696,7 +889,24 @@ function mountWifiKeys(form){
  });
  draw();field.focus({preventScroll:true});
 }
+let linkCode='',linkExpires=0,pairingTimer;
+function issueLinkCode(){
+ const number=crypto.getRandomValues(new Uint32Array(1))[0]%1000000;
+ linkCode=String(number).padStart(6,'0');
+ linkExpires=Date.now()+pairingLifetimeMs;
+}
+function updatePairingTime(){
+ const panel=root.querySelector('.qingping-pairing[data-expires]');
+ if(!panel||root.hidden)return;
+ const remaining=Number(panel.dataset.expires)-Date.now();
+ const seconds=Math.max(0,Math.ceil(remaining/1000));
+ const clock=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+ panel.querySelector('[data-code-time]').textContent=seconds?'有效期 '+clock:panel.dataset.codeLabel+'已过期，点右上角刷新';
+ panel.querySelector('.qingping-code').hidden=!seconds;
+ if(seconds)pairingTimer=setTimeout(updatePairingTime,Math.min(1000,remaining));
+}
 function renderSettings(){
+ clearTimeout(pairingTimer);
  const previousList=root.querySelector('.settings-home-content');
  if(previousList&&!root.hidden)overviewScroll=previousList.scrollTop;
  const key=path.at(-1)||'overview',{title,body}=getContent(key);
@@ -706,7 +916,8 @@ if(key==='system/update'&&['installing','restarting','complete'].includes(firmwa
  root.innerHTML='<div class="settings-content firmware-stage">'+body+'</div>';
  return;
 }
-root.innerHTML=`${key==='overview'||key==='system/power'?'':`<div class="settings-heading"><button type="button" class="settings-back" aria-label="返回上一级" data-back>${icon('back')}</button><h2>${title}</h2>${key==='developer/mqtt'?'<button type="submit" form="developer-mqtt-form" class="settings-header-preview">保存</button>':''}${['apps','apps/home','apps/iot'].includes(key)?'<button type="button" class="settings-header-add" data-action="qingping-refresh" aria-label="刷新配对码">'+icon('update')+'</button>':''}${key==='sensor/compensation'?'<button type="button" class="settings-header-add" data-action="new-compensation" aria-label="添加读数补偿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${(key.startsWith('comp:')||key==='sensor/compensation-edit')?'<button type="submit" form="settings-comp-form" class="settings-header-preview">保存</button>':''}${key==='alert/new-rule'?'<button type="submit" form="settings-rule-form" class="settings-header-preview">保存</button>':''}${key==='sound/edit-alarm'?'<button type="submit" form="settings-alarm-form" class="settings-header-preview">保存</button>':''}${key.startsWith('edit:')?'<button type="submit" form="settings-edit-form" class="settings-header-preview">保存</button>':''}${key==='display/saver'?'<button type="button" class="settings-header-preview" data-action="preview-saver">预览</button>':''}${key==='sound' || key==='sound/alarms'?'<button type="button" class="settings-header-add" data-action="new-alarm" aria-label="添加闹钟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${key==='alert'?'<button type="button" class="settings-header-add" data-action="new-rule" aria-label="添加超限规则"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>`}<div class="settings-content ${key==='overview'?'settings-home-content':''}">${body}<div class="settings-status-message" role="status">${toast}</div></div>`;if(key==='overview')root.querySelector('.settings-home-content').scrollTop=overviewScroll;toast='';
+root.innerHTML=`${key==='overview'||key==='system/power'?'':`<div class="settings-heading"><button type="button" class="settings-back" aria-label="返回上一级" data-back>${icon('back')}</button><h2>${title}</h2>${key==='developer/mqtt'?'<button type="submit" form="developer-mqtt-form" class="settings-header-preview">保存</button>':''}${['apps','apps/home','apps/iot','automation'].includes(key)?`<button type="button" class="settings-header-add" data-action="${key==='automation'?'renew-link-code':'qingping-refresh'}" aria-label="刷新${key==='automation'?'验证码':'配对码'}">`+icon('update')+'</button>':''}${key==='sensor/compensation'?'<button type="button" class="settings-header-add" data-action="new-compensation" aria-label="添加读数补偿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${(key.startsWith('comp:')||key==='sensor/compensation-edit')?'<button type="submit" form="settings-comp-form" class="settings-header-preview">保存</button>':''}${key==='alert/new-rule'?'<button type="submit" form="settings-rule-form" class="settings-header-preview">保存</button>':''}${key==='sound/edit-alarm'?'<button type="submit" form="settings-alarm-form" class="settings-header-preview">保存</button>':''}${key.startsWith('edit:')?'<button type="submit" form="settings-edit-form" class="settings-header-preview">保存</button>':''}${key==='display/saver'?'<button type="button" class="settings-header-preview" data-action="preview-saver">预览</button>':''}${key==='sound' || key==='sound/alarms'?'<button type="button" class="settings-header-add" data-action="new-alarm" aria-label="添加闹钟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}${key==='alert'?'<button type="button" class="settings-header-add" data-action="new-rule" aria-label="添加超限规则"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>`}<div class="settings-content ${key==='overview'?'settings-home-content':''}">${body}<div class="settings-status-message" role="status">${toast}</div></div>`;if(key==='overview')root.querySelector('.settings-home-content').scrollTop=overviewScroll;toast='';
+updatePairingTime();
 if(key==='overview'||key==='system')syncFirmwareNotice();
 if(key==='wifi/join')mountWifiKeys(root.querySelector('.wifi-entry'));
 if(key==='wifi/other'){
@@ -765,22 +976,43 @@ window.setChargingPreview=level=>{
  if(off)drawOffScreen(off);
 };
 if(new URLSearchParams(location.search).get('charging')==='1')window.setChargingPreview(75);
+function powerArtwork(booting){
+ return `<img class="power-wordmark" src="assets/branding/qingping-wordmark-white.svg" alt="Qingping">${booting?'<div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>':''}`;
+}
 function previewPower(restart,loop=false){
  const preview=document.createElement('dialog');
  preview.className='power-preview';
- preview.setAttribute('aria-label',restart?'正在重启':'已关机，轻触屏幕重新开机');
- if(restart)preview.innerHTML='<div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
- else{preview.dataset.off='';drawOffScreen(preview)}
- root.append(preview);
- preview.addEventListener('close',()=>{preview.remove();path=[];setPage('indoor')},{once:true});
- preview.showModal();
- if(!restart && initialSection==='system/charging'){
-  preview.addEventListener('cancel',event=>event.preventDefault());
-  return;
+ const chargingDemo=initialSection==='system/charging';
+ let timer;
+ function boot(label){
+  delete preview.dataset.off;
+  preview.dataset.phase='boot';
+  preview.setAttribute('aria-label',label);
+  preview.innerHTML=powerArtwork(true);
+  if(!loop)timer=setTimeout(()=>preview.close(),1800);
  }
- if(loop){preview.setAttribute('aria-label','正在加载');return}
- if(restart)setTimeout(()=>preview.close(),1800);
- else preview.addEventListener('click',()=>{if(chargingLevel===null)preview.close()});
+ function powerOff(){
+  preview.dataset.phase='off';
+  preview.dataset.off='';
+  drawOffScreen(preview);
+ }
+ root.append(preview);
+ preview.addEventListener('close',()=>{
+  clearTimeout(timer);preview.remove();path=[];setPage('indoor');
+ },{once:true});
+ if(restart)boot(loop?'正在开机':'正在重启');
+ else if(chargingDemo)powerOff();
+ else{
+  preview.dataset.phase='shutdown';
+  preview.setAttribute('aria-label','正在关机');
+  preview.innerHTML=powerArtwork(false);
+  timer=setTimeout(powerOff,800);
+ }
+ preview.addEventListener('cancel',event=>event.preventDefault());
+ preview.addEventListener('click',()=>{
+  if(!chargingDemo&&preview.hasAttribute('data-off')&&chargingLevel===null)boot('正在开机');
+ });
+ preview.showModal();
 }
 function confirmDisconnect(name){
  confirmDestructive({
@@ -800,7 +1032,8 @@ function confirmFactoryReset(){
  }});
 }
 function go(key){if(key==='developer/refresh'){toast='未连接私有 MQTT 服务，连接状态不可用。';renderSettings();return}if(path.at(-1)?.startsWith('comp:')||path.at(-1)==='sensor/compensation-edit'){const form=root.querySelector('#settings-comp-form');compensationDrafts[form.dataset.key]={direction:form.elements.sign.value,amount:form.elements.amount.value,unit:form.elements.unit.value}}else if(key.startsWith('comp:')||key==='sensor/compensation-edit'){compensationDrafts={}}if(path.at(-1)==='alert/new-rule'){const form=root.querySelector('#settings-rule-form');ruleDraft.threshold=form.elements.threshold.value;ruleDraft.direction=form.elements.direction.value}if(path.at(-1)==='sound/edit-alarm'){alarmDraft.time=root.querySelector('[name=alarmTime]').value}if(key==='system/reset'){confirmFactoryReset();return}path.push(key);renderSettings()}
-root.addEventListener('click',e=>{if(e.target.matches('.power-options')){path.pop();renderSettings();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.disconnect){confirmDisconnect(b.dataset.disconnect);return}if(b.dataset.power){previewPower(b.dataset.power==='restart');return}if(b.dataset.compMetric){compensationMetric=b.dataset.compMetric;path.pop();if(path.at(-1)!=='sensor/compensation-edit')path[path.length-1]='comp:'+compensationMetric;renderSettings();return}if(b.dataset.ruleMetric){if(ruleDraft.metric!==b.dataset.ruleMetric)ruleDraft.threshold='';ruleDraft.metric=b.dataset.ruleMetric;renderSettings();return}if(b.dataset.alarmChoice){alarmDraft[b.dataset.alarmChoice]=b.dataset.value;renderSettings();return}if(b.hasAttribute('data-alarm-toggle')){alarmDraft.time=root.querySelector('[name=alarmTime]').value;alarmDraft.snooze=!alarmDraft.snooze;renderSettings();return}if(b.hasAttribute('data-back')){
+root.addEventListener('click',e=>{if(e.target.matches('.power-options')){path.pop();renderSettings();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.ai){aiCommand(b.dataset.ai);return}if(b.dataset.disconnect){confirmDisconnect(b.dataset.disconnect);return}if(b.dataset.power){previewPower(b.dataset.power==='restart');return}if(b.dataset.compMetric){compensationMetric=b.dataset.compMetric;path.pop();if(path.at(-1)!=='sensor/compensation-edit')path[path.length-1]='comp:'+compensationMetric;renderSettings();return}if(b.dataset.ruleMetric){if(ruleDraft.metric!==b.dataset.ruleMetric)ruleDraft.threshold='';ruleDraft.metric=b.dataset.ruleMetric;renderSettings();return}if(b.dataset.alarmChoice){alarmDraft[b.dataset.alarmChoice]=b.dataset.value;renderSettings();return}if(b.hasAttribute('data-alarm-toggle')){alarmDraft.time=root.querySelector('[name=alarmTime]').value;alarmDraft.snooze=!alarmDraft.snooze;renderSettings();return}if(b.hasAttribute('data-back')){
+ if(aiReturn&&path.at(-1)==='ai'){path=[];setPage('ai');return}
  if(updateOrigin&&path.at(-1)==='system/update'){
    path=[];
    setPage(updateOrigin);
@@ -808,7 +1041,7 @@ root.addEventListener('click',e=>{if(e.target.matches('.power-options')){path.po
    return;
  }
  path.pop();renderSettings();return
-}if(b.dataset.go){let key=b.dataset.go;if(key==='wifi/other')manualNetwork={ssid:'',security:'WPA2/WPA3'};if(key.startsWith('network:')){selectedNetwork=key.slice(8);if(selectedNetwork==='Qingping Guest'){state.network=selectedNetwork;save();toast='已连接演示网络';renderSettings()}else go('wifi/join')}else if(key.startsWith('alarm:')){const i=Number(key.slice(6));if(state.alarms[i]){editingAlarm=i;alarmDraft={...state.alarms[i]};go('sound/edit-alarm')}}else if(key.startsWith('rule:')){const i=Number(key.slice(5));if(state.rules[i]){editingRule=i;ruleDraft=readRule(state.rules[i]);go('alert/new-rule')}}else go(key);return}if(b.dataset.toggle){state[b.dataset.toggle]=!state[b.dataset.toggle];if(b.dataset.toggle==='autoTime'){state.timeSetAt=Date.now();refreshNoise()}save();renderSettings();return}if(b.dataset.choice){const k=b.dataset.choice;state[k]=typeof defaults[k]==='number'?Number(b.dataset.value):b.dataset.value;save();if(['pmStandard','hchoStandard','humidityStandard'].includes(k))syncRatings();renderSettings();return}const a=b.dataset.action;if(a==='developer-upload'){toast='未连接私有 MQTT 服务，暂时无法上报数据。';renderSettings()}else if(a==='new-compensation'){compensationMetric=(metrics.find(m=>m.id!=='etvoc'&&state.compensations[m.id]===undefined)||metrics[0]).id;compensationDrafts={};go('sensor/compensation-edit')}else if(a==='delete-rule'&&editingRule!==null){confirmDestructive({title:'删除超限规则？',message:'删除后，该规则将停止生效。',button:'删除规则',onConfirm:()=>{state.rules.splice(editingRule,1);editingRule=null;save();path.pop();renderSettings()}})}else if(a==='delete-alarm'&&editingAlarm!==null){confirmDestructive({title:'删除闹钟？',message:'删除后，该闹钟将停止提醒。',button:'删除闹钟',onConfirm:()=>{state.alarms.splice(editingAlarm,1);editingAlarm=null;save();path.pop();renderSettings()}})}else if(a==='toggle-temp-unit'){state.tempUnit=state.tempUnit==='°C'?'°F':'°C';save();renderSettings()}else if(a==='qingping-refresh'){newQingpingCode();renderSettings()}else if(a==='matter-refresh'){toast='配对信息需由真实设备生成，当前尚未获取。';renderSettings()}else if(a==='forget'){if(confirm('删除已保存的演示网络？')){state.network='';save();path.pop();renderSettings()}}else if(a==='app-download'){toast='下载二维码将在连接真实服务后提供。';renderSettings()}else if(a==='new-alarm'){editingAlarm=null;alarmDraft={time:'07:00',repeat:'不重复',ring:'活泼钢琴',snooze:true};go('sound/edit-alarm')}else if(a==='new-rule'){editingRule=null;ruleDraft={metric:metrics[0].id,direction:'高于',threshold:''};go('alert/new-rule')}else if(a==='use-city'){state.city='北京市 · 朝阳区';save();path.pop();renderSettings()}else if(a==='check-update'||a==='install-update'){runFirmwarePreview(a==='install-update')}else if(a==='calibrate'){confirmDestructive({title:'校准 CO₂ 传感器？',message:'请确认设备已放在通风的窗边或户外，并避免面向设备呼吸。校准预计需要 5 分钟。',button:'开始校准',symbol:'sensor',tone:'standard',onConfirm:startCalibration})}else if(a==='clear-comp'){confirmDestructive({title:'清除读数补偿？',message:'清除后，该指标将恢复为未补偿的读数。',button:'清除补偿',onConfirm:()=>{delete state.compensations[compensationMetric];compensationDrafts={};save();path.pop();renderSettings()}})}else if(a==='reset-demo'){if(confirm('重置本地演示设置？')){state={...defaults,alarms:[],rules:[],compensations:{}};save();syncRatings();path=[];renderSettings()}}else if(a==='preview-saver'){if(state.screenSaver==='翻页时钟')window.showFlipSaver();else window.showAnalogSaver()}});
+}if(b.dataset.go){let key=b.dataset.go;if(key==='wifi/other')manualNetwork={ssid:'',security:'WPA2/WPA3'};if(key.startsWith('network:')){selectedNetwork=key.slice(8);if(selectedNetwork==='Qingping Guest'){state.network=selectedNetwork;save();toast='已连接演示网络';renderSettings()}else go('wifi/join')}else if(key.startsWith('alarm:')){const i=Number(key.slice(6));if(state.alarms[i]){editingAlarm=i;alarmDraft={...state.alarms[i]};go('sound/edit-alarm')}}else if(key.startsWith('rule:')){const i=Number(key.slice(5));if(state.rules[i]){editingRule=i;ruleDraft=readRule(state.rules[i]);go('alert/new-rule')}}else go(key);return}if(b.dataset.toggle){state[b.dataset.toggle]=!state[b.dataset.toggle];if(b.dataset.toggle==='autoTime'){state.timeSetAt=Date.now();refreshNoise()}save();renderSettings();return}if(b.dataset.choice){const k=b.dataset.choice;state[k]=typeof defaults[k]==='number'?Number(b.dataset.value):b.dataset.value;save();if(['pmStandard','hchoStandard','humidityStandard'].includes(k))syncRatings();renderSettings();return}const a=b.dataset.action;if(a==='renew-link-code'){issueLinkCode();renderSettings();return}if(a==='developer-upload'){toast='未连接私有 MQTT 服务，暂时无法上报数据。';renderSettings()}else if(a==='new-compensation'){compensationMetric=(metrics.find(m=>m.id!=='etvoc'&&state.compensations[m.id]===undefined)||metrics[0]).id;compensationDrafts={};go('sensor/compensation-edit')}else if(a==='delete-rule'&&editingRule!==null){confirmDestructive({title:'删除超限规则？',message:'删除后，该规则将停止生效。',button:'删除规则',onConfirm:()=>{state.rules.splice(editingRule,1);editingRule=null;save();path.pop();renderSettings()}})}else if(a==='delete-alarm'&&editingAlarm!==null){confirmDestructive({title:'删除闹钟？',message:'删除后，该闹钟将停止提醒。',button:'删除闹钟',onConfirm:()=>{state.alarms.splice(editingAlarm,1);editingAlarm=null;save();path.pop();renderSettings()}})}else if(a==='toggle-temp-unit'){state.tempUnit=state.tempUnit==='°C'?'°F':'°C';save();renderSettings()}else if(a==='qingping-refresh'){newQingpingCode();renderSettings()}else if(a==='matter-refresh'){toast='配对信息需由真实设备生成，当前尚未获取。';renderSettings()}else if(a==='forget'){if(confirm('删除已保存的演示网络？')){state.network='';save();path.pop();renderSettings()}}else if(a==='app-download'){toast='下载二维码将在连接真实服务后提供。';renderSettings()}else if(a==='new-alarm'){editingAlarm=null;alarmDraft={time:'07:00',repeat:'不重复',ring:'活泼钢琴',snooze:true};go('sound/edit-alarm')}else if(a==='new-rule'){editingRule=null;ruleDraft={metric:metrics[0].id,direction:'高于',threshold:''};go('alert/new-rule')}else if(a==='use-city'){state.city='北京市 · 朝阳区';save();path.pop();renderSettings()}else if(a==='check-update'||a==='install-update'){runFirmwarePreview(a==='install-update')}else if(a==='calibrate'){confirmDestructive({title:'校准 CO₂ 传感器？',message:'请确认设备已放在通风的窗边或户外，并避免面向设备呼吸。校准预计需要 5 分钟。',button:'开始校准',symbol:'sensor',tone:'standard',onConfirm:startCalibration})}else if(a==='clear-comp'){confirmDestructive({title:'清除读数补偿？',message:'清除后，该指标将恢复为未补偿的读数。',button:'清除补偿',onConfirm:()=>{delete state.compensations[compensationMetric];compensationDrafts={};save();path.pop();renderSettings()}})}else if(a==='reset-demo'){if(confirm('重置本地演示设置？')){state={...defaults,alarms:[],rules:[],compensations:{}};save();syncRatings();path=[];renderSettings()}}else if(a==='preview-saver'){if(state.screenSaver==='翻页时钟')window.showFlipSaver();else window.showAnalogSaver()}});
 root.addEventListener('input',e=>{if(e.target.hasAttribute('data-comp-slider')){
  const slider=e.target;
  root.querySelector('[data-comp-value]').textContent=slider.value;
@@ -828,7 +1061,9 @@ const initialSection=new URLSearchParams(location.search).get('settings-section'
 if(!state.autoTime&&!state.timeSetAt)state.timeSetAt=Date.now();
 setInterval(refreshNoise,1000);
 document.addEventListener('visibilitychange',refreshNoise);
-syncRatings();if(initialSection==='wifi/join'){selectedNetwork='Snow Studio';path=['wifi','wifi/join'];setPage('settings')}else if(['system/power','system/loading','system/charging'].includes(initialSection)){path=['system','system/power'];setPage('settings');if(initialSection==='system/loading')previewPower(true,true);
+syncRatings();if(['ai/engines','ai/check','ai/privacy','ai/consent'].includes(initialSection)){
+ path=['ai',initialSection];setPage('settings');
+}else if(initialSection==='wifi/join'){selectedNetwork='Snow Studio';path=['wifi','wifi/join'];setPage('settings')}else if(['system/power','system/loading','system/charging'].includes(initialSection)){path=['system','system/power'];setPage('settings');if(initialSection==='system/loading')previewPower(true,true);
  if(initialSection==='system/charging'){
   const level=Number(new URLSearchParams(location.search).get('level')??75);
   window.setChargingPreview(Number.isFinite(level)?level:75);
@@ -880,6 +1115,8 @@ function updateReminderGrade({detail:metric}){
  reminderScreen.querySelector('#reminder-value strong').textContent=metric.value;
  reminderScreen.toggleAttribute('data-long-value',String(metric.value).length>4);
 }
+// Share the same SVG paths with the assistant and its design guide.
+window.snowIcon=name=>name==='trend'?reminderIcon(name):icon(name);
 function showReminder(event){
  if(!reminderScreen.hidden)return;
  const alarm=event.type==='alarm';

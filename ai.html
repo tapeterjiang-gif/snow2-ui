@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青萍空气检测仪 · AI 洞察交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eae6;color:#212523;font:15px system-ui,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(720px,calc(100svh - 125px),96vw);padding:12px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{margin:0 4px 14px}b{font-size:18px}span{font-size:13px;color:#626965}
+iframe{width:100%;aspect-ratio:1;display:block;border:0;background:black;border-radius:4%;box-shadow:0 12px 32px #192b2417}
+footer{margin:14px 4px 0}button{background:#fafbf9;border:0;border-radius:40px;color:inherit;font:inherit;padding:9px 15px;cursor:pointer}button:active{transform:scale(.96)}
+@media(max-width:580px){main{width:98vw}header,footer{padding:0 6px}b{font-size:16px}span,button{font-size:12px}}
+</style>
+<main>
+<header><b>青萍空气检测仪 · AI 洞察</b><span>交互原型　模拟数据</span></header>
+<iframe title="青萍空气检测仪 交互屏幕"></iframe>
+<footer><span>↔ 切换页面　↕ 翻阅报告　支持拖动、滚轮和方向键</span><button>重新体验</button></footer>
+</main>
+<script>
+const frame=document.querySelector('iframe');
+frame.src='device.html?embed=1&assistant=1#ai';
+document.querySelector('button').onclick=()=>location.reload();
+window.onkeydown=e=>{
+ if(e.key.startsWith('Arrow')){
+  e.preventDefault();
+  frame.contentWindow.dispatchEvent(new KeyboardEvent('keydown',{key:e.key}));
+ }
+};
+</script>
+</html>

@@ -1,4 +1,4 @@
-/* Shared by the four guide pages. Device screens keep their own styles. */
+/* Shared by the guide pages. Device screens keep their own styles. */
 .snow-home{--home-muted:#506458;--guide-border:#cbd6cd;--guide-teal:#00766f;--nav-height:72px}
 .snow-home .site-nav .site-nav-inner{height:var(--nav-height);min-height:0;flex-wrap:nowrap;gap:28px;position:relative}
 .snow-home .site-brand{display:flex;align-items:center;gap:10px;letter-spacing:-.5px}
@@ -141,3 +141,16 @@ html:has(.guide-preview[open]){overflow:hidden}
  .snow-home .site-brand{font-size:14px}
  .page-index summary{width:27px}
 }
+
+/* Keep all five destinations visible alongside the section menu. */
+.snow-home .device-first-screen .device-demo-controls[aria-label="选择设备页面"]{grid-template-columns:repeat(4,1fr)}
+@media(max-width:990px){.snow-home .site-brand small{display:none}}
+@media(max-width:800px){.snow-home .site-nav .site-nav-inner{gap:12px}.snow-home .site-links{gap:14px}}
+@media(max-width:480px){
+ .snow-home .site-nav .site-nav-inner{gap:6px;padding-inline:10px}
+ .snow-home .site-brand{font-size:0;gap:0}
+ .snow-home .site-brand img{display:block;width:22px;height:22px}
+ .snow-home .site-links{flex:1;justify-content:space-evenly;gap:4px}
+ .snow-home .page-index summary{width:24px}
+}
+@media(max-width:350px){.snow-home .site-brand{display:none}}

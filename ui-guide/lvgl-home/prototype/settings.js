@@ -1,7 +1,7 @@
 (()=>{
 const root=document.createElement('section');root.id='settings-page';root.hidden=true;document.querySelector('.screen').appendChild(root);
 ['pointerdown','pointerup','pointercancel'].forEach(type=>root.addEventListener(type,event=>event.stopPropagation()));
-const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=reminder-grade2';document.head.appendChild(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='settings.css?v=brand-power1';document.head.appendChild(style);
 const nav=document.querySelector('.page-indicator');const navButton=document.createElement('button');navButton.type='button';navButton.setAttribute('aria-label','设置');navButton.setAttribute('aria-pressed','false');nav.appendChild(navButton);
 const oldSetPage=setPage;
 setPage=function(page){
@@ -353,7 +353,7 @@ function syncFirmwareNotice(){
 }
 function firmwareProcess(){
  const {phase,release,progress}=firmware;
- if(phase==='restarting')return '<section class="firmware-full reboot" role="status"><div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div><h3>正在重启</h3></section>';
+ if(phase==='restarting')return `<section class="firmware-full reboot" role="status" aria-label="正在重启">${powerArtwork(true)}</section>`;
  if(phase==='installing'||phase==='complete'){
    const done=phase==='complete';
    return `<section class="firmware-full ${done?'done':''}">
@@ -765,22 +765,43 @@ window.setChargingPreview=level=>{
  if(off)drawOffScreen(off);
 };
 if(new URLSearchParams(location.search).get('charging')==='1')window.setChargingPreview(75);
+function powerArtwork(booting){
+ return `<img class="power-wordmark" src="assets/branding/qingping-wordmark-white.svg" alt="Qingping">${booting?'<div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>':''}`;
+}
 function previewPower(restart,loop=false){
  const preview=document.createElement('dialog');
  preview.className='power-preview';
- preview.setAttribute('aria-label',restart?'正在重启':'已关机，轻触屏幕重新开机');
- if(restart)preview.innerHTML='<div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
- else{preview.dataset.off='';drawOffScreen(preview)}
- root.append(preview);
- preview.addEventListener('close',()=>{preview.remove();path=[];setPage('indoor')},{once:true});
- preview.showModal();
- if(!restart && initialSection==='system/charging'){
-  preview.addEventListener('cancel',event=>event.preventDefault());
-  return;
+ const chargingDemo=initialSection==='system/charging';
+ let timer;
+ function boot(label){
+  delete preview.dataset.off;
+  preview.dataset.phase='boot';
+  preview.setAttribute('aria-label',label);
+  preview.innerHTML=powerArtwork(true);
+  if(!loop)timer=setTimeout(()=>preview.close(),1800);
  }
- if(loop){preview.setAttribute('aria-label','正在加载');return}
- if(restart)setTimeout(()=>preview.close(),1800);
- else preview.addEventListener('click',()=>{if(chargingLevel===null)preview.close()});
+ function powerOff(){
+  preview.dataset.phase='off';
+  preview.dataset.off='';
+  drawOffScreen(preview);
+ }
+ root.append(preview);
+ preview.addEventListener('close',()=>{
+  clearTimeout(timer);preview.remove();path=[];setPage('indoor');
+ },{once:true});
+ if(restart)boot(loop?'正在开机':'正在重启');
+ else if(chargingDemo)powerOff();
+ else{
+  preview.dataset.phase='shutdown';
+  preview.setAttribute('aria-label','正在关机');
+  preview.innerHTML=powerArtwork(false);
+  timer=setTimeout(powerOff,800);
+ }
+ preview.addEventListener('cancel',event=>event.preventDefault());
+ preview.addEventListener('click',()=>{
+  if(!chargingDemo&&preview.hasAttribute('data-off')&&chargingLevel===null)boot('正在开机');
+ });
+ preview.showModal();
 }
 function confirmDisconnect(name){
  confirmDestructive({
