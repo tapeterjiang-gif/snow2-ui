@@ -1105,7 +1105,7 @@
     {
       "file": "prototype/assets/branding/qingping-logo.svg",
       "bytes": 8601,
-      "sha256": "8d461b3420ff34f60053b3979049f37376baa4c7d9b52f9cebe8c3ccba6fe02f"
+      "sha256": "e82741f842c23aca4ed6989242a08b180c382b34ebca7ac56e393cb100d2715f"
     },
     {
       "file": "prototype/assets/branding/qingping-q.svg",
@@ -1115,7 +1115,7 @@
     {
       "file": "prototype/assets/branding/qingping-wordmark-white.svg",
       "bytes": 8632,
-      "sha256": "fdc2d487005370b57739588e5f4a9313aefe132adaa77bf4b536baeea68a3878"
+      "sha256": "e1665c7c0410bd05513921135455b1139e4a763528ad3d77c17e63162d479131"
     },
     {
       "file": "prototype/assets/environment-copy-LICENSE.txt",

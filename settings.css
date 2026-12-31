@@ -543,16 +543,17 @@
 .ai-info{gap:1.39cqw}
 .ai-info p{margin:0 0 .65cqw}
 
-.automation-code .qingping-code{gap:1.39cqw;font-size:12.5cqw}
-.automation-code .qingping-code span{width:12.5cqw}
+.automation-layout .settings-action{min-height:10cqw;font-size:var(--list-title)}
+.pairing-card .qingping-code{gap:1.39cqw;font-size:12.5cqw}
+.pairing-card .qingping-code span{width:12.5cqw}
 .qingping-pairing .qingping-code-hint{font-size:var(--list-detail);font-variant-numeric:tabular-nums;margin:3cqw 0 1.4cqw}
 .qingping-pairing .qingping-code[hidden]{display:none}
 
-.automation-layout{display:grid;gap:3cqw;padding:1.4cqw 0}
-.automation-intro,.automation-contact{margin:0;line-height:1.5}
-.automation-intro{font-size:var(--list-title);color:#dedee5}
-.qingping-pairing.automation-code{padding:3cqw 2cqw;background:#151517;border-radius:2.8cqw}
-.automation-code .qingping-code span{background:#28282d}
-.automation-code .qingping-code-hint{margin:2cqw 0 0}
+.automation-layout,.pairing-layout{display:grid;gap:3cqw;padding:1.4cqw 0}
+.automation-intro,.pairing-instruction,.automation-contact{margin:0;line-height:1.5}
+.automation-intro,.pairing-instruction{font-size:var(--list-title);color:#dedee5}
+.qingping-pairing.pairing-card{padding:3cqw 2cqw;background:#151517;border-radius:2.8cqw}
+.pairing-card .qingping-code span{background:#28282d}
+.pairing-card .qingping-code-hint{margin:2cqw 0 0}
 .automation-contact{font-size:3.61cqw;color:#a9a9b4}
 .automation-contact a{color:var(--settings-accent);text-decoration:none;white-space:nowrap}
