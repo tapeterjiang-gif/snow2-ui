@@ -262,7 +262,7 @@ function analogFace(root){
   root.querySelector('.analog-info').innerHTML=`
    <div class="a-date"><span>${dayName.format(d)}</span><b>${two(d.getDate())}</b></div>
    <div class="a-weather ${sky.icon==='clear-night'?'is-night':day?'is-day':''}"><img alt="" src="${sky.src}"></div>
-   <div class="a-temp"><span>${labels.city}</span><b>${temp.value}°</b><i style="--tone:${temp.color}"></i></div>
+   <div class="a-temp"><span>${labels.city}</span><b>${temp.value}<sup>°</sup></b><i style="--tone:${temp.color}"></i></div>
    <div class="a-air"><span>${air.id==='aqi'?'AQI':labels.rh}</span><b${air.id==='aqi'?'':' data-rh'}>${air.value}${air.id==='aqi'?'':'%'}</b><i style="--tone:${air.color}"></i></div>`;
   root.querySelector('.a-weather img').alt=sky.icon.startsWith('clear-')?(day?labels.sun:labels.moon):sky.label;
  };

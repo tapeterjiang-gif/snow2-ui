@@ -19,18 +19,18 @@
     },
     {
       "file": "assets/png/analog-reference-day.png",
-      "bytes": 333337,
-      "sha256": "b6824dc6b73b2aab27a3c3b05cb9ee0fdfa148f4190693a759ef574f901bd0df"
+      "bytes": 333272,
+      "sha256": "c34bca674e6e9c869cda225d53016659ab2ded8da1584d6430072facb085f343"
     },
     {
       "file": "assets/png/analog-reference-night.png",
-      "bytes": 333841,
-      "sha256": "b83562d3d066dca6661d0cad714f5f770c3aa3e96d5dd1605b9e47aac4ca2c7e"
+      "bytes": 333778,
+      "sha256": "92ec4efdc89e92cc44135f5e11bfa28ab75fc090ac7f6a4e1d8135bc805ffcd0"
     },
     {
       "file": "assets/png/analog-reference-second.png",
-      "bytes": 333935,
-      "sha256": "aa956fef0e7daa2394bd6d0361f34578b326f53864ec0507e179e0449f3be902"
+      "bytes": 333876,
+      "sha256": "a8eae59885c15ab59bda565306add671831a7688be26f69ab247defe4de92388"
     },
     {
       "file": "assets/png/analog-subdial.png",
@@ -485,7 +485,7 @@
     {
       "file": "assets.json",
       "bytes": 11209,
-      "sha256": "71725ffa2c4c889a2ec5dd7b1e8fcef3646c44661a62828a1e84e7afa3dd5e3c"
+      "sha256": "aa3c783beaa20a78ab8d6e85ce13ebacb43a1e3c29414609f821498c0d427e56"
     },
     {
       "file": "clock-checks.json",
@@ -629,13 +629,13 @@
     },
     {
       "file": "prototype-code/flip-saver.css",
-      "bytes": 8490,
-      "sha256": "ed62de03ddd018933a773a35f3b6f9ee160d4ddd55f55a9b6b317c20203de18f"
+      "bytes": 8697,
+      "sha256": "5916ea3c0fc170eaa55187d3ccac3045c3bac108144d14293ad9860b31a382db"
     },
     {
       "file": "prototype-code/flip-saver.js",
-      "bytes": 17078,
-      "sha256": "00929c5558c90b4cb02034be8cc7d0639dc9db39108c9870a9678e76974529bb"
+      "bytes": 17089,
+      "sha256": "d45602de43169cc55e022df677d170629f0c593fc1f01b50dccb145b067bc25a"
     },
     {
       "file": "tools/check-clocks.cjs",
