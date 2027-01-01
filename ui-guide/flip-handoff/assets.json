@@ -60,7 +60,7 @@
     "width": 648,
     "height": 356,
     "hasTransparency": false,
-    "bytes": 25231,
+    "bytes": 29016,
     "role": "reference-only"
   },
   {
@@ -68,7 +68,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1933,
+    "bytes": 4355,
     "role": "optional-prebaked"
   },
   {
@@ -76,7 +76,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2104,
+    "bytes": 3293,
     "role": "optional-prebaked"
   },
   {
@@ -84,7 +84,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 4700,
+    "bytes": 7333,
     "role": "optional-prebaked"
   },
   {
@@ -92,7 +92,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 443,
+    "bytes": 730,
     "role": "optional-prebaked"
   },
   {
@@ -100,7 +100,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1049,
+    "bytes": 1800,
     "role": "optional-prebaked"
   },
   {
@@ -108,7 +108,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 1853,
+    "bytes": 2484,
     "role": "optional-prebaked"
   },
   {
@@ -116,7 +116,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1718,
+    "bytes": 3203,
     "role": "optional-prebaked"
   },
   {
@@ -124,7 +124,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2790,
+    "bytes": 4679,
     "role": "optional-prebaked"
   },
   {
@@ -132,7 +132,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 5361,
+    "bytes": 6501,
     "role": "optional-prebaked"
   },
   {
@@ -140,7 +140,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2513,
+    "bytes": 5836,
     "role": "optional-prebaked"
   },
   {
@@ -148,7 +148,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2898,
+    "bytes": 4769,
     "role": "optional-prebaked"
   },
   {
@@ -156,7 +156,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 6200,
+    "bytes": 10122,
     "role": "optional-prebaked"
   },
   {
@@ -164,7 +164,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 962,
+    "bytes": 1989,
     "role": "optional-prebaked"
   },
   {
@@ -172,7 +172,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1756,
+    "bytes": 2612,
     "role": "optional-prebaked"
   },
   {
@@ -180,7 +180,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 3285,
+    "bytes": 4157,
     "role": "optional-prebaked"
   },
   {
@@ -188,7 +188,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2439,
+    "bytes": 5750,
     "role": "optional-prebaked"
   },
   {
@@ -196,7 +196,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1987,
+    "bytes": 2638,
     "role": "optional-prebaked"
   },
   {
@@ -204,7 +204,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 5199,
+    "bytes": 8212,
     "role": "optional-prebaked"
   },
   {
@@ -212,7 +212,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2550,
+    "bytes": 5924,
     "role": "optional-prebaked"
   },
   {
@@ -220,7 +220,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2633,
+    "bytes": 3986,
     "role": "optional-prebaked"
   },
   {
@@ -228,7 +228,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 6138,
+    "bytes": 9456,
     "role": "optional-prebaked"
   },
   {
@@ -236,7 +236,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1563,
+    "bytes": 3068,
     "role": "optional-prebaked"
   },
   {
@@ -244,7 +244,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 1568,
+    "bytes": 2738,
     "role": "optional-prebaked"
   },
   {
@@ -252,7 +252,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 3952,
+    "bytes": 4377,
     "role": "optional-prebaked"
   },
   {
@@ -260,7 +260,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2900,
+    "bytes": 6467,
     "role": "optional-prebaked"
   },
   {
@@ -268,7 +268,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 3181,
+    "bytes": 5449,
     "role": "optional-prebaked"
   },
   {
@@ -276,7 +276,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 7083,
+    "bytes": 11090,
     "role": "optional-prebaked"
   },
   {
@@ -284,7 +284,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2466,
+    "bytes": 6072,
     "role": "optional-prebaked"
   },
   {
@@ -292,7 +292,7 @@
     "width": 149,
     "height": 178,
     "hasTransparency": true,
-    "bytes": 2790,
+    "bytes": 4298,
     "role": "optional-prebaked"
   },
   {
@@ -300,7 +300,7 @@
     "width": 149,
     "height": 356,
     "hasTransparency": true,
-    "bytes": 6180,
+    "bytes": 9917,
     "role": "optional-prebaked"
   },
   {
@@ -316,7 +316,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 114956,
+    "bytes": 121227,
     "role": "reference-only"
   },
   {
@@ -324,7 +324,7 @@
     "width": 720,
     "height": 720,
     "hasTransparency": false,
-    "bytes": 110733,
+    "bytes": 116379,
     "role": "reference-only"
   },
   {

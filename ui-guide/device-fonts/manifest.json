@@ -11,7 +11,7 @@
     {
       "file": "README.md",
       "bytes": 5636,
-      "sha256": "b7f7aee5c1e9229c2b971a2f59a8307f73b7cb21b42b1fa0cd80439adc1a04f3"
+      "sha256": "0f2c0077dfeaf4d4b4b95377d2cbe42c96df4f9f2591b6c899629a9e80abd51c"
     },
     {
       "file": "build-fonts.cjs",
@@ -21,7 +21,7 @@
     {
       "file": "build-plan.json",
       "bytes": 3868,
-      "sha256": "1115d3ac51b4a1e2020cf1dbc346f4db0565813b4d33bfbe7b2bc0f03c2e2d56"
+      "sha256": "e1a3ce35a25c56d0964054ae3a152d061bd9d3a272bc5fd339be58a18b8de0e1"
     },
     {
       "file": "c/snow_device_digits_108.c",
@@ -114,14 +114,14 @@
       "sha256": "98b07d72c1a445e301e4cc66d64be1d9437998a5d267e4230ef0c4362245c289"
     },
     {
-      "file": "c/snow_device_flip_200.c",
-      "bytes": 416184,
-      "sha256": "654efd3e778c04a99699799083b5d1df4da655f770d90b2184e2a54c7c5b71e0"
+      "file": "c/snow_device_flip_220.c",
+      "bytes": 500142,
+      "sha256": "9582047d43c4eafa787cd44923a7a9a2b01120a69037b54a9c60b52dd4e94245"
     },
     {
       "file": "c/snow_device_fonts.h",
       "bytes": 1624,
-      "sha256": "fc3bab063d52ed9be921bdea32d8b1e3253a71dc6c9ad5481c3760e371818e0f"
+      "sha256": "3e9c23df3f3964b5e897625d34de36272d342b63b9fadaf976de708f0d3059b7"
     },
     {
       "file": "c/snow_device_orbit_35.c",
@@ -246,7 +246,7 @@
     {
       "file": "font-plan.json",
       "bytes": 1469,
-      "sha256": "23eb760edeeb8a627e39e667dba64fd0d51690cce18704e97266f0b02213f70c"
+      "sha256": "bfcce8f64920714e23357e55183dc5fe631ebc61f498210ab8d9134182e41bf6"
     },
     {
       "file": "source/NotoSansSC-OFL.txt",

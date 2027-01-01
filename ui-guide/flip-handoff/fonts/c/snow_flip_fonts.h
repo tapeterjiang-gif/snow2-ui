@@ -1,6 +1,6 @@
 #pragma once
 #include "lvgl.h"
-LV_FONT_DECLARE(snow_flip_digits_200);
+LV_FONT_DECLARE(snow_flip_digits_220);
 LV_FONT_DECLARE(snow_flip_digits_51);
 LV_FONT_DECLARE(snow_flip_digits_50);
 LV_FONT_DECLARE(snow_flip_digits_45);

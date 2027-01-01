@@ -34,7 +34,7 @@
 .a-temp b{white-space:nowrap}
 .a-temp sup{font-size:.6em;line-height:0;vertical-align:.5em;margin-inline-end:-.25em}
 .analog-info .a-temp i{position:static}
-#flip-saver{--caption-size:calc(100cqw * 22 / 720);--caption-gap:calc(100cqw * 8 / 720);--reading-size:calc(100cqw * 40 / 720);background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
+#flip-saver{--caption-size:calc(100cqw * 22 / 720);--caption-gap:calc(100cqw * 8 / 720);--reading-size:calc(100cqw * 46 / 720);background:#090b0d;color:#eeece3;--upper:#393e45;--fold:#24282e;--shadow:#191d22;--lower:#2b3036;--accent:#ff8968;--card-stroke:#414953}
 .flip-clock{position:absolute;left:5cqw;top:calc(100cqw * 182 / 720);width:90cqw;height:calc(100cqw * 356 / 720);display:flex;justify-content:space-between}
 .flip-pair{display:flex;position:relative;width:43.05556cqw;padding:0 .83333cqw;perspective:320cqw;border-radius:3.333cqw;background:linear-gradient(var(--upper),var(--fold) 50%,var(--shadow) 50%,var(--lower));box-shadow:inset 0 .22cqw #ffffff29,inset 0 -.4cqw #24282e,inset 0 -.7cqw #07090c,inset 0 -.9cqw #ffffff0f,0 1.6cqw 2cqw #0009}
 .flip-digit{position:relative;width:50%;height:100%;transform-style:preserve-3d}
@@ -42,7 +42,8 @@
 .flip-digit:first-child,.flip-leaf>span:first-child{translate:.833333cqw 0}
 .flip-digit:nth-child(2),.flip-leaf>span:nth-child(2){translate:-.833333cqw 0}
 .flip-half{position:absolute;inset:0 0 50%;overflow:hidden;backface-visibility:hidden;transform-origin:bottom}
-.flip-half>span{display:flex;align-items:center;justify-content:center;position:absolute;inset:0 0 auto;height:200%;font:500 calc(100cqw * 200 / 720)/1 'Oswald','Roboto Condensed',sans-serif;transform:translate(var(--digit-x,0),-1.91111cqw) scale(1.02,1.25);font-variant-numeric:tabular-nums}
+.flip-half>span{display:flex;align-items:center;justify-content:center;position:absolute;inset:0 0 auto;height:200%;font:500 calc(100cqw * 220 / 720)/1 'Oswald','Roboto Condensed',sans-serif;transform:translate(var(--digit-x,0),-1.91111cqw) scale(1.02,1.25);font-variant-numeric:tabular-nums}
+.flip-half>span{text-shadow:0 -.12cqw #fffdf3,0 .16cqw #9a9992,0 .32cqw #676a69,0 .46cqw .35cqw #090a0b99}
 .flip-half>span[data-digit="1"]{--digit-x:.97222cqw}
 .flip-bottom,.flip-leaf-new{inset:50% 0 0;transform-origin:top;color:#fdfbf4}
 .flip-bottom>span,.flip-leaf-new>span{top:-100%}
